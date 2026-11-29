@@ -1,0 +1,54 @@
+{
+  "color": {
+    "surface": {
+      "$type": "color",
+      "$value": "#0f1116",
+      "$description": "Console: the content panel. Graphite with a trace of night navy; ink, ink-muted, airmail-text and every status read on it."
+    },
+    "surface-raised": {
+      "$type": "color",
+      "$value": "#15181f",
+      "$description": "Console: cards, menus, dialogs and inputs: one step lighter than the panel."
+    },
+    "surface-sunken": {
+      "$type": "color",
+      "$value": "#0a0b0f",
+      "$description": "Console: the window ground behind the panel, the sidebar, table headers, code and keycaps."
+    },
+    "surface-hover": {
+      "$type": "color",
+      "$value": "#1c2029",
+      "$description": "Console: hover and selected fill for rows, nav items and ghost buttons."
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "#242934",
+      "$description": "Console: hover fill on surface-sunken. A fill only, never text."
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#232733",
+      "$description": "Console: hairlines between rows, around the panel and cards. Decorative only."
+    },
+    "line-strong": {
+      "$type": "color",
+      "$value": "#333948",
+      "$description": "Console: dividers that group, the receipt tear line, column resize handles."
+    },
+    "control-border": {
+      "$type": "color",
+      "$value": "#737b8c",
+      "$description": "Console: borders of inputs and secondary buttons. 3:1 or more on surface and surface-raised."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#ededef",
+      "$description": "Console: primary text and icons."
+    },
+    "ink-muted": {
+      "$type": "color",
+      "$value": "#a1a6b3",
+      "$description": "Console: metadata, timings, column headers, placeholders. The lightest text allowed."
+    }
+  }
+}

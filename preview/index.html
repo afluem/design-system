@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EHLO Guild: Pigeonhole</title>
+    <link rel="icon" href="/packages/brand/assets/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/packages/tokens/dist/tokens.css">
+    <link rel="stylesheet" href="/packages/ui/src/components.css">
+    <link rel="stylesheet" href="/preview/preview.css">
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+      <symbol id="i-fail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+      <symbol id="i-unknown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.2 3.2"><circle cx="12" cy="12" r="10"/></symbol>
+    </svg>
+
+    <header class="pv-top">
+      <div class="eg-airmail"></div>
+      <div class="pv-bar">
+        <a class="pv-brand" href="#overview">
+          <img src="/packages/brand/assets/mark.svg" width="32" height="32" alt="">
+          EHLO Guild <small>Pigeonhole design system</small>
+        </a>
+        <fieldset class="pv-theme">
+          <legend class="pv-sr">Theme</legend>
+          <button type="button" data-theme-choice="system">System</button>
+          <button type="button" data-theme-choice="light">Day shift</button>
+          <button type="button" data-theme-choice="dark">Night shift</button>
+        </fieldset>
+      </div>
+    </header>
+
+    <div class="pv-layout">
+      <nav class="pv-nav" aria-label="Sections">
+        <p>Identity</p>
+        <a href="#overview">Overview</a>
+        <a href="#mark">Mark</a>
+        <a href="#color">Color</a>
+        <a href="#type">Type</a>
+        <a href="#voice">Voice</a>
+        <a href="#layers">Layers</a>
+        <p>Components</p>
+        <a href="#buttons">Buttons and links</a>
+        <a href="#stamps">Stamps</a>
+        <a href="#postmarks">Postmarks</a>
+        <a href="#rubber">Rubber stamps</a>
+        <a href="#status">Status</a>
+        <a href="#receipt">Session receipt</a>
+        <a href="#envelope">Envelope</a>
+        <a href="#notes">Notes and keys</a>
+        <p>Surfaces</p>
+        <a href="#docs">Docs page</a>
+        <a href="#readme">README</a>
+        <a href="#rules">Do and don't</a>
+      </nav>
+
+      <main>
+        <section class="pv-section" id="overview">
+          <div class="eg-hero">
+            <div>
+              <span class="eg-eyebrow">Open source - self-hosted email</span>
+              <h1 class="eg-display">Run your own <em>post office.</em></h1>
+              <p class="eg-lead">Infrastructure and developer tools for people who send their own email. Every exchange on the wire, timed and explained. No middleman, no stamps required.</p>
+              <div class="eg-actions">
+                <a class="eg-button eg-button--primary" href="#stamps">Browse the tools</a>
+                <a class="eg-button" href="#docs">Read the docs</a>
+              </div>
+              <div class="eg-install"><span class="eg-prompt" aria-hidden="true">$</span><code>brew install ehloguild/tap/smtpcheck</code><button type="button" class="eg-copy" data-copy="brew install ehloguild/tap/smtpcheck" aria-label="Copy the command brew install ehloguild/tap/smtpcheck">Copy</button></div>
+            </div>
+            <div class="eg-envelope eg-envelope--airmail">
+              <div class="eg-envelope-top">
+                <dl class="eg-address">
+                  <dt>From</dt><dd>probe.example.net</dd>
+                  <dt>To</dt><dd>smtp.example.com:587</dd>
+                  <dt>Via</dt><dd>STARTTLS, TLS 1.3</dd>
+                  <dt>Sent</dt><dd>EHLO, STARTTLS, QUIT</dd>
+                </dl>
+                <div class="eg-envelope-corner">
+                  <div class="eg-stamp"><div class="eg-stamp-cols"><div class="eg-stamp-sheet"><div class="eg-stamp-face">
+                    <span class="eg-stamp-caption">Port</span>
+                    <span class="eg-stamp-value">587</span>
+                    <span class="eg-stamp-name">smtpcheck</span>
+                  </div></div></div></div>
+                  <span data-postmark data-top="EHLO GUILD" data-bottom="250 OK"></span>
+                </div>
+              </div>
+              <span class="eg-rubber eg-rubber--ok">Delivered <code>250</code></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="pv-section" id="mark">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Identity</span>
+            <h2>The mark is a stamp</h2>
+            <p>A perforated postage stamp whose face is an SMTP exchange: client lines start at the left, server replies end at the right, and the last reply is coral. It is printed ink, so it is the same in both themes.</p>
+          </div>
+          <div class="pv-marks">
+            <figure><img src="/packages/brand/assets/mark.svg" width="128" height="128" alt="EHLO Guild mark"><figcaption>128px</figcaption></figure>
+            <figure><img src="/packages/brand/assets/mark.svg" width="48" height="48" alt=""><figcaption>48px</figcaption></figure>
+            <figure><img src="/packages/brand/assets/mark.svg" width="24" height="24" alt=""><figcaption>24px</figcaption></figure>
+            <figure><img src="/packages/brand/assets/mark.svg" width="16" height="16" alt=""><figcaption>16px</figcaption></figure>
+          </div>
+          <div class="pv-row">
+            <div class="pv-panel" data-theme="light"><div class="pv-lockup"><img src="/packages/brand/assets/mark.svg" width="44" height="44" alt="">EHLO Guild</div></div>
+            <div class="pv-panel" data-theme="dark"><div class="pv-lockup"><img src="/packages/brand/assets/mark.svg" width="44" height="44" alt="">smtpcheck</div></div>
+          </div>
+        </section>
+
+        <section class="pv-section" id="color">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Identity</span>
+            <h2>Paper, ink and airmail</h2>
+            <p>Day shift is envelope paper and letterpress ink. Night shift is the sorting office after hours. Airmail blue leads, vermilion only ever stripes beside it, and status follows SMTP reply classes. Values are read live from the tokens.</p>
+          </div>
+          <p class="pv-caption">Grounds</p><div class="pv-grid" data-swatches="ground"></div>
+          <p class="pv-caption">Ink</p><div class="pv-grid" data-swatches="ink"></div>
+          <p class="pv-caption">Brand</p><div class="pv-grid" data-swatches="brand"></div>
+          <p class="pv-caption">Stamp inks (same in both themes)</p><div class="pv-grid" data-swatches="stamp"></div>
+          <p class="pv-caption">Status: 2xx ok, 4xx warn, 5xx fail</p><div class="pv-grid" data-swatches="status"></div>
+        </section>
+
+        <section class="pv-section" id="layers">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Identity</span>
+            <h2>Counter and sorting floor</h2>
+            <p>The counter is what the public sees. The sorting floor is the self-hosted console, switched on by <code>data-layer="console"</code>: neutral grounds, lines and ink, with the same airmail blue and SMTP status colors. Postal objects stay at the counter.</p>
+          </div>
+          <div class="pv-layers">
+            <div class="pv-panel" data-layer="console" data-theme="light">
+              <p class="pv-caption">Console, day shift</p>
+              <div class="pv-grid" data-swatches="floor"></div>
+              <table class="pv-table">
+                <thead><tr><th>To</th><th>Status</th><th>Reply</th></tr></thead>
+                <tbody>
+                  <tr><td class="pv-mono">ops@example.com</td><td><span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Ok</span></td><td class="pv-mono">250</td></tr>
+                  <tr><td class="pv-mono">billing@example.net</td><td><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Warn</span></td><td class="pv-mono">451</td></tr>
+                  <tr><td class="pv-mono">old@example.org</td><td><span class="eg-status eg-status--fail"><svg aria-hidden="true"><use href="#i-fail"/></svg>Fail</span></td><td class="pv-mono">550</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pv-panel" data-layer="console" data-theme="dark">
+              <p class="pv-caption">Console, night shift</p>
+              <div class="pv-grid" data-swatches="floor"></div>
+              <table class="pv-table">
+                <thead><tr><th>To</th><th>Status</th><th>Reply</th></tr></thead>
+                <tbody>
+                  <tr><td class="pv-mono">ops@example.com</td><td><span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Ok</span></td><td class="pv-mono">250</td></tr>
+                  <tr><td class="pv-mono">billing@example.net</td><td><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Warn</span></td><td class="pv-mono">451</td></tr>
+                  <tr><td class="pv-mono">old@example.org</td><td><span class="eg-status eg-status--fail"><svg aria-hidden="true"><use href="#i-fail"/></svg>Fail</span></td><td class="pv-mono">550</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="pv-section" id="type">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Identity</span>
+            <h2>Three faces, three jobs</h2>
+            <p>Bricolage Grotesque for display and stamp lettering, IBM Plex Sans for reading, IBM Plex Mono for everything a machine reads or writes.</p>
+          </div>
+          <div>
+            <div class="pv-type"><code>display-xl 76/72</code><span style="font: var(--eg-text-display-xl-weight) var(--eg-text-display-xl-size)/var(--eg-text-display-xl-line-height) var(--eg-font-family-display); letter-spacing: var(--eg-text-display-xl-tracking)">Return to sender</span></div>
+            <div class="pv-type"><code>display-m 34/38</code><span style="font: var(--eg-text-display-m-weight) var(--eg-text-display-m-size)/var(--eg-text-display-m-line-height) var(--eg-font-family-display); letter-spacing: var(--eg-text-display-m-tracking)">Every exchange, on the record</span></div>
+            <div class="pv-type"><code>doc-title 32/40</code><span style="font: 700 var(--eg-text-doc-title-size)/var(--eg-text-doc-title-line-height) var(--eg-font-family-display); letter-spacing: var(--eg-text-doc-title-tracking)">Check TLS and certificates</span></div>
+            <div class="pv-type"><code>lead 20/31</code><span class="pv-lead">smtpcheck turns one SMTP session into structured evidence.</span></div>
+            <div class="pv-type"><code>doc-body 16/28</code><span>The probe completes the handshake with any certificate so it can describe it, then checks trust, hostname and validity separately.</span></div>
+            <div class="pv-type"><code>eyebrow 12/16</code><span><span class="eg-eyebrow">Reference</span></span></div>
+            <div class="pv-type"><code>code 13.5/22</code><span style="font: 400 var(--eg-text-code-size)/var(--eg-text-code-line-height) var(--eg-font-family-mono)">S: 250-smtp.example.com SIZE 35882577 PIPELINING</span></div>
+          </div>
+        </section>
+
+        <section class="pv-section" id="voice">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Identity</span>
+            <h2>Dry postal humor, exact evidence</h2>
+            <p>Marketing pages may wink at the post office. Docs, output and errors never do: they name the host, the port, the code and what to check.</p>
+          </div>
+          <table class="pv-table">
+            <thead><tr><th>Context</th><th>Write</th><th>Avoid</th></tr></thead>
+            <tbody>
+              <tr><td>Hero</td><td>Run your own post office.</td><td>The ultimate email platform!</td></tr>
+              <tr><td>Section</td><td>Return to sender, with the reason.</td><td>Smart error insights</td></tr>
+              <tr><td>Failure</td><td>connect timed out after 10s on port 25; outbound 25 may be blocked on this network</td><td>Oops! Something went wrong</td></tr>
+              <tr><td>Status</td><td>Delivered 250, Deferred 451, Returned 550, Unsorted</td><td>Healthy, Degraded, Dead</td></tr>
+              <tr><td>Empty</td><td>No mail in this tray yet.</td><td>Nothing to see here!</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="pv-section" id="buttons">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Components</span>
+            <h2>Buttons sit on the desk</h2>
+            <p>Ink border, hard offset shadow, no blur. Pressing a button stamps it down onto the paper.</p>
+          </div>
+          <div class="pv-row">
+            <button class="eg-button eg-button--primary" type="button">Run a probe</button>
+            <button class="eg-button" type="button">Copy command</button>
+            <button class="eg-button eg-button--sm" type="button">Copy</button>
+            <a class="eg-link" href="#docs">Read the quickstart</a>
+          </div>
+        </section>
+
+        <section class="pv-section" id="stamps">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Components</span>
+            <h2>Every tool is a stamp</h2>
+            <p>The face value is the port the tool speaks to. Stamps are how the guild lists its projects: on the home page, in READMEs and on share images.</p>
+          </div>
+          <div class="pv-row">
+            <div class="eg-hero-object">
+              <div class="eg-stamp eg-stamp--lg"><div class="eg-stamp-cols"><div class="eg-stamp-sheet"><div class="eg-stamp-face"><span class="eg-stamp-caption">Submission</span><span class="eg-stamp-value">587</span><span class="eg-stamp-name">smtpcheck</span></div></div></div></div>
+              <span data-postmark data-wide data-top="EHLO GUILD" data-bottom="RELEASED"></span>
+            </div>
+            <div class="eg-stamp"><div class="eg-stamp-cols"><div class="eg-stamp-sheet"><div class="eg-stamp-face"><span class="eg-stamp-caption">Submission</span><span class="eg-stamp-value">587</span><span class="eg-stamp-name">smtpcheck</span></div></div></div></div>
+            <div class="eg-stamp eg-stamp--vermilion"><div class="eg-stamp-cols"><div class="eg-stamp-sheet"><div class="eg-stamp-face"><span class="eg-stamp-caption">Relay</span><span class="eg-stamp-value">25</span><span class="eg-stamp-name">Specimen</span></div></div></div></div>
+            <div class="eg-stamp eg-stamp--kraft"><div class="eg-stamp-cols"><div class="eg-stamp-sheet"><div class="eg-stamp-face"><span class="eg-stamp-caption">Implicit TLS</span><span class="eg-stamp-value">465</span><span class="eg-stamp-name">Specimen</span></div></div></div></div>
+            <div class="eg-stamp eg-stamp--ink"><div class="eg-stamp-cols"><div class="eg-stamp-sheet"><div class="eg-stamp-face"><span class="eg-stamp-caption">DNS</span><span class="eg-stamp-value">53</span><span class="eg-stamp-name">Specimen</span></div></div></div></div>
+          </div>
+        </section>
+
+        <section class="pv-section" id="postmarks">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Components</span>
+            <h2>Postmarks date the evidence</h2>
+            <p>A postmark says when and with what result. It is drawn in cancel ink over a stamp or an envelope, never as a standalone badge.</p>
+          </div>
+          <div class="pv-row">
+            <span data-postmark data-bottom="250 OK"></span>
+            <span data-postmark data-top="SMTPCHECK" data-bottom="TLS 1.3" data-day="02 DEC"></span>
+            <span data-postmark data-wide data-top="EHLO GUILD" data-bottom="RELEASED" data-day="v0.4.0" data-year="2026"></span>
+          </div>
+        </section>
+
+        <section class="pv-section" id="rubber">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Components</span>
+            <h2>Rubber stamps give the verdict</h2>
+            <p>The outcome of a session, a check or a delivery, with the reply code beside the word. One per result, never decoration.</p>
+          </div>
+          <div class="pv-row">
+            <span class="eg-rubber eg-rubber--ok">Delivered <code>250</code></span>
+            <span class="eg-rubber eg-rubber--warn">Deferred <code>451</code></span>
+            <span class="eg-rubber eg-rubber--fail">Returned <code>550</code></span>
+            <span class="eg-rubber eg-rubber--unknown">Unsorted</span>
+          </div>
+        </section>
+
+        <section class="pv-section" id="status">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Components</span>
+            <h2>Status in tables and lists</h2>
+            <p>Where a rubber stamp is too loud: an icon and a word on a soft ground. Ok is green; the brand blue never means success.</p>
+          </div>
+          <div class="pv-row">
+            <span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Ok</span>
+            <span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Warn</span>
+            <span class="eg-status eg-status--fail"><svg aria-hidden="true"><use href="#i-fail"/></svg>Fail</span>
+            <span class="eg-status"><svg aria-hidden="true"><use href="#i-unknown"/></svg>Unknown</span>
+          </div>
+        </section>
+
+        <section class="pv-section" id="receipt">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Signature</span>
+            <h2>The session receipt</h2>
+            <p>Every tool prints its exchange like a counter receipt: C for what we sent, S for what the server replied, timings in the right column, a torn edge at the end.</p>
+          </div>
+          <div class="eg-receipt" style="max-width: 760px">
+            <div class="eg-receipt-head"><span>Session receipt</span><span>smtp.example.com:587</span></div>
+<pre><span class="eg-c">C:</span> connect 203.0.113.25:587                          <span class="eg-dim">24.1ms</span>
+<span class="eg-s">S:</span> 220 smtp.example.com ESMTP ready                   <span class="eg-dim">18.4ms</span>
+<span class="eg-c">C:</span> EHLO probe.example.net
+<span class="eg-s">S:</span> 250 smtp.example.com, 3 extensions                 <span class="eg-dim">12.0ms</span>
+<span class="eg-c">C:</span> STARTTLS
+<span class="eg-s">S:</span> 220 2.0.0 Ready to start TLS                        <span class="eg-dim">5.3ms</span>
+   tls TLS 1.3, TLS_AES_128_GCM_SHA256                 <span class="eg-dim">41.7ms</span>
+   certificate <span class="eg-ok">trusted</span>, expires 2026-12-28
+   <span class="eg-warn">extensions_changed_after_tls</span>
+<span class="eg-c">C:</span> QUIT
+<span class="eg-s">S:</span> 221 2.0.0 Bye                                       <span class="eg-dim">2.0ms</span>
+                                                      ------
+                                                     131.4ms</pre>
+          </div>
+        </section>
+
+        <section class="pv-section" id="envelope">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Components</span>
+            <h2>Envelopes hold one result</h2>
+            <p>A card for a single target: who sent, where to, how, and the verdict. The airmail edge is for hero use only.</p>
+          </div>
+          <div class="pv-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr))">
+            <div class="eg-envelope">
+              <dl class="eg-address"><dt>To</dt><dd>mx.example.com:25</dd><dt>Stage</dt><dd>connect</dd><dt>Reason</dt><dd>timed out after 10s; outbound 25 may be blocked</dd></dl>
+              <span class="eg-rubber eg-rubber--fail">Returned <code>timeout</code></span>
+            </div>
+            <div class="eg-envelope">
+              <dl class="eg-address"><dt>To</dt><dd>smtp.example.org:587</dd><dt>Stage</dt><dd>greeting</dd><dt>Reply</dt><dd>421 4.7.0 try again later</dd></dl>
+              <span class="eg-rubber eg-rubber--warn">Deferred <code>421</code></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="pv-section" id="notes">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Components</span>
+            <h2>Notes from the postmaster</h2>
+          </div>
+          <div class="eg-note" style="max-width: 720px">
+            <span class="eg-eyebrow">Note</span>
+            <p>A connect timeout on port 25 from a laptop, CI runner or cloud VM usually means outbound port 25 is blocked on that network, not that the server is down.</p>
+          </div>
+          <p>Open the command menu with <kbd class="eg-kbd">Cmd</kbd> <kbd class="eg-kbd">K</kbd>.</p>
+        </section>
+
+        <section class="pv-section" id="docs">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Surfaces</span>
+            <h2>A docs page</h2>
+            <p>Docs are calm: paper, ink and airmail links. Stamps and postmarks stay on home pages; receipts, notes and rubber stamps are allowed.</p>
+          </div>
+          <div class="pv-docs">
+            <aside><span>Quickstart</span><span>Installation</span><span aria-current="page">Check TLS and certificates</span><span>Gate CI</span><span>Findings</span></aside>
+            <article>
+              <span class="eg-eyebrow">Guides</span>
+              <h1>Check TLS and certificates</h1>
+              <p class="pv-muted">Find out whether a server's TLS is encrypted, authenticated, or both.</p>
+              <pre class="pv-code">smtpcheck smtp.example.com:587 --json | jq .tls</pre>
+              <h2>Encrypted is not authenticated</h2>
+              <p>The probe completes the handshake with any certificate, then checks trust, hostname and validity separately. See the <a class="eg-link" href="#receipt">findings reference</a>.</p>
+              <div class="eg-note"><span class="eg-eyebrow">Note</span><p>An unverified chain is never reported as trusted.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="pv-section" id="readme">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Surfaces</span>
+            <h2>A README on GitHub</h2>
+            <p>GitHub loads no fonts or CSS: a README carries the mark, the order and the voice. The stamp mark survives because it is an image.</p>
+          </div>
+          <div class="pv-readme">
+            <img src="/packages/brand/assets/mark.svg" width="48" height="48" alt="EHLO Guild">
+            <h1>smtpcheck</h1>
+            <p>Inspect any SMTP server without sending mail.</p>
+            <p><a href="#readme">Documentation</a> | <a href="#readme">Quickstart</a> | <a href="#readme">Findings</a> | <a href="#readme">Go API</a></p>
+<pre>$ smtpcheck smtp.example.com:587
+smtp.example.com:587  starttls
+
+  connect     203.0.113.25:587                    24.1ms
+  tls         TLS 1.3, TLS_AES_128_GCM_SHA256     41.7ms</pre>
+            <h2>Install</h2>
+<pre>go install github.com/ehloguild/smtpcheck/cmd/smtpcheck@latest</pre>
+          </div>
+        </section>
+
+        <section class="pv-section" id="rules">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Rules</span>
+            <h2>Do and don't</h2>
+          </div>
+          <div class="pv-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))">
+            <div class="pv-card pv-do"><h3>Do</h3><p>Use postal objects only where they mean something: a stamp is a tool, a postmark is a date, a rubber stamp is a verdict, a receipt is a session.</p></div>
+            <div class="pv-card pv-do"><h3>Do</h3><p>Keep vermilion next to airmail blue. Alone it reads as an error.</p></div>
+            <div class="pv-card pv-dont"><h3>Don't</h3><p>Draw envelopes, pigeons or @ signs as clip art, add paper textures, noise or wax seals.</p></div>
+            <div class="pv-card pv-dont"><h3>Don't</h3><p>Joke in docs, errors or CLI output. The humor stays on home pages.</p></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/preview/preview.js"></script>
+  </body>
+</html>

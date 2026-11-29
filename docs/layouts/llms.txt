@@ -1,0 +1,27 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description }}
+
+Pigeonhole is the EHLO Guild design system: DTCG tokens, a stamp mark, CSS components (stamp, postmark, rubber stamp, session receipt, envelope) and a Hugo + Hextra kit. The rules live in design.md at the repository root.
+
+Instructions for agents:
+
+- The normative rules are in `design.md`: https://raw.githubusercontent.com/ehloguild/design-system/main/design.md
+- Use only `--eg-*` variables from `packages/tokens/dist/tokens.css` and the `eg-` classes from `packages/ui/src/components.css`; never a color literal.
+- In a Hugo + Hextra site, run `just hugo-kit <docs-dir>` from the design-system repository and use the shortcodes listed under Reference.
+- Every page below is also available as Markdown: replace the trailing slash of its URL with `.md`.
+{{ range where site.Sections "Params.llms" "ne" false }}
+{{- template "llms-tree" dict "context" . "level" 2 }}
+{{ end }}
+{{- define "llms-tree" -}}
+{{- $context := .context -}}
+{{- $level := .level | default 2 -}}
+{{- "\n" -}}
+{{ strings.Repeat $level "#" }} {{ $context.Title }}
+{{ range where $context.RegularPages "Params.llms" "ne" false }}
+- [{{ .Title }}]({{ strings.TrimSuffix "/" .Permalink }}.md): {{ .Description | default (.Summary | plainify | truncate 120) | strings.TrimSpace }}
+{{- end }}
+{{- range where $context.Sections "Params.llms" "ne" false }}
+{{ template "llms-tree" dict "context" . "level" (add $level 1) }}
+{{- end }}
+{{- end -}}

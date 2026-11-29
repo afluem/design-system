@@ -1,0 +1,207 @@
+{
+  "color": {
+    "surface": {
+      "$type": "color",
+      "$value": "#f3ede0",
+      "$description": "Page ground. Envelope paper in light (day shift), sorting-office night navy in dark (night shift)."
+    },
+    "surface-raised": {
+      "$type": "color",
+      "$value": "#fbf8f1",
+      "$description": "Cards, envelopes, stamps, receipts, callouts, inputs: one sheet above the page."
+    },
+    "surface-sunken": {
+      "$type": "color",
+      "$value": "#e9e1cf",
+      "$description": "Code blocks, table headers, keycaps, the docs sidebar: the tray under the paper."
+    },
+    "surface-hover": {
+      "$type": "color",
+      "$value": "#ebe4d3",
+      "$description": "Hover and selected fill for rows, nav items and ghost buttons."
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "#e0d6c0",
+      "$description": "Hover fill on surface-sunken. A fill only, never text."
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#d8ccb3",
+      "$description": "Hairlines: dividers, table rules, card borders. Decorative only."
+    },
+    "line-strong": {
+      "$type": "color",
+      "$value": "#bcae90",
+      "$description": "Stronger rules: the dashed tear line of a receipt, the frame of a stamp."
+    },
+    "control-border": {
+      "$type": "color",
+      "$value": "#857a63",
+      "$description": "Borders of inputs and secondary buttons. 3:1 or more on surface and surface-raised."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#1c1914",
+      "$description": "Letterpress ink: primary text, icons, the hard shadow of stamps and buttons in light."
+    },
+    "ink-muted": {
+      "$type": "color",
+      "$value": "#625a4b",
+      "$description": "Secondary text, metadata, transcript timings, table headers, placeholders. The lightest text allowed."
+    },
+    "ink-inverse": {
+      "$type": "color",
+      "$value": "{color.surface}",
+      "$description": "Text on an ink fill."
+    },
+    "airmail": {
+      "$type": "color",
+      "$value": "#2451b3",
+      "$description": "THE guild blue: primary button fill, the stamp body of the mark, the blue of the airmail stripe, links on marketing pages."
+    },
+    "airmail-text": {
+      "$type": "color",
+      "$value": "#1f47a0",
+      "$description": "Blue text and links on surface, surface-raised and surface-sunken."
+    },
+    "on-airmail": {
+      "$type": "color",
+      "$value": "#fbf8f1",
+      "$description": "Text and icons on an airmail fill."
+    },
+    "vermilion": {
+      "$type": "color",
+      "$value": "#d9432c",
+      "$description": "Airmail stripe red and the reply bar of the mark. Decoration only, always beside airmail blue; never alone, never a status."
+    },
+    "kraft": {
+      "$type": "color",
+      "$value": "#c08f55",
+      "$description": "Parcel paper: the fill of tags and the eyebrow chip. Text on it uses on-kraft."
+    },
+    "on-kraft": {
+      "$type": "color",
+      "$value": "#1c1914",
+      "$description": "Text on a kraft fill."
+    },
+    "cancel": {
+      "$type": "color",
+      "$value": "#3e4596",
+      "$description": "Postmark ink: postmark rings, cancellation waves and their lettering, drawn over stamps and envelopes."
+    },
+    "ok": {
+      "$type": "color",
+      "$value": "#256a3c",
+      "$description": "Status ok, a 2xx reply: the DELIVERED rubber stamp, check words in transcripts."
+    },
+    "ok-soft": {
+      "$type": "color",
+      "$value": "#e1efe2",
+      "$description": "Badge ground behind ok text."
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "#7f5300",
+      "$description": "Status warn, a 4xx reply: the DEFERRED rubber stamp, findings to review."
+    },
+    "warn-soft": {
+      "$type": "color",
+      "$value": "#f8e8c2",
+      "$description": "Badge ground behind warn text."
+    },
+    "fail": {
+      "$type": "color",
+      "$value": "#b42318",
+      "$description": "Status fail, a 5xx reply: the RETURNED rubber stamp, failed checks."
+    },
+    "fail-soft": {
+      "$type": "color",
+      "$value": "#f8dfd8",
+      "$description": "Badge ground behind fail text."
+    },
+    "unknown": {
+      "$type": "color",
+      "$value": "{color.ink-muted}",
+      "$description": "Status unknown: the UNSORTED stamp, a stage that never ran. Alias of ink-muted."
+    },
+    "unknown-soft": {
+      "$type": "color",
+      "$value": "{color.surface-sunken}",
+      "$description": "Badge ground behind unknown text."
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "#b42318",
+      "$description": "Destructive button fill and form error text. Not a status."
+    },
+    "on-danger": {
+      "$type": "color",
+      "$value": "#fbf8f1",
+      "$description": "Label on a danger fill."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.airmail-text}",
+      "$description": "Keyboard focus ring: 2px solid, offset 2px."
+    },
+    "stamp-airmail": {
+      "$type": "color",
+      "$value": "#2451b3",
+      "$description": "Stamp face: airmail blue. The mark and project stamps. Same in both themes: printed ink does not change with the light."
+    },
+    "stamp-vermilion": {
+      "$type": "color",
+      "$value": "#b9361f",
+      "$description": "Stamp face: vermilion."
+    },
+    "stamp-kraft": {
+      "$type": "color",
+      "$value": "#c08f55",
+      "$description": "Stamp face: kraft. Text on it uses on-stamp-kraft."
+    },
+    "stamp-ink": {
+      "$type": "color",
+      "$value": "#1c1914",
+      "$description": "Stamp face: black ink."
+    },
+    "stamp-paper": {
+      "$type": "color",
+      "$value": "#fbf8f1",
+      "$description": "Stamp paper: the perforated margin and the lettering on airmail, vermilion and ink faces."
+    },
+    "on-stamp-kraft": {
+      "$type": "color",
+      "$value": "#1c1914",
+      "$description": "Lettering on a kraft stamp face."
+    },
+    "stamp-reply": {
+      "$type": "color",
+      "$value": "#ff9478",
+      "$description": "The mark: the final reply bar on the airmail face."
+    },
+    "stamp-edge": {
+      "$type": "color",
+      "$value": "#d8ccb3",
+      "$description": "Stamp edge: the hairline that outlines the perforated paper of the mark, so it holds on paper grounds. Same in both themes."
+    }
+  },
+  "shadow": {
+    "sm": {
+      "$value": "0 0 0 1px {color.line}",
+      "$description": "Cards at rest."
+    },
+    "lg": {
+      "$value": "0 0 0 1px {color.line-strong}, 0 14px 32px -8px #1c191433",
+      "$description": "Floating layers: menus, search, dialogs."
+    },
+    "stamp": {
+      "$value": "3px 3px 0 0 {color.ink}",
+      "$description": "The hard offset shadow of stamps, envelopes and buttons: paper on a desk, no blur."
+    },
+    "focus-ring": {
+      "$value": "0 0 0 2px {color.surface}, 0 0 0 4px {color.airmail-text}",
+      "$description": "Keyboard focus as a box-shadow."
+    }
+  }
+}

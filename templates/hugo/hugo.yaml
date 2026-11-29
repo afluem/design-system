@@ -1,0 +1,26 @@
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    extensions:
+      typographer:
+        disable: true
+
+params:
+  navbar:
+    displayTitle: true
+    displayLogo: true
+    logo:
+      path: images/logo.svg
+      dark: images/logo-dark.svg
+      width: 28
+      height: 28
+  theme:
+    default: system
+    displayToggle: true
+  footer:
+    displayPoweredBy: false
+  highlight:
+    copy:
+      enable: true
+      display: hover

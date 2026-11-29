@@ -1,0 +1,17 @@
+{
+  "name": "@ehloguild/brand",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./geometry": "./src/geometry.mjs",
+    "./mark.svg": "./assets/mark.svg"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "dependencies": {
+    "@ehloguild/tokens": "workspace:*"
+  }
+}
