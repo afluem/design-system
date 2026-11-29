@@ -51,6 +51,9 @@ infrastructure its operators run themselves. The repository is
   maintainer's action.
 - The Storybook runs on React (`@storybook/react-vite`). A CSS component's
   story returns its HTML as a string; a React component's story returns JSX.
+  A React component belongs to one group under `storybook/stories/react/`:
+  it appears in a story there and in that file's `subcomponents`, and each
+  of its props has a comment, because the props table is written from them.
   A screen is a React component under `storybook/stories/screens/`,
   rendered inside `Console` or `Settings` (the real shells); no screen
   returns HTML.

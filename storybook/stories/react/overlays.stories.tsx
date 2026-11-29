@@ -11,7 +11,24 @@ import { useState } from "react";
 
 export default {
   title: "React/Overlays",
+  component: SecretDialog,
+  subcomponents: {
+    "Dialog.Popup": Dialog.Popup,
+    "Dialog.Body": Dialog.Body,
+    "Dialog.Footer": Dialog.Footer,
+    ToastProvider,
+    ShortcutsProvider,
+  },
+  tags: ["autodocs"],
   globals: { layer: "console" },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "What opens over the page. A dialog is parts in a namespace (`Dialog.Root`, `Dialog.Trigger`, `Dialog.Popup`, `Dialog.Title`, `Dialog.Body`, `Dialog.Footer`, `Dialog.Close`); toasts and shortcuts come from their providers through `useToast` and `useShortcut`.",
+      },
+    },
+  },
 };
 
 export const ConfirmDialog = {

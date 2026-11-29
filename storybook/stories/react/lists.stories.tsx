@@ -241,7 +241,18 @@ function Messages() {
 
 export default {
   title: "React/Lists",
+  component: DataTable,
+  subcomponents: { ListSearch, FilterChip, Pager, SelectionBar, EmptyState },
+  tags: ["autodocs"],
   globals: { layer: "console" },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "A list whose search, filters, sort and page live in the URL. Sorting and filtering run on the server; `parseListParams` and `listSearch` read and write the query string.",
+      },
+    },
+  },
 };
 
 export const MessagesList = {

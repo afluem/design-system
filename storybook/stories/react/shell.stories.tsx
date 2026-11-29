@@ -2,6 +2,7 @@ import {
   AppShell,
   type CommandItem,
   CommandMenu,
+  SettingsShell,
   type ShellView,
   ShortcutsProvider,
   Status,
@@ -233,8 +234,20 @@ function Console() {
 
 export default {
   title: "React/Shell",
+  component: AppShell,
+  subcomponents: { SettingsShell, CommandMenu },
+  tags: ["autodocs"],
   globals: { layer: "console" },
-  parameters: { stage: "flush" },
+  parameters: {
+    stage: "flush",
+    docs: {
+      story: { inline: false, iframeHeight: 640 },
+      description: {
+        component:
+          "The frame of the console: a skip link, the sidebar of the current view (a drawer under 1000px), the G key of every page, and the content. `SettingsShell` is the same frame for the settings area. Give either your router's link once, through `renderLink`.",
+      },
+    },
+  },
 };
 
 export const Console_ = {

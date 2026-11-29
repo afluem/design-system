@@ -3,6 +3,9 @@ import { useState } from "react";
 
 export default {
   title: "React/Basics",
+  component: Button,
+  subcomponents: { Status, Avatar, Kbd, Pager, SelectionBar },
+  tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
     docs: {
