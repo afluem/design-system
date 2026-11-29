@@ -57,6 +57,11 @@ export interface DataTableProps<Row> {
   rowNavigation?: boolean;
   /** Drops the table's own box, for a table inside a `Card`. */
   bare?: boolean;
+  /**
+   * "auto" lets the browser size the columns to their content, for a preview of data whose
+   * shape is not known. Lists stay "fixed", so nothing moves while rows load.
+   */
+  layout?: "fixed" | "auto";
   className?: string;
 }
 
@@ -120,6 +125,7 @@ export function DataTable<Row>({
   footer,
   rowNavigation = false,
   bare = false,
+  layout = "fixed",
   className,
 }: DataTableProps<Row>) {
   const link = useLink();
@@ -171,9 +177,13 @@ export function DataTable<Row>({
         {...(focusable ? {} : { tabIndex: 0, role: "region", "aria-label": label })}
       >
         <table
-          className="af-table af-table--fixed"
+          className={cx("af-table", layout === "fixed" && "af-table--fixed")}
           aria-label={label}
-          style={{ "--af-table-min": `${minWidth}px` } as React.CSSProperties}
+          style={
+            layout === "fixed"
+              ? ({ "--af-table-min": `${minWidth}px` } as React.CSSProperties)
+              : undefined
+          }
         >
           <colgroup>
             {selection ? <col className="af-col-select" /> : null}

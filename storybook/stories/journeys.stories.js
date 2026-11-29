@@ -1,5 +1,6 @@
 import { createElement } from "react";
 import { agent, icon, person, viewShell } from "./lib.js";
+import { AgentChatScreen, JourneyScreen } from "./screens/agent.tsx";
 import { ContactsImportScreen, HomeScreen } from "./screens/home.tsx";
 import { JourneyListScreen, ReviewScreen, TemplatesScreen } from "./screens/lists.tsx";
 
@@ -14,100 +15,7 @@ export const Home = {
 };
 
 export const AgentChat = {
-  render: () =>
-    `${viewShell(
-      "Journeys",
-      "Agent",
-      `<div class="af-page-header">
-<div><div class="af-crumbs">Agent</div><h2>Welcome series for November trials</h2><p>Started by Ana Souza, 29 Nov 2026, 14:02 UTC</p></div>
-<div class="af-page-header-actions"><button type="button" class="af-button">Share</button><a class="af-button af-button--primary" href="#top">Open journey</a></div>
-</div>
-
-<div class="af-split">
-<div style="display: grid; gap: 24px; min-width: 0">
-<div class="af-thread">
-
-<div class="af-msg">
-${person("AS", "lg")}
-<div>
-<div class="af-msg-head"><b>Ana Souza</b><time>14:02</time></div>
-<div class="af-msg-body">
-<p>These are the trial sign-ups from November. Draft a welcome series that gets them to send their first campaign in the first week.</p>
-<div class="af-file">
-<div class="af-file-head"><span class="af-file-icon">${icon("file")}</span><div><b>trial-signups-nov.csv</b><small>1,240 rows, 6 columns, 84 KB</small></div><button type="button" class="af-button af-button--ghost af-button--sm">Preview all</button></div>
-<div class="af-table-scroll" tabindex="0" role="region" aria-label="Preview of trial-signups-nov.csv"><table class="af-table">
-<thead><tr><th>email</th><th>first_name</th><th>company</th><th>plan</th><th>signed_up_at</th><th>country</th></tr></thead>
-<tbody>
-<tr><td class="af-mono">lena@example.org</td><td>Lena</td><td>Northfield</td><td class="af-mono">trial</td><td class="af-mono af-muted">2026-11-03</td><td class="af-mono">DE</td></tr>
-<tr><td class="af-mono">rafael@example.net</td><td>Rafael</td><td>Casa Lume</td><td class="af-mono">trial</td><td class="af-mono af-muted">2026-11-04</td><td class="af-mono">BR</td></tr>
-<tr><td class="af-mono">kim@example.com</td><td>Kim</td><td>Orbit Labs</td><td class="af-mono">trial</td><td class="af-mono af-muted">2026-11-04</td><td class="af-mono">US</td></tr>
-</tbody>
-</table></div>
-</div>
-</div>
-</div>
-</div>
-
-<div class="af-msg">
-${agent("lg")}
-<div>
-<div class="af-msg-head"><b>Agent</b><time>14:02</time></div>
-<div class="af-msg-body">
-<p>I read the file before drafting anything. This is what I found.</p>
-<div class="af-readout">
-<div class="af-readout-row"><span class="af-ok">${icon("ok")}</span><div><b>1,225 contacts ready</b><small>Of 1,240 rows, after removing the rows below.</small></div><span></span></div>
-<div class="af-readout-row"><span class="af-warn">${icon("warn")}</span><div><b>12 duplicate addresses</b><small>I kept the most recent row for each address.</small></div><button type="button" class="af-button af-button--ghost af-button--sm">Review</button></div>
-<div class="af-readout-row"><span class="af-fail">${icon("fail")}</span><div><b>3 invalid addresses</b><small><span class="af-mono">maria@exmaple</span>, <span class="af-mono">joao@</span> and one empty cell. Excluded.</small></div><span></span></div>
-<div class="af-readout-row"><span class="af-ok">${icon("ok")}</span><div><b>6 columns mapped</b><small><span class="af-mono">first_name</span> to First name, <span class="af-mono">plan</span> to a custom field, <span class="af-mono">signed_up_at</span> to Signup date.</small></div><button type="button" class="af-button af-button--ghost af-button--sm">Edit</button></div>
-<div class="af-readout-row"><span class="af-warn">${icon("warn")}</span><div><b>No consent column</b><small>I drafted onboarding emails only. A marketing send needs a consent source first.</small></div><span></span></div>
-</div>
-<p>Here is the plan. Nothing sends until a person approves each email.</p>
-<div class="af-proposal">
-<div class="af-proposal-head"><div><h4>Welcome series</h4><p>3 emails over 7 days, 1,225 contacts</p></div><span class="af-status">${icon("unknown")}Draft</span></div>
-<ol class="af-steps">
-<li><span class="af-step-kind">Trigger</span><span>Imported from <span class="af-mono">trial-signups-nov.csv</span></span><span></span></li>
-<li><span class="af-step-kind">Send</span><span>Welcome to Acme, {first_name}</span><span class="af-author">${agent()}Draft</span></li>
-<li><span class="af-step-kind">Wait</span><span>2 days</span><span></span></li>
-<li><span class="af-step-kind">Branch</span><span>Sent a campaign? Yes: leave the series</span><span></span></li>
-<li><span class="af-step-kind">Send</span><span>Your first campaign in five minutes</span><span class="af-author">${agent()}Draft</span></li>
-<li><span class="af-step-kind">Wait</span><span>5 days</span><span></span></li>
-<li><span class="af-step-kind">Send</span><span>What teams send in their first week</span><span class="af-author">${agent()}Draft</span></li>
-</ol>
-<div class="af-proposal-foot"><a class="af-button af-button--primary af-button--sm" href="#top">Open the journey</a><a class="af-button af-button--sm" href="#top">Review emails</a><small>3 emails need approval</small></div>
-</div>
-</div>
-</div>
-</div>
-
-</div>
-
-<div class="af-composer">
-<label class="af-sr" for="ask">Message the agent</label>
-<textarea id="ask" placeholder="Ask for changes, or attach another file"></textarea>
-<div class="af-composer-bar">
-<button type="button" class="af-chip">${icon("attach")}Attach CSV</button>
-<span class="af-tag">trial-signups-nov</span>
-<button type="button" class="af-button af-button--primary af-button--icon" aria-label="Send">${icon("arrowup")}</button>
-</div>
-</div>
-</div>
-
-<aside class="af-panel" aria-label="Made in this conversation">
-<section>
-<h4>Made here</h4>
-<div class="af-panel-row"><span>Contact list<br><small class="af-panel-note">Trial sign-ups, November</small></span><span class="af-author">${agent()}1,225</span></div>
-<div class="af-panel-row"><span>Journey<br><small class="af-panel-note">Welcome series</small></span><span class="af-status">${icon("unknown")}Draft</span></div>
-<div class="af-panel-row"><span>Templates<br><small class="af-panel-note">3 emails</small></span><span class="af-status">${icon("unknown")}Draft</span></div>
-</section>
-<section>
-<h4>Waiting on a person</h4>
-<div class="af-panel-row"><span>Approve 3 emails</span><a class="af-button af-button--sm" href="#top">Review</a></div>
-<div class="af-panel-row"><span>Add a consent source<br><small class="af-panel-note">Needed before any marketing send</small></span><button type="button" class="af-button af-button--ghost af-button--sm">Add</button></div>
-</section>
-
-</aside>
-</div>`,
-    )}`,
+  render: () => createElement(AgentChatScreen),
 };
 
 export const TemplateReview = {
@@ -271,112 +179,7 @@ export const Validation = {
 };
 
 export const Journey = {
-  render: () =>
-    `${viewShell(
-      "Journeys",
-      "Journeys",
-      `<div class="af-page-header">
-<div><div class="af-crumbs">Journeys</div><h2>Welcome series</h2><p>Version 1, live since 29 Nov 2026, 15:10 UTC. <span class="af-status af-status--ok" style="margin-left: 6px; vertical-align: 1px">${icon("ok")}Live</span></p></div>
-<div class="af-page-header-actions"><button type="button" class="af-button">Pause</button><button type="button" class="af-button">Edit as version 2</button></div>
-</div>
-
-<div class="af-split">
-<div class="af-journey">
-<div class="af-flow">
-
-<div class="af-node">
-<div class="af-node-head">Trigger${agent()}</div>
-<div class="af-node-body"><b>Imported from a file</b><small><span class="af-mono">trial-signups-nov.csv</span>, each contact once</small></div>
-<div class="af-node-foot"><span><b>1,225</b> entered</span></div>
-</div>
-<div class="af-edge"></div>
-
-<div class="af-node af-node--selected">
-<div class="af-node-head">Send${agent()}</div>
-<div class="af-node-body"><b>Welcome to Acme, {first_name}</b><small>Version 3, approved by Tiago Ferraz</small></div>
-<div class="af-node-foot"><span><b>1,225</b> sent</span><span><b>97.9%</b> delivered</span><span><b>41%</b> opened</span></div>
-</div>
-<div class="af-edge"></div>
-
-<div class="af-node">
-<div class="af-node-head">Wait${person("AS")}</div>
-<div class="af-node-body"><b>2 days</b><small>Ana changed it from 3 days</small></div>
-<div class="af-node-foot"><span class="af-node-here"><b>612</b> here now</span></div>
-</div>
-<div class="af-edge"></div>
-
-<div class="af-node">
-<div class="af-node-head">Branch${agent()}</div>
-<div class="af-node-body"><b>Sent a campaign?</b><small>Event <span class="af-mono">campaign.sent</span> since entry</small></div>
-<div class="af-node-foot"><span><b>613</b> checked</span></div>
-</div>
-
-<div class="af-branch">
-<div>
-<span class="af-tag af-branch-label">Yes, 188</span>
-<div class="af-exit">Leave the series<span class="af-mono af-muted">188</span></div>
-</div>
-<div>
-<span class="af-tag af-branch-label">No, 425</span>
-<div class="af-node">
-<div class="af-node-head">Send${agent()}</div>
-<div class="af-node-body"><b>Your first campaign in five minutes</b><small>Version 2, approved by Tiago Ferraz</small></div>
-<div class="af-node-foot"><span><b>425</b> sent</span><span><b>98.4%</b> delivered</span></div>
-</div>
-<div class="af-edge"></div>
-<div class="af-node">
-<div class="af-node-head">Wait${agent()}</div>
-<div class="af-node-body"><b>5 days</b></div>
-<div class="af-node-foot"><span class="af-node-here"><b>425</b> here now</span></div>
-</div>
-<div class="af-edge"></div>
-<div class="af-node">
-<div class="af-node-head">Send${agent()}</div>
-<div class="af-node-body"><b>What teams send in their first week</b><small>Version 1, approved by Tiago Ferraz</small></div>
-<div class="af-node-foot"><span>First send 4 Dec, 15:10</span></div>
-</div>
-<div class="af-edge"></div>
-<button type="button" class="af-add" aria-label="Add a step">${icon("plus")}</button>
-</div>
-</div>
-
-</div>
-</div>
-
-<aside class="af-panel" aria-label="Selected step">
-<section>
-<h4>Selected step</h4>
-<div style="display: grid; gap: 2px"><b class="af-text-heading">Send: Welcome to Acme, {first_name}</b><a class="af-link af-text-label" href="#top">Open template, version 3</a></div>
-<div style="display: flex; align-items: center; gap: 14px; padding: 6px 0 4px"><span class="af-rubber af-rubber--ok af-rubber--sm">Approved<code>v3</code></span><span class="af-panel-note">Tiago Ferraz<br>29 Nov, 14:52</span></div>
-</section>
-<section>
-<h4>Last 24 hours</h4>
-<dl class="af-kv" style="grid-template-columns: 90px minmax(0, 1fr)">
-<dt>Sent</dt><dd class="af-mono">1,225</dd>
-<dt>Delivered</dt><dd class="af-mono"><span class="af-ok">1,199</span> 97.9%</dd>
-<dt>Deferred</dt><dd class="af-mono"><span class="af-warn">14</span> retrying</dd>
-<dt>Returned</dt><dd class="af-mono"><span class="af-fail">12</span> suppressed</dd>
-<dt>Opened</dt><dd class="af-mono">502 41%</dd>
-</dl>
-</section>
-<section>
-<h4>Who shaped this journey</h4>
-<ol class="af-timeline" style="padding: 0">
-<li>${person("TF")}<div class="af-timeline-body"><b>Approved and started it</b><p>3 emails, version 1 of the journey</p></div><time>15:10</time></li>
-<li>${person("AS")}<div class="af-timeline-body"><b>Changed the first wait</b><p>From 3 days to 2 days</p></div><time>14:40</time></li>
-<li>${agent()}<div class="af-timeline-body"><b>Drafted the journey</b><p>From <a href="#top">the chat</a>, 7 steps</p></div><time>14:03</time></li>
-</ol>
-</section>
-<section>
-<h4>Ask the agent</h4>
-<div class="af-composer af-composer--compact">
-<label class="af-sr" for="ask-step">Ask about this step</label>
-<textarea id="ask-step" placeholder="Why did 12 return?"></textarea>
-</div>
-</section>
-</aside>
-</div>`,
-    )}`,
+  render: () => createElement(JourneyScreen),
 };
 
 export const Review = {

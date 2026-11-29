@@ -13,15 +13,25 @@ export function Panel({ label, className, ...rest }: PanelProps) {
 
 export interface PanelRowProps extends Omit<React.ComponentProps<"div">, "children"> {
   label: React.ReactNode;
+  /** A quieter second line under the label: the name of the thing, a condition. */
+  note?: React.ReactNode;
   /** The value, or the one control of the row. */
   children: React.ReactNode;
 }
 
 /** One setting or fact of a section: its name at the left, its value or control at the right. */
-export function PanelRow({ label, children, className, ...rest }: PanelRowProps) {
+export function PanelRow({ label, note, children, className, ...rest }: PanelRowProps) {
   return (
     <div {...rest} className={cx("af-panel-row", className)}>
-      <span>{label}</span>
+      <span>
+        {label}
+        {note ? (
+          <>
+            <br />
+            <small className="af-panel-note">{note}</small>
+          </>
+        ) : null}
+      </span>
       {children}
     </div>
   );
