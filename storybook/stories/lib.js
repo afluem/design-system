@@ -68,7 +68,7 @@ export const stamp = ({ port, name, caption = "Port", face = "airmail", size = "
   ]
     .filter(Boolean)
     .join(" ");
-  return `<span class="${cls}"><span class="af-stamp-cols"><span class="af-stamp-sheet"><span class="af-stamp-face"><span class="af-stamp-caption">${esc(caption)}</span><span class="af-stamp-value">${esc(port)}</span><span class="af-stamp-name">${esc(name)}</span></span></span></span></span>`;
+  return `<span class="${cls}"><span class="af-stamp-cols"><span class="af-stamp-sheet"><span class="af-stamp-face"><span class="af-stamp-issuer">Afluem</span><span class="af-stamp-value">${esc(port)}</span><span class="af-stamp-caption">${esc(caption)}</span><span class="af-stamp-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="af-stamp-name">${esc(name)}</span></span></span></span></span>`;
 };
 
 export const postmark = ({ top = "AFLUEM", bottom = "250 OK", day, year, wide = false }) => {

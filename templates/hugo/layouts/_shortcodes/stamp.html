@@ -5,7 +5,7 @@
 {{- if not (in (slice "airmail" "vermilion" "kraft" "ink") $face) }}{{ errorf "stamp: face must be airmail, vermilion, kraft or ink (%s)" .Position }}{{ end -}}
 {{- $class := cond (eq $face "airmail") "af-stamp" (printf "af-stamp af-stamp--%s" $face) -}}
 {{- if eq (.Get "size") "lg" }}{{ $class = printf "%s af-stamp--lg" $class }}{{ end -}}
-{{- $body := printf `<span class="af-stamp-cols"><span class="af-stamp-sheet"><span class="af-stamp-face"><span class="af-stamp-caption">%s</span><span class="af-stamp-value">%s</span><span class="af-stamp-name">%s</span></span></span></span>` (.Get "caption" | default "Port" | htmlEscape) ($port | htmlEscape) ($name | htmlEscape) -}}
+{{- $body := printf `<span class="af-stamp-cols"><span class="af-stamp-sheet"><span class="af-stamp-face"><span class="af-stamp-issuer">Afluem</span><span class="af-stamp-value">%s</span><span class="af-stamp-caption">%s</span><span class="af-stamp-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="af-stamp-name">%s</span></span></span></span>` ($port | htmlEscape) (.Get "caption" | default "Port" | htmlEscape) ($name | htmlEscape) -}}
 {{- with .Get "href" -}}
 <a class="{{ $class }} not-prose" href="{{ . }}">{{ $body | safeHTML }}</a>
 {{- else -}}

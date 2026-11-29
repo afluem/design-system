@@ -223,7 +223,7 @@
     "stamp-reply": {
       "$type": "color",
       "$value": "#ff9478",
-      "$description": "The mark: the final reply bar on the airmail face."
+      "$description": "The final reply bar on the airmail and ink faces: the mark and the tool stamps."
     },
     "stamp-edge": {
       "$type": "color",

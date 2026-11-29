@@ -208,12 +208,21 @@
 .af-stamp-face {
   --af-face: var(--af-color-stamp-airmail);
   --af-face-ink: var(--af-color-stamp-paper);
+  --af-bar: var(--af-color-stamp-paper);
+  --af-reply: var(--af-color-stamp-reply);
+  position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: var(--af-space-2);
-  width: 132px;
-  min-height: 156px;
-  padding: var(--af-space-3);
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "issuer value"
+    ". caption"
+    ". ."
+    "name name";
+  width: 152px;
+  aspect-ratio: 17 / 22;
+  padding: 14px 13px 11px;
+  overflow: hidden;
   background: var(--af-face);
   color: var(--af-face-ink);
   border-radius: var(--af-radius-xs);
@@ -221,41 +230,97 @@
 
 .af-stamp--vermilion .af-stamp-face {
   --af-face: var(--af-color-stamp-vermilion);
+  --af-reply: var(--af-color-stamp-kraft);
 }
 
 .af-stamp--kraft .af-stamp-face {
   --af-face: var(--af-color-stamp-kraft);
   --af-face-ink: var(--af-color-on-stamp-kraft);
+  --af-reply: var(--af-color-stamp-vermilion);
 }
 
 .af-stamp--ink .af-stamp-face {
   --af-face: var(--af-color-stamp-ink);
 }
 
+.af-stamp-issuer,
+.af-stamp-value,
+.af-stamp-caption,
+.af-stamp-name {
+  position: relative;
+  z-index: 1;
+}
+
+.af-stamp-issuer {
+  grid-area: issuer;
+  font-family: var(--af-font-family-sans);
+  font-size: 10px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
 .af-stamp-value {
+  grid-area: value;
+  justify-self: end;
   font-family: var(--af-font-family-display);
-  font-size: 44px;
-  line-height: 1;
+  font-size: 18px;
+  line-height: 18px;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
+.af-stamp-caption {
+  grid-area: caption;
+  justify-self: end;
+  font-family: var(--af-font-family-mono);
+  font-size: 8px;
+  line-height: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
 .af-stamp-name {
-  align-self: end;
+  grid-area: name;
   font-family: var(--af-font-family-display);
-  font-size: 19px;
+  font-size: 13px;
   line-height: 1.1;
   font-weight: 700;
 }
 
-.af-stamp-caption {
-  font-family: var(--af-font-family-mono);
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.85;
+.af-stamp-bars {
+  position: absolute;
+  inset: 0;
+}
+
+.af-stamp-bars > span {
+  position: absolute;
+  height: 17%;
+  border-radius: 999px;
+  background: var(--af-bar);
+}
+
+.af-stamp-bars > span:nth-child(1) {
+  top: 25%;
+  left: -26%;
+  width: 88%;
+}
+
+.af-stamp-bars > span:nth-child(2) {
+  top: 46%;
+  left: 17%;
+  right: -28%;
+}
+
+.af-stamp-bars > span:nth-child(3) {
+  top: 67%;
+  left: 45%;
+  right: -28%;
+  background: var(--af-reply);
+  translate: -0.5px 0.5px;
 }
 
 .af-postmark {
@@ -787,25 +852,31 @@
 .af-hero-object .af-postmark {
   position: absolute;
   left: -72px;
-  bottom: -84px;
+  bottom: -96px;
 }
 
 .af-stamp--lg .af-stamp-face {
-  width: 196px;
-  min-height: 232px;
-  padding: var(--af-space-4);
+  width: 220px;
+  padding: 20px 19px 16px;
+}
+
+.af-stamp--lg .af-stamp-issuer {
+  font-size: 13px;
+  line-height: 26px;
 }
 
 .af-stamp--lg .af-stamp-value {
-  font-size: 72px;
-}
-
-.af-stamp--lg .af-stamp-name {
   font-size: 26px;
+  line-height: 26px;
 }
 
 .af-stamp--lg .af-stamp-caption {
-  font-size: 11px;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.af-stamp--lg .af-stamp-name {
+  font-size: 19px;
 }
 
 .af-section {
