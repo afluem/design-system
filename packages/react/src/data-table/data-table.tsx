@@ -1,7 +1,10 @@
+"use client";
+
 import type * as React from "react";
 import { useEffect, useRef } from "react";
 import { cx } from "../internal/cx";
 import { Icon } from "../internal/icon";
+import { useLink } from "../link/link";
 import { sortDirection, toggleSort } from "../list-params/list-params";
 import { useRowNavigation } from "../row-navigation/row-navigation";
 
@@ -50,6 +53,7 @@ export interface DataTableProps<Row> {
   footer?: React.ReactNode;
   /** J and K move through the rows. Turn it on for the page's main list only. */
   rowNavigation?: boolean;
+  className?: string;
 }
 
 function RowNavigation({ container }: { container: React.RefObject<HTMLElement | null> }) {
@@ -74,20 +78,23 @@ function SelectAll<Row>({
     if (input.current) input.current.indeterminate = count > 0 && !all;
   }, [count, all]);
   return (
-    <input
-      ref={input}
-      type="checkbox"
-      aria-label="Select all rows"
-      checked={all}
-      onChange={() => {
-        const next = new Set(selection.selected);
-        for (const key of keys) {
-          if (all) next.delete(key);
-          else next.add(key);
-        }
-        selection.onChange(next);
-      }}
-    />
+    <label className="af-check af-check--cell">
+      <input
+        ref={input}
+        type="checkbox"
+        aria-label="Select all rows"
+        checked={all}
+        onChange={() => {
+          const next = new Set(selection.selected);
+          for (const key of keys) {
+            if (all) next.delete(key);
+            else next.add(key);
+          }
+          selection.onChange(next);
+        }}
+      />
+      <span />
+    </label>
   );
 }
 
@@ -106,7 +113,9 @@ export function DataTable<Row>({
   empty,
   footer,
   rowNavigation = false,
+  className,
 }: DataTableProps<Row>) {
+  const link = useLink();
   const box = useRef<HTMLDivElement>(null);
   const linkId = linkColumn ?? columns[0]?.id;
   const span = columns.length + (selection ? 1 : 0);
@@ -121,10 +130,16 @@ export function DataTable<Row>({
       </span>
     );
     return getSortHref ? (
-      <a className="af-sort" href={getSortHref(next)}>
-        {column.header}
-        {arrow}
-      </a>
+      link({
+        className: "af-sort",
+        href: getSortHref(next),
+        children: (
+          <>
+            {column.header}
+            {arrow}
+          </>
+        ),
+      })
     ) : (
       <button type="button" className="af-sort" onClick={() => onSortChange?.(next)}>
         {column.header}
@@ -136,14 +151,14 @@ export function DataTable<Row>({
   return (
     <div
       ref={box}
-      className={cx("af-table-box", pending && "af-pending")}
+      className={cx("af-table-box", pending && "af-pending", className)}
       aria-busy={pending || undefined}
     >
       {rowNavigation ? <RowNavigation container={box} /> : null}
       <div className="af-table-scroll">
-        <table className="af-table" style={{ tableLayout: "fixed" }} aria-label={label}>
+        <table className="af-table af-table--fixed" aria-label={label}>
           <colgroup>
-            {selection ? <col style={{ width: 44 }} /> : null}
+            {selection ? <col className="af-col-select" /> : null}
             {columns.map((column) => (
               <col key={column.id} style={column.width ? { width: column.width } : undefined} />
             ))}
@@ -171,7 +186,7 @@ export function DataTable<Row>({
           <tbody>
             {rows.length === 0 && empty ? (
               <tr>
-                <td colSpan={span} style={{ height: "auto" }}>
+                <td colSpan={span} className="af-table-empty">
                   {empty}
                 </td>
               </tr>
@@ -183,17 +198,20 @@ export function DataTable<Row>({
                 <tr key={key} aria-selected={selection ? selected : undefined}>
                   {selection ? (
                     <td>
-                      <input
-                        type="checkbox"
-                        aria-label={selection.label(row)}
-                        checked={selected}
-                        onChange={() => {
-                          const next = new Set(selection.selected);
-                          if (selected) next.delete(key);
-                          else next.add(key);
-                          selection.onChange(next);
-                        }}
-                      />
+                      <label className="af-check af-check--cell">
+                        <input
+                          type="checkbox"
+                          aria-label={selection.label(row)}
+                          checked={selected}
+                          onChange={() => {
+                            const next = new Set(selection.selected);
+                            if (selected) next.delete(key);
+                            else next.add(key);
+                            selection.onChange(next);
+                          }}
+                        />
+                        <span />
+                      </label>
                     </td>
                   ) : null}
                   {columns.map((column) => {
@@ -203,13 +221,9 @@ export function DataTable<Row>({
                         key={column.id}
                         className={cx(column.align === "end" && "af-num", column.mono && "af-mono")}
                       >
-                        {rowHref && column.id === linkId ? (
-                          <a className="af-rowlink" href={rowHref(row)}>
-                            {content}
-                          </a>
-                        ) : (
-                          content
-                        )}
+                        {rowHref && column.id === linkId
+                          ? link({ className: "af-rowlink", href: rowHref(row), children: content })
+                          : content}
                       </td>
                     );
                   })}

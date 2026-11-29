@@ -1,7 +1,8 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { ShortcutsProvider } from "../shortcuts/shortcuts";
 import { type Column, DataTable } from "./data-table";
 
 type Message = { id: string; to: string; reply: string; time: string };
@@ -100,5 +101,30 @@ describe("DataTable", () => {
     render(<DataTable {...base} rows={[]} empty={<p>No message matches "lena@exmaple.org".</p>} />);
     expect(screen.getByRole("columnheader", { name: /Recipient/ })).toBeTruthy();
     expect(screen.getByText(/No message matches/)).toBeTruthy();
+  });
+
+  it("moves with J and K from wherever the focus is in a row", () => {
+    render(
+      <ShortcutsProvider defaultEnabled>
+        <DataTable
+          {...base}
+          rows={ROWS}
+          rowHref={(row) => `/messages/${row.id}`}
+          selection={{
+            selected: new Set(),
+            onChange: () => {},
+            label: (row) => `Select ${row.to}`,
+          }}
+          rowNavigation
+        />
+      </ShortcutsProvider>,
+    );
+    const links = screen.getAllByRole("link");
+    fireEvent.keyDown(document.body, { key: "j" });
+    expect(document.activeElement).toBe(links[0]);
+    const box = screen.getByRole("checkbox", { name: "Select lena@example.org" });
+    box.focus();
+    fireEvent.keyDown(box, { key: "j" });
+    expect(document.activeElement).toBe(links[1]);
   });
 });

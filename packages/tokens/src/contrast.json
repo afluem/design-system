@@ -55,6 +55,20 @@
     ["stamp-paper", "stamp-vermilion", 4.5],
     ["stamp-paper", "stamp-ink", 4.5],
     ["on-stamp-kraft", "stamp-kraft", 4.5],
-    ["stamp-reply", "stamp-airmail", 3]
+    ["stamp-reply", "stamp-airmail", 3],
+    ["ink", "airmail-soft", 4.5],
+    ["ink-muted", "airmail-soft", 4.5],
+    ["ink", "ok-soft", 4.5],
+    ["ink", "warn-soft", 4.5],
+    ["ink", "fail-soft", 4.5],
+    ["ink-muted", "warn-soft", 4.5],
+    ["ink-muted", "fail-soft", 4.5],
+    ["ok", "surface-overlay", 4.5],
+    ["warn", "surface-overlay", 4.5],
+    ["fail", "surface-overlay", 4.5],
+    ["control-border", "surface-overlay", 3],
+    ["focus", "surface-sunken", 3],
+    ["focus", "surface-overlay", 3],
+    ["focus", "airmail-soft", 3]
   ]
 }

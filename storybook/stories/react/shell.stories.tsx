@@ -148,7 +148,7 @@ function Content({ title }: { title: string }) {
         </div>
       </div>
       <div className="af-table-box" ref={table}>
-        <table className="af-table" style={{ tableLayout: "fixed" }}>
+        <table className="af-table af-table--fixed">
           <thead>
             <tr>
               <th>Journey</th>

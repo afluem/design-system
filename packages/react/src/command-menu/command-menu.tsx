@@ -1,9 +1,10 @@
+"use client";
+
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type * as React from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Icon } from "../internal/icon";
 import { Kbd } from "../kbd/kbd";
-import { keyLabels } from "../shortcuts/keys";
 import { useShortcut } from "../shortcuts/shortcuts";
 
 export interface CommandItem {
@@ -25,6 +26,10 @@ export interface CommandMenuProps {
   items: CommandItem[];
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Called with every change of the search text, to load results from the server. */
+  onQueryChange?: (query: string) => void;
+  /** Set to false when `items` are already the results for the query. */
+  filter?: boolean;
   placeholder?: string;
 }
 
@@ -37,11 +42,13 @@ export function filterCommands(items: CommandItem[], query: string): CommandItem
   });
 }
 
-/** Cmd K (Ctrl K elsewhere) opens it from every page, also from a text field. */
+/** Cmd K (Ctrl K off Apple platforms) opens it from every page, also from a text field. */
 export function CommandMenu({
   items,
   open: openProp,
   onOpenChange,
+  onQueryChange,
+  filter = true,
   placeholder = "Search or jump to",
 }: CommandMenuProps) {
   const [openState, setOpenState] = useState(false);
@@ -50,8 +57,8 @@ export function CommandMenu({
     if (openProp === undefined) setOpenState(next);
     onOpenChange?.(next);
   };
-  const [query, setQuery] = useState("");
-  const [active, setActive] = useState(0);
+  const [query, setQueryState] = useState("");
+  const [activeState, setActive] = useState(0);
   const listId = useId();
   const input = useRef<HTMLInputElement>(null);
 
@@ -62,16 +69,36 @@ export function CommandMenu({
     run: () => setOpen(!open),
   });
 
-  const results = useMemo(() => filterCommands(items, query), [items, query]);
+  const setQuery = (next: string) => {
+    setQueryState(next);
+    setActive(0);
+    onQueryChange?.(next);
+  };
+
+  const results = useMemo(
+    () => (filter ? filterCommands(items, query) : items),
+    [filter, items, query],
+  );
   const groups = useMemo(() => {
     const map = new Map<string, CommandItem[]>();
     for (const item of results) map.set(item.group, [...(map.get(item.group) ?? []), item]);
     return [...map.entries()];
   }, [results]);
+  const ordered = groups.flatMap(([, groupItems]) => groupItems);
+  const active = Math.min(activeState, Math.max(ordered.length - 1, 0));
+  const optionId = (index: number) => `${listId}-${index}`;
 
   useEffect(() => {
-    if (!open) setQuery("");
+    if (!open) {
+      setQueryState("");
+      setActive(0);
+    }
   }, [open]);
+
+  const activeId = ordered.length > 0 ? optionId(active) : undefined;
+  useEffect(() => {
+    if (open && activeId) document.getElementById(activeId)?.scrollIntoView?.({ block: "nearest" });
+  }, [open, activeId]);
 
   const choose = (item: CommandItem | undefined) => {
     if (!item) return;
@@ -80,17 +107,17 @@ export function CommandMenu({
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
-    const last = results.length - 1;
-    if (event.key === "ArrowDown") setActive((index) => Math.min(index + 1, last));
-    else if (event.key === "ArrowUp") setActive((index) => Math.max(index - 1, 0));
+    if (event.nativeEvent.isComposing) return;
+    const last = ordered.length - 1;
+    if (event.key === "ArrowDown") setActive(Math.min(active + 1, last));
+    else if (event.key === "ArrowUp") setActive(Math.max(active - 1, 0));
     else if (event.key === "Home") setActive(0);
     else if (event.key === "End") setActive(last);
-    else if (event.key === "Enter") choose(results[active]);
+    else if (event.key === "Enter") choose(ordered[active]);
     else return;
     event.preventDefault();
   };
 
-  const optionId = (index: number) => `${listId}-${index}`;
   let index = -1;
 
   return (
@@ -102,7 +129,6 @@ export function CommandMenu({
           data-af-command=""
           aria-label="Command menu"
           initialFocus={input}
-          style={{ width: 560 }}
         >
           <div className="af-command-input">
             <Icon name="search" />
@@ -111,47 +137,49 @@ export function CommandMenu({
               role="combobox"
               aria-expanded="true"
               aria-controls={listId}
-              aria-activedescendant={results.length > 0 ? optionId(active) : undefined}
+              aria-autocomplete="list"
+              aria-activedescendant={activeId}
               aria-label="Search commands"
               placeholder={placeholder}
               value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setActive(0);
-              }}
+              onChange={(event) => setQuery(event.target.value)}
               onKeyDown={onKeyDown}
             />
             <kbd className="af-kbd">Esc</kbd>
           </div>
-          <div id={listId} role="listbox" aria-label="Results" className="af-command-list">
-            {results.length === 0 ? <p className="af-command-empty">No results</p> : null}
-            {groups.map(([group, groupItems]) => (
-              // biome-ignore lint/a11y/useSemanticElements: a group inside a listbox; a fieldset is not valid there
-              <div key={group} role="group" aria-label={group} className="af-command-group">
-                <small aria-hidden="true">{group}</small>
-                {groupItems.map((item) => {
-                  index += 1;
-                  const current = index;
-                  return (
-                    // biome-ignore lint/a11y/useKeyWithClickEvents: the combobox input handles the keys through aria-activedescendant
-                    <div
-                      key={item.id}
-                      id={optionId(current)}
-                      role="option"
-                      aria-selected={current === active}
-                      tabIndex={-1}
-                      className="af-command-item"
-                      onPointerMove={() => setActive(current)}
-                      onClick={() => choose(item)}
-                    >
-                      {item.icon}
-                      {item.label}
-                      <span>{item.keys ? <Kbd keys={keyLabels(item.keys)} /> : item.meta}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
+          <div className="af-command-list">
+            <p className="af-command-empty" role="status">
+              {ordered.length === 0 ? "No results" : ""}
+            </p>
+            <div id={listId} role="listbox" aria-label="Results">
+              {groups.map(([group, groupItems]) => (
+                // biome-ignore lint/a11y/useSemanticElements: a group inside a listbox; a fieldset is not valid there
+                <div key={group} role="group" aria-label={group} className="af-command-group">
+                  <small aria-hidden="true">{group}</small>
+                  {groupItems.map((item) => {
+                    index += 1;
+                    const current = index;
+                    return (
+                      // biome-ignore lint/a11y/useKeyWithClickEvents: the combobox input handles the keys through aria-activedescendant
+                      <div
+                        key={item.id}
+                        id={optionId(current)}
+                        role="option"
+                        aria-selected={current === active}
+                        tabIndex={-1}
+                        className="af-command-item"
+                        onPointerMove={() => setActive(current)}
+                        onClick={() => choose(item)}
+                      >
+                        {item.icon}
+                        {item.label}
+                        <span>{item.keys ? <Kbd shortcut={item.keys} /> : item.meta}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
         </BaseDialog.Popup>
       </BaseDialog.Portal>

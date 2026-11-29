@@ -25,7 +25,7 @@ export const InstallLine = {
 
 export const Note = {
   render: () =>
-    '<div class="af-note" style="max-width: 640px"><span class="af-eyebrow">Note</span><div>A connect timeout on port 25 from a laptop, CI runner or cloud VM usually means outbound port 25 is blocked on that network, not that the server is down.</div></div>',
+    '<div class="af-note" style="max-width: 676px"><span class="af-eyebrow">Note</span><div>A connect timeout on port 25 from a laptop, CI runner or cloud VM usually means outbound port 25 is blocked on that network, not that the server is down.</div></div>',
 };
 
 export const Keys = {

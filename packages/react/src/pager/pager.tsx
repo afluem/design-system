@@ -1,8 +1,10 @@
-import type * as React from "react";
+"use client";
+
 import { Button } from "../button/button";
+import { useLink } from "../link/link";
 
 export interface PagerProps {
-  /** The current page, from 1. */
+  /** The current page, from 1. A page past the last one is shown as the last. */
   page: number;
   pageCount: number;
   /** A real link per page, so filters and the page live in the URL. */
@@ -26,48 +28,44 @@ export function pageList(page: number, pageCount: number): (number | "gap")[] {
 }
 
 export function Pager({ page, pageCount, getHref, onPageChange }: PagerProps) {
-  const go = (target: number) =>
-    getHref
-      ? { render: (props: React.ComponentProps<"a">) => <a {...props} href={getHref(target)} /> }
-      : { onClick: () => onPageChange?.(target) };
-  const list = pageList(page, pageCount);
+  const link = useLink();
+  const last = Math.max(1, pageCount);
+  const current = Math.min(Math.max(1, page), last);
+  const list = pageList(current, last);
+  const step = (target: number, label: string, enabled: boolean) =>
+    getHref && enabled ? (
+      <Button size="sm" render={(props) => link({ ...props, href: getHref(target) })}>
+        {label}
+      </Button>
+    ) : (
+      <Button size="sm" disabled={!enabled} onClick={() => onPageChange?.(target)}>
+        {label}
+      </Button>
+    );
   return (
     <nav className="af-pager" aria-label="Pagination">
-      <Button size="sm" disabled={page <= 1} {...(page > 1 ? go(page - 1) : {})}>
-        Previous
-      </Button>
-      {list.map((p, index) =>
-        p === "gap" ? (
-          <span key={`gap-before-${list[index + 1]}`} aria-hidden="true">
-            ...
-          </span>
-        ) : getHref ? (
-          <a
-            key={p}
-            href={getHref(p)}
-            aria-current={p === page ? "page" : undefined}
-            aria-label={`Page ${p}`}
-          >
-            {p}
-          </a>
+      {step(current - 1, "Previous", current > 1)}
+      {list.map((p, index) => {
+        if (p === "gap") {
+          return (
+            <span key={`gap-before-${list[index + 1]}`} aria-hidden="true">
+              ...
+            </span>
+          );
+        }
+        const shared = {
+          "aria-current": p === current ? ("page" as const) : undefined,
+          "aria-label": `Page ${p}`,
+        };
+        return getHref ? (
+          link({ key: p, href: getHref(p), children: p, ...shared })
         ) : (
-          <a
-            key={p}
-            href={`#page-${p}`}
-            aria-current={p === page ? "page" : undefined}
-            aria-label={`Page ${p}`}
-            onClick={(event) => {
-              event.preventDefault();
-              onPageChange?.(p);
-            }}
-          >
+          <button key={p} type="button" {...shared} onClick={() => onPageChange?.(p)}>
             {p}
-          </a>
-        ),
-      )}
-      <Button size="sm" disabled={page >= pageCount} {...(page < pageCount ? go(page + 1) : {})}>
-        Next
-      </Button>
+          </button>
+        );
+      })}
+      {step(current + 1, "Next", current < last)}
     </nav>
   );
 }

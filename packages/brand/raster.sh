@@ -13,11 +13,9 @@ ink_light="$(color light.color.ink)"
 ink_dark="$(color dark.color.ink)"
 display="$(color base.font.family.display)"
 mark="file://$PWD/assets/mark.svg"
-fonts="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap"
-agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-woff2="$(curl -fsSL -A "$agent" "$fonts" | awk '/\/\* latin \*\//{f=1} f && /src: url/{print; exit}' | sed -E 's/.*url\(([^)]+)\).*/\1/')"
-[ -n "$woff2" ] || { echo "raster: could not find the Bricolage Grotesque latin woff2 in $fonts" >&2; exit 1; }
-curl -fsSL -o "$tmp/display.woff2" "$woff2"
+woff2="$PWD/../ui/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2"
+[ -f "$woff2" ] || { echo "raster: $woff2 not found; run just install" >&2; exit 1; }
+cp "$woff2" "$tmp/display.woff2"
 
 shoot() {
   "$chrome" --headless=new --disable-gpu --hide-scrollbars --default-background-color="$1" \
@@ -63,7 +61,7 @@ lockup() {
   cat >"$tmp/lockup.html" <<HTML
 <!doctype html><head>
 <style>
-@font-face { font-family: "Bricolage Grotesque"; font-weight: 800; src: url("file://$tmp/display.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque Variable"; font-weight: 200 800; src: url("file://$tmp/display.woff2") format("woff2"); }
 body { margin: 0; padding: 40px; background: transparent; }
 .lockup { display: inline-flex; align-items: center; gap: 28px; }
 .lockup img { display: block; width: 112px; height: 112px; }

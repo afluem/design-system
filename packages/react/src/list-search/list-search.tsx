@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "../internal/icon";
 import { Kbd } from "../kbd/kbd";
@@ -12,28 +14,31 @@ export interface ListSearchProps {
   label: string;
   /** Milliseconds of rest before searching. */
   delay?: number;
-  width?: number;
+  className?: string;
 }
 
 /** The search of a list. `/` focuses it from anywhere on the page. */
-export function ListSearch({ value, onSearch, label, delay = 250, width = 320 }: ListSearchProps) {
+export function ListSearch({ value, onSearch, label, delay = 250, className }: ListSearchProps) {
   const [text, setText] = useState(value);
   const input = useRef<HTMLInputElement>(null);
   const sent = useRef(value);
+  const search = useRef(onSearch);
+  search.current = onSearch;
 
   useEffect(() => {
-    setText(value);
+    if (value === sent.current.trim()) return;
     sent.current = value;
+    setText(value);
   }, [value]);
 
   useEffect(() => {
     if (text === sent.current) return;
     const timer = setTimeout(() => {
       sent.current = text;
-      onSearch(text);
+      search.current(text);
     }, delay);
     return () => clearTimeout(timer);
-  }, [text, delay, onSearch]);
+  }, [text, delay]);
 
   useShortcut({
     keys: "/",
@@ -49,7 +54,7 @@ export function ListSearch({ value, onSearch, label, delay = 250, width = 320 }:
   };
 
   return (
-    <div className="af-input" style={{ width }}>
+    <div className={className ? `af-input af-list-search ${className}` : "af-input af-list-search"}>
       <Icon name="search" />
       <input
         ref={input}
@@ -60,6 +65,7 @@ export function ListSearch({ value, onSearch, label, delay = 250, width = 320 }:
         value={text}
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => {
+          if (event.nativeEvent.isComposing) return;
           if (event.key === "Enter") commit(text);
           if (event.key === "Escape" && text) {
             event.preventDefault();

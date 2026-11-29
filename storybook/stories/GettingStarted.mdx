@@ -8,13 +8,20 @@ Every story in this Storybook is the real `components.css` on the real tokens.
 
 ## Use it in a page
 
-```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="packages/tokens/dist/tokens.css">
-<link rel="stylesheet" href="packages/ui/src/components.css">
+```js
+import "@afluem/ui/fonts.css";
+import "@afluem/tokens/tokens.css";
+import "@afluem/ui/components.css";
+```
 
+```html
 <body data-layer="console">
 ```
+
+The console layer goes on `html` or `body`: dialogs, menus and toasts render
+in a portal on `body` and would miss an attribute set on a wrapper. An app
+that orders its cascade with layers imports `@afluem/ui/layered.css` instead
+of `components.css` and declares `@layer af, app;`.
 
 - **Theme** in the toolbar: day shift, night shift or the system setting.
   Pages set `data-theme="light"` or `"dark"`, or leave it to

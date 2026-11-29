@@ -24,11 +24,17 @@ describe("CommandMenu", () => {
   });
 
   it("opens with Ctrl K and runs the option chosen with the arrows", async () => {
-    const onSelect = vi.fn();
+    const first = vi.fn();
+    const second = vi.fn();
     const user = userEvent.setup();
     render(
       <ShortcutsProvider defaultEnabled>
-        <CommandMenu items={items(onSelect)} />
+        <CommandMenu
+          items={[
+            { id: "j1", label: "Welcome series", group: "Journeys", onSelect: first },
+            { id: "t1", label: "Welcome to Acme", group: "Templates", onSelect: second },
+          ]}
+        />
       </ShortcutsProvider>,
     );
     fireEvent.keyDown(document.body, { key: "k", ctrlKey: true });
@@ -36,7 +42,36 @@ describe("CommandMenu", () => {
     await user.type(input, "welcome");
     expect(screen.getAllByRole("option")).toHaveLength(2);
     await user.keyboard("{ArrowDown}{Enter}");
-    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(first).not.toHaveBeenCalled();
+    expect(second).toHaveBeenCalledTimes(1);
+  });
+
+  it("starts from the first option again after closing", async () => {
+    const user = userEvent.setup();
+    render(
+      <ShortcutsProvider defaultEnabled>
+        <CommandMenu items={items()} />
+      </ShortcutsProvider>,
+    );
+    fireEvent.keyDown(document.body, { key: "k", ctrlKey: true });
+    await screen.findByRole("combobox");
+    await user.keyboard("{ArrowDown}{ArrowDown}{Escape}");
+    fireEvent.keyDown(document.body, { key: "k", ctrlKey: true });
+    await screen.findByRole("combobox");
+    expect(screen.getAllByRole("option")[0]?.getAttribute("aria-selected")).toBe("true");
+  });
+
+  it("leaves filtering to the server when filter is off", async () => {
+    const onQueryChange = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <ShortcutsProvider defaultEnabled>
+        <CommandMenu items={items()} open filter={false} onQueryChange={onQueryChange} />
+      </ShortcutsProvider>,
+    );
+    await user.type(await screen.findByRole("combobox"), "zz");
+    expect(onQueryChange).toHaveBeenLastCalledWith("zz");
+    expect(screen.getAllByRole("option")).toHaveLength(3);
   });
 
   it("says when nothing matches", async () => {
@@ -47,6 +82,7 @@ describe("CommandMenu", () => {
       </ShortcutsProvider>,
     );
     await user.type(await screen.findByRole("combobox"), "zzz");
-    expect(screen.getByText("No results")).toBeTruthy();
+    expect(screen.getAllByRole("status").map((node) => node.textContent)).toContain("No results");
+    expect(screen.queryAllByRole("option")).toHaveLength(0);
   });
 });

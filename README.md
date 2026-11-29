@@ -24,5 +24,6 @@ Pre-release: tokens and class names may change before v1.0.
 [Contributing](.github/CONTRIBUTING.md) | [Security](.github/SECURITY.md) |
 [Apache-2.0](LICENSE)
 
-Fonts (Bricolage Grotesque, IBM Plex Sans, IBM Plex Mono) load from Google
-Fonts under the SIL Open Font License 1.1.
+Fonts (Bricolage Grotesque, IBM Plex Sans, IBM Plex Mono) ship with
+`@afluem/ui/fonts.css` from the fontsource packages, under the SIL Open Font
+License 1.1. Nothing loads from a third party.

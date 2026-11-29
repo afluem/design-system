@@ -14,14 +14,14 @@ export default {
 };
 
 export const Result = {
-  render: () => `<div class="af-envelope" style="max-width: 420px">
+  render: () => `<div class="af-envelope" style="max-width: 468px">
 <dl class="af-address"><dt>To</dt><dd>mx.example.com:25</dd><dt>Stage</dt><dd>connect</dd><dt>Reason</dt><dd>timed out after 10s; outbound 25 may be blocked</dd></dl>
 <span class="af-rubber af-rubber--fail">Returned <code>timeout</code></span>
 </div>`,
 };
 
 export const Airmail = {
-  render: () => `<div class="af-envelope af-envelope--airmail" style="max-width: 520px">
+  render: () => `<div class="af-envelope af-envelope--airmail" style="max-width: 584px">
 <div class="af-envelope-top">
 <dl class="af-address"><dt>From</dt><dd>probe.example.net</dd><dt>To</dt><dd>smtp.example.com:587</dd><dt>Via</dt><dd>STARTTLS, TLS 1.3</dd><dt>Sent</dt><dd>EHLO, STARTTLS, QUIT</dd></dl>
 <div class="af-envelope-corner">${stamp({ port: "587", name: "smtpcheck" })}</div>

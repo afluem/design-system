@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { LinkProvider } from "../link/link";
 import { Pager, pageList } from "./pager";
 
 describe("Pager", () => {
@@ -19,5 +20,29 @@ describe("Pager", () => {
   it("disables Previous on the first page", () => {
     render(<Pager page={1} pageCount={5} onPageChange={() => {}} />);
     expect(screen.getByRole("button", { name: "Previous" }).hasAttribute("disabled")).toBe(true);
+  });
+
+  it("shows a page past the end as the last page", () => {
+    render(<Pager page={9} pageCount={5} getHref={(p) => `?page=${p}`} />);
+    expect(screen.getByRole("link", { name: "Page 5" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("link", { name: "Previous" }).getAttribute("href")).toBe("?page=4");
+    expect(screen.getByRole("button", { name: "Next" }).hasAttribute("disabled")).toBe(true);
+  });
+
+  it("uses buttons when there is no URL", async () => {
+    const onPageChange = vi.fn();
+    render(<Pager page={1} pageCount={5} onPageChange={onPageChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Page 2" }));
+    expect(onPageChange).toHaveBeenCalledWith(2);
+  });
+
+  it("renders its links through the LinkProvider", () => {
+    render(
+      <LinkProvider render={(props) => <a {...props} data-router="" />}>
+        <Pager page={2} pageCount={5} getHref={(p) => `?page=${p}`} />
+      </LinkProvider>,
+    );
+    expect(screen.getByRole("link", { name: "Page 3" }).hasAttribute("data-router")).toBe(true);
+    expect(screen.getByRole("link", { name: "Next" }).hasAttribute("data-router")).toBe(true);
   });
 });

@@ -17,7 +17,8 @@ export default {
 export const Alerts = {
   render:
     () => `<div class="af-alert af-alert--warn">${icon("warn")}<div><p><b>Outbound port 25 looks blocked.</b></p><small>Three connects to different MX hosts timed out after 30s. Many cloud providers block 25 by default; ask yours to lift it or relay through a smarthost.</small></div></div>
-<div class="af-alert">${icon("info")}<div><p>Verification runs every 10 minutes.</p><small>DNS changes can take up to 48 hours to reach every resolver.</small></div></div>`,
+<div class="af-alert">${icon("info")}<div><p>Verification runs every 10 minutes.</p><small>DNS changes can take up to 48 hours to reach every resolver.</small></div></div>
+<div class="af-alert af-alert--fail">${icon("fail")}<div><p><b>The queue is paused: the disk is 96% full.</b></p><small>Nothing was dropped. Free space on /var/spool, then resume the queue.</small></div></div>`,
 };
 
 export const ToastAndDialog = {

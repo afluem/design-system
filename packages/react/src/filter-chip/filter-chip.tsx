@@ -1,33 +1,34 @@
 import type * as React from "react";
+import { cx } from "../internal/cx";
 import { Icon } from "../internal/icon";
 
 export type FilterChipProps =
-  | {
-      /** An offered filter: "+ Domain". Open your filter menu from `onClick`. */
+  | (Omit<React.ComponentProps<"button">, "value"> & {
+      /** An offered filter: "+ Domain". It is a button: open your filter menu from it. */
       label: string;
       value?: undefined;
-      onClick?: () => void;
       onRemove?: undefined;
-    }
+    })
   | {
       /** An applied filter: "Status is Deferred", with a remove button. */
       label: string;
       value: React.ReactNode;
       onRemove: () => void;
-      onClick?: undefined;
+      className?: string;
     };
 
 export function FilterChip(props: FilterChipProps) {
   if (props.value === undefined) {
+    const { label, value: _value, onRemove: _onRemove, className, ...rest } = props;
     return (
-      <button type="button" className="af-chip" onClick={props.onClick}>
+      <button type="button" {...rest} className={cx("af-chip", className)}>
         <Icon name="plus" size={14} />
-        {props.label}
+        {label}
       </button>
     );
   }
   return (
-    <span className="af-chip af-chip--active">
+    <span className={cx("af-chip", "af-chip--active", props.className)}>
       <b>{props.label}</b> is {props.value}
       <button
         type="button"

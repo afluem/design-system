@@ -29,6 +29,7 @@ check:
     pnpm --filter @afluem/brand check
     pnpm --filter @afluem/react typecheck
     pnpm --filter @afluem/react test
+    pnpm --filter @afluem/storybook typecheck
     just storybook-build
 
 [doc("Build the tokens, then serve the Storybook on http://localhost:6006/")]

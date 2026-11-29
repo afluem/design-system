@@ -1,3 +1,5 @@
+"use client";
+
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import type * as React from "react";
 import { Icon } from "../internal/icon";
@@ -9,7 +11,7 @@ export interface ToastOptions {
   title: string;
   description?: string;
   kind?: ToastKind;
-  /** Adds Undo. It must be safe to ignore: the same result stays reachable elsewhere. */
+  /** Adds Undo, which runs once and closes the toast. It must be safe to ignore. */
   undo?: () => void;
   timeout?: number;
 }
@@ -33,14 +35,12 @@ function ToastList() {
     const kind = (toast.type as ToastKind | undefined) ?? "ok";
     return (
       <BaseToast.Root key={toast.id} toast={toast} className="af-toast">
-        <span className={`af-${kind}`}>
-          <Icon name={kind === "ok" ? "ok" : kind} />
-        </span>
+        <Icon name={kind} className={`af-${kind}`} />
         <div>
           <BaseToast.Title render={<span />} />
           <BaseToast.Description render={<small />} />
         </div>
-        <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+        <span className="af-toast-actions">
           {toast.actionProps ? (
             <BaseToast.Action className="af-button af-button--ghost af-button--sm" />
           ) : null}
@@ -53,17 +53,30 @@ function ToastList() {
   });
 }
 
+let nextId = 0;
+
 export function useToast() {
   const manager = BaseToast.useToastManager();
   return {
     add({ title, description, kind = "ok", undo, timeout }: ToastOptions) {
+      nextId += 1;
+      const id = `af-toast-${nextId}`;
       return manager.add({
+        id,
         title,
         description,
         type: kind,
         timeout,
         priority: kind === "fail" ? "high" : "low",
-        actionProps: undo ? { children: "Undo", onClick: undo } : undefined,
+        actionProps: undo
+          ? {
+              children: "Undo",
+              onClick: () => {
+                manager.close(id);
+                undo();
+              },
+            }
+          : undefined,
       });
     },
     close: manager.close,

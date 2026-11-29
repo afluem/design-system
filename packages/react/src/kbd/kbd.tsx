@@ -1,22 +1,33 @@
+"use client";
+
 import { Fragment } from "react";
+import { useApple } from "../internal/platform";
+import { keyLabels } from "../shortcuts/keys";
 
-const IS_MAC =
-  typeof navigator !== "undefined" &&
-  /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+export type KbdProps =
+  | {
+      /** A shortcut in the form of `useShortcut`: "g h", "c" or "mod+k" (Cmd or Ctrl by platform). */
+      shortcut: string;
+      keys?: undefined;
+    }
+  | {
+      /** Literal keycaps: one key, or several joined by "then". */
+      keys: string | string[];
+      shortcut?: undefined;
+    };
 
-/** Names the platform modifier: Cmd on Apple platforms, Ctrl elsewhere. */
-export function modKey(): "Cmd" | "Ctrl" {
-  return IS_MAC ? "Cmd" : "Ctrl";
-}
-
-export interface KbdProps {
-  /** One key, a chord ("Cmd K") or, with several entries, a sequence joined by "then". */
-  keys: string | string[];
-}
-
-/** Keycaps for a shortcut. Hidden from assistive technology: name the shortcut with `aria-keyshortcuts` on the control. */
-export function Kbd({ keys }: KbdProps) {
-  const list = Array.isArray(keys) ? keys : [keys];
+/**
+ * Keycaps for a shortcut. Hidden from assistive technology: say the keys in text
+ * where they must be read, as the shortcuts dialog does.
+ */
+export function Kbd(props: KbdProps) {
+  const apple = useApple();
+  const list =
+    props.shortcut !== undefined
+      ? keyLabels(props.shortcut, apple)
+      : Array.isArray(props.keys)
+        ? props.keys
+        : [props.keys];
   return (
     <span className="af-kbd-group" aria-hidden="true">
       {list.map((key, index) => (

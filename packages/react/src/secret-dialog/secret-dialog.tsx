@@ -1,6 +1,8 @@
+"use client";
+
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type * as React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../button/button";
 import { Body, Footer, Popup, Title } from "../dialog/dialog.parts";
 import { Icon } from "../internal/icon";
@@ -22,6 +24,8 @@ export interface SecretDialogProps {
 
 const BLOCKED = new Set(["escape-key", "outside-press", "focus-out"]);
 
+type Copy = "idle" | "copied" | "failed";
+
 /** A value shown once: it does not close on Escape or the backdrop, and Done asks once when nothing was copied. */
 export function SecretDialog({
   open,
@@ -34,27 +38,39 @@ export function SecretDialog({
 }: SecretDialogProps) {
   const [copied, setCopied] = useState(false);
   const [confirming, setConfirming] = useState(false);
-  const [justCopied, setJustCopied] = useState(false);
+  const [copy, setCopy] = useState<Copy>("idle");
+  const code = useRef<HTMLElement>(null);
+  const goBack = useRef<HTMLButtonElement>(null);
+  const shown = open ? secret : null;
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new secret or a reopened dialog starts over
   useEffect(() => {
-    if (!open) {
-      setCopied(false);
-      setConfirming(false);
-    }
-  }, [open]);
-
-  useEffect(() => {
-    if (!justCopied) return;
-    const timer = setTimeout(() => setJustCopied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [justCopied]);
-
-  const copy = async () => {
-    const write = writeText ?? ((value: string) => navigator.clipboard.writeText(value));
-    await write(secret);
-    setCopied(true);
-    setJustCopied(true);
+    setCopied(false);
     setConfirming(false);
+    setCopy("idle");
+  }, [shown]);
+
+  useEffect(() => {
+    if (copy !== "copied") return;
+    const timer = setTimeout(() => setCopy("idle"), 2000);
+    return () => clearTimeout(timer);
+  }, [copy]);
+
+  useEffect(() => {
+    if (confirming) goBack.current?.focus();
+  }, [confirming]);
+
+  const onCopy = async () => {
+    try {
+      const write = writeText ?? ((value: string) => navigator.clipboard.writeText(value));
+      await write(secret);
+      setCopied(true);
+      setCopy("copied");
+      setConfirming(false);
+    } catch {
+      setCopy("failed");
+      if (code.current) window.getSelection()?.selectAllChildren(code.current);
+    }
   };
 
   const done = () => {
@@ -74,25 +90,32 @@ export function SecretDialog({
         onOpenChange(next);
       }}
     >
-      <Popup width={480}>
+      <Popup wide>
         <Body>
           <Title>{title}</Title>
           <div className="af-secret">
-            <code>{secret}</code>
+            <code ref={code}>{secret}</code>
           </div>
           {children}
-          <p style={{ margin: 0 }}>This is the only time the key is shown.</p>
+          <p>This is the only time the key is shown.</p>
+          <p className="af-fail" role="alert">
+            {copy === "failed"
+              ? "Copy failed. The key is selected: copy it with your keyboard."
+              : ""}
+          </p>
           <span className="af-sr" aria-live="polite">
-            {justCopied ? "Key copied" : ""}
+            {copy === "copied" ? "Key copied" : ""}
           </span>
         </Body>
         <Footer>
           {confirming ? (
             <>
-              <span style={{ marginRight: "auto", alignSelf: "center" }}>
+              <span className="af-dialog-foot-note" role="alert">
                 Close without copying? You will not see this key again.
               </span>
-              <Button onClick={() => setConfirming(false)}>Go back</Button>
+              <Button ref={goBack} onClick={() => setConfirming(false)}>
+                Go back
+              </Button>
               <Button variant="danger" onClick={() => onOpenChange(false)}>
                 Close anyway
               </Button>
@@ -100,9 +123,9 @@ export function SecretDialog({
           ) : (
             <>
               <Button onClick={done}>Done</Button>
-              <Button variant="primary" onClick={copy}>
-                <Icon name={justCopied ? "check" : "copy"} />
-                {justCopied ? "Copied" : copyLabel}
+              <Button variant="primary" onClick={onCopy}>
+                <Icon name={copy === "copied" ? "check" : "copy"} />
+                {copy === "copied" ? "Copied" : copyLabel}
               </Button>
             </>
           )}

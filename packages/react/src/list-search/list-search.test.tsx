@@ -1,9 +1,26 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { useState } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ShortcutsProvider } from "../shortcuts/shortcuts";
 import { ListSearch } from "./list-search";
 
 const field = () => screen.getByRole("searchbox", { name: "Search messages" });
+
+function UrlSearch({ onSearch }: { onSearch: (q: string) => void }) {
+  const [value, setValue] = useState("");
+  return (
+    <ListSearch
+      value={value}
+      label="Search messages"
+      onSearch={(q) => {
+        onSearch(q);
+        setTimeout(() => setValue(q.trim()), 100);
+      }}
+    />
+  );
+}
+
+afterEach(() => vi.useRealTimers());
 
 describe("ListSearch", () => {
   it("searches 250ms after the last key", () => {
@@ -51,5 +68,32 @@ describe("ListSearch", () => {
   it("works without a ShortcutsProvider", () => {
     render(<ListSearch value="lena" onSearch={() => {}} label="Search messages" />);
     expect((field() as HTMLInputElement).value).toBe("lena");
+  });
+
+  it("keeps what is typed while the URL catches up with an earlier search", () => {
+    vi.useFakeTimers();
+    const onSearch = vi.fn();
+    render(<UrlSearch onSearch={onSearch} />);
+    fireEvent.change(field(), { target: { value: "len" } });
+    act(() => {
+      vi.advanceTimersByTime(260);
+    });
+    fireEvent.change(field(), { target: { value: "lena" } });
+    act(() => {
+      vi.advanceTimersByTime(120);
+    });
+    expect((field() as HTMLInputElement).value).toBe("lena");
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(onSearch).toHaveBeenLastCalledWith("lena");
+  });
+
+  it("takes a new value from outside, such as Clear filters", () => {
+    const { rerender } = render(
+      <ListSearch value="lena" onSearch={() => {}} label="Search messages" />,
+    );
+    rerender(<ListSearch value="" onSearch={() => {}} label="Search messages" />);
+    expect((field() as HTMLInputElement).value).toBe("");
   });
 });

@@ -1,3 +1,6 @@
+"use client";
+
+import { Button as BaseButton } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import type * as React from "react";
@@ -13,15 +16,18 @@ export interface ButtonState extends Record<string, unknown> {
   disabled: boolean;
 }
 
-export interface ButtonProps extends Omit<React.ComponentPropsWithRef<"button">, "className"> {
+export interface ButtonProps extends Omit<React.ComponentProps<"button">, "className"> {
   /** Visual weight. One primary action per page. */
   variant?: ButtonVariant;
   size?: ButtonSize;
   /** Icon-only button; give it an `aria-label`. */
   iconOnly?: boolean;
-  /** Keeps the label and width, disables the button and sets `aria-busy`. */
+  /** Keeps the label, the width and the keyboard focus; ignores presses and sets `aria-busy`. */
   loading?: boolean;
-  /** Replace the element, for example `render={<a href="/journeys" />}`. */
+  /**
+   * Replace the element, for example `render={<a href="/journeys" />}`. The element keeps
+   * its own role: a link stays a link, and when disabled it is `aria-disabled` and does not navigate.
+   */
   render?: useRender.RenderProp<ButtonState>;
   className?: ClassNameProp<ButtonState>;
 }
@@ -51,34 +57,75 @@ export function buttonClassName({
   return cx("af-button", VARIANT[variant], SIZE[size], iconOnly && "af-button--icon");
 }
 
+type Resolved = Omit<ButtonProps, "variant" | "size" | "iconOnly" | "loading" | "className"> & {
+  state: ButtonState;
+  classes: string;
+};
+
+function NativeButton({
+  state,
+  classes,
+  type,
+  disabled: _disabled,
+  render: _render,
+  ...rest
+}: Resolved) {
+  return (
+    <BaseButton
+      {...rest}
+      type={type ?? "button"}
+      disabled={state.disabled}
+      focusableWhenDisabled={state.loading}
+      aria-busy={state.loading || undefined}
+      className={classes}
+    />
+  );
+}
+
+function stop(event: React.SyntheticEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
+function RenderedButton({
+  state,
+  classes,
+  render,
+  onClick,
+  disabled: _disabled,
+  type: _type,
+  ...rest
+}: Resolved) {
+  return useRender({
+    render,
+    defaultTagName: "a",
+    state,
+    props: mergeProps<"a">(rest as React.ComponentProps<"a">, {
+      "aria-disabled": state.disabled || undefined,
+      "aria-busy": state.loading || undefined,
+      className: classes,
+      onClick: state.disabled ? stop : (onClick as React.MouseEventHandler | undefined),
+    }),
+  });
+}
+
 export function Button({
   variant = "secondary",
   size = "md",
   iconOnly = false,
   loading = false,
   disabled = false,
-  render,
   className,
-  type,
   ...rest
 }: ButtonProps) {
   const state: ButtonState = { variant, size, loading, disabled: disabled || loading };
-  return useRender({
-    render,
-    defaultTagName: "button",
-    state,
-    props: mergeProps<"button">(
-      {
-        type: render ? undefined : (type ?? "button"),
-        disabled: render ? undefined : disabled || loading,
-        "aria-disabled": render && (disabled || loading) ? true : undefined,
-        "aria-busy": loading || undefined,
-        className: cx(
-          buttonClassName({ variant, size, iconOnly }),
-          resolveClassName(className, state),
-        ),
-      },
-      rest,
-    ),
-  });
+  const classes = cx(
+    buttonClassName({ variant, size, iconOnly }),
+    resolveClassName(className, state),
+  );
+  return rest.render === undefined ? (
+    <NativeButton {...rest} state={state} classes={classes} />
+  ) : (
+    <RenderedButton {...rest} state={state} classes={classes} />
+  );
 }

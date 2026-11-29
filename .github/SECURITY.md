@@ -24,7 +24,7 @@ scripts. In scope:
 
 - a build script (`packages/tokens/build.mjs`, `packages/brand/build.mjs`,
   `packages/brand/raster.sh`) that writes outside the repository or its
-  temporary directory, or sends data anywhere other than Google Fonts;
+  temporary directory, or sends data anywhere;
 - a workflow under `.github/workflows` that grants more than the
   permissions it declares, or runs code from a pull request with write
   access.

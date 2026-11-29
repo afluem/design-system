@@ -3,3 +3,4 @@ packages:
   - storybook
 allowBuilds:
   esbuild: false
+minimumReleaseAge: 20160

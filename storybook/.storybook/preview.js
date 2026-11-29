@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import "@afluem/ui/fonts.css";
 import "@afluem/tokens/tokens.css";
 import "@afluem/ui/components.css";
 import "./preview.css";
@@ -8,6 +9,11 @@ const applyTheme = (theme) => {
   const root = document.documentElement;
   if (theme === "system") root.removeAttribute("data-theme");
   else root.setAttribute("data-theme", theme);
+};
+
+const applyLayer = (layer) => {
+  if (layer) document.body.setAttribute("data-layer", layer);
+  else document.body.removeAttribute("data-layer");
 };
 
 export default {
@@ -50,6 +56,7 @@ export default {
         .filter(Boolean)
         .join(" ");
       const layer = context.globals.layer === "console" ? "console" : undefined;
+      applyLayer(layer);
       const out = context.undecoratedStoryFn(context);
       if (typeof out === "string") {
         return createElement("div", {

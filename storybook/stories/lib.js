@@ -143,7 +143,7 @@ export const viewNav = (view, current) =>
   `<nav class="af-nav" aria-label="${view}">${VIEWS[view]
     .map((item) =>
       item
-        ? `<a href="#top"${item[0] === current ? ' aria-current="page"' : ""} aria-keyshortcuts="g ${item[2].toLowerCase()}">${icon(item[1])}${item[0]}${item[3] ? `<span class="af-count">${item[3]}</span>` : ""}</a>`
+        ? `<a href="#top"${item[0] === current ? ' aria-current="page"' : ""}>${icon(item[1])}${item[0]}${item[3] ? `<span class="af-count">${item[3]}</span>` : ""}</a>`
         : "<hr>",
     )
     .join("")}</nav>`;

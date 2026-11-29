@@ -1,8 +1,12 @@
+"use client";
+
+import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "@base-ui/react/menu";
 import type * as React from "react";
+import { useId, useState } from "react";
 import { Icon } from "../internal/icon";
 import { Kbd } from "../kbd/kbd";
-import { ariaKeyShortcuts, keyLabels } from "../shortcuts/keys";
+import { LinkProvider, type RenderLink, useLink } from "../link/link";
 import { useShortcut, useShortcuts } from "../shortcuts/shortcuts";
 
 export interface ShellPage {
@@ -25,14 +29,6 @@ export interface ShellView {
   pages: (ShellPage | "separator")[];
 }
 
-export interface LinkRenderProps {
-  href: string;
-  className?: string;
-  "aria-current"?: "page";
-  "aria-keyshortcuts"?: string;
-  children: React.ReactNode;
-}
-
 export interface AppShellProps {
   workspace: { name: string; initials: string };
   user: { name: string; email: string };
@@ -43,8 +39,8 @@ export interface AppShellProps {
   settingsHref: string;
   /** Client navigation; defaults to a full page load. */
   onNavigate?: (href: string) => void;
-  /** Your router's link; defaults to `<a>`. */
-  renderLink?: (props: LinkRenderProps) => React.ReactElement;
+  /** Your router's link, for the sidebar and every list inside the shell; defaults to `<a>`. */
+  renderLink?: RenderLink;
   onOpenCommandMenu: () => void;
   onLogOut: () => void;
   /** Bottom of the sidebar, such as the instance health in Infrastructure. */
@@ -76,141 +72,189 @@ function SettingsShortcut({ href, navigate }: { href: string; navigate: (href: s
   return null;
 }
 
-export function AppShell({
+interface SidebarProps
+  extends Pick<
+    AppShellProps,
+    | "workspace"
+    | "user"
+    | "views"
+    | "page"
+    | "settingsHref"
+    | "onOpenCommandMenu"
+    | "onLogOut"
+    | "sidebarFooter"
+  > {
+  current: ShellView;
+  navigate: (href: string) => void;
+}
+
+function Sidebar({
   workspace,
   user,
   views,
-  view,
+  current,
   page,
   settingsHref,
-  onNavigate,
-  renderLink = (props) => <a {...props} />,
+  navigate,
   onOpenCommandMenu,
   onLogOut,
   sidebarFooter,
-  children,
-}: AppShellProps) {
+}: SidebarProps) {
   const { openHelp } = useShortcuts();
-  const navigate = onNavigate ?? ((href: string) => window.location.assign(href));
-  const current = views.find((v) => v.id === view) ?? views[0];
-  if (!current) throw new Error("AppShell needs at least one view.");
-
+  const link = useLink();
   return (
-    <div className="af-shell" data-density={current.density}>
-      {views
-        .flatMap((v) => pagesOf(v))
-        .map((p) => (
-          <PageShortcut key={p.id} page={p} navigate={navigate} />
-        ))}
-      <SettingsShortcut href={settingsHref} navigate={navigate} />
-      <aside className="af-sidebar">
-        <Menu.Root>
-          <Menu.Trigger className="af-view-switch">
-            <span className="af-initials" aria-hidden="true">
-              {workspace.initials}
-            </span>
-            <span>
-              <b>{workspace.name}</b>
-              <small>{current.label}</small>
-            </span>
-            <Icon name="updown" />
-          </Menu.Trigger>
-          <Menu.Portal>
-            <Menu.Positioner sideOffset={4} align="start" style={{ zIndex: 55 }}>
-              <Menu.Popup className="af-menu">
-                <div className="af-menu-user">
-                  <b style={{ fontWeight: 500 }}>{user.name}</b>
-                  <span>{user.email}</span>
-                </div>
-                <Menu.Separator render={<hr />} />
-                <Menu.Group>
-                  <Menu.GroupLabel render={<small />}>View</Menu.GroupLabel>
-                  <Menu.RadioGroup
-                    value={current.id}
-                    onValueChange={(id) => {
-                      const target = views.find((v) => v.id === id);
-                      const first = target ? pagesOf(target)[0] : undefined;
-                      if (first) navigate(first.href);
-                    }}
-                  >
-                    {views.map((v) => {
-                      const first = pagesOf(v)[0];
-                      return (
-                        <Menu.RadioItem key={v.id} value={v.id} className="af-menu-item">
-                          {v.icon}
-                          {v.label}
-                          <span>{first ? <Kbd keys={keyLabels(`g ${first.key}`)} /> : null}</span>
-                        </Menu.RadioItem>
-                      );
-                    })}
-                  </Menu.RadioGroup>
-                </Menu.Group>
-                <Menu.Separator render={<hr />} />
-                <Menu.Item className="af-menu-item" onClick={() => navigate(settingsHref)}>
-                  Settings
-                  <span>
-                    <Kbd keys={["G", "S"]} />
-                  </span>
-                </Menu.Item>
-                <Menu.Item className="af-menu-item" onClick={onOpenCommandMenu}>
-                  Command menu
-                  <span>
-                    <Kbd keys={keyLabels("mod+k")} />
-                  </span>
-                </Menu.Item>
-                <Menu.Item className="af-menu-item" onClick={openHelp}>
-                  Keyboard shortcuts
-                  <span>
-                    <Kbd keys="?" />
-                  </span>
-                </Menu.Item>
-                <Menu.Separator render={<hr />} />
-                <Menu.Item className="af-menu-item" onClick={onLogOut}>
-                  Log out
-                </Menu.Item>
-              </Menu.Popup>
-            </Menu.Positioner>
-          </Menu.Portal>
-        </Menu.Root>
-        <nav className="af-nav" aria-label={current.label}>
-          {current.pages.map((p, index) =>
-            p === "separator" ? (
-              <hr
-                key={`separator-after-${(current.pages[index - 1] as ShellPage | undefined)?.id ?? "start"}`}
-              />
-            ) : (
-              <NavLink key={p.id} page={p} current={p.id === page} renderLink={renderLink} />
+    <>
+      <Menu.Root>
+        <Menu.Trigger className="af-view-switch">
+          <span className="af-initials" aria-hidden="true">
+            {workspace.initials}
+          </span>
+          <span>
+            <b>{workspace.name}</b>
+            <small>{current.label}</small>
+          </span>
+          <Icon name="updown" />
+        </Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner sideOffset={4} align="start" className="af-menu-positioner">
+            <Menu.Popup className="af-menu">
+              <div className="af-menu-user">
+                <b>{user.name}</b>
+                <span>{user.email}</span>
+              </div>
+              <Menu.Separator render={<hr />} />
+              <Menu.Group>
+                <Menu.GroupLabel render={<small />}>View</Menu.GroupLabel>
+                <Menu.RadioGroup
+                  value={current.id}
+                  onValueChange={(id) => {
+                    const target = views.find((v) => v.id === id);
+                    const first = target ? pagesOf(target)[0] : undefined;
+                    if (first) navigate(first.href);
+                  }}
+                >
+                  {views.map((v) => {
+                    const first = pagesOf(v)[0];
+                    return (
+                      <Menu.RadioItem key={v.id} value={v.id} className="af-menu-item" closeOnClick>
+                        {v.icon}
+                        {v.label}
+                        <span>{first ? <Kbd shortcut={`g ${first.key}`} /> : null}</span>
+                      </Menu.RadioItem>
+                    );
+                  })}
+                </Menu.RadioGroup>
+              </Menu.Group>
+              <Menu.Separator render={<hr />} />
+              <Menu.Item className="af-menu-item" onClick={() => navigate(settingsHref)}>
+                Settings
+                <span>
+                  <Kbd shortcut="g s" />
+                </span>
+              </Menu.Item>
+              <Menu.Item className="af-menu-item" onClick={onOpenCommandMenu}>
+                Command menu
+                <span>
+                  <Kbd shortcut="mod+k" />
+                </span>
+              </Menu.Item>
+              <Menu.Item className="af-menu-item" onClick={openHelp}>
+                Keyboard shortcuts
+                <span>
+                  <Kbd keys="?" />
+                </span>
+              </Menu.Item>
+              <Menu.Separator render={<hr />} />
+              <Menu.Item className="af-menu-item" onClick={onLogOut}>
+                Log out
+              </Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+      <nav className="af-nav" aria-label={current.label}>
+        {current.pages.map((p, index) => {
+          if (p === "separator") {
+            const before = current.pages[index - 1];
+            return (
+              <hr key={`separator-after-${before && before !== "separator" ? before.id : index}`} />
+            );
+          }
+          return link({
+            key: p.id,
+            href: p.href,
+            "aria-current": p.id === page ? "page" : undefined,
+            children: (
+              <>
+                {p.icon}
+                {p.label}
+                {p.count ? <span className="af-count">{p.count}</span> : null}
+              </>
             ),
-          )}
-        </nav>
-        {sidebarFooter}
-      </aside>
-      <main className="af-content" style={{ position: "relative" }}>
-        {children}
-      </main>
-    </div>
+          });
+        })}
+      </nav>
+      {sidebarFooter}
+    </>
   );
 }
 
-function NavLink({
-  page,
-  current,
-  renderLink,
-}: {
-  page: ShellPage;
-  current: boolean;
-  renderLink: (props: LinkRenderProps) => React.ReactElement;
-}) {
-  return renderLink({
-    href: page.href,
-    "aria-current": current ? "page" : undefined,
-    "aria-keyshortcuts": ariaKeyShortcuts(`g ${page.key}`),
-    children: (
-      <>
-        {page.icon}
-        {page.label}
-        {page.count ? <span className="af-count">{page.count}</span> : null}
-      </>
-    ),
-  });
+/**
+ * The console frame: a skip link, the sidebar of the current view (a drawer under 1000px),
+ * the G key of every page in both views, and the content.
+ */
+export function AppShell({ renderLink, children, onNavigate, ...props }: AppShellProps) {
+  const inherited = useLink();
+  const [drawer, setDrawer] = useState(false);
+  const contentId = useId();
+  const { views, view, settingsHref, workspace } = props;
+  const current = views.find((v) => v.id === view) ?? views[0];
+  if (!current) throw new Error("AppShell needs at least one view.");
+  const navigate = (href: string) => {
+    setDrawer(false);
+    if (onNavigate) onNavigate(href);
+    else window.location.assign(href);
+  };
+  const sidebar = <Sidebar {...props} current={current} navigate={navigate} />;
+
+  return (
+    <LinkProvider render={renderLink ?? inherited}>
+      <div className="af-shell af-shell--app" data-density={current.density}>
+        <a className="af-skip" href={`#${contentId}`}>
+          Skip to content
+        </a>
+        {views
+          .flatMap((v) => pagesOf(v))
+          .map((p) => (
+            <PageShortcut key={p.id} page={p} navigate={navigate} />
+          ))}
+        <SettingsShortcut href={settingsHref} navigate={navigate} />
+        <header className="af-topbar">
+          <Dialog.Root open={drawer} onOpenChange={setDrawer}>
+            <Dialog.Trigger className="af-icon-button" aria-label="Open navigation">
+              <Icon name="menu" />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Backdrop className="af-backdrop" />
+              <Dialog.Popup
+                className="af-drawer af-sidebar"
+                aria-label="Navigation"
+                onClick={(event) => {
+                  if ((event.target as HTMLElement).closest("nav a")) setDrawer(false);
+                }}
+              >
+                {sidebar}
+              </Dialog.Popup>
+            </Dialog.Portal>
+          </Dialog.Root>
+          <b>{workspace.name}</b>
+          <span>{current.label}</span>
+        </header>
+        <aside className="af-sidebar">{sidebar}</aside>
+        <main id={contentId} tabIndex={-1} className="af-content">
+          {children}
+        </main>
+      </div>
+    </LinkProvider>
+  );
 }

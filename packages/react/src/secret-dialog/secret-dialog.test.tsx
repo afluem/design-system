@@ -44,4 +44,34 @@ describe("SecretDialog", () => {
     await user.click(screen.getByRole("button", { name: "Done" }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
+
+  it("says so and selects the key when the clipboard is not available", async () => {
+    const onOpenChange = vi.fn();
+    render(
+      <SecretDialog
+        open
+        onOpenChange={onOpenChange}
+        title="API key created"
+        secret="afl_live_7Qm2Vx9K"
+        writeText={() => Promise.reject(new Error("no clipboard"))}
+      />,
+    );
+    await userEvent.click(await screen.findByRole("button", { name: "Copy key" }));
+    await waitFor(() => expect(screen.getByText(/Copy failed/)).toBeTruthy());
+    await userEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("asks again for a new secret shown in the same dialog", async () => {
+    const onOpenChange = vi.fn();
+    const writeText = vi.fn(() => Promise.resolve());
+    const props = { open: true, onOpenChange, title: "API key created", writeText };
+    const { rerender } = render(<SecretDialog {...props} secret="afl_live_one" />);
+    await userEvent.click(await screen.findByRole("button", { name: "Copy key" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Copied" })).toBeTruthy());
+    rerender(<SecretDialog {...props} secret="afl_live_two" />);
+    await userEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Go back" }));
+  });
 });

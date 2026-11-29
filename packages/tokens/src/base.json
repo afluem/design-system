@@ -3,7 +3,7 @@
     "family": {
       "display": {
         "$type": "fontFamily",
-        "$value": "\"Bricolage Grotesque\", \"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+        "$value": "\"Bricolage Grotesque Variable\", \"Bricolage Grotesque\", \"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
         "$description": "Display only: hero lines, section openers, stamp lettering."
       },
       "sans": {
@@ -506,6 +506,38 @@
     "in": {
       "$value": "cubic-bezier(0.7, 0, 0.84, 0)",
       "$description": "Exits only, at duration-fast."
+    }
+  },
+  "z": {
+    "hint": {
+      "$type": "number",
+      "$value": 40,
+      "$description": "The sequence hint, under every layer."
+    },
+    "backdrop": {
+      "$type": "number",
+      "$value": 50,
+      "$description": "The backdrop of a dialog, the command menu and the drawer."
+    },
+    "layer": {
+      "$type": "number",
+      "$value": 51,
+      "$description": "Dialogs, the command menu and the navigation drawer."
+    },
+    "menu": {
+      "$type": "number",
+      "$value": 55,
+      "$description": "Menus and popovers, above a dialog that opens them."
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 60,
+      "$description": "Toasts, above every layer."
+    },
+    "skip": {
+      "$type": "number",
+      "$value": 70,
+      "$description": "The skip link, above everything while focused."
     }
   }
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type * as React from "react";
 import {
@@ -11,8 +13,9 @@ import {
   useState,
 } from "react";
 import { Body, Footer, Popup, Title } from "../dialog/dialog.parts";
+import { isApple, useApple } from "../internal/platform";
 import { Kbd } from "../kbd/kbd";
-import { isEditable, keyLabels, layerOpen, parseKeys } from "./keys";
+import { isEditable, keyLabels, layerOpen, otherDialogOpen, parseKeys } from "./keys";
 
 export interface Shortcut {
   /** "g h" (a sequence), "c" (a single key) or "mod+k" (a chord). */
@@ -115,20 +118,21 @@ export function ShortcutsProvider({ children, defaultEnabled }: ShortcutsProvide
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.repeat || event.isComposing || event.keyCode === 229 || event.defaultPrevented)
-        return;
-      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key.toLowerCase();
+      if (!event.key || event.repeat || event.isComposing || event.keyCode === 229) return;
+      if (event.defaultPrevented) return;
+      const key = event.key.toLowerCase();
       const modifier = event.metaKey || event.ctrlKey;
-      const items = list.current.map((item) => ({ item, steps: parseKeys(item.keys) }));
+      const items = list.current.map((item) => ({ item, steps: parseKeys(item.keys) })).reverse();
 
-      if (modifier && !event.altKey && !event.shiftKey) {
+      if (modifier) {
+        const platformModifier = isApple()
+          ? event.metaKey && !event.ctrlKey
+          : event.ctrlKey && !event.metaKey;
+        if (!platformModifier || event.altKey || event.shiftKey) return;
         const chord = items.find(
           ({ steps }) => steps.length === 1 && steps[0]?.mod && steps[0].key === key,
         );
-        if (
-          chord &&
-          !document.querySelector('[role="dialog"][aria-modal="true"]:not([data-af-command])')
-        ) {
+        if (chord && !otherDialogOpen(document)) {
           event.preventDefault();
           clearLeader();
           chord.item.run(event);
@@ -136,12 +140,15 @@ export function ShortcutsProvider({ children, defaultEnabled }: ShortcutsProvide
         return;
       }
 
-      if (!enabledRef.current || event.altKey || modifier) return;
+      if (!enabledRef.current || event.altKey) return;
       if (isEditable(event.target) || layerOpen(document)) {
         clearLeader();
         return;
       }
-      if (event.shiftKey && /^[a-z]$/.test(key)) return;
+      if (event.shiftKey && /^[a-z]$/.test(key)) {
+        clearLeader();
+        return;
+      }
 
       if (leader.current) {
         const match = items.find(
@@ -249,6 +256,7 @@ function ShortcutsDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const { shortcuts, enabled, setEnabled } = useShortcuts();
+  const apple = useApple();
   const groups = new Map<string, Registered[]>();
   for (const item of shortcuts) {
     const group = item.group ?? "General";
@@ -256,7 +264,7 @@ function ShortcutsDialog({
   }
   return (
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
-      <Popup width={520}>
+      <Popup wide>
         <Body>
           <Title>Keyboard shortcuts</Title>
           {[...groups.entries()].map(([group, items]) => (
@@ -267,7 +275,8 @@ function ShortcutsDialog({
                   <Fragment key={item.id}>
                     <dt>{item.description}</dt>
                     <dd>
-                      <Kbd keys={keyLabels(item.keys)} />
+                      <span className="af-sr">{keyLabels(item.keys, apple).join(" then ")}</span>
+                      <Kbd shortcut={item.keys} />
                     </dd>
                   </Fragment>
                 ))}
@@ -276,11 +285,9 @@ function ShortcutsDialog({
           ))}
         </Body>
         <Footer>
-          <label className="af-switch" style={{ flex: 1 }}>
+          <label className="af-switch af-switch--row">
             <span>Keyboard shortcuts</span>
-            <span className="af-muted" style={{ marginLeft: "auto", marginRight: 10 }}>
-              {enabled ? "On" : "Off"}
-            </span>
+            <span className="af-muted af-switch-state">{enabled ? "On" : "Off"}</span>
             <input
               type="checkbox"
               checked={enabled}

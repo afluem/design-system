@@ -7,6 +7,7 @@ export * from "./dialog";
 export * from "./empty-state";
 export * from "./filter-chip";
 export * from "./kbd";
+export * from "./link";
 export * from "./list-params";
 export * from "./list-search";
 export * from "./pager";

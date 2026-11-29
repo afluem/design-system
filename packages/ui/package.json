@@ -4,9 +4,14 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./components.css": "./src/components.css"
+    "./components.css": "./src/components.css",
+    "./fonts.css": "./src/fonts.css",
+    "./layered.css": "./src/layered.css"
   },
   "dependencies": {
-    "@afluem/tokens": "workspace:*"
+    "@afluem/tokens": "workspace:*",
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-sans": "5.3.0"
   }
 }
