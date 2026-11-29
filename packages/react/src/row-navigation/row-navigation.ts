@@ -1,7 +1,7 @@
 "use client";
 
 import type * as React from "react";
-import { useShortcut } from "../shortcuts/shortcuts";
+import { useShortcut } from "../shortcuts/shortcuts.tsx";
 
 /**
  * J and K move the keyboard focus through the row links (`.af-rowlink`) of a list,

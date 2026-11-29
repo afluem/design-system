@@ -2,8 +2,8 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { ShortcutsProvider } from "../shortcuts/shortcuts";
-import { type Column, DataTable } from "./data-table";
+import { ShortcutsProvider } from "../shortcuts/shortcuts.tsx";
+import { type Column, DataTable } from "./data-table.tsx";
 
 type Message = { id: string; to: string; reply: string; time: string };
 

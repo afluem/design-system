@@ -1,2 +1,2 @@
-export type { ListChanges, ListParams, ListParamsOptions } from "./list-params";
-export { listSearch, parseListParams, sortDirection, toggleSort } from "./list-params";
+export type { ListChanges, ListParams, ListParamsOptions } from "./list-params.ts";
+export { listSearch, parseListParams, sortDirection, toggleSort } from "./list-params.ts";

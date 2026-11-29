@@ -1,2 +1,2 @@
-export type { StatusKind, StatusProps } from "./status";
-export { Status } from "./status";
+export type { StatusKind, StatusProps } from "./status.tsx";
+export { Status } from "./status.tsx";

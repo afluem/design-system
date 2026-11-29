@@ -25,7 +25,7 @@ raster: build
 fmt:
     pnpm exec biome check --write .
 
-[doc("Lint, token build with the contrast gate, mark up to date, the type scale gate, React typecheck and tests, and the Storybook build")]
+[doc("Lint, token build with the contrast gate, mark up to date, the type scale gate, React typecheck and tests, the packed packages, and the Storybook build")]
 check:
     pnpm exec biome ci .
     pnpm --filter @afluem/tokens build
@@ -34,6 +34,7 @@ check:
     pnpm --filter @afluem/react typecheck
     pnpm --filter @afluem/react test
     pnpm --filter @afluem/storybook typecheck
+    just package-check
     just storybook-build
 
 [doc("Build the tokens, then serve the Storybook on http://localhost:6006/")]
@@ -54,3 +55,25 @@ visual-update: (visual "--update-snapshots")
 
 [doc("Everything CI runs: check, then the story screenshots and axe")]
 check-ci: check visual
+
+[doc("Build the three published packages and pack them into dist-packages/, as the release does")]
+pack: build
+    pnpm --filter @afluem/react build
+    rm -rf dist-packages && mkdir dist-packages
+    for p in tokens ui react; do (cd packages/$p && pnpm pack --pack-destination ../../dist-packages >/dev/null); done
+    ls dist-packages
+
+[doc("Lint the packed packages: publint on each, Are the Types Wrong on the two with types")]
+package-check: pack
+    for t in dist-packages/*.tgz; do pnpm exec publint run "$t" --strict; done
+    pnpm exec attw dist-packages/afluem-tokens-*.tgz --profile esm-only --no-definitely-typed --exclude-entrypoints tokens.css tailwind.css
+    pnpm exec attw dist-packages/afluem-react-*.tgz --profile esm-only --no-definitely-typed --include-entrypoints $(cd packages/react/src && ls -d */ | tr -d / | grep -v '^internal$' | tr '\n' ' ')
+
+[doc("Write a changeset for a change to a published package")]
+changeset:
+    pnpm exec changeset
+
+[doc("Turn the pending changesets into versions and CHANGELOG.md entries; commit the result")]
+version:
+    pnpm exec changeset version
+    pnpm install --lockfile-only

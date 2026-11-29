@@ -1,1 +1,1 @@
-export { useRowNavigation } from "./row-navigation";
+export { useRowNavigation } from "./row-navigation.ts";

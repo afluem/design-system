@@ -10,10 +10,24 @@ sites and self-hosted console.
 
 ## Use
 
+Three packages, on npm once the first release is out:
+
+| Package          | What                                                          |
+| ---------------- | ------------------------------------------------------------- |
+| `@afluem/tokens` | `tokens.css`, a Tailwind CSS 4 theme and resolved values      |
+| `@afluem/ui`     | `components.css`: every component as plain CSS, and fonts     |
+| `@afluem/react`  | The console components in React, on Base UI and those classes |
+
+```
+npm install @afluem/react @afluem/ui @afluem/tokens
+```
+
+## Develop
+
 ```
 just install
 just storybook   # every component on http://localhost:6006/
-just check       # lint, contrast gate, mark, type scale gate, React typecheck and tests, Storybook build
+just check       # lint, contrast gate, mark, type scale gate, React typecheck and tests, packed packages, Storybook build
 just visual      # every story against its reference screenshot, plus axe (needs Docker)
 ```
 

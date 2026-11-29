@@ -3,9 +3,9 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type * as React from "react";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "../button/button";
-import { Body, Footer, Popup, Title } from "../dialog/dialog.parts";
-import { Icon } from "../internal/icon";
+import { Button } from "../button/button.tsx";
+import { Body, Footer, Popup, Title } from "../dialog/dialog.parts.tsx";
+import { Icon } from "../internal/icon.tsx";
 
 export interface SecretDialogProps {
   open: boolean;

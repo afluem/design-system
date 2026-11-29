@@ -1,7 +1,14 @@
 {
   "name": "@afluem/tokens",
   "version": "0.0.0",
-  "private": true,
+  "description": "Design tokens of the Afluem design system: CSS variables, a Tailwind CSS 4 theme and resolved values.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afluem/design-system.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://afluem.github.io/design-system/",
   "type": "module",
   "exports": {
     ".": {
@@ -9,11 +16,15 @@
       "default": "./dist/index.js"
     },
     "./tokens.css": "./dist/tokens.css",
-    "./tailwind.css": "./dist/tailwind.css"
+    "./tailwind.css": "./dist/tailwind.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "node build.mjs"
   },

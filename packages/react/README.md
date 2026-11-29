@@ -3,6 +3,10 @@
 React components for the Afluem console: Base UI for behavior, the `af-*`
 classes of `@afluem/ui` for every pixel.
 
+```sh
+npm install @afluem/react @afluem/ui @afluem/tokens
+```
+
 ```tsx
 import "@afluem/ui/fonts.css";
 import "@afluem/tokens/tokens.css";
@@ -28,7 +32,7 @@ Components with state start with `"use client"` and render on the server;
 `Kbd shortcut="mod+k"` draws Ctrl there and the platform's key after
 hydration.
 
-Rules and conventions: [design.md](../../design.md), section React.
+Rules and conventions: [design.md](https://github.com/afluem/design-system/blob/main/design.md), section React.
 Stories: the React group of the [Storybook](https://afluem.github.io/design-system/).
 
 ```

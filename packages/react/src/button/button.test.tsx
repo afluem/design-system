@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { Button } from "./button";
+import { Button } from "./button.tsx";
 
 describe("Button", () => {
   it("maps variant and size to af-button classes", () => {

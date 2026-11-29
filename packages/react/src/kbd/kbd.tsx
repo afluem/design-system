@@ -1,8 +1,8 @@
 "use client";
 
 import { Fragment } from "react";
-import { useApple } from "../internal/platform";
-import { keyLabels } from "../shortcuts/keys";
+import { useApple } from "../internal/platform.ts";
+import { keyLabels } from "../shortcuts/keys.ts";
 
 export type KbdProps =
   | {

@@ -1,2 +1,2 @@
-export type { ListSearchProps } from "./list-search";
-export { ListSearch } from "./list-search";
+export type { ListSearchProps } from "./list-search.tsx";
+export { ListSearch } from "./list-search.tsx";

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { LinkProvider } from "../link/link";
-import { Pager, pageList } from "./pager";
+import { LinkProvider } from "../link/link.tsx";
+import { Pager, pageList } from "./pager.tsx";
 
 describe("Pager", () => {
   it("keeps the first, the last and the neighbours", () => {

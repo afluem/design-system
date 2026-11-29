@@ -1,2 +1,2 @@
-export type { ButtonProps, ButtonSize, ButtonState, ButtonVariant } from "./button";
-export { Button, buttonClassName } from "./button";
+export type { ButtonProps, ButtonSize, ButtonState, ButtonVariant } from "./button.tsx";
+export { Button, buttonClassName } from "./button.tsx";

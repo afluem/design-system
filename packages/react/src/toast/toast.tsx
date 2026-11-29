@@ -2,7 +2,7 @@
 
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import type * as React from "react";
-import { Icon } from "../internal/icon";
+import { Icon } from "../internal/icon.tsx";
 
 type ToastKind = "ok" | "warn" | "fail";
 

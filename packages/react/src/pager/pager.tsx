@@ -1,7 +1,8 @@
 "use client";
 
-import { Button } from "../button/button";
-import { useLink } from "../link/link";
+import { Fragment } from "react";
+import { Button } from "../button/button.tsx";
+import { useLink } from "../link/link.tsx";
 
 export interface PagerProps {
   /** The current page, from 1. A page past the last one is shown as the last. */
@@ -58,7 +59,7 @@ export function Pager({ page, pageCount, getHref, onPageChange }: PagerProps) {
           "aria-label": `Page ${p}`,
         };
         return getHref ? (
-          link({ key: p, href: getHref(p), children: p, ...shared })
+          <Fragment key={p}>{link({ href: getHref(p), children: p, ...shared })}</Fragment>
         ) : (
           <button key={p} type="button" {...shared} onClick={() => onPageChange?.(p)}>
             {p}

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "../internal/icon";
-import { Kbd } from "../kbd/kbd";
-import { useShortcut } from "../shortcuts/shortcuts";
+import { Icon } from "../internal/icon.tsx";
+import { Kbd } from "../kbd/kbd.tsx";
+import { useShortcut } from "../shortcuts/shortcuts.tsx";
 
 export interface ListSearchProps {
   /** The search in the URL. */

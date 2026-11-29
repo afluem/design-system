@@ -1,2 +1,2 @@
-export type { ToastOptions } from "./toast";
-export { ToastProvider, useToast } from "./toast";
+export type { ToastOptions } from "./toast.tsx";
+export { ToastProvider, useToast } from "./toast.tsx";

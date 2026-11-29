@@ -1,2 +1,2 @@
-export type { LinkProps, LinkProviderProps, RenderLink } from "./link";
-export { LinkProvider, useLink } from "./link";
+export type { LinkProps, LinkProviderProps, RenderLink } from "./link.tsx";
+export { LinkProvider, useLink } from "./link.tsx";

@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ShortcutsProvider } from "../shortcuts/shortcuts";
-import { type CommandItem, CommandMenu, filterCommands } from "./command-menu";
+import { ShortcutsProvider } from "../shortcuts/shortcuts.tsx";
+import { type CommandItem, CommandMenu, filterCommands } from "./command-menu.tsx";
 
 const items = (onSelect = vi.fn()): CommandItem[] => [
   { id: "j1", label: "Welcome series", group: "Journeys", onSelect },

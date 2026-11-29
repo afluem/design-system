@@ -1,2 +1,2 @@
-export type { AvatarProps } from "./avatar";
-export { Avatar } from "./avatar";
+export type { AvatarProps } from "./avatar.tsx";
+export { Avatar } from "./avatar.tsx";

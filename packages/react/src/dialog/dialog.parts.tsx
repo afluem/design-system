@@ -2,7 +2,7 @@
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type * as React from "react";
-import { cx } from "../internal/cx";
+import { cx } from "../internal/cx.ts";
 
 export const Root = BaseDialog.Root;
 export const Trigger = BaseDialog.Trigger;

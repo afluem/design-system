@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ShortcutsProvider } from "../shortcuts/shortcuts";
-import { ListSearch } from "./list-search";
+import { ShortcutsProvider } from "../shortcuts/shortcuts.tsx";
+import { ListSearch } from "./list-search.tsx";
 
 const field = () => screen.getByRole("searchbox", { name: "Search messages" });
 

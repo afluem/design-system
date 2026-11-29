@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SecretDialog } from "./secret-dialog";
+import { SecretDialog } from "./secret-dialog.tsx";
 
 const setup = () => {
   const onOpenChange = vi.fn();

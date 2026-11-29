@@ -30,4 +30,7 @@ scripts. In scope:
   `storybook/dist`, or the container image running without its digest;
 - a workflow under `.github/workflows` that grants more than the
   permissions it declares, or runs code from a pull request with write
-  access.
+  access;
+- the `release` workflow publishing anything but the tarballs its own
+  `pack` job built from `main`, or holding `id-token: write` outside the
+  `publish` job, which checks out no code and installs nothing.

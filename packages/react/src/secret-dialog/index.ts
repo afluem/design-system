@@ -1,2 +1,2 @@
-export type { SecretDialogProps } from "./secret-dialog";
-export { SecretDialog } from "./secret-dialog";
+export type { SecretDialogProps } from "./secret-dialog.tsx";
+export { SecretDialog } from "./secret-dialog.tsx";

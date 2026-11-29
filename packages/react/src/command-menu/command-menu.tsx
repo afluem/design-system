@@ -3,9 +3,9 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type * as React from "react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Icon } from "../internal/icon";
-import { Kbd } from "../kbd/kbd";
-import { useShortcut } from "../shortcuts/shortcuts";
+import { Icon } from "../internal/icon.tsx";
+import { Kbd } from "../kbd/kbd.tsx";
+import { useShortcut } from "../shortcuts/shortcuts.tsx";
 
 export interface CommandItem {
   id: string;

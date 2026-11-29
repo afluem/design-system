@@ -1,18 +1,32 @@
 {
   "name": "@afluem/ui",
   "version": "0.0.0",
-  "private": true,
+  "description": "Components of the Afluem design system as plain CSS on the @afluem/tokens variables.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afluem/design-system.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://afluem.github.io/design-system/",
   "type": "module",
   "exports": {
     "./components.css": "./src/components.css",
     "./fonts.css": "./src/fonts.css",
-    "./layered.css": "./src/layered.css"
+    "./layered.css": "./src/layered.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "check": "node check.mjs"
   },
   "dependencies": {
-    "@afluem/tokens": "workspace:*",
+    "@afluem/tokens": "workspace:^",
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
     "@fontsource/ibm-plex-mono": "5.3.0",
     "@fontsource/ibm-plex-sans": "5.3.0"

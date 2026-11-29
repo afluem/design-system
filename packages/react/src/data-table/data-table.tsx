@@ -2,11 +2,11 @@
 
 import type * as React from "react";
 import { useEffect, useRef } from "react";
-import { cx } from "../internal/cx";
-import { Icon } from "../internal/icon";
-import { useLink } from "../link/link";
-import { sortDirection, toggleSort } from "../list-params/list-params";
-import { useRowNavigation } from "../row-navigation/row-navigation";
+import { cx } from "../internal/cx.ts";
+import { Icon } from "../internal/icon.tsx";
+import { useLink } from "../link/link.tsx";
+import { sortDirection, toggleSort } from "../list-params/list-params.ts";
+import { useRowNavigation } from "../row-navigation/row-navigation.ts";
 
 export interface Column<Row> {
   id: string;

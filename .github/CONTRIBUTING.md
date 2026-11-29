@@ -25,12 +25,34 @@ Requirements: Node.js 22, pnpm 12 (through `corepack enable`) and
 just install   # pnpm install --frozen-lockfile
 just storybook # every component on http://localhost:6006/
 just fmt       # Biome format and lint fixes
-just check     # Biome, the contrast gate, the mark, the type scale gate, React typecheck and tests, the Storybook build
+just check     # Biome, the contrast gate, the mark, the type scale gate, React typecheck and tests, the packed packages, the Storybook build
 just visual    # every story against its reference screenshot, plus axe (needs Docker)
 ```
 
 `dist/` is generated and not committed. Merging to `main` publishes the
 Storybook to GitHub Pages.
+
+## Releases
+
+`@afluem/tokens`, `@afluem/ui` and `@afluem/react` are published to npm;
+`@afluem/ui` and `@afluem/react` always share a version.
+
+- A change to one of them comes with a changeset (`just changeset`): the
+  packages, the bump and one sentence for the changelog. Before 1.0 a
+  breaking change is a minor bump.
+- To release, a maintainer runs `just version`, which turns the pending
+  changesets into versions and `CHANGELOG.md` entries, commits the result
+  to `main`, and starts the `release` workflow by hand. It runs
+  `just check`, packs the three packages and publishes the versions npm
+  does not have yet, tokens first.
+- Publishing uses npm trusted publishing: no token is stored anywhere. Each
+  package on npmjs.com names this repository, the workflow `release.yml`
+  and the environment `npm-publish` as its trusted publisher, and the
+  `npm-publish` environment on GitHub requires a maintainer's approval.
+  npm drops a trusted publisher that does not publish within 2 days of
+  being set up, so it is configured right before the first release.
+- `just pack` writes the same tarballs to `dist-packages/` for a look
+  before releasing.
 
 Coding agents: see [AGENTS.md](../AGENTS.md).
 
@@ -42,6 +64,7 @@ Coding agents: see [AGENTS.md](../AGENTS.md).
   `fix(ui): keep the receipt tear inside the card`.
 - `design.md` and the matching story updated in the same pull request when
   a rule changes; a new component or variant also gets a story.
+- A changeset when the change reaches a published package.
 - `just check` and `just visual` passing. When the change is meant to be
   seen, run `just visual-update` and include the changed reference
   screenshots; the image diff is how the change gets reviewed. When

@@ -1,10 +1,10 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Dialog } from "../dialog";
-import { SecretDialog } from "../secret-dialog/secret-dialog";
-import { ToastProvider, useToast } from "../toast/toast";
-import { ShortcutsProvider, useShortcut } from "./shortcuts";
+import { Dialog } from "../dialog/index.ts";
+import { SecretDialog } from "../secret-dialog/secret-dialog.tsx";
+import { ToastProvider, useToast } from "../toast/toast.tsx";
+import { ShortcutsProvider, useShortcut } from "./shortcuts.tsx";
 
 function Probe({
   keys,

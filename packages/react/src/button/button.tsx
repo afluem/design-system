@@ -4,7 +4,7 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import type * as React from "react";
-import { type ClassNameProp, cx, resolveClassName } from "../internal/cx";
+import { type ClassNameProp, cx, resolveClassName } from "../internal/cx.ts";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";

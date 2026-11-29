@@ -1,2 +1,2 @@
-export type { FilterChipProps } from "./filter-chip";
-export { FilterChip } from "./filter-chip";
+export type { FilterChipProps } from "./filter-chip.tsx";
+export { FilterChip } from "./filter-chip.tsx";

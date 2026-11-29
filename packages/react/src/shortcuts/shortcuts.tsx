@@ -12,10 +12,10 @@ import {
   useRef,
   useState,
 } from "react";
-import { Body, Footer, Popup, Title } from "../dialog/dialog.parts";
-import { isApple, useApple } from "../internal/platform";
-import { Kbd } from "../kbd/kbd";
-import { isEditable, keyLabels, layerOpen, otherDialogOpen, parseKeys } from "./keys";
+import { Body, Footer, Popup, Title } from "../dialog/dialog.parts.tsx";
+import { isApple, useApple } from "../internal/platform.ts";
+import { Kbd } from "../kbd/kbd.tsx";
+import { isEditable, keyLabels, layerOpen, otherDialogOpen, parseKeys } from "./keys.ts";
 
 export interface Shortcut {
   /** "g h" (a sequence), "c" (a single key) or "mod+k" (a chord). */

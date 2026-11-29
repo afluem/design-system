@@ -1,2 +1,2 @@
-export type { PagerProps } from "./pager";
-export { Pager, pageList } from "./pager";
+export type { PagerProps } from "./pager.tsx";
+export { Pager, pageList } from "./pager.tsx";

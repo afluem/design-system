@@ -14,6 +14,7 @@ infrastructure its operators run themselves. The repository is
 | `packages/react`  | `@afluem/react`: React components on Base UI rendering the `af-*` classes        |
 | `storybook`       | Every component, foundations and screens; the site published to GitHub Pages     |
 | `storybook/tests` | Every story as a test: reference screenshots and axe, run by `just visual`       |
+| `.changeset`      | Pending changesets for the three published packages                              |
 | `templates`       | The README template for the organization's tools                                 |
 
 - Tokens are the source of truth. Change values only in `packages/tokens/src`;
@@ -40,7 +41,14 @@ infrastructure its operators run themselves. The repository is
   `af-*` classes, no CSS of its own, shortcuts only through `useShortcut`,
   links only through `useLink`, `"use client"` on every file with state,
   effects or handlers, and a colocated Vitest test for every behavior a
-  screenshot cannot show.
+  screenshot cannot show. Relative imports name the file with its extension
+  (`./button.tsx`, `../dialog/index.ts`); `tsc` rewrites them in `dist`. A
+  test fails on any `console.error` or `console.warn`.
+- `@afluem/tokens`, `@afluem/ui` and `@afluem/react` are published. A change
+  to one of them adds a changeset under `.changeset` (the packages, the
+  bump, one sentence); never edit a version or a `CHANGELOG.md` by hand, and
+  never run `just version` or the `release` workflow: releasing is the
+  maintainer's action.
 - The Storybook runs on React (`@storybook/react-vite`). A CSS component's
   story returns its HTML as a string; a React component's story returns JSX.
 - Components use only `--af-*` variables; no color literal outside the token

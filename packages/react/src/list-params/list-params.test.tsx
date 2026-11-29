@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listSearch, parseListParams, sortDirection, toggleSort } from "./list-params";
+import { listSearch, parseListParams, sortDirection, toggleSort } from "./list-params.ts";
 
 const options = { defaultSort: "-time", filterKeys: ["status", "source"] };
 

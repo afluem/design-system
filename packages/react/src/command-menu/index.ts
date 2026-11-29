@@ -1,2 +1,2 @@
-export type { CommandItem, CommandMenuProps } from "./command-menu";
-export { CommandMenu, filterCommands } from "./command-menu";
+export type { CommandItem, CommandMenuProps } from "./command-menu.tsx";
+export { CommandMenu, filterCommands } from "./command-menu.tsx";

@@ -3,11 +3,11 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "@base-ui/react/menu";
 import type * as React from "react";
-import { useId, useState } from "react";
-import { Icon } from "../internal/icon";
-import { Kbd } from "../kbd/kbd";
-import { LinkProvider, type RenderLink, useLink } from "../link/link";
-import { useShortcut, useShortcuts } from "../shortcuts/shortcuts";
+import { Fragment, useId, useState } from "react";
+import { Icon } from "../internal/icon.tsx";
+import { Kbd } from "../kbd/kbd.tsx";
+import { LinkProvider, type RenderLink, useLink } from "../link/link.tsx";
+import { useShortcut, useShortcuts } from "../shortcuts/shortcuts.tsx";
 
 export interface ShellPage {
   id: string;
@@ -180,18 +180,21 @@ function Sidebar({
               <hr key={`separator-after-${before && before !== "separator" ? before.id : index}`} />
             );
           }
-          return link({
-            key: p.id,
-            href: p.href,
-            "aria-current": p.id === page ? "page" : undefined,
-            children: (
-              <>
-                {p.icon}
-                {p.label}
-                {p.count ? <span className="af-count">{p.count}</span> : null}
-              </>
-            ),
-          });
+          return (
+            <Fragment key={p.id}>
+              {link({
+                href: p.href,
+                "aria-current": p.id === page ? "page" : undefined,
+                children: (
+                  <>
+                    {p.icon}
+                    {p.label}
+                    {p.count ? <span className="af-count">{p.count}</span> : null}
+                  </>
+                ),
+              })}
+            </Fragment>
+          );
         })}
       </nav>
       {sidebarFooter}

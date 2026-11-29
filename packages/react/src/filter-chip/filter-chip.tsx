@@ -1,6 +1,6 @@
 import type * as React from "react";
-import { cx } from "../internal/cx";
-import { Icon } from "../internal/icon";
+import { cx } from "../internal/cx.ts";
+import { Icon } from "../internal/icon.tsx";
 
 export type FilterChipProps =
   | (Omit<React.ComponentProps<"button">, "value"> & {

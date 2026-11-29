@@ -1,6 +1,6 @@
 import type * as React from "react";
-import { cx } from "../internal/cx";
-import { Icon, type IconName } from "../internal/icon";
+import { cx } from "../internal/cx.ts";
+import { Icon, type IconName } from "../internal/icon.tsx";
 
 export type StatusKind = "ok" | "warn" | "fail" | "info" | "unknown";
 

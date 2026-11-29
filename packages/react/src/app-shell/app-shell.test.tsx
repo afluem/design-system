@@ -2,10 +2,10 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { type Column, DataTable } from "../data-table/data-table";
-import { Kbd } from "../kbd/kbd";
-import { ShortcutsProvider } from "../shortcuts/shortcuts";
-import { AppShell, type ShellView } from "./app-shell";
+import { type Column, DataTable } from "../data-table/data-table.tsx";
+import { Kbd } from "../kbd/kbd.tsx";
+import { ShortcutsProvider } from "../shortcuts/shortcuts.tsx";
+import { AppShell, type ShellView } from "./app-shell.tsx";
 
 const VIEWS: ShellView[] = [
   {
