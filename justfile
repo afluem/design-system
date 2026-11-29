@@ -22,11 +22,13 @@ raster: build
 fmt:
     pnpm exec biome check --write .
 
-[doc("Lint, token build with the contrast gate, mark up to date and the Storybook build")]
+[doc("Lint, token build with the contrast gate, mark up to date, React typecheck and tests, and the Storybook build")]
 check:
     pnpm exec biome ci .
     pnpm --filter @afluem/tokens build
     pnpm --filter @afluem/brand check
+    pnpm --filter @afluem/react typecheck
+    pnpm --filter @afluem/react test
     just storybook-build
 
 [doc("Build the tokens, then serve the Storybook on http://localhost:6006/")]

@@ -24,6 +24,23 @@ Every story in this Storybook is the real `components.css` on the real tokens.
   stories open in the console layer.
 - **Accessibility** in the panel below each story runs axe on what you see.
 
+## Use it in React
+
+```tsx
+import "@afluem/tokens/tokens.css";
+import "@afluem/ui/components.css";
+import { Button, ShortcutsProvider, ToastProvider } from "@afluem/react";
+
+<ShortcutsProvider>
+  <ToastProvider>
+    <Button variant="primary">Ask the agent</Button>
+  </ToastProvider>
+</ShortcutsProvider>
+```
+
+The React stories are under React. They render the same classes as the CSS
+stories and add the behavior: shortcuts, the command menu, dialogs and toasts.
+
 ## Where things live
 
 - **Rules**: [`design.md`](https://github.com/afluem/design-system/blob/main/design.md)

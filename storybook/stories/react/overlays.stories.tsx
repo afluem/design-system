@@ -1,0 +1,140 @@
+import {
+  Button,
+  Dialog,
+  SecretDialog,
+  ShortcutsProvider,
+  ToastProvider,
+  useShortcuts,
+  useToast,
+} from "@afluem/react";
+import { useState } from "react";
+
+export default {
+  title: "React/Overlays",
+  globals: { layer: "console" },
+};
+
+export const ConfirmDialog = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A dialog is named for its one action and says the consequence. Escape and the backdrop close it; focus returns to the trigger.",
+      },
+    },
+  },
+  render: () => (
+    <Dialog.Root>
+      <Dialog.Trigger render={<Button variant="danger" />}>Remove mail.example.com</Dialog.Trigger>
+      <Dialog.Popup>
+        <Dialog.Body>
+          <Dialog.Title>Remove mail.example.com?</Dialog.Title>
+          <Dialog.Description>
+            Messages from this domain stop at once. 214 queued messages are returned to their
+            senders.
+          </Dialog.Description>
+        </Dialog.Body>
+        <Dialog.Footer>
+          <Dialog.Close render={<Button />}>Cancel</Dialog.Close>
+          <Dialog.Close render={<Button variant="danger" />}>Remove domain</Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Popup>
+    </Dialog.Root>
+  ),
+};
+
+function SecretDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="primary" onClick={() => setOpen(true)}>
+        Create API key
+      </Button>
+      <SecretDialog
+        open={open}
+        onOpenChange={setOpen}
+        title="API key prod-billing created"
+        secret="afl_live_7Qm2Vx9KcT4pN8wR3sB6yD1fH5jL0aZe"
+      >
+        <dl className="af-kv" style={{ gridTemplateColumns: "90px minmax(0, 1fr)" }}>
+          <dt>Access</dt>
+          <dd>Send only</dd>
+          <dt>Expires</dt>
+          <dd className="af-mono">2027-02-27</dd>
+        </dl>
+      </SecretDialog>
+    </>
+  );
+}
+
+export const SecretShownOnce = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Escape and the backdrop do nothing. Done asks once when the key was not copied; Copy key reads Copied for two seconds.",
+      },
+    },
+  },
+  render: () => <SecretDemo />,
+};
+
+function ToastDemo() {
+  const toast = useToast();
+  return (
+    <div style={{ display: "flex", gap: 8 }}>
+      <Button
+        onClick={() =>
+          toast.add({
+            title: "Removed mia@example.org",
+            description: "Mail to this address sends again.",
+            undo: () => toast.add({ title: "mia@example.org is suppressed again" }),
+          })
+        }
+      >
+        Remove suppression
+      </Button>
+      <Button
+        variant="danger"
+        onClick={() =>
+          toast.add({
+            kind: "fail",
+            title: "Messages did not load.",
+            description: "Nothing was changed. Reference req_8fK2mQ",
+          })
+        }
+      >
+        Fail a request
+      </Button>
+    </div>
+  );
+}
+
+export const Toasts = {
+  render: () => (
+    <ToastProvider>
+      <ToastDemo />
+    </ToastProvider>
+  ),
+};
+
+function HelpButton() {
+  const { openHelp, enabled } = useShortcuts();
+  return <Button onClick={openHelp}>Keyboard shortcuts ({enabled ? "on" : "off"})</Button>;
+}
+
+export const ShortcutsDialog = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Press ? on the canvas, or the button. The switch turns single-key shortcuts off and keeps Cmd K.",
+      },
+    },
+  },
+  render: () => (
+    <ShortcutsProvider>
+      <HelpButton />
+    </ShortcutsProvider>
+  ),
+};

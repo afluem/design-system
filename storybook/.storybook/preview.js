@@ -76,7 +76,15 @@ export default {
     a11y: { test: "error" },
     options: {
       storySort: {
-        order: ["Introduction", "Getting started", "Foundations", "Counter", "Console", "Screens"],
+        order: [
+          "Introduction",
+          "Getting started",
+          "Foundations",
+          "Counter",
+          "Console",
+          "React",
+          "Screens",
+        ],
       },
     },
   },

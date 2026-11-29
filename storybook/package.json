@@ -8,6 +8,7 @@
     "build": "storybook build --quiet --output-dir dist"
   },
   "dependencies": {
+    "@afluem/react": "workspace:*",
     "@afluem/tokens": "workspace:*",
     "@afluem/ui": "workspace:*"
   },

@@ -11,6 +11,7 @@ infrastructure its operators run themselves. The repository is
 | `packages/tokens` | DTCG JSON in `src/`, built by Style Dictionary into `dist/` with a contrast gate |
 | `packages/brand`  | The mark geometry (`src/geometry.mjs`) and the generated `assets/mark.svg`       |
 | `packages/ui`     | `src/components.css`: every component, plain CSS on the tokens                   |
+| `packages/react`  | `@afluem/react`: React components on Base UI rendering the `af-*` classes        |
 | `storybook`       | Every component, foundations and screens; the site published to GitHub Pages     |
 | `templates`       | The README template for the organization's tools                                 |
 
@@ -33,6 +34,10 @@ infrastructure its operators run themselves. The repository is
   takes a free `G` letter across both, and goes into `VIEWS` in
   `storybook/stories/lib.js`. The console does not explain itself: rules go
   in `design.md` and story descriptions, never in the screen.
+- `@afluem/react` follows `design.md` (React): TypeScript, Base UI parts in a
+  namespace, `render` instead of `asChild`, `variant` and `size` mapped to
+  `af-*` classes, no CSS of its own, shortcuts only through `useShortcut`, and
+  a colocated Vitest test for every behavior a screenshot cannot show.
 - The Storybook runs on React (`@storybook/react-vite`). A CSS component's
   story returns its HTML as a string; a React component's story returns JSX.
 - Components use only `--af-*` variables; no color literal outside the token

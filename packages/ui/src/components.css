@@ -2688,6 +2688,17 @@
   font-weight: 600;
 }
 
+.af-dialog-body .af-shortcut-group {
+  margin: 6px 0 0;
+  color: var(--af-color-ink-muted);
+  font-family: var(--af-font-family-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .af-dialog-body > p {
   margin: 0;
   color: var(--af-color-ink-muted);
@@ -3232,6 +3243,86 @@
   margin: 0;
   color: var(--af-color-ink-muted);
   font-size: 12px;
+}
+
+.af-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--af-color-surface) 80%, transparent);
+  transition: opacity var(--af-duration-base) var(--af-easing-out);
+}
+
+.af-backdrop[data-starting-style],
+.af-backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.af-layer {
+  position: fixed;
+  top: 14vh;
+  left: 50%;
+  z-index: 51;
+  max-width: calc(100% - 32px);
+  translate: -50% 0;
+  transition:
+    opacity var(--af-duration-slow) var(--af-easing-out),
+    transform var(--af-duration-slow) var(--af-easing-out);
+}
+
+.af-layer[data-starting-style],
+.af-layer[data-ending-style] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.af-toast-viewport {
+  position: fixed;
+  right: var(--af-space-4);
+  bottom: var(--af-space-4);
+  z-index: 60;
+  display: grid;
+  gap: var(--af-space-2);
+  width: min(380px, calc(100% - 32px));
+}
+
+.af-hint-layer {
+  position: fixed;
+  bottom: var(--af-space-6);
+  left: 50%;
+  z-index: 40;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.af-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.af-kbd-then {
+  color: var(--af-color-ink-muted);
+  font-size: 12px;
+}
+
+.af-menu-item[data-highlighted] {
+  background: var(--af-color-surface-hover);
+  outline: none;
+}
+
+.af-command-list {
+  min-height: 280px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.af-command-empty {
+  margin: 0;
+  padding: var(--af-space-6);
+  color: var(--af-color-ink-muted);
+  font-size: 13.5px;
+  text-align: center;
 }
 
 .af-shell {
