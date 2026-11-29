@@ -3,6 +3,13 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.2.0](https://github.com/afluem/design-system/compare/v0.1.1...v0.2.0) (2026-11-29)
+
+
+### Added
+
+* **brand:** publish the mark and favicons as @afluem/brand ([c04cada](https://github.com/afluem/design-system/commit/c04cadad0874f1f4cfd8565c65996855a6fd45b8))
+
 ## [0.1.1](https://github.com/afluem/design-system/compare/v0.1.0...v0.1.1) (2026-11-29)
 
 
