@@ -1,4 +1,4 @@
-module github.com/ehloguild/design-system/templates/hugo/fixture
+module github.com/afluem/design-system/templates/hugo/fixture
 
 go 1.27.4
 

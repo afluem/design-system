@@ -1,10 +1,10 @@
 # Afluem design system
 
-Afluem is the open email platform where agents and people build journeys: contacts come in from a CSV or an API, agents and people draft templates and journeys together, every template is validated before it sends, and every message leaves on infrastructure the operator runs. Its design system treats the platform as a sorting office: every tool is a stamp, every session gets a receipt, every result gets a rubber stamp, printed in one warm ink on envelope paper by day and on warm charcoal by night. The repository lives under the `ehloguild` GitHub organization.
+Afluem is the open email platform where agents and people build journeys: contacts come in from a CSV or an API, agents and people draft templates and journeys together, every template is validated before it sends, and every message leaves on infrastructure the operator runs. Its design system treats the platform as a sorting office: every tool is a stamp, every session gets a receipt, every result gets a rubber stamp, printed in one warm ink on envelope paper by day and on warm charcoal by night. The repository is `afluem/design-system` on GitHub.
 
 The system covers project home pages, documentation sites, READMEs, share images, CLI output, and the console of the self-hosted platform. It is light-first (day shift); the dark theme (night shift) is designed to the same standard and ships beside it.
 
-The Storybook in `storybook/` is the living reference: foundations, every component with its states and controls, and whole console screens, in both themes and both layers. It is published to GitHub Pages at https://ehloguild.github.io/design-system/; `just storybook` serves it locally.
+The Storybook in `storybook/` is the living reference: foundations, every component with its states and controls, and whole console screens, in both themes and both layers. It is published to GitHub Pages at https://afluem.github.io/design-system/; `just storybook` serves it locally.
 
 ## Principles
 
@@ -24,7 +24,7 @@ Afluem writes like a good postmaster: exact about hosts, ports, codes and dates,
 - Documentation, CLI output, errors and JSON never use wordplay. Lead with the object and the observation: "connect timed out after 10s on port 25; outbound 25 may be blocked on this network".
 - Name the reply code and the stage: "The greeting was 554 after 18ms".
 - Sentence case for titles, buttons and navigation. Uppercase only for the eyebrow, stamp captions, rubber stamps and postmark lettering.
-- Names: the product is "Afluem", capitalized in prose and lowercase in the wordmark (`afluem`); the package scope is `@afluem`; the GitHub owner is `ehloguild`; tool names are lowercase as written, also at the start of a sentence: smtpcheck.
+- Names: the product is "Afluem", capitalized in prose and lowercase in the wordmark (`afluem`); the package scope is `@afluem`; the GitHub owner is `afluem`, and the open tools smtpcheck and bounce stay under `ehloguild`; tool names are lowercase as written, also at the start of a sentence: smtpcheck.
 - SMTP commands and extensions are uppercase (EHLO, STARTTLS, AUTH). In prose they are plain text, in commands and output they are code.
 - Status words: Delivered (2xx), Deferred (4xx), Returned (5xx), Unsorted (no result) on rubber stamps; Ok, Warn, Fail, Unknown in tables and lists.
 - Dates in ISO 8601 in output and docs (`2026-12-28 09:00 UTC`); postmarks print `28 NOV` over `2026`.

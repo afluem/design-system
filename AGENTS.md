@@ -2,8 +2,8 @@
 
 Rules for agents working in this repository: the Afluem design system.
 Afluem is the open email platform where agents and people build journeys, on
-infrastructure its operators run themselves. The repository lives under the
-`ehloguild` GitHub organization.
+infrastructure its operators run themselves. The repository is
+`afluem/design-system` on GitHub.
 
 | Path              | What                                                                             |
 | ----------------- | -------------------------------------------------------------------------------- |

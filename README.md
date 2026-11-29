@@ -6,7 +6,7 @@ Tokens, the stamp mark, CSS components and a Hugo kit for Afluem, the open
 email platform where agents and people build journeys: its public pages,
 docs sites and self-hosted console.
 
-[Storybook](https://ehloguild.github.io/design-system/) | [Rules](design.md)
+[Storybook](https://afluem.github.io/design-system/) | [Rules](design.md)
 
 ## Use
 

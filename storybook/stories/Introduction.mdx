@@ -1,37 +1,135 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { tokens } from "@afluem/tokens";
 
 <Meta title="Introduction" />
 
-# Afluem design system
+export const Display = ({ children, size = 56 }) => (
+  <p style={{ margin: "0 0 12px", font: `800 ${size}px/1.02 var(--af-font-family-display)`, letterSpacing: "-0.035em", color: "var(--af-color-ink)", textWrap: "balance" }}>
+    {children}
+  </p>
+);
 
-Tokens, the stamp mark and CSS components for Afluem public pages, docs
-sites and the self-hosted console. Every story here is the real
-`components.css` on the real tokens.
+export const Lead = ({ children }) => (
+  <p style={{ margin: "0 0 8px", fontSize: 20, lineHeight: "32px", color: "var(--af-color-ink-muted)", maxWidth: 680 }}>{children}</p>
+);
 
-## Use it
+export const Chip = ({ color, label, note }) => (
+  <div style={{ display: "grid", gap: 6, minWidth: 0 }}>
+    <span style={{ height: 64, borderRadius: 8, background: color, boxShadow: "inset 0 0 0 1px var(--af-color-line)" }} />
+    <span style={{ fontWeight: 600, fontSize: 14 }}>{label}</span>
+    <span style={{ fontSize: 13, lineHeight: "19px", color: "var(--af-color-ink-muted)" }}>{note}</span>
+  </div>
+);
 
-```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="packages/tokens/dist/tokens.css">
-<link rel="stylesheet" href="packages/ui/src/components.css">
+export const Bar = ({ x, w, coral, label, first, last }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+    <svg width="220" height="44" viewBox="0 0 220 44" aria-hidden="true" style={{ display: "block", background: "var(--af-color-stamp-airmail)", borderRadius: first ? "12px 12px 0 0" : last ? "0 0 12px 12px" : 0 }}>
+      <rect x={x} y="8" width={w} height="28" rx="14" fill={coral ? "var(--af-color-stamp-reply)" : "var(--af-color-stamp-paper)"} />
+    </svg>
+    <code style={{ fontSize: 14 }}>{label}</code>
+  </div>
+);
 
-<body data-layer="console">
-```
+<div style={{ display: "flex", alignItems: "center", gap: 20, margin: "8px 0 40px" }}>
+  <img src="mark.svg" width="88" height="88" alt="The Afluem mark" />
+  <span style={{ font: "800 64px/1 var(--af-font-family-display)", letterSpacing: "-0.035em" }}>afluem</span>
+</div>
 
-- **Theme** in the toolbar: day shift, night shift or the system setting.
-  Pages set `data-theme="light"` or `"dark"`, or leave it to
-  `prefers-color-scheme`.
-- **Layer** in the toolbar: the counter is the public pages; the console is
-  the self-hosted platform, switched on by `data-layer="console"`. Console
-  stories open in the console layer.
-- **Accessibility** in the panel below each story runs axe on what you see.
+<Display>Your email. Your agents. Your servers.</Display>
 
-## Where things live
+<Lead>Agents draft. People approve. Email flows.</Lead>
 
-- **Rules**: [`design.md`](https://github.com/ehloguild/design-system/blob/main/design.md)
-- **Tokens**: `packages/tokens/src`, built into `dist/tokens.css`
-- **Components**: `packages/ui/src/components.css`
-- **Hugo kit**: `templates/hugo`, installed with `just hugo-kit <docs-dir>`
+Afluem is the open email platform where agents and people build journeys
+together. A list of contacts arrives as a CSV in a chat or through the API;
+an agent drafts the template and the journey; a person approves; every
+template is validated before it sends; and every message leaves from
+infrastructure the operator runs and can account for, down to the reply code.
 
-When this site and `design.md` disagree, `design.md` is right and both are
-fixed in the same change.
+This is the design system behind it: how Afluem looks, sounds and behaves, on
+its public pages, its docs and the console operators work in all day.
+
+## The name
+
+*Afluem* is Portuguese for "they flow in": the way tributaries run into one
+river. It is what the platform does. Contacts, data, agents and people
+converge into a single journey, and the journey flows out as mail.
+
+## The mark
+
+The mark is a postage stamp, because email kept the post office's words:
+envelope, relay, deferred, returned to sender, postmaster. On its airmail
+face, three bars draw the moment mail is accepted.
+
+<div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 40, margin: "24px 0" }}>
+  <img src="mark.svg" width="200" height="200" alt="The Afluem mark, large" />
+  <div style={{ display: "grid", gap: 0 }}>
+    <Bar first x={16} w={95} label="EHLO, the client speaks" />
+    <Bar x={60} w={115} label="250-, the server answers" />
+    <Bar last x={90} w={85} coral label="250 OK, the mail is accepted" />
+  </div>
+</div>
+
+The client's line starts at the left. The server's reply ends at the right, in
+two lines, as a real EHLO reply does, and its last line is coral: `250 OK`, the
+one reply every sender waits for. The paper frame is rounded and has no
+perforations, so the same drawing holds from a 16 pixel favicon to a slide.
+
+## One ink, day and night
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 16, margin: "24px 0" }}>
+  <Chip color={tokens.light.color.surface} label="Envelope paper" note="The day shift ground." />
+  <Chip color={tokens.dark.color.surface} label="Warm charcoal" note="The night shift ground, the same hue as the paper." />
+  <Chip color={tokens.light.color["stamp-airmail"]} label="Airmail blue" note="The only brand color in the interface." />
+  <Chip color={tokens.light.color["stamp-reply"]} label="Coral" note="The accepted reply. In the mark only." />
+  <Chip color={tokens.light.color["ok-solid"]} label="2xx, 4xx, 5xx" note="Status follows the SMTP reply class, never the brand." />
+</div>
+
+Paper and charcoal share one warm hue, so night is the same ink with the lights
+off, never navy. Airmail blue marks what you can act on. Green, amber and red
+mean what the server said: delivered, deferred, returned.
+
+## Three voices in type
+
+<div style={{ display: "grid", gap: 18, margin: "24px 0" }}>
+  <div>
+    <div style={{ font: "800 40px/1.05 var(--af-font-family-display)", letterSpacing: "-0.03em" }}>Return to sender, with the reason.</div>
+    <div style={{ fontSize: 13, color: "var(--af-color-ink-muted)", marginTop: 6 }}>Bricolage Grotesque: the brand's voice, on public pages and in the wordmark.</div>
+  </div>
+  <div>
+    <div style={{ font: "400 18px/28px var(--af-font-family-sans)" }}>Add these records at your DNS provider. Verification runs every 10 minutes.</div>
+    <div style={{ fontSize: 13, color: "var(--af-color-ink-muted)", marginTop: 6 }}>IBM Plex Sans: the working voice, in docs and the console.</div>
+  </div>
+  <div>
+    <div style={{ font: "400 16px/24px var(--af-font-family-mono)" }}>451 4.7.1 Greylisted, try again in 300s</div>
+    <div style={{ fontSize: 13, color: "var(--af-color-ink-muted)", marginTop: 6 }}>IBM Plex Mono: what machines say, verbatim.</div>
+  </div>
+</div>
+
+## The counter and the sorting floor
+
+The public pages are the counter of a post office: stamps name tools,
+postmarks date results, rubber stamps give verdicts, and in daylight the
+buttons press down onto the paper. The console is the sorting floor: calm,
+dense, hairlines instead of shadows, and the postal objects reduced to what
+an operator needs, the session receipt and the status of every message.
+
+Afluem writes like a good postmaster: exact about hosts, ports, codes and
+dates, with dry humor on the counter and none in the logbook.
+
+## How the identity was made
+
+1. **A guild of tools.** It began as the identity of a set of open SMTP tools:
+   a sorting office on envelope paper, stamps for tools, receipts for
+   sessions.
+2. **A platform.** When the tools became a platform, it gained a second layer,
+   the console, so operators could work all day on the same tokens.
+3. **One ink.** The first night theme was navy under cream ink. It was
+   replaced by warm charcoal on the same hue as the paper, with every color
+   pair checked against WCAG and APCA in both themes.
+4. **Searching, then keeping.** Three new marks and nine palettes were drawn
+   and compared. The stamp and airmail blue stayed: they already said what
+   the product is.
+5. **Afluem.** The platform took its name, and the stamp was simplified to
+   three bars that read at any size.
+
+Ready to build with it: [Getting started](?path=/docs/getting-started--docs).
