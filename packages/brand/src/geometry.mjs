@@ -20,6 +20,8 @@ export const BARS = [
   rx: BAR.rx,
 }));
 
+export const AVATAR = { scale: 1.2 };
+
 const n = (v) => Number(v.toFixed(3));
 
 export function rect(r) {

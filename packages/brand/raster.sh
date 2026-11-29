@@ -77,4 +77,8 @@ HTML
 lockup "$ink_light" "$png/lockup-on-light.png"
 lockup "$ink_dark" "$png/lockup-on-dark.png"
 
-echo "raster: favicons in packages/brand/$out, marks and lockups in packages/brand/$png"
+printf '<!doctype html><body style="margin:0"><img src="file://%s/assets/avatar.svg" style="display:block;width:512px;height:512px">' "$PWD" >"$tmp/avatar.html"
+shoot "${ground#\#}ff" 2 512,512 "$png/avatar-1024.png" "$tmp/avatar.html"
+sips -z 512 512 "$png/avatar-1024.png" --out "$png/avatar-512.png" >/dev/null
+
+echo "raster: favicons in packages/brand/$out, marks, lockups and avatars in packages/brand/$png"
