@@ -33,6 +33,8 @@ infrastructure its operators run themselves. The repository is
   takes a free `G` letter across both, and goes into `VIEWS` in
   `storybook/stories/lib.js`. The console does not explain itself: rules go
   in `design.md` and story descriptions, never in the screen.
+- The Storybook runs on React (`@storybook/react-vite`). A CSS component's
+  story returns its HTML as a string; a React component's story returns JSX.
 - Components use only `--af-*` variables; no color literal outside the token
   files and the generated mark. A new component or variant gets a story under
   `storybook/stories` and an entry in `design.md` (Components) in the same

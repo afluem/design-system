@@ -1,5 +1,5 @@
 export default {
-  framework: "@storybook/html-vite",
+  framework: "@storybook/react-vite",
   stories: ["../stories/**/*.mdx", "../stories/**/*.stories.js"],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
   staticDirs: [{ from: "../../packages/brand/assets", to: "/" }],

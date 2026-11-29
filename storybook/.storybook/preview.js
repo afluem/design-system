@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import "@afluem/tokens/tokens.css";
 import "@afluem/ui/components.css";
 import "./preview.css";
@@ -39,23 +40,39 @@ export default {
   },
   initialGlobals: { theme: "system", layer: "counter" },
   decorators: [
-    (story, context) => {
+    (Story, context) => {
       applyTheme(context.globals.theme);
-      const stage = document.createElement("div");
-      stage.className = "sb-stage";
-      if (context.parameters.stage === "flush") stage.classList.add("sb-stage--flush");
-      if (context.viewMode === "docs") stage.classList.add("sb-stage--inline");
-      if (context.globals.layer === "console") stage.dataset.layer = "console";
-      const out = story();
-      if (typeof out === "string") stage.innerHTML = out;
-      else stage.append(out);
-      return stage;
+      const className = [
+        "sb-stage",
+        context.parameters.stage === "flush" && "sb-stage--flush",
+        context.viewMode === "docs" && "sb-stage--inline",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      const layer = context.globals.layer === "console" ? "console" : undefined;
+      const out = context.undecoratedStoryFn(context);
+      if (typeof out === "string") {
+        return createElement("div", {
+          className,
+          "data-layer": layer,
+          dangerouslySetInnerHTML: { __html: out },
+        });
+      }
+      return createElement("div", { className, "data-layer": layer }, createElement(Story));
     },
   ],
   parameters: {
     layout: "fullscreen",
     controls: { expanded: true },
-    docs: { theme },
+    docs: {
+      theme,
+      source: {
+        transform: (code, context) => {
+          const out = context.undecoratedStoryFn(context);
+          return typeof out === "string" ? out.trim() : code;
+        },
+      },
+    },
     a11y: { test: "error" },
     options: {
       storySort: {
