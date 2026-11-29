@@ -13,6 +13,7 @@ infrastructure its operators run themselves. The repository is
 | `packages/ui`     | `src/components.css`: every component, plain CSS on the tokens                   |
 | `packages/react`  | `@afluem/react`: React components on Base UI rendering the `af-*` classes        |
 | `storybook`       | Every component, foundations and screens; the site published to GitHub Pages     |
+| `storybook/tests` | Every story as a test: reference screenshots and axe, run by `just visual`       |
 | `templates`       | The README template for the organization's tools                                 |
 
 - Tokens are the source of truth. Change values only in `packages/tokens/src`;
@@ -73,7 +74,16 @@ Before handing a change back:
 ```sh
 just fmt
 just check
+just visual      # needs Docker; `just check-ci` runs both
 ```
+
+`just visual` compares every story with its reference screenshot and runs
+axe. After an intended visual change, run `just visual-update`, look at the
+changed images under `storybook/tests/__screenshots__` and hand them back
+with the change. Never update references to make an unintended difference
+pass, and never add a line to `storybook/tests/a11y-exceptions.json` without
+a reason a reviewer can check. `@playwright/test`, `playwright_version` and
+the image digest in the `justfile` move together.
 
 Commit titles follow Conventional Commits: `<type>(<scope>): <summary>`,
 imperative, lowercase, at most 72 characters. Scopes: `tokens`, `brand`,

@@ -39,7 +39,7 @@ export const Journey = {
 <div class="af-branch">
 <div>
 <span class="af-tag af-branch-label">Yes, 188</span>
-<div class="af-text-label" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--af-color-surface-raised); box-shadow: 0 0 0 1px var(--af-color-line-strong)">Leave the series<span class="af-mono af-muted">188</span></div>
+<div class="af-exit">Leave the series<span class="af-mono af-muted">188</span></div>
 </div>
 <div>
 <span class="af-tag af-branch-label">No, 425</span>

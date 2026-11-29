@@ -14,7 +14,7 @@ ${person("AS", "lg")}
 <p>These are the trial sign-ups from November. Draft a welcome series that gets them to send their first campaign in the first week.</p>
 <div class="af-file">
 <div class="af-file-head"><span class="af-file-icon">${icon("file")}</span><div><b>trial-signups-nov.csv</b><small>1,240 rows, 6 columns, 84 KB</small></div><button type="button" class="af-button af-button--ghost af-button--sm">Preview all</button></div>
-<div class="af-table-scroll"><table class="af-table">
+<div class="af-table-scroll" tabindex="0" role="region" aria-label="Preview of trial-signups-nov.csv"><table class="af-table">
 <thead><tr><th>email</th><th>first_name</th><th>company</th><th>plan</th><th>signed_up_at</th><th>country</th></tr></thead>
 <tbody>
 <tr><td class="af-mono">lena@example.org</td><td>Lena</td><td>Northfield</td><td class="af-mono">trial</td><td class="af-mono af-muted">2026-11-03</td><td class="af-mono">DE</td></tr>

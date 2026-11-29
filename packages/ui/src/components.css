@@ -297,6 +297,10 @@
   opacity: 0.85;
 }
 
+.af-stamp--vermilion .af-stamp-caption {
+  opacity: 0.9;
+}
+
 .af-stamp-name {
   grid-area: name;
   font-family: var(--af-font-family-display);
@@ -688,6 +692,7 @@
 
 .af-demo-scrim {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 28px var(--af-space-4);
   background: color-mix(in srgb, var(--af-color-surface-sunken) 55%, transparent);
@@ -1368,6 +1373,7 @@ button.af-chip:hover {
 
 .af-author {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   font-size: var(--af-text-caption-size);
@@ -1646,6 +1652,13 @@ button.af-chip:hover {
   margin-left: auto;
 }
 
+.af-columns {
+  display: grid;
+  grid-template-columns: var(--af-columns, repeat(2, minmax(0, 1fr)));
+  align-items: start;
+  gap: var(--af-space-5);
+}
+
 .af-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
@@ -1809,6 +1822,18 @@ button.af-chip:hover {
   background: var(--af-color-line-strong);
 }
 
+.af-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--af-space-2);
+  padding: var(--af-space-2) 14px;
+  background: var(--af-color-surface-raised);
+  box-shadow: 0 0 0 1px var(--af-color-line-strong);
+  border-radius: 999px;
+  font-size: var(--af-text-label-size);
+  white-space: nowrap;
+}
+
 .af-branch {
   position: relative;
   display: grid;
@@ -1853,6 +1878,8 @@ button.af-chip:hover {
 .af-preview {
   display: grid;
   gap: 14px;
+  min-width: 0;
+  overflow-x: auto;
   padding: var(--af-space-4);
   background: var(--af-color-surface-sunken);
   box-shadow: inset 0 0 0 1px var(--af-color-line);
@@ -2011,8 +2038,9 @@ button.af-chip:hover {
 
 .af-change {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--af-space-2);
-  max-width: 340px;
+  max-width: min(340px, 100%);
   margin-top: 14px;
   padding: var(--af-space-3);
   background: var(--af-color-surface-raised);
@@ -2115,14 +2143,21 @@ button.af-chip:hover {
 }
 
 .af-table-box {
-  overflow: auto hidden;
+  position: relative;
+  overflow: hidden;
   background: var(--af-color-surface);
   border: 1px solid var(--af-color-line);
   border-radius: var(--af-radius-lg);
 }
 
 .af-table-scroll {
+  position: relative;
   overflow-x: auto;
+}
+
+.af-table-scroll:focus-visible {
+  outline: 2px solid var(--af-color-focus);
+  outline-offset: -2px;
 }
 
 .af-table {
@@ -2673,6 +2708,7 @@ button.af-chip:hover {
 
 .af-dialog {
   width: min(440px, 100%);
+  max-width: 100%;
   overflow: hidden;
   background: var(--af-color-surface-overlay);
   border-radius: var(--af-radius-xl);
@@ -3079,7 +3115,13 @@ button.af-chip:hover {
 }
 
 .af-table--fixed {
+  min-width: var(--af-table-min, 640px);
   table-layout: fixed;
+}
+
+.af-table--fixed :is(th, td) {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .af-col-select {
@@ -3197,6 +3239,10 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   cursor: pointer;
 }
 
+.af-pager span.af-pager-keys {
+  display: contents;
+}
+
 .af-pager :is(a, button)[aria-current="page"]:not(.af-button) {
   background: var(--af-color-surface-raised);
   box-shadow: 0 0 0 1px var(--af-color-line-strong);
@@ -3302,7 +3348,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 
 .af-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr) var(--af-detail-aside, 320px);
   align-items: start;
   gap: var(--af-space-5);
 }
@@ -3626,6 +3672,10 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   border-radius: var(--af-radius-lg);
 }
 
+:is(.af-content, .af-columns, .af-split, .af-detail) > * {
+  min-width: 0;
+}
+
 .af-page-header {
   display: flex;
   flex-wrap: wrap;
@@ -3641,6 +3691,14 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   line-height: var(--af-text-page-title-line-height);
   font-weight: var(--af-text-page-title-weight);
   letter-spacing: var(--af-text-page-title-tracking);
+}
+
+.af-page-header > :first-child {
+  min-width: 0;
+}
+
+.af-page-header :is(h1, h2) {
+  overflow-wrap: anywhere;
 }
 
 .af-page-header h2 > .af-mono {
@@ -3851,8 +3909,16 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
     overflow-x: auto;
   }
 
-  .af-table--fixed {
-    min-width: 600px;
+  .af-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .af-selection-bar {
+    flex-wrap: wrap;
+  }
+
+  .af-pager span.af-pager-keys {
+    display: none;
   }
 
   .af-content {

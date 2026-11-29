@@ -35,7 +35,7 @@ export const Table = {
 <span class="af-chip">${icon("plus")}IP pool</span>
 </div>
 <div class="af-table-box">
-<div class="af-table-scroll"><table class="af-table">
+<div class="af-table-scroll" tabindex="0" role="region" aria-label="Messages"><table class="af-table">
 <thead><tr><th>Recipient</th><th>Subject</th><th>Status</th><th>Reply</th><th class="af-num">Sent</th><th class="af-num">Attempts</th></tr></thead>
 <tbody>
 <tr><td class="af-mono">ops@example.com</td><td><span class="af-truncate">Your invoice INV-2041 is ready</span></td><td><span class="af-status af-status--ok">${icon("ok")}Delivered</span></td><td class="af-muted">250 2.0.0</td><td class="af-muted af-num">09:41:07</td><td class="af-muted af-num">1</td></tr>

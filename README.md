@@ -14,6 +14,7 @@ sites and self-hosted console.
 just install
 just storybook   # every component on http://localhost:6006/
 just check       # lint, contrast gate, mark, type scale gate, React typecheck and tests, Storybook build
+just visual      # every story against its reference screenshot, plus axe (needs Docker)
 ```
 
 Requires Node.js 22, pnpm 12 and `just`.

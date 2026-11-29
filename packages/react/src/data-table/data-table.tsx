@@ -98,6 +98,8 @@ function SelectAll<Row>({
   );
 }
 
+const FLEXIBLE_COLUMN = 120;
+
 export function DataTable<Row>({
   label,
   columns,
@@ -116,6 +118,10 @@ export function DataTable<Row>({
   className,
 }: DataTableProps<Row>) {
   const link = useLink();
+  const minWidth =
+    columns.reduce((sum, column) => sum + (column.width ?? FLEXIBLE_COLUMN), 0) +
+    (selection ? 44 : 0);
+  const focusable = Boolean(rowHref || selection || columns.some((column) => column.sortable));
   const box = useRef<HTMLDivElement>(null);
   const linkId = linkColumn ?? columns[0]?.id;
   const span = columns.length + (selection ? 1 : 0);
@@ -155,8 +161,15 @@ export function DataTable<Row>({
       aria-busy={pending || undefined}
     >
       {rowNavigation ? <RowNavigation container={box} /> : null}
-      <div className="af-table-scroll">
-        <table className="af-table af-table--fixed" aria-label={label}>
+      <div
+        className="af-table-scroll"
+        {...(focusable ? {} : { tabIndex: 0, role: "region", "aria-label": label })}
+      >
+        <table
+          className="af-table af-table--fixed"
+          aria-label={label}
+          style={{ "--af-table-min": `${minWidth}px` } as React.CSSProperties}
+        >
           <colgroup>
             {selection ? <col className="af-col-select" /> : null}
             {columns.map((column) => (

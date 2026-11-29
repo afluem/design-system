@@ -1,5 +1,8 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+playwright_version := "1.65.1"
+playwright_image := "mcr.microsoft.com/playwright:v" + playwright_version + "-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579"
+
 
 [private]
 default:
@@ -41,3 +44,13 @@ storybook: build
 storybook-build: build
     pnpm --filter @afluem/storybook build
 
+[doc("Compare every story with its reference screenshot and run axe, in the pinned Playwright container (needs Docker)")]
+visual *args: storybook-build
+    test "$(node -p "require('./storybook/node_modules/@playwright/test/package.json').version")" = "{{ playwright_version }}" || { echo "visual: @playwright/test and playwright_version in the justfile differ; update both and the image digest"; exit 1; }
+    docker run --rm --init --ipc=host --platform linux/arm64 -v "$PWD":/work -w /work/storybook -e HOME=/tmp -e CI=1 --user "$(id -u):$(id -g)" {{ playwright_image }} node node_modules/@playwright/test/cli.js test {{ args }}
+
+[doc("Rewrite the reference screenshots after an intended visual change; review the image diff before committing")]
+visual-update: (visual "--update-snapshots")
+
+[doc("Everything CI runs: check, then the story screenshots and axe")]
+check-ci: check visual

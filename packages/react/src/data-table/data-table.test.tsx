@@ -127,4 +127,13 @@ describe("DataTable", () => {
     fireEvent.keyDown(box, { key: "j" });
     expect(document.activeElement).toBe(links[1]);
   });
+
+  it("lets the keyboard scroll a table that has nothing to focus", () => {
+    const plain = { ...base, columns: COLUMNS.map((column) => ({ ...column, sortable: false })) };
+    const { rerender } = render(<DataTable {...plain} rows={ROWS} />);
+    const region = screen.getByRole("region", { name: "Messages" });
+    expect(region.getAttribute("tabindex")).toBe("0");
+    rerender(<DataTable {...plain} rows={ROWS} rowHref={(row) => `/messages/${row.id}`} />);
+    expect(screen.queryByRole("region", { name: "Messages" })).toBeNull();
+  });
 });

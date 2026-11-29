@@ -26,6 +26,7 @@ just install   # pnpm install --frozen-lockfile
 just storybook # every component on http://localhost:6006/
 just fmt       # Biome format and lint fixes
 just check     # Biome, the contrast gate, the mark, the type scale gate, React typecheck and tests, the Storybook build
+just visual    # every story against its reference screenshot, plus axe (needs Docker)
 ```
 
 `dist/` is generated and not committed. Merging to `main` publishes the
@@ -41,4 +42,12 @@ Coding agents: see [AGENTS.md](../AGENTS.md).
   `fix(ui): keep the receipt tear inside the card`.
 - `design.md` and the matching story updated in the same pull request when
   a rule changes; a new component or variant also gets a story.
-- `just check` passing.
+- `just check` and `just visual` passing. When the change is meant to be
+  seen, run `just visual-update` and include the changed reference
+  screenshots; the image diff is how the change gets reviewed. When
+  `visual` fails in CI, the `visual-report` artifact of the run holds the
+  expected, actual and diff images.
+- A bump of `@playwright/test` also updates `playwright_version` and the
+  image digest in the `justfile` (`docker buildx imagetools inspect
+  mcr.microsoft.com/playwright:v<version>-noble`), then regenerates the
+  references.
