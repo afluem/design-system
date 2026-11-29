@@ -1,11 +1,12 @@
 <img alt="EHLO Guild" src="packages/brand/assets/mark.svg" width="48" height="48">
 
-# EHLO Guild design system: Pigeonhole
+# EHLO Guild design system: Postmaster
 
-The identity behind every EHLO Guild home page, documentation site, README and
-tool: the guild as a sorting office. Every tool is a stamp, every session gets
-a receipt, every result gets a rubber stamp, printed in letterpress ink on
-envelope paper.
+The identity behind every EHLO Guild home page, documentation site, README,
+tool and the self-hosted platform console: the guild as a sorting office.
+Every tool is a stamp, every session gets a receipt, every result gets a rubber
+stamp, printed in one warm ink on envelope paper by day and on warm charcoal by
+night. Airmail blue is the only brand color in the interface.
 
 `design.md` is the rule book for people and agents. Read it before any visual
 or copy change in an EHLO Guild repository.
@@ -16,8 +17,8 @@ just preview
 
 builds the tokens and the mark, serves the living style guide on
 http://127.0.0.1:4321/preview/ and opens it. It shows the mark, color, type,
-voice and every component in the day shift (light) and night shift (dark)
-themes. `?story=<section>` isolates one section, for example
+voice, every component and the console kit with an example overview page, in
+the day shift (light) and night shift (dark) themes. `?story=<section>` isolates one section, for example
 `/preview/?story=receipt`. Set `PORT` to change the port and `NO_OPEN=1` to
 skip opening the browser.
 
@@ -27,7 +28,7 @@ skip opening the browser.
 |-- packages/
 |   |-- tokens/         DTCG JSON built by Style Dictionary, with a contrast gate
 |   |-- brand/          the mark geometry and the generated mark.svg
-|   `-- ui/             components.css: stamps, postmarks, rubber stamps, receipts, envelopes, buttons
+|   `-- ui/             components.css: the counter objects and the console kit
 |-- preview/            the living style guide (index.html, serve.mjs)
 |-- docs/               the documentation site, Hugo + Hextra themed by this system
 |-- templates/
@@ -52,10 +53,10 @@ just hugo-kit ../<project>/docs   # copy the docs kit into a Hugo + Hextra site
 
 `packages/tokens/src` holds the values as DTCG JSON: `base.json` (fonts, type
 scales, space, radius, sizes, durations, easing), `theme.light.json` and
-`theme.dark.json` (colors and shadows, the same names in both), and
-`layer.console.light.json` and `layer.console.dark.json` (the console layer: the
-grounds, lines and ink it overrides), and `contrast.json` (the pairs the build
-checks). `pnpm --filter @ehloguild/tokens
+`theme.dark.json` (colors, shadows and the press offset, the same names in
+both), `layer.console.light.json` and `layer.console.dark.json` (the console
+layer: the grounds, lines, ink and button shadows it overrides), and
+`contrast.json` (the pairs the build checks, with WCAG 2 and APCA floors). `pnpm --filter @ehloguild/tokens
 build` writes:
 
 - `dist/tokens.css`: `--eg-*` variables, light first, dark under
@@ -67,10 +68,11 @@ build` writes:
 - `dist/hextra.css`: the Hextra theme mapped onto the tokens.
 - `dist/index.js`: resolved values for SVG generation and other places that
   cannot read CSS variables.
-- `dist/contrast.json`: the ratio of every checked pair, per layer and theme.
+- `dist/contrast.json`: the WCAG 2 ratio and APCA Lc of every checked pair, per
+  layer and theme.
 
 The build stops when the theme files differ, when a text style is incomplete,
-or when a pair is under its floor. `dist/` is not committed.
+or when a pair is under its WCAG or APCA floor. `dist/` is not committed.
 
 ## Mark and components
 

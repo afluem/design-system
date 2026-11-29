@@ -23,6 +23,10 @@ other token keeps its value from the tables above.
 
 {{< tokens group="shadow" >}}
 
+## Offset
+
+{{< tokens group="offset" >}}
+
 ## Text
 
 {{< tokens group="text" >}}

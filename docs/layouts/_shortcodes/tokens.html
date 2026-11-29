@@ -2,7 +2,7 @@
 {{- $rows := where site.Data.eg.tokens "group" $group -}}
 {{- if not $rows }}{{ errorf "tokens: no tokens in group %q (%s)" $group .Position }}{{ end -}}
 {{- $layer := cond (hasPrefix $group "layer-") (strings.TrimPrefix "layer-" $group) "" -}}
-{{- $themed := or (eq $group "color") (eq $group "shadow") (ne $layer "") -}}
+{{- $themed := or (eq $group "color") (eq $group "shadow") (eq $group "offset") (ne $layer "") -}}
 {{- $swatch := or (eq $group "color") (ne $layer "") -}}
 {{ if $layer }}<div data-layer="{{ $layer }}">{{ end }}
 <table>

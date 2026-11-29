@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>EHLO Guild: Pigeonhole</title>
+    <title>EHLO Guild: Postmaster</title>
     <link rel="icon" href="/packages/brand/assets/mark.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,28 @@
       <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
       <symbol id="i-fail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
       <symbol id="i-unknown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.2 3.2"><circle cx="12" cy="12" r="10"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-updown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+      <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></symbol>
     </svg>
 
     <header class="pv-top">
@@ -25,7 +47,7 @@
       <div class="pv-bar">
         <a class="pv-brand" href="#overview">
           <img src="/packages/brand/assets/mark.svg" width="32" height="32" alt="">
-          EHLO Guild <small>Pigeonhole design system</small>
+          EHLO Guild <small>Postmaster design system</small>
         </a>
         <fieldset class="pv-theme">
           <legend class="pv-sr">Theme</legend>
@@ -54,6 +76,9 @@
         <a href="#receipt">Session receipt</a>
         <a href="#envelope">Envelope</a>
         <a href="#notes">Notes and keys</a>
+        <p>Console</p>
+        <a href="#console-kit">Console kit</a>
+        <a href="#console-screen">Console overview</a>
         <p>Surfaces</p>
         <a href="#docs">Docs page</a>
         <a href="#readme">README</a>
@@ -116,12 +141,12 @@
         <section class="pv-section" id="color">
           <div class="pv-head">
             <span class="eg-eyebrow">Identity</span>
-            <h2>Paper, ink and airmail</h2>
-            <p>Day shift is envelope paper and letterpress ink. Night shift is the sorting office after hours. Airmail blue leads, vermilion only ever stripes beside it, and status follows SMTP reply classes. Values are read live from the tokens.</p>
+            <h2>One ink, day and night</h2>
+            <p>Grounds, lines and ink share one warm hue in both themes: envelope paper by day, warm charcoal at night. Airmail blue is the only brand color in the interface; vermilion and kraft are printed inks on stamps and the airmail band. Status follows SMTP reply classes. Values are read live from the tokens.</p>
           </div>
           <p class="pv-caption">Grounds</p><div class="pv-grid" data-swatches="ground"></div>
           <p class="pv-caption">Ink</p><div class="pv-grid" data-swatches="ink"></div>
-          <p class="pv-caption">Brand</p><div class="pv-grid" data-swatches="brand"></div>
+          <p class="pv-caption">Airmail</p><div class="pv-grid" data-swatches="brand"></div>
           <p class="pv-caption">Stamp inks (same in both themes)</p><div class="pv-grid" data-swatches="stamp"></div>
           <p class="pv-caption">Status: 2xx ok, 4xx warn, 5xx fail</p><div class="pv-grid" data-swatches="status"></div>
         </section>
@@ -129,33 +154,33 @@
         <section class="pv-section" id="layers">
           <div class="pv-head">
             <span class="eg-eyebrow">Identity</span>
-            <h2>Counter and sorting floor</h2>
-            <p>The counter is what the public sees. The sorting floor is the self-hosted console, switched on by <code>data-layer="console"</code>: neutral grounds, lines and ink, with the same airmail blue and SMTP status colors. Postal objects stay at the counter.</p>
+            <h2>Paper at the counter, graphite on the floor</h2>
+            <p>The counter is what the public sees. The sorting floor is the self-hosted console, switched on by <code>data-layer="console"</code>: the same hue at almost no chroma, no hard shadow, the same airmail blue and SMTP status colors. Postal objects stay at the counter.</p>
           </div>
           <div class="pv-layers">
             <div class="pv-panel" data-layer="console" data-theme="light">
               <p class="pv-caption">Console, day shift</p>
               <div class="pv-grid" data-swatches="floor"></div>
-              <table class="pv-table">
+              <div class="eg-table-box"><table class="eg-table">
                 <thead><tr><th>To</th><th>Status</th><th>Reply</th></tr></thead>
                 <tbody>
-                  <tr><td class="pv-mono">ops@example.com</td><td><span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Ok</span></td><td class="pv-mono">250</td></tr>
-                  <tr><td class="pv-mono">billing@example.net</td><td><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Warn</span></td><td class="pv-mono">451</td></tr>
-                  <tr><td class="pv-mono">old@example.org</td><td><span class="eg-status eg-status--fail"><svg aria-hidden="true"><use href="#i-fail"/></svg>Fail</span></td><td class="pv-mono">550</td></tr>
+                  <tr><td class="eg-mono">ops@example.com</td><td><span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Delivered</span></td><td class="eg-muted">250 2.0.0</td></tr>
+                  <tr aria-selected="true"><td class="eg-mono">billing@example.net</td><td><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Deferred</span></td><td class="eg-muted">451 4.7.1</td></tr>
+                  <tr><td class="eg-mono">old@example.org</td><td><span class="eg-status eg-status--fail"><svg aria-hidden="true"><use href="#i-fail"/></svg>Returned</span></td><td class="eg-muted">550 5.1.1</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <div class="pv-panel" data-layer="console" data-theme="dark">
               <p class="pv-caption">Console, night shift</p>
               <div class="pv-grid" data-swatches="floor"></div>
-              <table class="pv-table">
+              <div class="eg-table-box"><table class="eg-table">
                 <thead><tr><th>To</th><th>Status</th><th>Reply</th></tr></thead>
                 <tbody>
-                  <tr><td class="pv-mono">ops@example.com</td><td><span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Ok</span></td><td class="pv-mono">250</td></tr>
-                  <tr><td class="pv-mono">billing@example.net</td><td><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Warn</span></td><td class="pv-mono">451</td></tr>
-                  <tr><td class="pv-mono">old@example.org</td><td><span class="eg-status eg-status--fail"><svg aria-hidden="true"><use href="#i-fail"/></svg>Fail</span></td><td class="pv-mono">550</td></tr>
+                  <tr><td class="eg-mono">ops@example.com</td><td><span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Delivered</span></td><td class="eg-muted">250 2.0.0</td></tr>
+                  <tr aria-selected="true"><td class="eg-mono">billing@example.net</td><td><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Deferred</span></td><td class="eg-muted">451 4.7.1</td></tr>
+                  <tr><td class="eg-mono">old@example.org</td><td><span class="eg-status eg-status--fail"><svg aria-hidden="true"><use href="#i-fail"/></svg>Returned</span></td><td class="eg-muted">550 5.1.1</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </div>
         </section>
@@ -170,9 +195,12 @@
             <div class="pv-type"><code>display-xl 76/72</code><span style="font: var(--eg-text-display-xl-weight) var(--eg-text-display-xl-size)/var(--eg-text-display-xl-line-height) var(--eg-font-family-display); letter-spacing: var(--eg-text-display-xl-tracking)">Return to sender</span></div>
             <div class="pv-type"><code>display-m 34/38</code><span style="font: var(--eg-text-display-m-weight) var(--eg-text-display-m-size)/var(--eg-text-display-m-line-height) var(--eg-font-family-display); letter-spacing: var(--eg-text-display-m-tracking)">Every exchange, on the record</span></div>
             <div class="pv-type"><code>doc-title 32/40</code><span style="font: 700 var(--eg-text-doc-title-size)/var(--eg-text-doc-title-line-height) var(--eg-font-family-display); letter-spacing: var(--eg-text-doc-title-tracking)">Check TLS and certificates</span></div>
-            <div class="pv-type"><code>lead 20/31</code><span class="pv-lead">smtpcheck turns one SMTP session into structured evidence.</span></div>
+            <div class="pv-type"><code>lead 18/30</code><span class="pv-lead">smtpcheck turns one SMTP session into structured evidence.</span></div>
             <div class="pv-type"><code>doc-body 16/28</code><span>The probe completes the handshake with any certificate so it can describe it, then checks trust, hostname and validity separately.</span></div>
-            <div class="pv-type"><code>eyebrow 12/16</code><span><span class="eg-eyebrow">Reference</span></span></div>
+            <div class="pv-type"><code>eyebrow 11.5/16</code><span><span class="eg-eyebrow">Reference</span></span></div>
+            <div class="pv-type"><code>page-title 20/28</code><span style="font: var(--eg-text-page-title-weight) var(--eg-text-page-title-size)/var(--eg-text-page-title-line-height) var(--eg-font-family-sans); letter-spacing: var(--eg-text-page-title-tracking)">Domains</span></div>
+            <div class="pv-type"><code>heading 14/20</code><span style="font: var(--eg-text-heading-weight) var(--eg-text-heading-size)/var(--eg-text-heading-line-height) var(--eg-font-family-sans)">DNS records for example.com</span></div>
+            <div class="pv-type"><code>body 13.5/20</code><span style="font: var(--eg-text-body-weight) var(--eg-text-body-size)/var(--eg-text-body-line-height) var(--eg-font-family-sans)">Add these records at your DNS provider. Verification runs every 10 minutes for 72 hours.</span></div>
             <div class="pv-type"><code>code 13.5/22</code><span style="font: 400 var(--eg-text-code-size)/var(--eg-text-code-line-height) var(--eg-font-family-mono)">S: 250-smtp.example.com SIZE 35882577 PIPELINING</span></div>
           </div>
         </section>
@@ -199,7 +227,7 @@
           <div class="pv-head">
             <span class="eg-eyebrow">Components</span>
             <h2>Buttons sit on the desk</h2>
-            <p>Ink border, hard offset shadow, no blur. Pressing a button stamps it down onto the paper.</p>
+            <p>On the counter in day shift: a 2px ink edge and a hard offset shadow; pressing stamps it down. At night the edge is a 1px hairline and nothing moves. On the console, see the console kit.</p>
           </div>
           <div class="pv-row">
             <button class="eg-button eg-button--primary" type="button">Run a probe</button>
@@ -231,7 +259,7 @@
           <div class="pv-head">
             <span class="eg-eyebrow">Components</span>
             <h2>Postmarks date the evidence</h2>
-            <p>A postmark says when and with what result. It is drawn in cancel ink over a stamp or an envelope, never as a standalone badge.</p>
+            <p>A postmark says when and with what result. It is printed in ink over a stamp or an envelope, never as a standalone badge.</p>
           </div>
           <div class="pv-row">
             <span data-postmark data-bottom="250 OK"></span>
@@ -322,6 +350,236 @@
           <p>Open the command menu with <kbd class="eg-kbd">Cmd</kbd> <kbd class="eg-kbd">K</kbd>.</p>
         </section>
 
+        <section class="pv-section" id="console-kit">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Console</span>
+            <h2>The console kit</h2>
+            <p>Rendered inside <code>data-layer="console"</code>. Every state is shown through <code>data-state</code>, so the review does not depend on hovering.</p>
+          </div>
+          <div class="pv-console" data-layer="console">
+            <div class="pv-group">
+              <p class="pv-caption">Buttons: one primary per view, verb first, 28, 32 or 40 high</p>
+              <div class="pv-pane"><div class="pv-matrix" data-button-matrix></div></div>
+              <div class="pv-pane pv-row">
+                <button type="button" class="eg-button eg-button--primary eg-button--sm"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add domain</button>
+                <button type="button" class="eg-button eg-button--primary"><svg aria-hidden="true"><use href="#i-send"/></svg>Send test message</button>
+                <button type="button" class="eg-button eg-button--primary eg-button--lg">Create API key</button>
+                <button type="button" class="eg-button">Export CSV<span class="eg-kbd">E</span></button>
+                <button type="button" class="eg-button eg-button--icon" aria-label="Refresh"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button>
+                <span class="eg-tooltip"><button type="button" class="eg-button eg-button--ghost eg-button--icon" aria-label="Search"><svg aria-hidden="true"><use href="#i-search"/></svg></button><span class="eg-tooltip-bubble">Search<span class="eg-kbd">/</span></span></span>
+              </div>
+            </div>
+
+            <div class="pv-two">
+              <div class="pv-group">
+                <p class="pv-caption">Fields: label above, help or error below, never both</p>
+                <div class="pv-pane pv-stack">
+                  <div class="eg-field"><label class="eg-field-label" for="pv-f1">Sending domain <small>Required</small></label><div class="eg-input eg-input--mono" data-state="focus"><input id="pv-f1" value="mail.example.com"></div><span class="eg-field-help">The domain in the From address. Subdomains keep your root reputation separate.</span></div>
+                  <div class="eg-field"><label class="eg-field-label" for="pv-f2">Webhook URL</label><div class="eg-input eg-input--mono"><span class="eg-input-affix">https://</span><input id="pv-f2" placeholder="hooks.example.com/mail"></div></div>
+                  <div class="eg-field"><label class="eg-field-label" for="pv-f3">Return-Path</label><div class="eg-input eg-input--mono" data-invalid><input id="pv-f3" value="bounce.example.con" aria-invalid="true" aria-describedby="pv-f3e"></div><span class="eg-field-error" id="pv-f3e"><svg aria-hidden="true"><use href="#i-fail"/></svg>example.con has no MX or A record. Check the spelling of the domain.</span></div>
+                  <div class="pv-two pv-tight">
+                    <div class="eg-field"><label class="eg-field-label" for="pv-f4">IP pool</label><div class="eg-input eg-input--select"><select id="pv-f4"><option>transactional</option><option>marketing</option></select><svg aria-hidden="true"><use href="#i-down"/></svg></div></div>
+                    <div class="eg-field"><label class="eg-field-label" for="pv-f5">Max rate</label><div class="eg-input eg-input--mono"><input id="pv-f5" value="600"><span class="eg-input-affix eg-input-affix--end">msg/min</span></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pv-group">
+                <p class="pv-caption">Choices: switches apply at once, checkboxes wait for Save</p>
+                <div class="pv-pane pv-stack">
+                  <label class="eg-switch"><span>Require TLS for outbound<small>Messages to servers without STARTTLS are deferred, not sent in clear text.</small></span><input type="checkbox" checked></label>
+                  <label class="eg-switch"><span>Open tracking<small>Off by default. Adds a pixel to HTML parts.</small></span><input type="checkbox"></label>
+                  <fieldset class="pv-fieldset"><legend class="eg-field-label">Suppress after</legend>
+                    <label class="eg-check"><input type="radio" name="pv-sup" checked><span>First hard bounce<small>5xx on RCPT TO. Recommended.</small></span></label>
+                    <label class="eg-check"><input type="radio" name="pv-sup"><span>Three hard bounces in 30 days</span></label>
+                  </fieldset>
+                  <label class="eg-check"><input type="checkbox" checked><span>Notify postmaster@example.com when a domain fails verification</span></label>
+                  <fieldset class="eg-segmented"><legend class="eg-sr">Range</legend><button type="button">1h</button><button type="button" aria-pressed="true">24h</button><button type="button">7d</button><button type="button">30d</button></fieldset>
+                </div>
+              </div>
+            </div>
+
+            <div class="pv-group">
+              <p class="pv-caption">Status: badge in tables, dot where space is tight, the word always present</p>
+              <div class="pv-pane pv-row">
+                <span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Delivered</span>
+                <span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Deferred</span>
+                <span class="eg-status eg-status--fail"><svg aria-hidden="true"><use href="#i-fail"/></svg>Returned</span>
+                <span class="eg-status"><svg aria-hidden="true"><use href="#i-unknown"/></svg>Unsorted</span>
+                <span class="eg-status eg-status--info"><svg aria-hidden="true"><use href="#i-clock"/></svg>Queued</span>
+                <span class="eg-tag">TLS 1.3</span>
+                <span class="eg-dot eg-dot--ok">Listening</span><span class="eg-dot eg-dot--warn">Degraded</span><span class="eg-dot eg-dot--fail">Down</span><span class="eg-dot">Not checked</span>
+                <span class="eg-count">214</span>
+              </div>
+            </div>
+
+            <div class="pv-group">
+              <p class="pv-caption">Data table: 40px rows, mono for machine values, selection in airmail, keyboard row outlined</p>
+              <div class="eg-toolbar">
+                <div class="eg-input"><svg aria-hidden="true"><use href="#i-search"/></svg><input placeholder="Search recipient, message id, reply" aria-label="Search messages"><span class="eg-kbd">/</span></div>
+                <span class="eg-chip eg-chip--active"><b>Status</b> is Deferred<button type="button" class="eg-icon-button" aria-label="Remove filter"><svg aria-hidden="true"><use href="#i-x"/></svg></button></span>
+                <span class="eg-chip"><svg aria-hidden="true"><use href="#i-plus"/></svg>Domain</span>
+                <span class="eg-chip"><svg aria-hidden="true"><use href="#i-plus"/></svg>IP pool</span>
+              </div>
+              <div class="eg-table-box">
+                <div class="eg-table-scroll"><table class="eg-table">
+                  <thead><tr><th>Recipient</th><th>Subject</th><th>Status</th><th>Reply</th><th class="eg-num">Sent</th><th class="eg-num">Attempts</th></tr></thead>
+                  <tbody>
+                    <tr><td class="eg-mono">ops@example.com</td><td><span class="eg-truncate">Your invoice INV-2041 is ready</span></td><td><span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Delivered</span></td><td class="eg-muted">250 2.0.0</td><td class="eg-muted eg-num">09:41:07</td><td class="eg-muted eg-num">1</td></tr>
+                    <tr aria-selected="true"><td class="eg-mono">billing@example.net</td><td><span class="eg-truncate">Payment failed for account 8812</span></td><td><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Deferred</span></td><td class="eg-muted">451 4.7.1</td><td class="eg-muted eg-num">09:40:52</td><td class="eg-muted eg-num">2</td></tr>
+                    <tr data-state="focus"><td class="eg-mono">old@example.org</td><td><span class="eg-truncate">Reset your password</span></td><td><span class="eg-status eg-status--fail"><svg aria-hidden="true"><use href="#i-fail"/></svg>Returned</span></td><td class="eg-muted">550 5.1.1</td><td class="eg-muted eg-num">09:38:15</td><td class="eg-muted eg-num">1</td></tr>
+                    <tr><td class="eg-mono">team@example.com</td><td><span class="eg-truncate">Weekly delivery report</span></td><td><span class="eg-status eg-status--info"><svg aria-hidden="true"><use href="#i-clock"/></svg>Queued</span></td><td class="eg-muted">-</td><td class="eg-muted eg-num">09:37:59</td><td class="eg-muted eg-num">0</td></tr>
+                    <tr><td class="eg-mono">new@example.com</td><td><span class="eg-truncate">Confirm your address</span></td><td><span class="eg-status"><svg aria-hidden="true"><use href="#i-unknown"/></svg>Unsorted</span></td><td class="eg-muted">-</td><td class="eg-muted eg-num">09:37:41</td><td class="eg-muted eg-num">0</td></tr>
+                  </tbody>
+                </table></div>
+                <div class="eg-table-foot"><span>1-25 of 18,402</span><span class="pv-row pv-tight"><span class="eg-kbd">J</span><span class="eg-kbd">K</span> move <span class="eg-kbd">Enter</span> open <button type="button" class="eg-button eg-button--sm">Previous</button><button type="button" class="eg-button eg-button--sm">Next</button></span></div>
+              </div>
+            </div>
+
+            <div class="pv-two">
+              <div class="pv-group">
+                <p class="pv-caption">DNS records: expected value, what DNS returned, the verdict</p>
+                <div class="eg-card">
+                  <div class="eg-card-head"><h3><svg class="pv-ico" aria-hidden="true"><use href="#i-globe"/></svg>example.com</h3><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>2 of 4 verified</span></div>
+                  <div>
+                    <div class="eg-dns-row"><div class="eg-dns-kind"><b>SPF</b><span>TXT @</span></div><dl class="eg-kv"><dt>Value</dt><dd><code>v=spf1 ip4:203.0.113.25 -all</code><button type="button" class="eg-icon-button" aria-label="Copy SPF value"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></dd></dl><span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Verified</span></div>
+                    <div class="eg-dns-row"><div class="eg-dns-kind"><b>DKIM</b><span>TXT eg1._domainkey</span></div><dl class="eg-kv"><dt>Value</dt><dd><code>v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=</code><button type="button" class="eg-icon-button" aria-label="Copy DKIM value"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></dd></dl><span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Verified</span></div>
+                    <div class="eg-dns-row"><div class="eg-dns-kind"><b>DMARC</b><span>TXT _dmarc</span></div><dl class="eg-kv"><dt>Value</dt><dd><code>v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com</code><button type="button" class="eg-icon-button" aria-label="Copy DMARC value"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></dd><dt>Found</dt><dd>No record yet</dd></dl><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-clock"/></svg>Pending</span></div>
+                    <div class="eg-dns-row"><div class="eg-dns-kind"><b>Return-Path</b><span>CNAME bounce</span></div><dl class="eg-kv"><dt>Expected</dt><dd><code>rp.mail.example.com</code><button type="button" class="eg-icon-button" aria-label="Copy Return-Path target"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></dd><dt>Found</dt><dd><code data-invalid>bounce.example.net</code></dd></dl><span class="eg-status eg-status--fail"><svg aria-hidden="true"><use href="#i-fail"/></svg>Mismatch</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pv-group">
+                <p class="pv-caption">Session receipt as a timeline: a stage that never ran is absent</p>
+                <div class="eg-card">
+                  <div class="eg-card-head"><h3>billing@example.net</h3><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg>Deferred</span></div>
+                  <ol class="eg-timeline">
+                    <li><span class="eg-timeline-mark eg-timeline-mark--ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div class="eg-timeline-body"><b>Accepted from API</b><p>Message id <span class="pv-mono">01JDX4Q8ZK3V</span>, key <span class="pv-mono">prod-billing</span></p></div><time>09:40:51.204</time></li>
+                    <li><span class="eg-timeline-mark eg-timeline-mark--ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div class="eg-timeline-body"><b>Connected to mx.example.net:25</b><p>203.0.113.40, STARTTLS, TLS 1.3, certificate trusted</p></div><time>+182ms</time></li>
+                    <li><span class="eg-timeline-mark eg-timeline-mark--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg></span><div class="eg-timeline-body"><b>Recipient deferred</b><pre><span class="eg-c">C:</span> RCPT TO:&lt;billing@example.net&gt;
+<span class="eg-s">S:</span> <span class="eg-warn">451 4.7.1 Greylisted, try again in 300s</span></pre></div><time>+197ms</time></li>
+                    <li><span class="eg-timeline-mark eg-timeline-mark--pending"></span><div class="eg-timeline-body"><b>Retry 2 of 8 scheduled</b><p>Backoff 5m, then 15m, 1h. Expires after 72h.</p></div><time>09:45:52</time></li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="pv-three">
+              <div class="pv-group">
+                <p class="pv-caption">Alerts: inline, tied to what they describe</p>
+                <div class="eg-alert eg-alert--warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><div><p><b>Outbound port 25 looks blocked.</b></p><small>Three connects to different MX hosts timed out after 30s. Many cloud providers block 25 by default; ask yours to lift it or relay through a smarthost.</small></div></div>
+                <div class="eg-alert"><svg aria-hidden="true"><use href="#i-info"/></svg><div><p>Verification runs every 10 minutes.</p><small>DNS changes can take up to 48 hours to reach every resolver.</small></div></div>
+              </div>
+              <div class="pv-group">
+                <p class="pv-caption">Toast and dialog: toasts confirm, dialogs ask once and name the object</p>
+                <div class="eg-toast" role="status"><svg aria-hidden="true"><use href="#i-ok"/></svg><div>Domain verified<small>example.com can send. SPF and DKIM pass.</small></div><button type="button" class="eg-icon-button" aria-label="Dismiss"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+                <div class="pv-scrim"><div class="eg-dialog" role="dialog" aria-labelledby="pv-dlg">
+                  <div class="eg-dialog-body"><h3 id="pv-dlg">Remove example.com?</h3><p>Messages from this domain stop at once. 214 queued messages are returned to their senders with <span class="pv-mono">550 5.7.1</span>. DNS records stay where they are.</p>
+                    <div class="eg-field"><label class="eg-field-label" for="pv-f6">Type example.com to confirm</label><div class="eg-input eg-input--mono"><input id="pv-f6" placeholder="example.com"></div></div></div>
+                  <div class="eg-dialog-foot"><button type="button" class="eg-button">Cancel</button><button type="button" class="eg-button eg-button--danger"><svg aria-hidden="true"><use href="#i-trash"/></svg>Remove domain</button></div>
+                </div></div>
+              </div>
+              <div class="pv-group">
+                <p class="pv-caption">Tabs and empty state: name what appears and the first step</p>
+                <div class="pv-pane">
+                  <nav class="eg-tabs" aria-label="Domain"><a href="#console-kit" aria-current="page">Records</a><a href="#console-kit">Messages <span class="eg-count">18k</span></a><a href="#console-kit">Suppressions</a><a href="#console-kit">Settings</a></nav>
+                  <div class="eg-empty"><span class="eg-empty-icon"><svg aria-hidden="true"><use href="#i-ban"/></svg></span><h3>No suppressions yet</h3><p>Addresses that hard bounce or complain appear here and stop receiving mail.</p><button type="button" class="eg-button eg-button--sm"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add address</button></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pv-group pv-center">
+              <div class="eg-command" role="dialog" aria-label="Command menu example">
+                <div class="eg-command-input"><svg aria-hidden="true"><use href="#i-search"/></svg><input value="dmarc" aria-label="Command"><span class="eg-kbd">Esc</span></div>
+                <div class="eg-command-group" role="listbox" aria-label="Domains"><small>Domains</small>
+                  <div class="eg-command-item" role="option" aria-selected="true" tabindex="-1"><svg aria-hidden="true"><use href="#i-globe"/></svg>example.com, DMARC record<span><span class="eg-status eg-status--warn"><svg aria-hidden="true"><use href="#i-clock"/></svg>Pending</span></span></div>
+                  <div class="eg-command-item" role="option" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-globe"/></svg>example.net, DMARC record<span><span class="eg-status eg-status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Verified</span></span></div>
+                </div>
+                <div class="eg-command-group"><small>Go to</small>
+                  <div class="eg-command-item"><svg aria-hidden="true"><use href="#i-activity"/></svg>DMARC reports<span><span class="eg-kbd">G</span>then<span class="eg-kbd">R</span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pv-section" id="console-screen">
+          <div class="pv-head">
+            <span class="eg-eyebrow">Console</span>
+            <h2>The self-hosted console, overview page</h2>
+            <p>The sidebar names the instance, not a tenant: operators run their own. Instance health, listener ports and the version sit where an operator looks first when mail stops.</p>
+          </div>
+          <div class="pv-console" data-layer="console">
+            <div class="eg-shell">
+              <aside class="eg-sidebar">
+                <div class="eg-instance"><img src="/packages/brand/assets/mark.svg" alt=""><span><b>mail.example.com</b><small>self-hosted / prod</small></span><svg aria-hidden="true"><use href="#i-updown"/></svg></div>
+                <button type="button" class="eg-search-trigger"><svg aria-hidden="true"><use href="#i-search"/></svg>Search<span class="eg-kbd">Cmd K</span></button>
+                <nav class="eg-nav" aria-label="Console">
+                  <a href="#console-screen" aria-current="page"><svg aria-hidden="true"><use href="#i-activity"/></svg>Overview</a>
+                  <a href="#console-screen"><svg aria-hidden="true"><use href="#i-inbox"/></svg>Messages</a>
+                  <a href="#console-screen"><svg aria-hidden="true"><use href="#i-layers"/></svg>Queues<span class="eg-count">214</span></a>
+                  <small>Configure</small>
+                  <a href="#console-screen"><svg aria-hidden="true"><use href="#i-globe"/></svg>Domains<span class="eg-count">1</span></a>
+                  <a href="#console-screen"><svg aria-hidden="true"><use href="#i-server"/></svg>IPs and pools</a>
+                  <a href="#console-screen"><svg aria-hidden="true"><use href="#i-zap"/></svg>Webhooks</a>
+                  <a href="#console-screen"><svg aria-hidden="true"><use href="#i-key"/></svg>API keys</a>
+                  <small>Deliverability</small>
+                  <a href="#console-screen"><svg aria-hidden="true"><use href="#i-ban"/></svg>Suppressions</a>
+                  <a href="#console-screen"><svg aria-hidden="true"><use href="#i-sliders"/></svg>Settings</a>
+                </nav>
+                <div class="eg-health">
+                  <header>Instance<span>v0.4.0</span></header>
+                  <ul>
+                    <li><span class="eg-dot eg-dot--ok">SMTP :25</span><span>listening</span></li>
+                    <li><span class="eg-dot eg-dot--ok">Submission :587</span><span>listening</span></li>
+                    <li><span class="eg-dot eg-dot--warn">Queue</span><span>214 / 3m</span></li>
+                    <li><span class="eg-dot eg-dot--ok">Disk</span><span>38% used</span></li>
+                  </ul>
+                  <span class="eg-health-update"><svg class="pv-ico" aria-hidden="true"><use href="#i-up"/></svg>v0.5.0 available</span>
+                </div>
+              </aside>
+              <div class="eg-content">
+                <div class="eg-page-header">
+                  <div><div class="eg-crumbs">mail.example.com</div><h2>Overview</h2><p>Last 24 hours, all domains, times in UTC.</p></div>
+                  <div class="eg-page-header-actions"><fieldset class="eg-segmented"><legend class="eg-sr">Range</legend><button type="button">1h</button><button type="button" aria-pressed="true">24h</button><button type="button">7d</button></fieldset><button type="button" class="eg-button"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button><button type="button" class="eg-button eg-button--primary"><svg aria-hidden="true"><use href="#i-send"/></svg>Send test</button></div>
+                </div>
+                <div class="eg-metrics">
+                  <div class="eg-metric"><span class="eg-metric-label"><svg aria-hidden="true"><use href="#i-send"/></svg>Sent</span><span class="eg-metric-value">18,402</span><span class="eg-metric-delta"><span class="eg-ok">+6.2%</span><svg data-spark="70,10,1" data-color="--eg-color-airmail-text" aria-hidden="true"></svg></span></div>
+                  <div class="eg-metric"><span class="eg-metric-label"><svg aria-hidden="true"><use href="#i-ok"/></svg>Delivered</span><span class="eg-metric-value">97.8<small>%</small></span><span class="eg-metric-delta"><span class="eg-ok">+0.4 pt</span><svg data-spark="90,3,2" data-color="--eg-color-ok-solid" aria-hidden="true"></svg></span></div>
+                  <div class="eg-metric"><span class="eg-metric-label"><svg aria-hidden="true"><use href="#i-warn"/></svg>Deferred</span><span class="eg-metric-value">1.6<small>%</small></span><span class="eg-metric-delta"><span>212 greylisted</span><svg data-spark="20,8,3" data-color="--eg-color-warn-solid" aria-hidden="true"></svg></span></div>
+                  <div class="eg-metric"><span class="eg-metric-label"><svg aria-hidden="true"><use href="#i-fail"/></svg>Returned</span><span class="eg-metric-value">0.6<small>%</small></span><span class="eg-metric-delta"><span class="eg-fail">+0.2 pt</span><svg data-spark="10,6,4" data-color="--eg-color-fail-solid" aria-hidden="true"></svg></span></div>
+                </div>
+                <div class="eg-card">
+                  <div class="eg-card-head"><h3>Volume by hour</h3><div class="eg-legend"><span><i style="background: var(--eg-color-ok-solid)"></i>Delivered</span><span><i style="background: var(--eg-color-warn-solid)"></i>Deferred</span><span><i style="background: var(--eg-color-fail-solid)"></i>Returned</span></div></div>
+                  <div class="pv-chart"><svg data-chart viewBox="0 0 720 180" role="img" aria-label="Messages per hour over 24 hours, stacked by status"></svg></div>
+                </div>
+                <div class="pv-two">
+                  <div class="eg-card">
+                    <div class="eg-card-head"><h3>Needs attention</h3><span class="eg-count">3</span></div>
+                    <ul class="pv-attn">
+                      <li><svg class="eg-fail" aria-hidden="true"><use href="#i-fail"/></svg><div>Return-Path CNAME does not match<p>bounce.example.com points to bounce.example.net. Bounces will not reach this instance.</p></div><button type="button" class="eg-button eg-button--sm">Fix</button></li>
+                      <li><svg class="eg-warn" aria-hidden="true"><use href="#i-warn"/></svg><div>203.0.113.25 has no matching PTR<p>The HELO name is mail.example.com; reverse DNS returns nothing. Some receivers defer on this.</p></div><button type="button" class="eg-button eg-button--sm">Details</button></li>
+                      <li><svg class="eg-warn" aria-hidden="true"><use href="#i-clock"/></svg><div>DMARC record pending for 2 days<p>Without DMARC, large receivers apply their own policy.</p></div><button type="button" class="eg-button eg-button--ghost eg-button--sm">Copy record</button></li>
+                    </ul>
+                  </div>
+                  <div class="eg-card">
+                    <div class="eg-card-head"><h3>Top reply codes</h3><p>24h</p></div>
+                    <div class="eg-table-scroll"><table class="eg-table">
+                      <thead><tr><th>Reply</th><th>Meaning</th><th class="eg-num">Count</th></tr></thead>
+                      <tbody>
+                        <tr><td class="eg-mono eg-ok">250 2.0.0</td><td>Accepted</td><td class="eg-muted eg-num">17,996</td></tr>
+                        <tr><td class="eg-mono eg-warn">451 4.7.1</td><td>Greylisted</td><td class="eg-muted eg-num">212</td></tr>
+                        <tr><td class="eg-mono eg-warn">421 4.7.0</td><td>Rate limited by receiver</td><td class="eg-muted eg-num">83</td></tr>
+                        <tr><td class="eg-mono eg-fail">550 5.1.1</td><td>Mailbox does not exist</td><td class="eg-muted eg-num">96</td></tr>
+                        <tr><td class="eg-mono eg-fail">554 5.7.1</td><td>Rejected by policy</td><td class="eg-muted eg-num">15</td></tr>
+                      </tbody>
+                    </table></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section class="pv-section" id="docs">
           <div class="pv-head">
             <span class="eg-eyebrow">Surfaces</span>
@@ -370,7 +628,7 @@ smtp.example.com:587  starttls
           </div>
           <div class="pv-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))">
             <div class="pv-card pv-do"><h3>Do</h3><p>Use postal objects only where they mean something: a stamp is a tool, a postmark is a date, a rubber stamp is a verdict, a receipt is a session.</p></div>
-            <div class="pv-card pv-do"><h3>Do</h3><p>Keep vermilion next to airmail blue. Alone it reads as an error.</p></div>
+            <div class="pv-card pv-do"><h3>Do</h3><p>Keep airmail blue the only brand color in the interface. Vermilion and kraft are printed inks: the airmail band, the mark and stamp faces.</p></div>
             <div class="pv-card pv-dont"><h3>Don't</h3><p>Draw envelopes, pigeons or @ signs as clip art, add paper textures, noise or wax seals.</p></div>
             <div class="pv-card pv-dont"><h3>Don't</h3><p>Joke in docs, errors or CLI output. The humor stays on home pages.</p></div>
           </div>

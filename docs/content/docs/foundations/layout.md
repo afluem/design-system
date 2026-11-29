@@ -2,7 +2,7 @@
 
 title: "Layout"
 weight: 6
-description: "Spacing, the home page and docs page structure, radii, shadows and rules."
+description: "Spacing, the home page, docs page and console structure, radii, elevation and rules."
 ---
 
 - **Spacing:** a 4px base, `space-1` (4px) to `space-24` (96px). Docs use up
@@ -17,9 +17,16 @@ description: "Spacing, the home page and docs page structure, radii, shadows and
   on-this-page list. The h1 is display 700; each h2 has a dashed rule under it.
   Docs use receipts, rubber stamps, notes and the install line; stamps,
   postmarks and envelopes stay on home pages.
-- **Radii:** paper-small. 1px for stamp faces, 3px for badges, 4px for buttons
-  and code, 6px for cards and envelopes.
-- **Shadows:** `shadow-stamp`, a hard 3px offset, for stamps, envelopes and
-  buttons; `shadow-sm` for cards at rest; `shadow-lg` for floating layers.
+- **Console:** a 232px sidebar and the content panel on the `surface-sunken`
+  window, inset 8px. The page header opens the panel; 20px between blocks;
+  40px table rows. Under 1000px the sidebar hides and the panel runs full
+  width.
+- **Radii:** paper-small. 2px for stamp faces and chips, 4px for badges,
+  keycaps and counter buttons, 6px for console controls and code, 8px for
+  cards and panels, 12px for dialogs and the command menu.
+- **Elevation:** a hairline first. `shadow-xs` on raised controls in light,
+  `shadow-sm` for cards at rest, `shadow-lg` for floating layers, the only
+  blurred shadow. `shadow-stamp`, a hard 3px offset, belongs to counter
+  buttons, stamps and envelopes in day shift. In dark, height is lightness.
 - **Rules:** solid hairlines between rows; dashed `line-strong` for tear lines,
   receipt headers, docs h2 and notes. Never a dashed border on a control.

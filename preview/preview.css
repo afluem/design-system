@@ -504,3 +504,143 @@ main {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.pv-console {
+  overflow: hidden;
+  display: grid;
+  gap: var(--eg-space-6);
+  padding: var(--eg-space-6);
+  background: var(--eg-color-surface-sunken);
+  border: 1px solid var(--eg-color-line);
+  border-radius: var(--eg-radius-xl);
+}
+
+.pv-console:has(> .eg-shell) {
+  padding: 0;
+}
+
+.pv-group {
+  display: grid;
+  align-content: start;
+  gap: var(--eg-space-3);
+  min-width: 0;
+}
+
+.pv-pane {
+  min-width: 0;
+  padding: 20px;
+  background: var(--eg-color-surface);
+  border: 1px solid var(--eg-color-line);
+  border-radius: var(--eg-radius-lg);
+}
+
+.pv-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.pv-two,
+.pv-three {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--eg-space-4);
+}
+
+.pv-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pv-tight {
+  gap: var(--eg-space-2);
+}
+
+@media (max-width: 900px) {
+  .pv-two,
+  .pv-three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pv-matrix {
+  display: grid;
+  grid-template-columns: 84px repeat(6, max-content);
+  align-items: center;
+  gap: var(--eg-space-3) var(--eg-space-4);
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.pv-matrix-label {
+  color: var(--eg-color-ink-muted);
+  font-family: var(--eg-font-family-mono);
+  font-size: 11.5px;
+}
+
+.pv-fieldset {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pv-scrim {
+  display: grid;
+  place-items: center;
+  padding: 28px var(--eg-space-4);
+  background: color-mix(in srgb, var(--eg-color-surface-sunken) 55%, transparent);
+  border: 1px dashed var(--eg-color-line-strong);
+  border-radius: var(--eg-radius-lg);
+}
+
+.pv-center {
+  justify-items: center;
+}
+
+.pv-chart {
+  padding: var(--eg-space-4) var(--eg-space-4) var(--eg-space-3);
+}
+
+.pv-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pv-attn {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pv-attn li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--eg-space-3);
+  padding: var(--eg-space-3) var(--eg-space-4);
+  border-top: 1px solid var(--eg-color-line);
+}
+
+.pv-attn li:first-child {
+  border-top: 0;
+}
+
+.pv-attn li > svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.pv-attn p {
+  margin: 0;
+  color: var(--eg-color-ink-muted);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.pv-ico {
+  width: 14px;
+  height: 14px;
+}

@@ -8,12 +8,13 @@ themes when color is involved, and a screenshot or the HTML.
 
 ## Scope
 
-Pigeonhole is the identity of EHLO Guild: tokens, the stamp mark, the CSS
-components, the Hugo kit and the rules in `design.md`. A new component
-stands for one object (a tool, a date and result, a verdict, a session, a
-target) or supports one; a new color token names the grounds it reads on
-and its pairs in `packages/tokens/src/contrast.json`. Project-specific
-styles belong here only when a second project needs them.
+Postmaster is the identity of EHLO Guild: tokens, the stamp mark, the CSS
+components (including the console kit of the self-hosted platform), the
+Hugo kit and the rules in `design.md`. A new component stands for one
+object (a tool, a date and result, a verdict, a session, a target) or
+supports one; a new color token names the grounds it reads on and its
+pairs in `packages/tokens/src/contrast.json`. Project-specific styles
+belong here only when a second project needs them.
 
 ## Development
 

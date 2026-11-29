@@ -8,8 +8,11 @@ description: "What moves, what never moves, and how day shift and night shift sw
 ## Motion
 
 - Hover changes fills and colors in 120ms (`duration-fast`) with `ease-out`.
-- A pressed button moves 3px down and right and loses its shadow, like a
-  stamp pressed onto paper.
+- On the counter in day shift, a pressed button moves 3px down and right
+  (`offset-press`) and loses its shadow, like a stamp pressed onto paper. At
+  night and on the console nothing moves.
+- Switches and opening layers use 160ms (`duration-base`). Nothing slides in
+  the console.
 - Stamps, postmarks and rubber stamps never animate in docs. On a home page a
   postmark may land once, never loop.
 - Under `prefers-reduced-motion: reduce` every duration token is 0s.

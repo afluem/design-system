@@ -2,16 +2,16 @@
 
 title: "Introduction"
 weight: 1
-description: "What Pigeonhole is, what it covers, and where its rules and values live."
+description: "What Postmaster is, what it covers, and where its rules and values live."
 ---
 
-Pigeonhole is the design system of EHLO Guild, the open source guild that
+Postmaster is the design system of EHLO Guild, the open source guild that
 builds infrastructure and developer tools for people who send their own email.
 It treats the guild as a sorting office: every tool is a stamp, every session
-gets a receipt, every result gets a rubber stamp, printed in letterpress ink
-on envelope paper.
+gets a receipt, every result gets a rubber stamp, printed in one warm ink on
+envelope paper by day and on warm charcoal by night.
 
-{{< example source="false" label="Pigeonhole at a glance" >}}
+{{< example source="false" label="Postmaster at a glance" >}}
 {{< stamp port="587" caption="Submission" name="smtpcheck" >}}
 {{< postmark day="28 NOV" year="2026" >}}
 {{< rubber status="ok" word="Delivered" code="250" >}}
@@ -23,7 +23,7 @@ on envelope paper.
 - Project home pages and this kind of documentation site, built with Hugo and
   the Hextra theme.
 - READMEs on GitHub, where no CSS or web font loads.
-- CLI output and the dashboards the tools render.
+- CLI output.
 - The self-hosted platform console, through the [console layer](foundations/layers/).
 
 ## Where things live

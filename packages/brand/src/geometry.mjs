@@ -3,7 +3,7 @@ export const BOX = 32;
 export const PAPER = { x: 2, y: 2, size: 28 };
 export const HOLE = { r: 1.2, pitch: 4 };
 export const FACE = { x: 5, y: 5, size: 22, rx: 0.6 };
-export const EDGE = { x: 2.4, y: 2.4, size: 27.2, width: 0.4 };
+export const EDGE = { x: 2.4, y: 2.4, size: 27.2, stroke: 0.4 };
 
 const along = (from, to, pitch) => {
   const out = [];

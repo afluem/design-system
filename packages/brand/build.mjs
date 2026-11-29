@@ -11,7 +11,7 @@ const mark = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${BOX} ${BOX}">`,
   `<mask id="perf"><rect width="${BOX}" height="${BOX}" fill="#fff"/><g fill="#000">${HOLES.map(hole).join("")}</g></mask>`,
   `<g mask="url(#perf)" fill="${color["stamp-paper"]}">${rect(PAPER)}</g>`,
-  `<g mask="url(#perf)" fill="none" stroke="${color["stamp-edge"]}" stroke-width="${EDGE.width}">${rect(EDGE)}</g>`,
+  `<g mask="url(#perf)" fill="none" stroke="${color["stamp-edge"]}" stroke-width="${EDGE.stroke}">${rect(EDGE)}</g>`,
   `<g fill="${color["stamp-airmail"]}">${rect(FACE)}</g>`,
   `<g fill="${color["stamp-paper"]}">${BARS.filter((b) => !b.reply)
     .map(rect)

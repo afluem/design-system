@@ -1,8 +1,8 @@
 # AGENTS.md
 
 Rules for agents working in this repository: the EHLO Guild design system,
-Pigeonhole. EHLO Guild publishes open source infrastructure and developer tools
-for people who send their own email.
+Postmaster. EHLO Guild publishes open source infrastructure and developer tools
+for people who send their own email, and a self-hosted platform to run it.
 
 | Path              | What                                                                             |
 | ----------------- | -------------------------------------------------------------------------------- |
@@ -16,7 +16,7 @@ for people who send their own email.
 
 - Tokens are the source of truth. Change values only in `packages/tokens/src`;
   `dist/` is generated and not committed. `theme.dark.json` and
-  `theme.light.json` hold the same color and shadow tokens. A new color token
+  `theme.light.json` hold the same color, shadow and offset tokens. A new color token
   gets a description that names the grounds it reads on and its pairs in
   `src/contrast.json`. `layer.console.light.json` and `layer.console.dark.json`
   override existing theme tokens only, the same names in both; the console layer
@@ -24,8 +24,9 @@ for people who send their own email.
 - CSS variables are `--eg-<path>` (for example `--eg-color-surface`).
 - Postal objects carry meaning: a stamp is a tool, a postmark is a date and a
   result, a rubber stamp is a verdict, a receipt is a session, an envelope is
-  one target. `vermilion` only beside `airmail`. Status uses `ok` (2xx), `warn`
-  (4xx), `fail` (5xx) and `unknown`, each with an icon and a word.
+  one target. Airmail is the only brand color in the interface; vermilion and
+  kraft are printed inks (`stamp-*`). Status uses `ok` (2xx), `warn` (4xx),
+  `fail` (5xx) and `unknown`, each with an icon and a word.
 - Components use only `--eg-*` variables; no color literal outside the token
   files and the generated mark (the GitHub README mock, `.pv-readme` in
   `preview/preview.css`, is the one exception). A new component or variant is added to

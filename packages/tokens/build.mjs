@@ -8,6 +8,7 @@ const dist = (file) => join(ROOT, "dist", file);
 
 const PREFIX = "eg";
 const THEMES = ["dark", "light"];
+const THEMED = ["color", "shadow", "offset"];
 
 async function load(sources) {
   const sd = new StyleDictionary({
@@ -40,9 +41,9 @@ for (const theme of THEMES) {
   const themed = (await load([src("base.json"), src(`theme.${theme}.json`)])).filter(
     (t) => !baseNames.has(t.name),
   );
-  const stray = themed.filter((t) => t.path[0] !== "color" && t.path[0] !== "shadow");
+  const stray = themed.filter((t) => !THEMED.includes(t.path[0]));
   if (stray.length > 0) {
-    fail(`theme.${theme}.json may only hold color and shadow tokens, found ${stray[0].name}`);
+    fail(`theme.${theme}.json may only hold ${THEMED.join(", ")} tokens, found ${stray[0].name}`);
   }
   themes[theme] = themed;
 }
@@ -117,6 +118,24 @@ const luminance = (value) => {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
+const apca = (text, ground) => {
+  const y = (value) => {
+    const [r, g, b] = [1, 3, 5].map(
+      (i) => (Number.parseInt(value.slice(i, i + 2), 16) / 255) ** 2.4,
+    );
+    const lum = 0.2126729 * r + 0.7151522 * g + 0.072175 * b;
+    // biome-ignore lint/suspicious/noApproximativeNumericConstant: APCA 0.0.98G defines the soft-clamp exponent as 1.414
+    return lum > 0.022 ? lum : lum + (0.022 - lum) ** 1.414;
+  };
+  const yt = y(text);
+  const yb = y(ground);
+  if (yb > yt) {
+    const s = (yb ** 0.56 - yt ** 0.57) * 1.14;
+    return s < 0.1 ? 0 : (s - 0.027) * 100;
+  }
+  const s = (yb ** 0.65 - yt ** 0.62) * 1.14;
+  return s > -0.1 ? 0 : Math.abs((s + 0.027) * 100);
+};
 const ratio = (a, b) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
@@ -126,11 +145,27 @@ const report = [];
 const failures = [];
 for (const layer of ["brand", ...LAYERS]) {
   for (const theme of THEMES) {
-    for (const [fg, bg, min] of pairs) {
-      const r = ratio(hex(theme, fg, layer), hex(theme, bg, layer));
-      report.push({ layer, theme, fg, bg, min, ratio: Number(r.toFixed(2)) });
+    for (const [fg, bg, min, lc = 0] of pairs) {
+      const [f, b] = [hex(theme, fg, layer), hex(theme, bg, layer)];
+      const r = ratio(f, b);
+      const a = apca(f, b);
+      report.push({
+        layer,
+        theme,
+        fg,
+        bg,
+        min,
+        ratio: Number(r.toFixed(2)),
+        lc,
+        apca: Math.round(a),
+      });
       if (r < min) {
         failures.push(`${layer} ${theme}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
+      }
+      if (a < lc) {
+        failures.push(
+          `${layer} ${theme}: ${fg} on ${bg} is APCA Lc ${a.toFixed(0)}, needs Lc ${lc}`,
+        );
       }
     }
   }
@@ -419,19 +454,20 @@ h1.hx\\:bg-clip-text {
 a.not-prose.hx\\:bg-primary-600 {
   background-color: ${v("color-airmail")};
   color: ${v("color-on-airmail")};
-  border: 2px solid ${v("color-ink")};
-  border-radius: ${v("radius-md")};
-  box-shadow: ${v("shadow-stamp")};
-  transition: transform ${v("duration-fast")} ${v("easing-out")}, box-shadow ${v("duration-fast")} ${v("easing-out")};
+  border: 0;
+  border-radius: ${v("radius-sm")};
+  box-shadow: ${v("shadow-edge-primary")}, ${v("shadow-stamp")};
+  transition: transform ${v("duration-fast")} ${v("easing-out")}, box-shadow ${v("duration-fast")} ${v("easing-out")}, background-color ${v("duration-fast")} ${v("easing-out")};
 }
 
 a.not-prose.hx\\:bg-primary-600:hover {
-  background-color: ${v("color-airmail")};
+  background-color: ${v("color-airmail-hover")};
 }
 
 a.not-prose.hx\\:bg-primary-600:active {
-  transform: translate(${v("size-stamp-shift")}, ${v("size-stamp-shift")});
-  box-shadow: none;
+  background-color: ${v("color-airmail-press")};
+  transform: translate(${v("offset-press")}, ${v("offset-press")});
+  box-shadow: ${v("shadow-edge-primary")};
 }
 
 :where(a, button, input, summary):focus-visible {

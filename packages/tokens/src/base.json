@@ -79,11 +79,11 @@
     "lead": {
       "size": {
         "$type": "dimension",
-        "$value": "20px"
+        "$value": "18px"
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "31px"
+        "$value": "30px"
       },
       "weight": {
         "$type": "fontWeight",
@@ -182,22 +182,26 @@
       },
       "$description": "Docs: table cells, callout text, the page description under the title in ink-muted."
     },
-    "heading": {
+    "page-title": {
       "size": {
         "$type": "dimension",
-        "$value": "15px"
+        "$value": "20px"
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "22px"
+        "$value": "28px"
       },
       "weight": {
         "$type": "fontWeight",
         "$value": 600
       },
-      "$description": "UI: card and panel headings in tools and dashboards."
+      "tracking": {
+        "$type": "dimension",
+        "$value": "-0.015em"
+      },
+      "$description": "Console: the h1 of a page, one per view."
     },
-    "body": {
+    "heading": {
       "size": {
         "$type": "dimension",
         "$value": "14px"
@@ -208,9 +212,24 @@
       },
       "weight": {
         "$type": "fontWeight",
+        "$value": 600
+      },
+      "$description": "Console: card and section titles."
+    },
+    "body": {
+      "size": {
+        "$type": "dimension",
+        "$value": "13.5px"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "weight": {
+        "$type": "fontWeight",
         "$value": 400
       },
-      "$description": "UI: default text in tools, nav items, form values."
+      "$description": "Console: running text, table cells, field values."
     },
     "label": {
       "size": {
@@ -230,21 +249,17 @@
     "caption": {
       "size": {
         "$type": "dimension",
-        "$value": "12px"
+        "$value": "12.5px"
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "16px"
+        "$value": "18px"
       },
       "weight": {
         "$type": "fontWeight",
         "$value": 400
       },
-      "tracking": {
-        "$type": "dimension",
-        "$value": "0.01em"
-      },
-      "$description": "UI: help text, the file name above a code block, table headers, in ink-muted."
+      "$description": "Console: help text, metadata, table footers; receipt headers."
     },
     "code": {
       "size": {
@@ -298,7 +313,7 @@
     "eyebrow": {
       "size": {
         "$type": "dimension",
-        "$value": "12px"
+        "$value": "11.5px"
       },
       "line-height": {
         "$type": "dimension",
@@ -370,23 +385,28 @@
   "radius": {
     "xs": {
       "$type": "dimension",
-      "$value": "1px",
-      "$description": "Perforation-adjacent corners: stamps keep near-square corners."
+      "$value": "2px",
+      "$description": "Stamp faces, chips, the eyebrow."
     },
     "sm": {
       "$type": "dimension",
-      "$value": "3px",
-      "$description": "Badges, keycaps, inline code."
+      "$value": "4px",
+      "$description": "Badges, keycaps, inline code, counter buttons."
     },
     "md": {
       "$type": "dimension",
-      "$value": "4px",
-      "$description": "Buttons, inputs, code blocks, the install line."
+      "$value": "6px",
+      "$description": "Console buttons and inputs, code blocks, the install line."
     },
     "lg": {
       "$type": "dimension",
-      "$value": "6px",
-      "$description": "Cards, envelopes, callouts, dialogs."
+      "$value": "8px",
+      "$description": "Cards, envelopes, panels, tables."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Dialogs, the command menu, the console frame."
     }
   },
   "size": {

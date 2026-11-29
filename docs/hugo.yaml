@@ -1,5 +1,5 @@
 baseURL: https://ehloguild.github.io/design-system/
-title: Pigeonhole
+title: Postmaster
 locale: en-US
 enableRobotsTXT: true
 enableGitInfo: false
@@ -62,7 +62,7 @@ menu:
       weight: 2
 
 params:
-  description: Pigeonhole, the EHLO Guild design system. Every tool a stamp, every session a receipt, every result a rubber stamp. Tokens, components, a Hugo kit and the rules behind them.
+  description: Postmaster, the EHLO Guild design system. Every tool a stamp, every session a receipt, every result a rubber stamp. Tokens, components, a Hugo kit and the rules behind them.
   externalLinkDecoration: true
   navbar:
     displayTitle: true

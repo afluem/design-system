@@ -21,3 +21,7 @@ The rest support them: [Buttons and links](buttons/),
 [Status](status/), [Eyebrow and airmail band](eyebrow-and-airmail/),
 [Install line](install-line/), [Note and keys](note-and-keys/) and
 [Example](example/).
+
+The self-hosted platform runs on the [console kit](console/): fields,
+choices, tables, metrics, DNS records, the message timeline, alerts, dialogs,
+the command menu and the app shell, under `data-layer="console"`.
