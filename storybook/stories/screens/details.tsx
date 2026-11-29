@@ -55,7 +55,7 @@ export function MessageScreen() {
           { id: "raw", label: "Raw", href: "#infrastructure/messages/ops/raw" },
         ]}
       />
-      <div className="af-detail">
+      <div className="af-split af-split--narrow">
         <Card
           title="Invoice 2026-1184"
           aside={

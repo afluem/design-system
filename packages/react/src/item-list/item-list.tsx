@@ -18,7 +18,7 @@ export interface ItemListProps extends Omit<React.ComponentProps<"ul">, "childre
 /** A short list inside a card: who, what, and one thing to do or know about each. */
 export function ItemList({ items, className, ...rest }: ItemListProps) {
   return (
-    <ul {...rest} className={cx("af-attention", className)}>
+    <ul {...rest} className={cx("af-item-list", className)}>
       {items.map((item) => (
         <li key={item.id}>
           <span>{item.lead}</span>

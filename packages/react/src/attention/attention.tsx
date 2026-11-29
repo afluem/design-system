@@ -24,7 +24,7 @@ export interface AttentionProps extends Omit<React.ComponentProps<"ul">, "childr
 /** What needs an operator: the fact, its consequence and one action, worst first. */
 export function Attention({ items, className, ...rest }: AttentionProps) {
   return (
-    <ul {...rest} className={cx("af-attention", className)}>
+    <ul {...rest} className={cx("af-item-list", className)}>
       {items.map((item) => (
         <li key={item.id}>
           <span className={`af-${item.tone}`}>

@@ -402,7 +402,7 @@ export function WebhookScreen() {
           </>
         }
       />
-      <div className="af-detail af-detail--wide">
+      <div className="af-split">
         <div className="af-stack">
           <Toolbar end={<FilterChip label="Status" />}>
             <h2>Deliveries</h2>
