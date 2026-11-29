@@ -66,6 +66,7 @@
     ["ok", "surface-overlay", 4.5],
     ["warn", "surface-overlay", 4.5],
     ["fail", "surface-overlay", 4.5],
+    ["fail", "airmail-soft", 4.5],
     ["control-border", "surface-overlay", 3],
     ["focus", "surface-sunken", 3],
     ["focus", "surface-overlay", 3],

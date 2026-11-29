@@ -34,7 +34,8 @@ infrastructure its operators run themselves. The repository is
 - The console has two views (`design.md`, Views): Journeys (comfortable
   density) and Infrastructure (dense). A new console page belongs to one view,
   takes a free `G` letter across both, and goes into `VIEWS` in
-  `storybook/stories/lib.js`. The console does not explain itself: rules go
+  `storybook/stories/screens/console.tsx` (and in `storybook/stories/lib.js`
+  while HTML screens remain). The console does not explain itself: rules go
   in `design.md` and story descriptions, never in the screen.
 - `@afluem/react` follows `design.md` (React): TypeScript, Base UI parts in a
   namespace, `render` instead of `asChild`, `variant` and `size` mapped to

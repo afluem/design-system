@@ -1383,6 +1383,31 @@ button.af-chip:hover {
   border-radius: 7px;
 }
 
+.af-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--af-color-ink-muted);
+  font-size: var(--af-text-caption-size);
+}
+
+.af-identity > span:last-child {
+  display: grid;
+  min-width: 0;
+  line-height: 18px;
+}
+
+.af-identity b {
+  color: var(--af-color-ink);
+  font-weight: 500;
+}
+
+.af-strong {
+  color: var(--af-color-ink);
+  font-weight: 500;
+}
+
 .af-author {
   display: inline-flex;
   flex-wrap: wrap;
@@ -2438,11 +2463,15 @@ button.af-chip:hover {
 
 .af-kv {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-columns: var(--af-kv-label, 64px) minmax(0, 1fr);
   gap: 4px var(--af-space-3);
   margin: 0;
   font-size: var(--af-text-caption-size);
   line-height: 20px;
+}
+
+.af-kv--wide {
+  --af-kv-label: 90px;
 }
 
 .af-kv dt {
@@ -3060,6 +3089,10 @@ button.af-chip:hover {
 
 .af-menu-item[aria-checked="true"] {
   font-weight: 500;
+}
+
+.af-menu-item--danger {
+  color: var(--af-color-fail);
 }
 
 .af-menu-item > svg {

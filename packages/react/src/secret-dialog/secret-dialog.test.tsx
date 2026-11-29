@@ -19,6 +19,12 @@ const setup = () => {
 };
 
 describe("SecretDialog", () => {
+  it("opens with the focus on Copy key, the one thing to do", async () => {
+    setup();
+    const copy = await screen.findByRole("button", { name: "Copy key" });
+    await waitFor(() => expect(document.activeElement).toBe(copy));
+  });
+
   it("does not close on Escape", async () => {
     const { onOpenChange, user } = setup();
     await screen.findByRole("dialog");

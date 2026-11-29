@@ -15,10 +15,12 @@ export function parseKeys(keys: string): ParsedStep[] {
     });
 }
 
+const NAMES: Record<string, string> = { escape: "Esc", enter: "Enter" };
+
 /** Keycap labels for `Kbd`: ["G", "H"], or ["Cmd K"] for a chord. */
 export function keyLabels(keys: string, apple: boolean): string[] {
   return parseKeys(keys).map((step) => {
-    const key = step.key.length === 1 ? step.key.toUpperCase() : step.key;
+    const key = step.key.length === 1 ? step.key.toUpperCase() : (NAMES[step.key] ?? step.key);
     return step.mod ? `${apple ? "Cmd" : "Ctrl"} ${key}` : key;
   });
 }

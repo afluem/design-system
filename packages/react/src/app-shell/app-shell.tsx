@@ -1,10 +1,10 @@
 "use client";
 
-import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "@base-ui/react/menu";
 import type * as React from "react";
-import { Fragment, useId, useState } from "react";
+import { Fragment, useState } from "react";
 import { Icon } from "../internal/icon.tsx";
+import { ShellFrame } from "../internal/shell-frame.tsx";
 import { Kbd } from "../kbd/kbd.tsx";
 import { LinkProvider, type RenderLink, useLink } from "../link/link.tsx";
 import { useShortcut, useShortcuts } from "../shortcuts/shortcuts.tsx";
@@ -209,7 +209,6 @@ function Sidebar({
 export function AppShell({ renderLink, children, onNavigate, ...props }: AppShellProps) {
   const inherited = useLink();
   const [drawer, setDrawer] = useState(false);
-  const contentId = useId();
   const { views, view, settingsHref, workspace } = props;
   const current = views.find((v) => v.id === view) ?? views[0];
   if (!current) throw new Error("AppShell needs at least one view.");
@@ -218,46 +217,29 @@ export function AppShell({ renderLink, children, onNavigate, ...props }: AppShel
     if (onNavigate) onNavigate(href);
     else window.location.assign(href);
   };
-  const sidebar = <Sidebar {...props} current={current} navigate={navigate} />;
 
   return (
     <LinkProvider render={renderLink ?? inherited}>
-      <div className="af-shell af-shell--app" data-density={current.density}>
-        <a className="af-skip" href={`#${contentId}`}>
-          Skip to content
-        </a>
-        {views
-          .flatMap((v) => pagesOf(v))
-          .map((p) => (
-            <PageShortcut key={p.id} page={p} navigate={navigate} />
-          ))}
-        <SettingsShortcut href={settingsHref} navigate={navigate} />
-        <header className="af-topbar">
-          <Dialog.Root open={drawer} onOpenChange={setDrawer}>
-            <Dialog.Trigger className="af-icon-button" aria-label="Open navigation">
-              <Icon name="menu" />
-            </Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Backdrop className="af-backdrop" />
-              <Dialog.Popup
-                className="af-drawer af-sidebar"
-                aria-label="Navigation"
-                onClick={(event) => {
-                  if ((event.target as HTMLElement).closest("nav a")) setDrawer(false);
-                }}
-              >
-                {sidebar}
-              </Dialog.Popup>
-            </Dialog.Portal>
-          </Dialog.Root>
-          <b>{workspace.name}</b>
-          <span>{current.label}</span>
-        </header>
-        <aside className="af-sidebar">{sidebar}</aside>
-        <main id={contentId} tabIndex={-1} className="af-content">
-          {children}
-        </main>
-      </div>
+      <ShellFrame
+        density={current.density}
+        name={workspace.name}
+        area={current.label}
+        sidebar={<Sidebar {...props} current={current} navigate={navigate} />}
+        shortcuts={
+          <>
+            {views
+              .flatMap((v) => pagesOf(v))
+              .map((p) => (
+                <PageShortcut key={p.id} page={p} navigate={navigate} />
+              ))}
+            <SettingsShortcut href={settingsHref} navigate={navigate} />
+          </>
+        }
+        drawer={drawer}
+        onDrawerChange={setDrawer}
+      >
+        {children}
+      </ShellFrame>
     </LinkProvider>
   );
 }

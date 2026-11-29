@@ -56,7 +56,7 @@ function SecretDemo() {
         title="API key prod-billing created"
         secret="afl_live_7Qm2Vx9KcT4pN8wR3sB6yD1fH5jL0aZe"
       >
-        <dl className="af-kv" style={{ gridTemplateColumns: "90px minmax(0, 1fr)" }}>
+        <dl className="af-kv af-kv--wide">
           <dt>Access</dt>
           <dd>Send only</dd>
           <dt>Expires</dt>

@@ -2,6 +2,8 @@ import {
   AppShell,
   type CommandItem,
   CommandMenu,
+  type SettingsGroup,
+  SettingsShell,
   type ShellView,
   ShortcutsProvider,
   ToastProvider,
@@ -155,6 +157,53 @@ export function Console({
           {children}
         </AppShell>
         <CommandMenu items={items} open={commandOpen} onOpenChange={setCommandOpen} />
+      </ToastProvider>
+    </ShortcutsProvider>
+  );
+}
+
+const setting = (label: string, icon: string) => ({
+  id: label.toLowerCase().replace(/\s+/g, "-"),
+  label,
+  href: `#settings/${label.toLowerCase().replace(/\s+/g, "-")}`,
+  icon: <Ico name={icon} />,
+});
+
+export const SETTINGS: SettingsGroup[] = [
+  {
+    label: "Workspace",
+    pages: [
+      setting("General", "settings"),
+      setting("Members", "users"),
+      setting("Consent sources", "ok"),
+    ],
+  },
+  {
+    label: "Infrastructure",
+    pages: [setting("Instance", "server"), setting("Sending limits", "activity")],
+  },
+  {
+    label: "Developers",
+    pages: [setting("API keys", "key"), setting("SMTP credentials", "mail")],
+  },
+];
+
+/** The settings area around one of its pages, with shortcuts and toasts working. */
+export function Settings({ page: current, children }: { page: string; children: ReactNode }) {
+  return (
+    <ShortcutsProvider>
+      <ToastProvider>
+        <SettingsShell
+          workspace={{ name: "Acme" }}
+          groups={SETTINGS}
+          page={current}
+          backHref="#journeys/home"
+          onNavigate={(href) => {
+            window.location.hash = href;
+          }}
+        >
+          {children}
+        </SettingsShell>
       </ToastProvider>
     </ShortcutsProvider>
   );

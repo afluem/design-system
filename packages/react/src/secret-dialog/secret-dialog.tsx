@@ -41,6 +41,7 @@ export function SecretDialog({
   const [copy, setCopy] = useState<Copy>("idle");
   const code = useRef<HTMLElement>(null);
   const goBack = useRef<HTMLButtonElement>(null);
+  const copyButton = useRef<HTMLButtonElement>(null);
   const shown = open ? secret : null;
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new secret or a reopened dialog starts over
@@ -90,7 +91,7 @@ export function SecretDialog({
         onOpenChange(next);
       }}
     >
-      <Popup wide>
+      <Popup wide initialFocus={copyButton}>
         <Body>
           <Title>{title}</Title>
           <div className="af-secret">
@@ -123,7 +124,7 @@ export function SecretDialog({
           ) : (
             <>
               <Button onClick={done}>Done</Button>
-              <Button variant="primary" onClick={onCopy}>
+              <Button ref={copyButton} variant="primary" onClick={onCopy}>
                 <Icon name={copy === "copied" ? "check" : "copy"} />
                 {copy === "copied" ? "Copied" : copyLabel}
               </Button>
