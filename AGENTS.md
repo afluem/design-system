@@ -26,6 +26,8 @@ infrastructure its operators run themselves. The repository is
   verdict, a receipt is a session, an envelope is one target. Airmail is the only brand color in the interface; vermilion and
   kraft are printed inks (`stamp-*`). Status uses `ok` (2xx), `warn` (4xx),
   `fail` (5xx) and `unknown`, each with an icon and a word.
+- Agents and people (`design.md`): a square avatar is an agent, a circle is a
+  person; only a person approves; a failed check blocks approval.
 - Components use only `--af-*` variables; no color literal outside the token
   files and the generated mark. A new component or variant gets a story under
   `storybook/stories` and an entry in `design.md` (Components) in the same

@@ -1,4 +1,15 @@
 const PATHS = {
+  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  attach:
+    '<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/>',
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  route:
+    '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  arrowup: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  users:
+    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   activity:
     '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
   ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
@@ -73,3 +84,30 @@ export const icons = (html) =>
   html.replace(/\{\{< lucide "([a-z]+)" >\}\}/g, (_, name) => icon(name));
 
 export const MARK = new URL("../../packages/brand/assets/mark.svg", import.meta.url).href;
+
+export const agent = (size = "md") =>
+  `<span class="af-avatar af-avatar--agent${size === "lg" ? " af-avatar--lg" : ""}" title="Agent"><svg viewBox="0 0 12 12" width="${size === "lg" ? 14 : 11}" height="${size === "lg" ? 14 : 11}" fill="currentColor" aria-hidden="true"><rect x="1" y="1.6" width="6" height="2.2" rx="1.1"/><rect x="3.4" y="4.9" width="7.6" height="2.2" rx="1.1"/><rect x="5.4" y="8.2" width="5.6" height="2.2" rx="1.1"/></svg></span>`;
+
+export const person = (initials, size = "md") =>
+  `<span class="af-avatar af-avatar--person${size === "lg" ? " af-avatar--lg" : ""}">${esc(initials)}</span>`;
+
+const WORKSPACE = [
+  ["Agent", "chat"],
+  ["Journeys", "route", "4"],
+  ["Templates", "mail", "3"],
+  ["Contacts", "users"],
+  null,
+  ["Overview", "activity"],
+  ["Messages", "inbox"],
+  ["Domains", "globe"],
+  ["Settings", "sliders"],
+];
+
+export const workspace = (current, content) => {
+  const nav = WORKSPACE.map((item) =>
+    item
+      ? `<a href="#top"${item[0] === current ? ' aria-current="page"' : ""}>${icon(item[1])}${item[0]}${item[2] ? `<span class="af-count">${item[2]}</span>` : ""}</a>`
+      : "<small>Delivery</small>",
+  ).join("");
+  return `<div class="af-shell"><aside class="af-sidebar"><div class="af-instance"><img src="${MARK}" alt=""><span><b>Acme</b><small>mail.example.com</small></span>${icon("updown")}</div><button type="button" class="af-search-trigger">${icon("search")}Search<span class="af-kbd">Cmd K</span></button><nav class="af-nav" aria-label="Workspace">${nav}</nav></aside><div class="af-content">${content}</div></div>`;
+};

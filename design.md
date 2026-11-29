@@ -138,6 +138,27 @@ Console kit, under `data-layer="console"`:
 - Navigation: `af-tabs` (`aria-current="page"` on the active tab), `af-tooltip` with `af-tooltip-bubble`, `af-command` (the command menu: `af-command-input`, `af-command-group` as a listbox, `af-command-item` as options).
 - App shell: `af-shell` (sidebar and content on `surface-sunken`), `af-sidebar` with `af-instance` (the instance name and environment, not a tenant), `af-search-trigger`, `af-nav` (`aria-current="page"`, group labels in `small`), and `af-health` (listener ports, queue, disk, version and `af-health-update`); `af-content` is the panel on `surface`, opened by `af-page-header` (`af-crumbs`, the `page-title`, a one-line description, `af-page-header-actions`). Under 1000px the sidebar is hidden and the panel runs full width.
 
+Agents and people (console), under `data-layer="console"`; the rules are in Agents and people below:
+
+- Avatar (`af-avatar--agent`, `af-avatar--person`, `--lg`): 20px, 28px large. An agent is a rounded square on `airmail-soft` with the mark's three bars; a person is a circle on `surface-active` with initials. Author line (`af-author`): avatar, name in `b`, what they did and when.
+- Agent chat: `af-thread` of `af-msg` (avatar, `af-msg-head` with name and time, `af-msg-body`); an attached file (`af-file`, `af-file-head`, `af-file-icon`, a compact `af-table` preview); the agent's readout of what it found (`af-readout`, `af-readout-row`: icon, fact, consequence, one action); a plan (`af-proposal` with `af-proposal-head`, `af-steps` numbered with `af-step-kind`, `af-proposal-foot`); the composer (`af-composer`, `af-composer-bar` with an attach chip and the send button).
+- Workspace layout: `af-split` (content and a 340px `af-panel`), `af-panel` sections with a mono `h4`, `af-panel-row` and `af-panel-note`.
+- Template editor (`af-editor` of `af-editor-row`: the author's avatar in a 44px margin, then the block; `af-editor-block--selected`; `af-email-meta` for subject, preview and from). The email sets `--af-email-surface` and `--af-email-ink`; they are its own colors, not tokens. A change note (`af-change`) shows who edited the agent's draft, the diff (`af-diff`: `del` then `ins`) and Restore the draft. Authorship share (`af-share`, `af-share-bar`, `af-share-legend`): airmail for the agent, `ink-muted` for people.
+- Validation (`af-checklist-group` with a mono heading and count, `af-checklist-row`: icon, check, detail, value). Approval states (`af-states`): Draft (`af-status`, dashed icon), In review (`--info`), Changes requested (`--warn`), Approved (`--ok`).
+- Email preview (`af-preview`, `af-devices`, `af-device` with `af-device-frame` and `--phone`): desktop at 600px, mobile at 320px, mobile in dark mode, side by side.
+- Journey (`af-journey`, a dotted `surface-sunken` canvas; `af-flow`; `af-node` with `af-node-head` (kind and last author), `af-node-body`, `af-node-foot` (counts), `--selected`; `af-node-here`, the airmail dot for contacts waiting now; `af-edge`; `af-branch` with `af-branch-label` tags; `af-add`).
+
+## Agents and people
+
+Afluem is built by agents and people together, so the record of who did what is part of the interface, never a log behind it.
+
+- Authorship is always visible. A square avatar is an agent, a circle is a person: shape carries the meaning, color is the second cue. The avatar in an object's corner is whoever changed it last; the editor keeps each block's author in its margin; a person's edit to an agent's draft keeps the diff and a way back.
+- Only a person approves. Approval locks a version; any later edit, by a person or an agent, opens the next version as a draft. The rubber stamp (`af-rubber--ok`, the word and the version) appears once, on the version that sends.
+- Checks speak like delivery: ok, warn and fail, each with an icon and a word. A failed check blocks approval; a warning is shown to the approver and does not block.
+- A journey shows where every contact is: each step names its kind, its last author and its counts, the airmail dot marks contacts waiting now, and counts add up across a branch.
+- The agent reads before it drafts and says what it found: rows, duplicates, invalid addresses, the column mapping, a missing consent source. It may read, draft, validate and explain. A person approves, starts, pauses or stops a journey, and adds domains and consent sources; the agent says so instead of doing less.
+- Agent copy is plain and first person ("I kept the most recent row"), never cheerful, never a claim about itself.
+
 ## Signature: the session receipt
 
 Every tool prints its exchange the way a post office counter prints a receipt.
