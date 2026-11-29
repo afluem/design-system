@@ -10,7 +10,8 @@ sites and self-hosted console.
 
 ## Use
 
-Three packages, on npm once the first release is out:
+Three packages on npm, released together under one version
+([changelog](CHANGELOG.md)):
 
 | Package          | What                                                          |
 | ---------------- | ------------------------------------------------------------- |

@@ -45,6 +45,10 @@ share one version, the version of this repository.
   change (`!` and a `BREAKING CHANGE:` footer) is a minor bump. Other types
   release nothing: a `refactor` that changes what a package ships is a
   `fix` or a `feat`.
+- To release with none of those, a commit that changes a file outside the
+  three ignored folders carries `Release-As: <version>` on a line of its
+  own in the message body. The title alone does not do it, and neither
+  does an empty commit.
 - On every push to `main`, the `release` workflow runs
   [release-please](https://github.com/googleapis/release-please), which
   opens or updates one pull request, `chore(main): release <version>`,
