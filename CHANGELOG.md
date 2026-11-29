@@ -2,6 +2,13 @@
 
 `@afluem/tokens`, `@afluem/ui` and `@afluem/react` share one version.
 
+## [0.1.1](https://github.com/afluem/design-system/compare/v0.1.0...v0.1.1) (2026-11-29)
+
+
+### Documentation
+
+* say the packages are on npm and how to force a release ([011b2b0](https://github.com/afluem/design-system/commit/011b2b07d8a77d7fe8bbc2a9d089f639ffc3480a))
+
 ## 0.1.0 (2026-11-29)
 
 ### Added
