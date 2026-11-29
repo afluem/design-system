@@ -17,16 +17,16 @@ cd design-system
 just install
 ```
 
-### Open the style guide
+### Open the docs
 
 ```bash
-just preview
+just docs
 ```
 
-This builds the tokens and the mark, serves the living style guide on
-`http://127.0.0.1:4321/preview/` and opens it. The switch at the top right
-moves between System, Day shift (light) and Night shift (dark).
-`?story=receipt` shows one section alone.
+This builds the tokens and the mark, refreshes the kit and serves this site
+with live reload on `http://localhost:1313/`. Every component is live on its
+page, and the theme switch sits at the bottom of the sidebar. The published
+copy is at https://ehloguild.github.io/design-system/.
 
 ### Use the components in a page
 
@@ -55,7 +55,6 @@ See [Docs sites](../surfaces/docs-sites/) for what it writes.
 | Command               | What it does                                                         |
 | --------------------- | -------------------------------------------------------------------- |
 | `just build`          | Build the tokens into `packages/tokens/dist`, regenerate the mark    |
-| `just preview`        | Build, then serve and open the style guide                           |
 | `just docs`           | Refresh this site's kit files, then serve it with live reload        |
 | `just docs-kit`       | Regenerate the kit files and token data this site commits            |
 | `just hugo-kit <dir>` | Copy the kit into another Hugo + Hextra site                         |

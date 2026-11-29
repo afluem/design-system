@@ -4,7 +4,7 @@ EHLO Guild builds open source tools for people who run their own email: infrastr
 
 The system covers project home pages, documentation sites, READMEs, share images, CLI output, and the console of the self-hosted platform. It is light-first (day shift); the dark theme (night shift) is designed to the same standard and ships beside it.
 
-`just preview` serves the living style guide with every component in both themes. `just docs` serves the documentation site in `docs/`, built with this system's own Hugo kit.
+The documentation site in `docs/` is the living reference: every component is live on its page, the console kit and a console overview can be clicked through in both themes, and it is published to GitHub Pages at https://ehloguild.github.io/design-system/. `just docs` serves it locally.
 
 ## Principles
 
@@ -102,21 +102,21 @@ A display line may set one phrase in `airmail-text` ("Run your own post office."
 
 ## Components
 
-`packages/ui/src/components.css` holds every component as plain CSS on the tokens, with the `eg-` prefix. `just preview` shows each one in both themes; `?story=<section id>` isolates one section. Interactive states can be forced with `data-state="hover"`, `"active"` or `"focus"` for reviews and documentation.
+`packages/ui/src/components.css` holds every component as plain CSS on the tokens, with the `eg-` prefix. Each one is live on its page in the documentation site, in both themes. Interactive states can be forced with `data-state="hover"`, `"active"` or `"focus"` for reviews and documentation.
 
 Counter objects:
 
 - Airmail band (`eg-airmail`): an 8px diagonal stripe of the printed inks vermilion, paper and airmail. One per page, at the very top. Never under text.
 - Eyebrow (`eg-eyebrow`): a mono uppercase chip on `surface-active` with a `line-strong` hairline, above a section title ("Guides", "Components"). One per section.
 - Stamp (`eg-stamp` > `eg-stamp-cols` > `eg-stamp-sheet` > `eg-stamp-face`): a perforated paper margin and a colored face with a caption (what the port is for), the value (the port number in display 800) and the name. Faces: airmail (default), `--vermilion`, `--kraft`, `--ink`. Stamps list projects; the face value is the port the tool speaks to, or the one it is best known for.
-- Postmark (`eg-postmark`, `--wide` with cancellation waves): a ring with lettering on top (who) and bottom (result or version), the date in the middle, printed in `ink` at 80% and rotated -9deg; in light it multiplies onto the paper. Drawn over a stamp or an envelope corner, never alone as a badge. The preview builds it from `data-postmark`, `data-top`, `data-bottom`, `data-day` and `data-year`.
+- Postmark (`eg-postmark`, `--wide` with cancellation waves): a ring with lettering on top (who) and bottom (result or version), the date in the middle, printed in `ink` at 80% and rotated -9deg; in light it multiplies onto the paper. Drawn over a stamp or an envelope corner, never alone as a badge. In Hugo the `postmark` shortcode draws it.
 - Rubber stamp (`eg-rubber`, `--ok`, `--warn`, `--fail`, `--unknown`): the verdict of one session or check: the word in display 800 uppercase and the reply code in mono, double ruled, rotated -4deg. One per result.
 - Session receipt (`eg-receipt`): the signature component; see below.
 - Envelope (`eg-envelope`, `--airmail`): a card for one target with an address list (`eg-address`: From, To, Via, Stage, Reply, Reason), the stamp and postmark in the corner (`eg-envelope-top`, `eg-envelope-corner`), and the rubber stamp. Its edge and shadow follow the button tokens. The airmail edge is for hero use only.
 - Install line (`eg-install`): one command on `surface-sunken` with a dashed border, the `$` prompt in `airmail-text` outside the copyable text, and a Copy button (`eg-copy`) that copies the command and reads "Copied" for 1.5 seconds. In Hugo the `install` shortcode draws it and the kit's head partial carries the copy script. One per page, for the command the page asks the reader to run.
 - Note (`eg-note`): a dashed card with a `control-border` left rule and a "Note" eyebrow. For facts that prevent a wrong conclusion, not for tips.
 - Home page layout: `eg-hero` (two columns: the text and the hero object, one column under 860px), `eg-hero-object` (a large stamp, `eg-stamp--lg`, with a wide postmark across its lower edge, never over the name), `eg-display` (the display-l headline, one phrase in `em` set in `airmail-text`), `eg-lead`, `eg-actions`, and `eg-section` with `eg-title` for the blocks below the hero. Hextra's own hero shortcodes are not used.
-- Docs utilities: `eg-example` with `eg-example-stage` (the dashed frame that shows a live component above its HTML), `eg-swatch` (a color chip in reference tables), `eg-sr` (text for assistive technology only).
+- Docs utilities: `eg-example` with `eg-example-stage` (the dashed frame that shows a live component above its HTML), `eg-swatch` (a color chip in reference tables), `eg-sr` (text for assistive technology only), and the demo layout for showing console screens on a docs page: `eg-demo` (the sunken canvas, `--flush` for a full screen), `eg-demo-group`, `eg-demo-label`, `eg-demo-pane`, `eg-demo-row`, `eg-demo-grid` (`--3`), `eg-demo-matrix` and `eg-demo-scrim`.
 
 Both layers:
 
@@ -131,7 +131,7 @@ Console kit, under `data-layer="console"`:
 - Choices: `eg-check` (checkbox and radio), `eg-switch` (applies at once), `eg-segmented` (a `fieldset` of buttons with `aria-pressed`).
 - Toolbar (`eg-toolbar`) with a search `eg-input` and filter chips (`eg-chip`, `--active` for an applied filter, dashed when it only offers one).
 - Table (`eg-table` in `eg-table-box` and `eg-table-scroll`, footer `eg-table-foot`): 34px header on `surface-sunken`, 40px rows, `eg-mono` and `eg-muted` cells for machine values, `eg-num` for right-aligned numbers, `eg-truncate` for long text. `aria-selected="true"` marks the selected row with `airmail-soft` and a 2px airmail rule; `data-state="focus"` outlines the keyboard row.
-- Card (`eg-card` with `eg-card-head`): a panel with a header line. Metrics (`eg-metrics` > `eg-metric`, `eg-metric-label`, `eg-metric-value`, `eg-metric-delta`): mono values with a sparkline in the series' `-solid` color; `eg-legend` names chart series.
+- Card (`eg-card` with `eg-card-head`): a panel with a header line. `eg-attention` lists what needs an operator: an icon, the fact and its consequence, one action. `eg-chart` frames an SVG chart drawn in the status `-solid` colors on `line` gridlines. `eg-mono` sets a machine value in IBM Plex Mono. Metrics (`eg-metrics` > `eg-metric`, `eg-metric-label`, `eg-metric-value`, `eg-metric-delta`): mono values with a sparkline in the series' `-solid` color; `eg-legend` names chart series.
 - DNS record (`eg-dns-row` with `eg-dns-kind` and `eg-kv`): the record type and host, the expected value with a copy button (`eg-icon-button`), what DNS returned (`code[data-invalid]` when it differs) and a status.
 - Timeline (`eg-timeline` with `eg-timeline-mark`, `--ok`, `--warn`, `--fail`, `--pending`, and `eg-timeline-body`): the session receipt of one message as stages, each with its command and reply and a time; a stage that never ran is absent.
 - Feedback: `eg-alert` (info by default, `--warn`, `--fail`; a bold first line and a `small` second line), `eg-toast` (confirms, on `surface-overlay`), `eg-dialog` with `eg-dialog-body` and `eg-dialog-foot` (asks once and names the object; destructive dialogs ask to type the name), `eg-empty` with `eg-empty-icon` (names what will appear and the first step).
@@ -183,7 +183,7 @@ Docs sites are Hugo with the Hextra theme. `just hugo-kit <docs-dir>` writes int
 
 - `assets/css/custom.css`: `packages/tokens/dist/hextra.css` (Hextra mapped onto the tokens, fonts, code, the hero headline and button) followed by `packages/ui/src/components.css`. Generated; a project adds no CSS of its own.
 - `layouts/_shortcodes/`: `install` (`command=`), `receipt` (`target=`, `title=` defaulting to "Session receipt", inner HTML with the `eg-c`, `eg-s`, `eg-dim`, `eg-ok`, `eg-warn`, `eg-fail` spans), `rubber` (`status=`, `word=` defaulting to the status word, `code=`), `status` (`status=`, `word=`), `stamp` (`port=`, `name=`, `caption=`, `face=`, `size=lg`, `href=`), `postmark` (`day=`, `year=`, `top=`, `bottom=`, `wide=`), `note` (`label=`, inner Markdown), `example` (`source=`, `label=`, inner HTML). A missing required parameter (`command`, `target`, `port` and `name`, `day` and `year`) or a `status` or `face` outside its list stops the build.
-- `layouts/_partials/custom/head-end.html`: the three font families from Google Fonts. Fonts are not imported from CSS, because Hugo bundles `custom.css` after Hextra's rules and a late `@import` is ignored.
+- `layouts/_partials/custom/head-end.html`: the three font families from Google Fonts and one script: copy buttons, `eg-segmented` buttons (`aria-pressed`) and `eg-tabs` links to `#` (`aria-current`). Fonts are not imported from CSS, because Hugo bundles `custom.css` after Hextra's rules and a late `@import` is ignored.
 - `static/images/logo.svg`, `static/images/logo-dark.svg` and `static/favicon.svg`: the mark.
 - `templates/hugo/hugo.yaml` lists the settings to merge by hand. Hextra's `.dark` class switches the theme in docs sites.
 - Feature cards and hero elements carry no inline `style=` colors or gradients.
@@ -240,12 +240,11 @@ GitHub loads no fonts or CSS, so a README carries the mark, the order and the vo
 | `packages/tokens` | DTCG JSON in `src/` (`base.json`, `theme.light.json`, `theme.dark.json`, `layer.console.light.json`, `layer.console.dark.json`, `contrast.json`), built by Style Dictionary 5.8.0 into `dist/tokens.css`, `tailwind.css`, `hextra.css`, `index.js`, `contrast.json` |
 | `packages/brand`  | The mark geometry (`src/geometry.mjs`) and the generated `assets/mark.svg`                                                                                                                                                                                          |
 | `packages/ui`     | `src/components.css`: every component, plain CSS on the tokens                                                                                                                                                                                                      |
-| `preview`         | The living style guide served by `just preview` (`serve.mjs`, no dependencies)                                                                                                                                                                                      |
-| `docs`            | The documentation site (Hugo + Hextra), themed by `just docs-kit`; its kit files and `data/eg` token data are committed and checked by `just check`                                                                                                                 |
+| `docs`            | The documentation site and live component pages (Hugo + Hextra), themed by `just docs-kit`, published to GitHub Pages by `.github/workflows/docs.yml`; its kit files and `data/eg` token data are committed and checked by `just check`                             |
 | `templates`       | `README.md` and the Hugo + Hextra kit                                                                                                                                                                                                                               |
 
 - `dist/tokens.css`: `--eg-*` variables, light first, dark under `prefers-color-scheme: dark`, `[data-theme]` on any element, the console overrides under `[data-layer="console"]`, durations 0s under reduced motion.
 - `dist/tailwind.css`: a Tailwind CSS 4 `@theme inline` block without the default palette.
 - `dist/hextra.css`: the Hextra mapping, including Hextra's primary color derived from `airmail`.
 - `dist/index.js`: resolved values for SVG generation and other places without CSS variables; `tokens.layers.console.light` and `.dark` hold the full console set.
-- The build stops when the theme files hold different tokens, a layer file overrides a token its theme does not define or the two layer files differ, a theme file holds anything but color, shadow and offset tokens, a text style lacks a size, line height or weight, or a contrast pair is under its WCAG or APCA floor. Colors appear only in token files and the generated mark; the `#000` and `#0000` values in `components.css` are mask alpha and `transparent` is an empty shadow, not colors, and `.pv-readme` in `preview/preview.css` imitates GitHub's light README colors.
+- The build stops when the theme files hold different tokens, a layer file overrides a token its theme does not define or the two layer files differ, a theme file holds anything but color, shadow and offset tokens, a text style lacks a size, line height or weight, or a contrast pair is under its WCAG or APCA floor. Colors appear only in token files and the generated mark; the `#000` and `#0000` values in `components.css` are mask alpha and `transparent` is an empty shadow, not colors.

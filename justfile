@@ -15,10 +15,6 @@ build:
     pnpm --filter @ehloguild/tokens build
     pnpm --filter @ehloguild/brand build
 
-[doc("Build, then serve the living style guide on http://127.0.0.1:4321/preview/ and open it")]
-preview: build
-    node preview/serve.mjs
-
 [doc("Rasterize the mark into favicons and transparent PNG marks and lockups (macOS, needs Chrome and Pillow); commit the result")]
 raster: build
     packages/brand/raster.sh

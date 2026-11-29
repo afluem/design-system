@@ -21,7 +21,7 @@ postmark in the corner when there is a tool to show, and the verdict.
 
 The airmail variant (`eg-envelope eg-envelope--airmail`) with
 `eg-envelope-top`, `eg-envelope-corner`, a stamp and a postmark is the hero
-object of a home page; `just preview` shows it in full.
+object of a home page; the [home page](../../../) of this site shows it.
 
 ## Rules
 

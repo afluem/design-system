@@ -505,6 +505,14 @@ a.hextra-feature-card:hover {
 .eg-rubber {
   margin-top: ${v("space-4")};
 }
+
+.hextra-max-page-width:has(.eg-demo--flush) .hextra-toc {
+  display: none;
+}
+
+.hextra-max-page-width:has(.eg-demo--flush) .hextra-max-content-width {
+  max-width: none;
+}
 `;
 
 const nest = (tokens, depth) => {

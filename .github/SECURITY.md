@@ -23,10 +23,8 @@ The design system ships CSS, generated SVG and PNG files, Hugo templates
 and build scripts. In scope:
 
 - script injection or HTML injection through a Hugo shortcode parameter
-  or the copy script in the kit's head partial;
-- a file outside the repository served by `just preview`
-  (`preview/serve.mjs`), or any address other than `127.0.0.1` it listens
-  on;
+  or the script in the kit's head partial (copy buttons, segmented
+  controls and tabs);
 - a build script (`packages/tokens/build.mjs`, `packages/brand/build.mjs`,
   `packages/brand/raster.sh`) that writes outside the repository or its
   temporary directory, or sends data anywhere other than Google Fonts;

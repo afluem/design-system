@@ -23,7 +23,6 @@ the docs site, and [just](https://github.com/casey/just).
 
 ```
 just install   # pnpm install --frozen-lockfile
-just preview   # the living style guide on http://127.0.0.1:4321/preview/
 just docs      # the documentation site on http://localhost:1313/
 just fmt       # Biome format and lint fixes
 just check     # Biome, the contrast gate, the mark, the docs kit, a docs build
@@ -43,5 +42,5 @@ Coding agents: see [AGENTS.md](../AGENTS.md).
   `fix(ui): keep the receipt tear inside the card`.
 - `design.md` and the matching page under `docs/content` updated in the
   same pull request when a rule changes; a new component or variant also
-  added to `preview/index.html`.
+  gets a live example on its docs page.
 - `just check` passing.

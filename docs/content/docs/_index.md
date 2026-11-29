@@ -28,13 +28,13 @@ envelope paper by day and on warm charcoal by night.
 
 ## Where things live
 
-| Part       | Source                            | Shown in                                  |
-| ---------- | --------------------------------- | ----------------------------------------- |
-| Rules      | `design.md`                       | These pages, which add examples           |
-| Values     | `packages/tokens/src` (DTCG JSON) | [Tokens](reference/tokens/)               |
-| Mark       | `packages/brand/src/geometry.mjs` | [Logo](foundations/logo/)                 |
-| Components | `packages/ui/src/components.css`  | [Components](components/), `just preview` |
-| Hugo kit   | `templates/hugo`                  | [Docs sites](surfaces/docs-sites/)        |
+| Part       | Source                            | Shown in                                         |
+| ---------- | --------------------------------- | ------------------------------------------------ |
+| Rules      | `design.md`                       | These pages, which add examples                  |
+| Values     | `packages/tokens/src` (DTCG JSON) | [Tokens](reference/tokens/)                      |
+| Mark       | `packages/brand/src/geometry.mjs` | [Logo](foundations/logo/)                        |
+| Components | `packages/ui/src/components.css`  | [Components](components/), [Showcase](showcase/) |
+| Hugo kit   | `templates/hugo`                  | [Docs sites](surfaces/docs-sites/)               |
 
 When this site and `design.md` disagree, `design.md` is right and both are
 fixed in the same change. When `design.md` and the code disagree, the code is

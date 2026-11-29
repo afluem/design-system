@@ -37,16 +37,20 @@ menu:
       name: Components
       pageRef: /docs/components
       weight: 2
+    - identifier: showcase
+      name: Showcase
+      pageRef: /docs/showcase
+      weight: 3
     - identifier: reference
       name: Reference
       pageRef: /docs/reference
-      weight: 3
-    - name: Search
       weight: 4
+    - name: Search
+      weight: 5
       params:
         type: search
     - name: GitHub
-      weight: 5
+      weight: 6
       url: https://github.com/ehloguild/design-system
       params:
         icon: github

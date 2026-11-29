@@ -16,7 +16,7 @@ just hugo-kit ../smtpcheck/docs
 | ----------------------------------------- | ---------------------------------------------------- |
 | `assets/css/custom.css` (overwritten)     | `packages/tokens/dist/hextra.css` + `components.css` |
 | `layouts/_shortcodes/*.html`              | `templates/hugo/layouts/_shortcodes`                 |
-| `layouts/_partials/custom/head-end.html`  | the three font families                              |
+| `layouts/_partials/custom/head-end.html`  | the fonts and the kit script (copy, segmented, tabs) |
 | `static/images/logo.svg`, `logo-dark.svg` | `packages/brand/assets/mark.svg`                     |
 | `static/favicon.svg`                      | `packages/brand/assets/mark.svg`                     |
 | `static/favicon.ico`, PNG favicons        | `packages/brand/assets/favicons` (`just raster`)     |

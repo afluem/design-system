@@ -1,7 +1,7 @@
 ---
 
 title: "Reference"
-weight: 6
+weight: 7
 description: "Generated tables of every token and contrast pair, and the list of shortcodes."
 ---
 
