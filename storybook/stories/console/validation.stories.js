@@ -6,10 +6,18 @@ export default {
 };
 
 export const Checklist = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A failed check blocks approval; a warning is shown to the approver and does not block.",
+      },
+    },
+  },
   render: () => `<div style="max-width: 440px"><div class="af-panel" style="overflow: hidden">
 <section style="gap: 6px">
 <div class="af-panel-row"><b style="font-size: 15px; font-weight: 600"><span class="af-ok">12 passed</span>, <span class="af-warn">2 warnings</span>, 0 failed</b><button type="button" class="af-button af-button--sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Run again</button></div>
-<p class="af-panel-note" style="margin: 0">Run on version 3 at 14:31, before review was requested. A failed check blocks approval; a warning does not.</p>
+<p class="af-panel-note" style="margin: 0">Version 3, 14:31</p>
 </section>
 <div class="af-checklist-group">
 <h4>Content<span>3</span></h4>

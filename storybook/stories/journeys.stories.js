@@ -1,14 +1,36 @@
-import { agent, icon, person, workspace } from "./lib.js";
+import { agent, icon, person, viewShell } from "./lib.js";
 
 export default {
-  title: "Screens/Workspace",
+  title: "Screens/Journeys",
   globals: { layer: "console" },
   parameters: { stage: "flush" },
 };
 
+export const Home = {
+  render: () =>
+    `${viewShell(
+      "Journeys",
+      "Home",
+      `<div class="af-page-header"><div><h2>Home</h2></div><div class="af-page-header-actions"><button type="button" class="af-button">${icon("upload")}Import contacts</button><button type="button" class="af-button af-button--primary" aria-keyshortcuts="c">${icon("chat")}Ask the agent</button></div></div>
+<div class="af-alert af-alert--warn">${icon("warn")}<div><p><b>DMARC is not published for mail.example.com.</b></p><small>Large receivers apply their own policy to journey mail until it is. <a href="#top">Open in Infrastructure</a></small></div></div>
+<div class="af-metrics">
+<a class="af-metric" href="#top" style="text-decoration: none; color: inherit"><span class="af-metric-label">${icon("route")}Live journeys</span><span class="af-metric-value">2</span><span class="af-metric-delta"><span>1 paused, 1 draft</span></span></a>
+<a class="af-metric" href="#top" style="text-decoration: none; color: inherit"><span class="af-metric-label">${icon("users")}In a journey now</span><span class="af-metric-value">1,251</span><span class="af-metric-delta"><span>of 6,480 contacts</span></span></a>
+<a class="af-metric" href="#top" style="text-decoration: none; color: inherit"><span class="af-metric-label">${icon("send")}Sent, 7 days</span><span class="af-metric-value">9,812</span><span class="af-metric-delta"><span class="af-ok">+12%</span></span></a>
+<a class="af-metric" href="#top" style="text-decoration: none; color: inherit"><span class="af-metric-label">${icon("ok")}Delivered, 7 days</span><span class="af-metric-value">98.4<small>%</small></span><span class="af-metric-delta"><span>139 deferred, 18 returned</span></span></a>
+</div>
+<div class="af-demo-grid" style="grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr)">
+<div class="af-card"><div class="af-card-head"><h3>Waiting on you</h3><span class="af-count">3</span></div><ul class="af-attention"><li><span>${agent()}</span><div>Welcome to Acme, {first_name}<p>Welcome series. Requested by Ana Souza, 14:30</p></div><a class="af-button af-button--sm" href="#top">Review</a></li><li><span>${agent()}</span><div>Your first campaign in five minutes<p>Welcome series. Requested by Ana Souza, 14:30</p></div><a class="af-button af-button--sm" href="#top">Review</a></li><li><span>${agent()}</span><div>What teams send in their first week<p>Welcome series. Requested by Ana Souza, 14:30</p></div><a class="af-button af-button--sm" href="#top">Review</a></li></ul></div>
+<div class="af-card"><div class="af-card-head"><h3>Agent</h3><a class="af-button af-button--ghost af-button--sm" href="#top">All chats</a></div><ul class="af-attention"><li><span>${person("AS")}</span><div>Welcome series for November trials</div><span class="af-mono af-muted" style="font-size: 12px">14:02</span></li><li><span>${person("TF")}</span><div>Win back quiet trials</div><span class="af-mono af-muted" style="font-size: 12px">Yesterday</span></li><li><span>${person("CM")}</span><div>Black Friday reminder</div><span class="af-mono af-muted" style="font-size: 12px">27 Nov</span></li></ul></div>
+</div>
+<div style="display: grid; gap: 12px"><div class="af-page-header"><h3 style="margin: 0; font-size: 15px; font-weight: 600">Journeys</h3><a class="af-button af-button--ghost af-button--sm" href="#top">All journeys</a></div><div class="af-table-box"><div class="af-table-scroll"><table class="af-table" style="table-layout: fixed"><colgroup><col><col style="width: 120px"><col style="width: 140px"><col style="width: 120px"><col style="width: 110px"><col style="width: 140px"></colgroup><thead><tr><th>Journey</th><th>Status</th><th class="af-num">In it now</th><th class="af-num">Sent, 7 days</th><th class="af-num">Delivered</th><th>Last change</th></tr></thead><tbody><tr><td><a class="af-rowlink" href="#top">Welcome series</a></td><td><span class="af-status af-status--ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Live</span></td><td class="af-num af-mono">1,037</td><td class="af-num af-mono">1,650</td><td class="af-num af-mono">97.9%</td><td><span class="af-author">${agent()}<span class="af-mono">14:26</span></span></td></tr><tr><td><a class="af-rowlink" href="#top">Renewal reminders</a></td><td><span class="af-status af-status--ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Live</span></td><td class="af-num af-mono">214</td><td class="af-num af-mono">7,610</td><td class="af-num af-mono">98.6%</td><td><span class="af-author">${person("AS")}<span class="af-mono">25 Nov</span></span></td></tr><tr><td><a class="af-rowlink" href="#top">Product updates</a></td><td><span class="af-status af-status--warn"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>Paused</span></td><td class="af-num af-mono">0</td><td class="af-num af-mono">552</td><td class="af-num af-mono">97.1%</td><td><span class="af-author">${person("CM")}<span class="af-mono">20 Nov</span></span></td></tr><tr><td><a class="af-rowlink" href="#top">Win back quiet trials</a></td><td><span class="af-status"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-dasharray="3.2 3.2"/></svg>Draft</span></td><td class="af-num af-mono"><span class="af-muted">-</span></td><td class="af-num af-mono"><span class="af-muted">-</span></td><td class="af-num af-mono"><span class="af-muted">-</span></td><td><span class="af-author">${person("TF")}<span class="af-mono">Yesterday</span></span></td></tr></tbody></table></div></div></div>`,
+    )}`,
+};
+
 export const AgentChat = {
   render: () =>
-    `${workspace(
+    `${viewShell(
+      "Journeys",
       "Agent",
       `<div class="af-page-header">
 <div><div class="af-crumbs">Agent</div><h2>Welcome series for November trials</h2><p>Started by Ana Souza, 29 Nov 2026, 14:02 UTC</p></div>
@@ -96,10 +118,7 @@ ${agent("lg")}
 <div class="af-panel-row"><span>Approve 3 emails</span><a class="af-button af-button--sm" href="#top">Review</a></div>
 <div class="af-panel-row"><span>Add a consent source<br><small class="af-panel-note">Needed before any marketing send</small></span><button type="button" class="af-button af-button--ghost af-button--sm">Add</button></div>
 </section>
-<section>
-<h4>The agent can</h4>
-<p class="af-panel-note" style="margin: 0">Read files, draft templates and journeys, and run validation. It cannot approve, send or change domains; a person does.</p>
-</section>
+
 </aside>
 </div>`,
     )}`,
@@ -107,7 +126,8 @@ ${agent("lg")}
 
 export const TemplateReview = {
   render: () =>
-    `${workspace(
+    `${viewShell(
+      "Journeys",
       "Templates",
       `<div class="af-page-header">
 <div><div class="af-crumbs">Templates / Welcome series</div><h2>Welcome to Acme, {first_name}</h2><p>Email 1 of 3, version 3. <span class="af-status af-status--info" style="margin-left: 6px; vertical-align: 1px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>In review</span></p></div>
@@ -150,9 +170,9 @@ export const TemplateReview = {
 <aside class="af-panel" aria-label="Review">
 <section>
 <h4>Approval</h4>
-<div class="af-panel-row"><span class="af-author">${person("BL")}<b>Bruno Lima</b> reviewer</span><span class="af-status af-status--info"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Waiting</span></div>
+<div class="af-panel-row"><span class="af-author">${person("TF")}<b>Tiago Ferraz</b> reviewer</span><span class="af-status af-status--info"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Waiting</span></div>
 <div class="af-panel-row"><span class="af-author">${person("AS")}<b>Ana Souza</b> requested, 14:30</span></div>
-<p class="af-panel-note" style="margin: 0">Approving locks version 3. Any later edit, by a person or the agent, opens version 4 and needs approval again.</p>
+
 </section>
 <section>
 <h4>Who wrote this version</h4>
@@ -164,7 +184,7 @@ export const TemplateReview = {
 <section>
 <h4>History</h4>
 <ol class="af-timeline" style="padding: 0">
-<li>${person("AS")}<div class="af-timeline-body"><b>Requested review</b><p>Version 3, from Bruno Lima</p></div><time>14:30</time></li>
+<li>${person("AS")}<div class="af-timeline-body"><b>Requested review</b><p>Version 3, from Tiago Ferraz</p></div><time>14:30</time></li>
 <li>${agent()}<div class="af-timeline-body"><b>Shortened the intro</b><p>Version 3. Ana asked: "fewer words before the button"</p></div><time>14:26</time></li>
 <li>${person("AS")}<div class="af-timeline-body"><b>Edited subject and button</b><p>Version 2</p></div><time>14:21</time></li>
 <li>${agent()}<div class="af-timeline-body"><b>Drafted from the chat</b><p>Version 1, from <a href="#top">Welcome series for November trials</a></p></div><time>14:03</time></li>
@@ -181,7 +201,8 @@ export const TemplateReview = {
 
 export const Validation = {
   render: () =>
-    `${workspace(
+    `${viewShell(
+      "Journeys",
       "Templates",
       `<div class="af-page-header">
 <div><div class="af-crumbs">Templates / Welcome series</div><h2>Welcome to Acme, {first_name}</h2><p>Email 1 of 3, version 3. <span class="af-status af-status--info" style="margin-left: 6px; vertical-align: 1px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>In review</span></p></div>
@@ -194,7 +215,7 @@ export const Validation = {
 <div class="af-panel" style="overflow: hidden">
 <section style="gap: 6px">
 <div class="af-panel-row"><b style="font-size: 15px; font-weight: 600"><span class="af-ok">12 passed</span>, <span class="af-warn">2 warnings</span>, 0 failed</b><button type="button" class="af-button af-button--sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Run again</button></div>
-<p class="af-panel-note" style="margin: 0">Run on version 3 at 14:31, before review was requested. A failed check blocks approval; a warning does not.</p>
+<p class="af-panel-note" style="margin: 0">Version 3, 14:31</p>
 </section>
 <div class="af-checklist-group">
 <h4>Content<span>3</span></h4>
@@ -265,7 +286,8 @@ export const Validation = {
 
 export const Journey = {
   render: () =>
-    `${workspace(
+    `${viewShell(
+      "Journeys",
       "Journeys",
       `<div class="af-page-header">
 <div><div class="af-crumbs">Journeys</div><h2>Welcome series</h2><p>Version 1, live since 29 Nov 2026, 15:10 UTC. <span class="af-status af-status--ok" style="margin-left: 6px; vertical-align: 1px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Live</span></p></div>
@@ -285,7 +307,7 @@ export const Journey = {
 
 <div class="af-node af-node--selected">
 <div class="af-node-head">Send${agent()}</div>
-<div class="af-node-body"><b>Welcome to Acme, {first_name}</b><small>Version 3, approved by Bruno Lima</small></div>
+<div class="af-node-body"><b>Welcome to Acme, {first_name}</b><small>Version 3, approved by Tiago Ferraz</small></div>
 <div class="af-node-foot"><span><b>1,225</b> sent</span><span><b>97.9%</b> delivered</span><span><b>41%</b> opened</span></div>
 </div>
 <div class="af-edge"></div>
@@ -312,7 +334,7 @@ export const Journey = {
 <span class="af-tag af-branch-label">No, 425</span>
 <div class="af-node">
 <div class="af-node-head">Send${agent()}</div>
-<div class="af-node-body"><b>Your first campaign in five minutes</b><small>Version 2, approved by Bruno Lima</small></div>
+<div class="af-node-body"><b>Your first campaign in five minutes</b><small>Version 2, approved by Tiago Ferraz</small></div>
 <div class="af-node-foot"><span><b>425</b> sent</span><span><b>98.4%</b> delivered</span></div>
 </div>
 <div class="af-edge"></div>
@@ -324,7 +346,7 @@ export const Journey = {
 <div class="af-edge"></div>
 <div class="af-node">
 <div class="af-node-head">Send${agent()}</div>
-<div class="af-node-body"><b>What teams send in their first week</b><small>Version 1, approved by Bruno Lima</small></div>
+<div class="af-node-body"><b>What teams send in their first week</b><small>Version 1, approved by Tiago Ferraz</small></div>
 <div class="af-node-foot"><span>First send 4 Dec, 15:10</span></div>
 </div>
 <div class="af-edge"></div>
@@ -339,7 +361,7 @@ export const Journey = {
 <section>
 <h4>Selected step</h4>
 <div style="display: grid; gap: 2px"><b style="font-size: 15px; font-weight: 600">Send: Welcome to Acme, {first_name}</b><a href="#top" style="font-size: 13px">Open template, version 3</a></div>
-<div style="display: flex; align-items: center; gap: 14px; padding: 6px 0 4px"><span class="af-rubber af-rubber--ok" style="font-size: 16px">Approved<code style="font-size: 12px">v3</code></span><span class="af-panel-note">Bruno Lima<br>29 Nov, 14:52</span></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 6px 0 4px"><span class="af-rubber af-rubber--ok" style="font-size: 16px">Approved<code style="font-size: 12px">v3</code></span><span class="af-panel-note">Tiago Ferraz<br>29 Nov, 14:52</span></div>
 </section>
 <section>
 <h4>Last 24 hours</h4>
@@ -354,7 +376,7 @@ export const Journey = {
 <section>
 <h4>Who shaped this journey</h4>
 <ol class="af-timeline" style="padding: 0">
-<li>${person("BL")}<div class="af-timeline-body"><b>Approved and started it</b><p>3 emails, version 1 of the journey</p></div><time>15:10</time></li>
+<li>${person("TF")}<div class="af-timeline-body"><b>Approved and started it</b><p>3 emails, version 1 of the journey</p></div><time>15:10</time></li>
 <li>${person("AS")}<div class="af-timeline-body"><b>Changed the first wait</b><p>From 3 days to 2 days</p></div><time>14:40</time></li>
 <li>${agent()}<div class="af-timeline-body"><b>Drafted the journey</b><p>From <a href="#top">the chat</a>, 7 steps</p></div><time>14:03</time></li>
 </ol>

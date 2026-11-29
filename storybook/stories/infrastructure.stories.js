@@ -1,42 +1,18 @@
 import { CHART, SPARK } from "./console/art.js";
-import { icon, MARK } from "./lib.js";
+import { icon, viewShell } from "./lib.js";
 
 export default {
-  title: "Screens/Console overview",
+  title: "Screens/Infrastructure",
   globals: { layer: "console" },
   parameters: { stage: "flush" },
 };
 
 export const Overview = {
-  render: () => `<div class="af-shell">
-<aside class="af-sidebar">
-<div class="af-instance"><img src="${MARK}" alt=""><span><b>mail.example.com</b><small>self-hosted / prod</small></span>${icon("updown")}</div>
-<button type="button" class="af-search-trigger">${icon("search")}Search<span class="af-kbd">Cmd K</span></button>
-<nav class="af-nav" aria-label="Console">
-<a href="#top" aria-current="page">${icon("activity")}Overview</a>
-<a href="#top">${icon("inbox")}Messages</a>
-<a href="#top">${icon("layers")}Queues<span class="af-count">214</span></a>
-<small>Configure</small>
-<a href="#top">${icon("globe")}Domains<span class="af-count">1</span></a>
-<a href="#top">${icon("server")}IPs and pools</a>
-<a href="#top">${icon("zap")}Webhooks</a>
-<a href="#top">${icon("key")}API keys</a>
-<small>Deliverability</small>
-<a href="#top">${icon("ban")}Suppressions</a>
-<a href="#top">${icon("sliders")}Settings</a>
-</nav>
-<div class="af-health">
-<header>Instance<span>v0.4.0</span></header>
-<ul>
-<li><span class="af-dot af-dot--ok">SMTP :25</span><span>listening</span></li>
-<li><span class="af-dot af-dot--ok">Submission :587</span><span>listening</span></li>
-<li><span class="af-dot af-dot--warn">Queue</span><span>214 / 3m</span></li>
-<li><span class="af-dot af-dot--ok">Disk</span><span>38% used</span></li>
-</ul>
-<span class="af-health-update">${icon("up")}v0.5.0 available</span>
-</div>
-</aside>
-<div class="af-content">
+  render: () =>
+    `${viewShell(
+      "Infrastructure",
+      "Overview",
+      `
 <div class="af-page-header">
 <div><div class="af-crumbs">mail.example.com</div><h2>Overview</h2><p>Last 24 hours, all domains, times in UTC.</p></div>
 <div class="af-page-header-actions"><fieldset class="af-segmented"><legend class="af-sr">Range</legend><button type="button">1h</button><button type="button" aria-pressed="true">24h</button><button type="button">7d</button></fieldset><button type="button" class="af-button">${icon("refresh")}Refresh</button><button type="button" class="af-button af-button--primary">${icon("send")}Send test</button></div>
@@ -51,6 +27,7 @@ export const Overview = {
 <div class="af-card-head"><h3>Volume by hour</h3><div class="af-legend"><span><i style="background: var(--af-color-ok-solid)"></i>Delivered</span><span><i style="background: var(--af-color-warn-solid)"></i>Deferred</span><span><i style="background: var(--af-color-fail-solid)"></i>Returned</span></div></div>
 <div class="af-chart">${CHART}</div>
 </div>
+<div class="af-card"><div class="af-card-head"><h3>Sources</h3><span class="af-muted" style="font-size: 12.5px">24h</span></div><div class="af-table-scroll"><table class="af-table" style="table-layout: fixed"><colgroup><col><col style="width: 130px"><col style="width: 84px"><col style="width: 84px"><col style="width: 84px"></colgroup><thead><tr><th>Source</th><th>Kind</th><th class="af-num">Sent</th><th class="af-num">Delivered</th><th class="af-num">Returned</th></tr></thead><tbody><tr><td><a class="af-rowlink af-mono" href="#top">prod-billing</a></td><td class="af-muted">API key</td><td class="af-num af-mono">14,120</td><td class="af-num af-mono">98.1%</td><td class="af-num af-mono">0.4%</td></tr><tr><td><a class="af-rowlink" href="#top">Welcome series</a></td><td class="af-muted">Journey</td><td class="af-num af-mono">1,225</td><td class="af-num af-mono">97.9%</td><td class="af-num af-mono">1.0%</td></tr><tr><td><a class="af-rowlink" href="#top">Renewal reminders</a></td><td class="af-muted">Journey</td><td class="af-num af-mono">1,087</td><td class="af-num af-mono">98.6%</td><td class="af-num af-mono">0.3%</td></tr><tr><td><a class="af-rowlink af-mono" href="#top">smtp-relay-01</a></td><td class="af-muted">SMTP credential</td><td class="af-num af-mono">1,970</td><td class="af-num af-mono">96.2%</td><td class="af-num af-mono">1.9%</td></tr></tbody></table></div></div>
 <div class="af-demo-grid">
 <div class="af-card">
 <div class="af-card-head"><h3>Needs attention</h3><span class="af-count">3</span></div>
@@ -74,6 +51,6 @@ export const Overview = {
 </table></div>
 </div>
 </div>
-</div>
-</div>`,
+`,
+    )}`,
 };

@@ -428,7 +428,22 @@
     "row": {
       "$type": "dimension",
       "$value": "40px",
-      "$description": "Table rows in docs and dashboards."
+      "$description": "Table rows in docs."
+    },
+    "row-comfortable": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Table rows in the Journeys view (data-density=\"comfortable\")."
+    },
+    "row-dense": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Table rows in the Infrastructure view (data-density=\"dense\")."
+    },
+    "sidebar-app": {
+      "$type": "dimension",
+      "$value": "240px",
+      "$description": "The console sidebar: the view menu and one view's pages."
     },
     "sidebar": {
       "$type": "dimension",

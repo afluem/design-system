@@ -18,7 +18,7 @@ export const Journey = {
 
 <div class="af-node af-node--selected">
 <div class="af-node-head">Send${agent()}</div>
-<div class="af-node-body"><b>Welcome to Acme, {first_name}</b><small>Version 3, approved by Bruno Lima</small></div>
+<div class="af-node-body"><b>Welcome to Acme, {first_name}</b><small>Version 3, approved by Tiago Ferraz</small></div>
 <div class="af-node-foot"><span><b>1,225</b> sent</span><span><b>97.9%</b> delivered</span><span><b>41%</b> opened</span></div>
 </div>
 <div class="af-edge"></div>
@@ -45,7 +45,7 @@ export const Journey = {
 <span class="af-tag af-branch-label">No, 425</span>
 <div class="af-node">
 <div class="af-node-head">Send${agent()}</div>
-<div class="af-node-body"><b>Your first campaign in five minutes</b><small>Version 2, approved by Bruno Lima</small></div>
+<div class="af-node-body"><b>Your first campaign in five minutes</b><small>Version 2, approved by Tiago Ferraz</small></div>
 <div class="af-node-foot"><span><b>425</b> sent</span><span><b>98.4%</b> delivered</span></div>
 </div>
 <div class="af-edge"></div>
@@ -57,7 +57,7 @@ export const Journey = {
 <div class="af-edge"></div>
 <div class="af-node">
 <div class="af-node-head">Send${agent()}</div>
-<div class="af-node-body"><b>What teams send in their first week</b><small>Version 1, approved by Bruno Lima</small></div>
+<div class="af-node-body"><b>What teams send in their first week</b><small>Version 1, approved by Tiago Ferraz</small></div>
 <div class="af-node-foot"><span>First send 4 Dec, 15:10</span></div>
 </div>
 <div class="af-edge"></div>

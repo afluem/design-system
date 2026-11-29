@@ -1,4 +1,20 @@
 const PATHS = {
+  command: '<path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>',
+  home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  keyboard:
+    '<path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/>',
+  left: '<path d="m15 18-6-6 6-6"/>',
+  logout:
+    '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+  more: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  pause:
+    '<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
+  review:
+    '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+  settings:
+    '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  upload:
+    '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
   arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   attach:
     '<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
@@ -91,23 +107,71 @@ export const agent = (size = "md") =>
 export const person = (initials, size = "md") =>
   `<span class="af-avatar af-avatar--person${size === "lg" ? " af-avatar--lg" : ""}">${esc(initials)}</span>`;
 
-const WORKSPACE = [
-  ["Agent", "chat"],
-  ["Journeys", "route", "4"],
-  ["Templates", "mail", "3"],
-  ["Contacts", "users"],
-  null,
-  ["Overview", "activity"],
-  ["Messages", "inbox"],
-  ["Domains", "globe"],
-  ["Settings", "sliders"],
+export const VIEWS = {
+  Journeys: [
+    ["Home", "home", "H"],
+    ["Review", "review", "R", "3"],
+    null,
+    ["Agent", "chat", "A"],
+    ["Journeys", "route", "J"],
+    ["Templates", "mail", "T"],
+    ["Contacts", "users", "C"],
+  ],
+  Infrastructure: [
+    ["Overview", "activity", "O"],
+    ["Messages", "inbox", "M"],
+    ["Queues", "layers", "Q", "214"],
+    null,
+    ["Domains", "globe", "D"],
+    ["IPs and pools", "server", "I"],
+    ["Suppressions", "ban", "U"],
+    ["Webhooks", "zap", "W"],
+  ],
+};
+
+export const kbd = (...keys) => keys.map((k) => `<span class="af-kbd">${k}</span>`).join("then");
+
+export const viewSwitch = (view, open = false) =>
+  `<button type="button" class="af-view-switch" aria-haspopup="menu" aria-expanded="${open}"><span class="af-initials" aria-hidden="true">AC</span><span><b>Acme</b><small>${view}</small></span>${icon("updown")}</button>`;
+
+export const viewNav = (view, current) =>
+  `<nav class="af-nav" aria-label="${view}">${VIEWS[view]
+    .map((item) =>
+      item
+        ? `<a href="#top"${item[0] === current ? ' aria-current="page"' : ""} aria-keyshortcuts="g ${item[2].toLowerCase()}">${icon(item[1])}${item[0]}${item[3] ? `<span class="af-count">${item[3]}</span>` : ""}</a>`
+        : "<hr>",
+    )
+    .join("")}</nav>`;
+
+const HEALTH = `<div class="af-health" style="margin-top: auto"><header>mail.example.com<span>v0.4.0</span></header><ul><li><span class="af-dot af-dot--ok">SMTP :25</span><span>listening</span></li><li><span class="af-dot af-dot--ok">Submission :587</span><span>listening</span></li><li><span class="af-dot af-dot--warn">Queue</span><span>214 / 3m</span></li><li><span class="af-dot af-dot--ok">Disk</span><span>38% used</span></li></ul><span class="af-health-update">${icon("up")}v0.5.0 available</span></div>`;
+
+export const viewShell = (view, current, content) =>
+  `<div class="af-shell" data-density="${view === "Infrastructure" ? "dense" : "comfortable"}"><aside class="af-sidebar">${viewSwitch(view)}${viewNav(view, current)}${view === "Infrastructure" ? HEALTH : ""}</aside><div class="af-content">${content}</div></div>`;
+
+const SETTINGS = [
+  [
+    "Workspace",
+    [
+      ["General", "settings"],
+      ["Members", "users"],
+      ["Consent sources", "ok"],
+    ],
+  ],
+  [
+    "Infrastructure",
+    [
+      ["Instance", "server"],
+      ["Sending limits", "activity"],
+    ],
+  ],
+  [
+    "Developers",
+    [
+      ["API keys", "key"],
+      ["SMTP credentials", "mail"],
+    ],
+  ],
 ];
 
-export const workspace = (current, content) => {
-  const nav = WORKSPACE.map((item) =>
-    item
-      ? `<a href="#top"${item[0] === current ? ' aria-current="page"' : ""}>${icon(item[1])}${item[0]}${item[2] ? `<span class="af-count">${item[2]}</span>` : ""}</a>`
-      : "<small>Delivery</small>",
-  ).join("");
-  return `<div class="af-shell"><aside class="af-sidebar"><div class="af-instance"><img src="${MARK}" alt=""><span><b>Acme</b><small>mail.example.com</small></span>${icon("updown")}</div><button type="button" class="af-search-trigger">${icon("search")}Search<span class="af-kbd">Cmd K</span></button><nav class="af-nav" aria-label="Workspace">${nav}</nav></aside><div class="af-content">${content}</div></div>`;
-};
+export const settingsShell = (current, content) =>
+  `<div class="af-shell" data-density="comfortable"><aside class="af-sidebar"><nav class="af-nav" aria-label="Settings"><a href="#top">${icon("left")}Back to app</a>${SETTINGS.map(([group, items]) => `<small>${group}</small>${items.map(([name, ic]) => `<a href="#top"${name === current ? ' aria-current="page"' : ""}>${icon(ic)}${name}</a>`).join("")}`).join("")}</nav></aside><div class="af-content" style="position: relative">${content}</div></div>`;

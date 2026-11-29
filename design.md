@@ -30,6 +30,8 @@ Afluem writes like a good postmaster: exact about hosts, ports, codes and dates,
 - Dates in ISO 8601 in output and docs (`2026-12-28 09:00 UTC`).
 - Examples use reserved names and addresses only: `example.com`, `example.net`, `example.org`, `203.0.113.0/24`, `2001:db8::/32`. Secrets are named by environment variable.
 - No exclamation marks, no emoji, no marketing adjectives (powerful, seamless, robust, blazing).
+- The console does not explain itself. A page is labels, values, states (icon and word), counts, validation errors and failure messages: no paragraph under a page title or a section heading, no legend for roles or concepts, no footnote on how a value is computed, no field help that restates its label. What stays: one sentence where an action cannot be undone or a value is shown once ("This is the only time the key is shown."), the consequence on a failure or a check ("Gmail clips messages over 102 KB."), and the reason of a disabled control ("Only admins can do this. Ask an admin of Acme."). Explanations belong in the documentation and in this file.
+- Buttons and dialogs are named verb first for what they do ("Ask the agent", "Approve version 3", "Create API key"); a page has at most one primary action. No "Submit", "OK" or "Click here".
 
 | Context | Write                                                              | Avoid                        |
 | ------- | ------------------------------------------------------------------ | ---------------------------- |
@@ -83,7 +85,27 @@ One token set serves two layers. The counter is what the public sees; the sortin
 - Copy on the floor follows the documentation voice: no wordplay.
 - The build fails when a layer file names a token its theme file does not define, when the two layer files hold different tokens, or when a pair in `contrast.json` falls under its floor in any layer and theme.
 
-## Typography
+## Views: Journeys and Infrastructure
+
+The console is one app with two views, so each person sees the work they do and nothing else. The view menu at the top of the sidebar switches them; each view has its own sidebar, as Settings does.
+
+|                | Journeys                                                                                                | Infrastructure                                                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| For            | People who plan and send journeys: marketing, lifecycle, support                                        | People who run the mail server: platform and on-call engineers                                                                        |
+| Answers        | Who gets what, when, and did it work?                                                                   | Is mail leaving, and if not, why?                                                                                                     |
+| Pages and keys | `G H` Home, `G R` Review (with its count), `G A` Agent, `G J` Journeys, `G T` Templates, `G C` Contacts | `G O` Overview, `G M` Messages, `G Q` Queues (with its count), `G D` Domains, `G I` IPs and pools, `G U` Suppressions, `G W` Webhooks |
+| Density        | `data-density="comfortable"`: `row-comfortable` (44px) rows, cards                                      | `data-density="dense"`: `row-dense` (36px) rows, every value in mono                                                                  |
+| Primary action | Ask the agent (`C`)                                                                                     | Send test                                                                                                                             |
+| Access         | No access, Edit, or Edit and approve                                                                    | No access, Read, or Operate                                                                                                           |
+
+- What one view shows of the other: Journeys show one line when delivery affects their mail (a domain without DMARC, a paused pool), with "Open in Infrastructure" when the person has access and the name of an admin when not. Infrastructure shows journeys only as a source of volume, beside API keys and SMTP credentials. Neither view repeats the other's pages.
+- A role (Admin or Member) decides who manages the workspace; access to each view is set per member on Members. A member without access to a view does not see it in the view menu, in the command menu or in a `G` key.
+- Settings is its own area (`G S`): "Back to app" (and `Esc`) returns to the last page; the groups are Workspace (General, Members, Consent sources), Infrastructure (Instance, Sending limits) and Developers (API keys, SMTP credentials).
+- Keyboard, as in Linear: `G` then a letter goes to a page in either view (and switches view when the page is in the other one), the hint appears 400ms after `G`, a sequence times out after 1.5s. `Cmd K` (`Ctrl K` off macOS) opens one command menu over both views; results from the other view name it in their group heading. `C` runs the view's primary action, `/` focuses a page's search, `J` and `K` move through a list and `Enter` opens the row, `?` lists the shortcuts, `Esc` closes. Shortcuts never fire in a text field, a menu or a dialog, and the shortcuts dialog has an off switch (WCAG 2.1.4). Keys are drawn with `af-kbd`; a sequence is two keys joined by "then".
+- Layout is stable: tables are `table-layout: fixed` with a width per column, counts reserve their width, and nothing moves while data loads. Rows already on screen stay at 60% opacity with `aria-busy` while a search, filter or page loads; no spinner and no skeleton for a refresh. Filters, sort and page live in the URL; lists page by 25 with numbered pages.
+- Empty states are a title and at most one action ("No journeys yet." with Ask the agent). Errors name what did not load, say that nothing was changed, and show a reference.
+- A value shown once (a new API key): the dialog does not close on `Escape` or the backdrop and has no close button; it shows the value, its access and expiry, the one sentence, Copy key (primary) and Done, and Done asks once before closing when nothing was copied. Key lists show the prefix (`afl_live_`) and the last four characters, and how the key was last used (through the API, MCP or SMTP).
+- Forms save explicitly, one save per form named for what it saves; "Saving..." shows only after 200ms; leaving with unsaved changes asks first. Destructive actions confirm with the consequence ("Requests with this key stop working at once. This cannot be undone.").
 
 Three families, all OFL 1.1 on Google Fonts:
 
@@ -136,7 +158,10 @@ Console kit, under `data-layer="console"`:
 - Timeline (`af-timeline` with `af-timeline-mark`, `--ok`, `--warn`, `--fail`, `--pending`, and `af-timeline-body`): the session receipt of one message as stages, each with its command and reply and a time; a stage that never ran is absent.
 - Feedback: `af-alert` (info by default, `--warn`, `--fail`; a bold first line and a `small` second line), `af-toast` (confirms, on `surface-overlay`), `af-dialog` with `af-dialog-body` and `af-dialog-foot` (asks once and names the object; destructive dialogs ask to type the name), `af-empty` with `af-empty-icon` (names what will appear and the first step).
 - Navigation: `af-tabs` (`aria-current="page"` on the active tab), `af-tooltip` with `af-tooltip-bubble`, `af-command` (the command menu: `af-command-input`, `af-command-group` as a listbox, `af-command-item` as options).
-- App shell: `af-shell` (sidebar and content on `surface-sunken`), `af-sidebar` with `af-instance` (the instance name and environment, not a tenant), `af-search-trigger`, `af-nav` (`aria-current="page"`, group labels in `small`), and `af-health` (listener ports, queue, disk, version and `af-health-update`); `af-content` is the panel on `surface`, opened by `af-page-header` (`af-crumbs`, the `page-title`, a one-line description, `af-page-header-actions`). Under 1000px the sidebar is hidden and the panel runs full width.
+- App shell: `af-shell` (the sidebar, `size-sidebar-app` 240px, and the content on `surface-sunken`; no top bar), `af-sidebar` opened by the view menu (`af-view-switch`: the workspace initials in `af-initials`, the workspace name and the current view; it opens `af-menu`), then `af-nav` (36px rows, 18px icons, `aria-current="page"` and `aria-keyshortcuts` on each link, a count at the end of the row, groups split by an `hr`, settings groups labelled in `small`), and in Infrastructure `af-health` (listener ports, queue, disk, version and `af-health-update`) at the foot. `af-content` is the panel on `surface`, opened by `af-page-header` (`af-crumbs`, the `page-title`, `af-page-header-actions`). Under 1000px the sidebar is hidden and the panel runs full width.
+- Menu (`af-menu` with `af-menu-user`, `af-menu-item` and its keys at the right, `hr` between groups, `small` group labels): the view menu holds who is signed in, the two views as `menuitemradio`, Settings, Command menu, Keyboard shortcuts and Log out.
+- Shortcut hint (`af-shortcut-hint`): the destinations of `G` and their keys, at the bottom center of the content.
+- Row link (`af-rowlink`): the one link of a table row, named for the object; the row is its click target. Bars (`af-bars`): a stacked bar per hour in the status colors, inside a card.
 
 Agents and people (console), under `data-layer="console"`; the rules are in Agents and people below:
 
@@ -153,7 +178,7 @@ Agents and people (console), under `data-layer="console"`; the rules are in Agen
 Afluem is built by agents and people together, so the record of who did what is part of the interface, never a log behind it.
 
 - Authorship is always visible. A square avatar is an agent, a circle is a person: shape carries the meaning, color is the second cue. The avatar in an object's corner is whoever changed it last; the editor keeps each block's author in its margin; a person's edit to an agent's draft keeps the diff and a way back.
-- Only a person approves. Approval locks a version; any later edit, by a person or an agent, opens the next version as a draft. The rubber stamp (`af-rubber--ok`, the word and the version) appears once, on the version that sends.
+- Only a person with Edit and approve on Journeys approves. Approval locks a version; any later edit, by a person or an agent, opens the next version as a draft. The rubber stamp (`af-rubber--ok`, the word and the version) appears once, on the version that sends.
 - Checks speak like delivery: ok, warn and fail, each with an icon and a word. A failed check blocks approval; a warning is shown to the approver and does not block.
 - A journey shows where every contact is: each step names its kind, its last author and its counts, the airmail dot marks contacts waiting now, and counts add up across a branch.
 - The agent reads before it drafts and says what it found: rows, duplicates, invalid addresses, the column mapping, a missing consent source. It may read, draft, validate and explain. A person approves, starts, pauses or stops a journey, and adds domains and consent sources; the agent says so instead of doing less.

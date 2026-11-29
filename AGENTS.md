@@ -28,6 +28,11 @@ infrastructure its operators run themselves. The repository is
   `fail` (5xx) and `unknown`, each with an icon and a word.
 - Agents and people (`design.md`): a square avatar is an agent, a circle is a
   person; only a person approves; a failed check blocks approval.
+- The console has two views (`design.md`, Views): Journeys (comfortable
+  density) and Infrastructure (dense). A new console page belongs to one view,
+  takes a free `G` letter across both, and goes into `VIEWS` in
+  `storybook/stories/lib.js`. The console does not explain itself: rules go
+  in `design.md` and story descriptions, never in the screen.
 - Components use only `--af-*` variables; no color literal outside the token
   files and the generated mark. A new component or variant gets a story under
   `storybook/stories` and an entry in `design.md` (Components) in the same

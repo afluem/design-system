@@ -6,6 +6,14 @@ export default {
 };
 
 export const Authorship = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A square is an agent; a circle is a person. Shape carries the meaning, so it reads without color. The avatar in an object's corner is whoever changed it last. Blocks keep their author in the editor's margin.",
+      },
+    },
+  },
   render: () => `<div style="max-width: 480px"><div class="af-panel">
 <section>
 <h4>1. Authorship</h4>
@@ -13,18 +21,26 @@ export const Authorship = {
 ${agent("lg")}
 ${agent()}
 ${person("AS", "lg")}
-${person("BL")}
+${person("TF")}
 </div>
 <div style="display: grid; gap: 4px">
 <span class="af-author">${agent()}<b>Agent</b> drafted, 14:03</span>
 <span class="af-author">${person("AS")}<b>Ana Souza</b> edited the agent's draft, 14:21</span>
 </div>
-<p class="af-panel-note" style="margin: 0">A square is an agent; a circle is a person. Shape carries the meaning, so it reads without color. The avatar in an object's corner is whoever changed it last. Blocks keep their author in the editor's margin.</p>
+
 </section>
 </div></div>`,
 };
 
 export const Approval = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Only a person approves. Approval locks a version; any later edit opens the next version and returns it to draft. The rubber stamp appears once, on the version that sends.",
+      },
+    },
+  },
   render: () => `<div style="max-width: 480px"><div class="af-panel">
 <section>
 <h4>2. Approval</h4>
@@ -36,8 +52,8 @@ export const Approval = {
 <span class="af-status af-status--ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Approved</span>
 </div>
 <div class="af-states"><span>or back from review:</span><span class="af-status af-status--warn"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Changes requested</span></div>
-<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0 2px"><span class="af-rubber af-rubber--ok" style="font-size: 16px">Approved<code style="font-size: 12px">v3</code></span><span class="af-panel-note">Bruno Lima<br>29 Nov, 14:52</span></div>
-<p class="af-panel-note" style="margin: 0">Only a person approves. Approval locks a version; any later edit opens the next version and returns it to draft. The rubber stamp appears once, on the version that sends.</p>
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0 2px"><span class="af-rubber af-rubber--ok" style="font-size: 16px">Approved<code style="font-size: 12px">v3</code></span><span class="af-panel-note">Tiago Ferraz<br>29 Nov, 14:52</span></div>
+
 </section>
 </div></div>`,
 };
@@ -51,6 +67,14 @@ export const ChangeNote = {
 };
 
 export const Limits = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Every step names its kind (trigger, send, wait, branch), who changed it last, and its counts. The airmail dot marks contacts waiting in a step now; counts always add up across a branch.",
+      },
+    },
+  },
   render: () => `<div style="max-width: 760px"><div class="af-panel">
 <section>
 <h4>4. Journey steps</h4>
@@ -59,7 +83,7 @@ export const Limits = {
 <div class="af-node-body"><b>2 days</b><small>Ana changed it from 3 days</small></div>
 <div class="af-node-foot"><span class="af-node-here"><b>612</b> here now</span><span><b>613</b> passed</span></div>
 </div>
-<p class="af-panel-note" style="margin: 0">Every step names its kind (trigger, send, wait, branch), who changed it last, and its counts. The airmail dot marks contacts waiting in a step now; counts always add up across a branch.</p>
+
 </section>
 </div></div>`,
 };
