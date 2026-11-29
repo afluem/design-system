@@ -47,10 +47,15 @@ Storybook to GitHub Pages.
   does not have yet, tokens first.
 - Publishing uses npm trusted publishing: no token is stored anywhere. Each
   package on npmjs.com names this repository, the workflow `release.yml`
-  and the environment `npm-publish` as its trusted publisher, and the
-  `npm-publish` environment on GitHub requires a maintainer's approval.
-  npm drops a trusted publisher that does not publish within 2 days of
-  being set up, so it is configured right before the first release.
+  and the environment `npm-publish` as its trusted publisher, with
+  `npm publish` among the allowed actions, and the `npm-publish` environment
+  on GitHub requires a maintainer's approval.
+- npm sets up a trusted publisher only for a package that already exists,
+  so the first version of a new package is published by hand: `just pack`,
+  then `npm publish ./dist-packages/<file>.tgz --access public` from a
+  logged-in machine with two-factor authentication, tokens first. A trusted
+  publisher that does not publish within 2 days of being set up expires, so
+  it is configured right before the next release, not earlier.
 - `just pack` writes the same tarballs to `dist-packages/` for a look
   before releasing.
 
