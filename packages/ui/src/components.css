@@ -1289,6 +1289,13 @@
   gap: var(--af-space-2);
 }
 
+.af-toolbar > :is(h2, h3) {
+  margin: 0;
+  font-size: var(--af-text-heading-size);
+  font-weight: var(--af-text-heading-weight);
+  line-height: var(--af-text-heading-line-height);
+}
+
 .af-toolbar-end {
   display: flex;
   align-items: center;
@@ -1687,6 +1694,13 @@ button.af-chip:hover {
 
 .af-composer-bar > :last-child {
   margin-left: auto;
+}
+
+.af-stack {
+  display: grid;
+  align-content: start;
+  gap: var(--af-space-3);
+  min-width: 0;
 }
 
 .af-columns {
@@ -2423,8 +2437,36 @@ button.af-chip:hover {
   border-radius: 2px;
 }
 
+.af-legend i[data-tone="airmail"] {
+  background: var(--af-color-airmail-text);
+}
+
+.af-legend i[data-tone="ok"] {
+  background: var(--af-color-ok-solid);
+}
+
+.af-legend i[data-tone="warn"] {
+  background: var(--af-color-warn-solid);
+}
+
+.af-legend i[data-tone="fail"] {
+  background: var(--af-color-fail-solid);
+}
+
 .af-chart {
   padding: var(--af-space-4) var(--af-space-4) var(--af-space-3);
+}
+
+.af-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.af-chart text {
+  fill: var(--af-color-ink-muted);
+  font-family: var(--af-font-family-mono);
+  font-size: var(--af-text-data-xs-size);
 }
 
 .af-chart svg {
@@ -3411,6 +3453,10 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   grid-template-columns: minmax(0, 1fr) var(--af-detail-aside, 320px);
   align-items: start;
   gap: var(--af-space-5);
+}
+
+.af-detail--wide {
+  --af-detail-aside: 340px;
 }
 
 .af-shortcut-list {

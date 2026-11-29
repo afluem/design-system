@@ -11,6 +11,22 @@ export function Panel({ label, className, ...rest }: PanelProps) {
   return <aside {...rest} className={cx("af-panel", className)} aria-label={label} />;
 }
 
+export interface PanelRowProps extends Omit<React.ComponentProps<"div">, "children"> {
+  label: React.ReactNode;
+  /** The value, or the one control of the row. */
+  children: React.ReactNode;
+}
+
+/** One setting or fact of a section: its name at the left, its value or control at the right. */
+export function PanelRow({ label, children, className, ...rest }: PanelRowProps) {
+  return (
+    <div {...rest} className={cx("af-panel-row", className)}>
+      <span>{label}</span>
+      {children}
+    </div>
+  );
+}
+
 export interface PanelSectionProps extends Omit<React.ComponentProps<"section">, "title"> {
   title: React.ReactNode;
 }

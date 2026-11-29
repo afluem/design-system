@@ -55,6 +55,8 @@ export interface DataTableProps<Row> {
   footer?: React.ReactNode;
   /** J and K move through the rows. Turn it on for the page's main list only. */
   rowNavigation?: boolean;
+  /** Drops the table's own box, for a table inside a `Card`. */
+  bare?: boolean;
   className?: string;
 }
 
@@ -117,6 +119,7 @@ export function DataTable<Row>({
   empty,
   footer,
   rowNavigation = false,
+  bare = false,
   className,
 }: DataTableProps<Row>) {
   const link = useLink();
@@ -159,7 +162,7 @@ export function DataTable<Row>({
   return (
     <div
       ref={box}
-      className={cx("af-table-box", pending && "af-pending", className)}
+      className={cx(!bare && "af-table-box", pending && "af-pending", className)}
       aria-busy={pending || undefined}
     >
       {rowNavigation ? <RowNavigation container={box} /> : null}

@@ -1,2 +1,2 @@
-export type { PanelProps, PanelSectionProps } from "./panel.tsx";
-export { Panel, PanelSection } from "./panel.tsx";
+export type { PanelProps, PanelRowProps, PanelSectionProps } from "./panel.tsx";
+export { Panel, PanelRow, PanelSection } from "./panel.tsx";

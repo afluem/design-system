@@ -9,12 +9,26 @@ export interface MetricProps extends Omit<React.ComponentProps<"div">, "children
   value: React.ReactNode;
   /** Its unit, set small after it: "%", "m", "d". */
   unit?: string;
-  /** One fact that explains the number. */
+  /** One fact that explains the number, or its change: "+6.2%". */
   detail?: React.ReactNode;
+  /** Colors the detail when it is a change that is good or bad. Leave it off for a plain fact. */
+  tone?: "ok" | "fail";
+  /** A `Sparkline`, at the end of the detail line. */
+  spark?: React.ReactNode;
 }
 
 /** One number the page is about, with what it counts and one fact beside it. */
-export function Metric({ label, icon, value, unit, detail, className, ...rest }: MetricProps) {
+export function Metric({
+  label,
+  icon,
+  value,
+  unit,
+  detail,
+  tone,
+  spark,
+  className,
+  ...rest
+}: MetricProps) {
   return (
     <div {...rest} className={cx("af-metric", className)}>
       <span className="af-metric-label">
@@ -25,9 +39,10 @@ export function Metric({ label, icon, value, unit, detail, className, ...rest }:
         {value}
         {unit ? <small>{unit}</small> : null}
       </span>
-      {detail ? (
+      {detail || spark ? (
         <span className="af-metric-delta">
-          <span>{detail}</span>
+          <span className={tone ? `af-${tone}` : undefined}>{detail}</span>
+          {spark}
         </span>
       ) : null}
     </div>

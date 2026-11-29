@@ -1,7 +1,9 @@
 export * from "./app-shell/index.ts";
+export * from "./attention/index.ts";
 export * from "./avatar/index.ts";
 export * from "./button/index.ts";
 export * from "./card/index.ts";
+export * from "./chart/index.ts";
 export * from "./command-menu/index.ts";
 export * from "./copy-button/index.ts";
 export * from "./data-table/index.ts";
@@ -23,6 +25,7 @@ export * from "./panel/index.ts";
 export * from "./progress/index.ts";
 export * from "./row-navigation/index.ts";
 export * from "./secret-dialog/index.ts";
+export * from "./secret-field/index.ts";
 export * from "./segmented/index.ts";
 export * from "./selection-bar/index.ts";
 export * from "./settings-shell/index.ts";
