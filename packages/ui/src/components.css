@@ -3064,6 +3064,70 @@
   text-decoration: none;
 }
 
+.af-table tbody tr:has(.af-rowlink) {
+  position: relative;
+  cursor: pointer;
+}
+
+.af-rowlink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.af-rowlink:focus-visible {
+  outline: none;
+}
+
+.af-table tbody tr:has(.af-rowlink:focus-visible) {
+  outline: 2px solid var(--af-color-focus);
+  outline-offset: -2px;
+}
+
+.af-table td :is(button, input, label, select, a:not(.af-rowlink)) {
+  position: relative;
+  z-index: 1;
+}
+
+.af-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 -4px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: var(--af-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.af-sort:hover {
+  background: var(--af-color-surface-hover);
+  color: var(--af-color-ink);
+}
+
+.af-input input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.af-sort-icon {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+}
+
+th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort {
+  color: var(--af-color-ink);
+}
+
+th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
+.af-sort:hover .af-sort-icon {
+  opacity: 1;
+}
+
 .af-bars {
   display: flex;
   align-items: flex-end;

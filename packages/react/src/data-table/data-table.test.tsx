@@ -1,0 +1,104 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useState } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { type Column, DataTable } from "./data-table";
+
+type Message = { id: string; to: string; reply: string; time: string };
+
+const ROWS: Message[] = [
+  { id: "m1", to: "lena@example.org", reply: "250 2.0.0", time: "14:31:07" },
+  { id: "m2", to: "ops@example.net", reply: "421 4.7.0", time: "14:30:52" },
+];
+
+const COLUMNS: Column<Message>[] = [
+  { id: "to", header: "Recipient", sortable: true, mono: true, cell: (row) => row.to },
+  { id: "reply", header: "Reply", width: 110, mono: true, cell: (row) => row.reply },
+  {
+    id: "time",
+    header: "Time",
+    width: 100,
+    align: "end",
+    sortable: true,
+    firstSort: "descending",
+    cell: (row) => row.time,
+  },
+];
+
+const base = { label: "Messages", columns: COLUMNS, rowKey: (row: Message) => row.id };
+
+function Harness() {
+  const [selected, setSelected] = useState<Set<string>>(new Set(["m1"]));
+  return (
+    <DataTable
+      {...base}
+      rows={ROWS}
+      selection={{ selected, onChange: setSelected, label: (row) => `Select ${row.to}` }}
+    />
+  );
+}
+
+describe("DataTable", () => {
+  it("makes each row one real link in the first column", () => {
+    render(<DataTable {...base} rows={ROWS} rowHref={(row) => `/messages/${row.id}`} />);
+    const links = screen.getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "/messages/m1",
+      "/messages/m2",
+    ]);
+    expect(links[0]?.className).toBe("af-rowlink");
+  });
+
+  it("marks the sorted column and links the next sort", () => {
+    render(
+      <DataTable {...base} rows={ROWS} sort="-time" getSortHref={(sort) => `?sort=${sort}`} />,
+    );
+    const time = screen.getByRole("columnheader", { name: /Time/ });
+    expect(time.getAttribute("aria-sort")).toBe("descending");
+    expect(within(time).getByRole("link").getAttribute("href")).toBe("?sort=time");
+    const recipient = screen.getByRole("columnheader", { name: /Recipient/ });
+    expect(recipient.getAttribute("aria-sort")).toBe("none");
+    expect(within(recipient).getByRole("link").getAttribute("href")).toBe("?sort=to");
+    expect(screen.getByRole("columnheader", { name: "Reply" }).hasAttribute("aria-sort")).toBe(
+      false,
+    );
+  });
+
+  it("sorts through a button when there is no URL", async () => {
+    const onSortChange = vi.fn();
+    render(<DataTable {...base} rows={ROWS} sort={null} onSortChange={onSortChange} />);
+    await userEvent.click(screen.getByRole("button", { name: /Time/ }));
+    expect(onSortChange).toHaveBeenCalledWith("-time");
+  });
+
+  it("selects all rows, and shows a partial selection as indeterminate", async () => {
+    render(<Harness />);
+    const all = screen.getByRole("checkbox", { name: "Select all rows" }) as HTMLInputElement;
+    expect(all.indeterminate).toBe(true);
+    await userEvent.click(all);
+    expect(
+      (screen.getByRole("checkbox", { name: "Select ops@example.net" }) as HTMLInputElement)
+        .checked,
+    ).toBe(true);
+    expect(all.checked).toBe(true);
+    await userEvent.click(all);
+    expect(
+      (screen.getByRole("checkbox", { name: "Select lena@example.org" }) as HTMLInputElement)
+        .checked,
+    ).toBe(false);
+  });
+
+  it("keeps rows on screen and marks the table busy while pending", () => {
+    const { container } = render(<DataTable {...base} rows={ROWS} pending />);
+    const box = container.querySelector(".af-table-box");
+    expect(box?.getAttribute("aria-busy")).toBe("true");
+    expect(box?.classList.contains("af-pending")).toBe(true);
+    expect(screen.getAllByRole("row")).toHaveLength(3);
+  });
+
+  it("shows the empty state under the header", () => {
+    render(<DataTable {...base} rows={[]} empty={<p>No message matches "lena@exmaple.org".</p>} />);
+    expect(screen.getByRole("columnheader", { name: /Recipient/ })).toBeTruthy();
+    expect(screen.getByText(/No message matches/)).toBeTruthy();
+  });
+});

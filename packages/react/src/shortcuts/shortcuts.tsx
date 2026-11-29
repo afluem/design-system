@@ -223,9 +223,12 @@ export function useShortcuts(): ShortcutsContextValue {
   return value;
 }
 
-/** Registers a shortcut while the component is mounted; `run` always sees the latest render. */
+/**
+ * Registers a shortcut while the component is mounted; `run` always sees the latest render.
+ * Without a ShortcutsProvider above it, it does nothing, so components work on their own.
+ */
 export function useShortcut(shortcut: Shortcut | null) {
-  const { register } = useShortcuts();
+  const register = useContext(ShortcutsContext)?.register;
   const run = useRef(shortcut?.run);
   run.current = shortcut?.run;
   const keys = shortcut?.keys;
@@ -233,7 +236,7 @@ export function useShortcut(shortcut: Shortcut | null) {
   const group = shortcut?.group;
   const hint = shortcut?.hint;
   useEffect(() => {
-    if (!keys || !description) return;
+    if (!register || !keys || !description) return;
     return register({ keys, description, group, hint, run: (event) => run.current?.(event) });
   }, [register, keys, description, group, hint]);
 }

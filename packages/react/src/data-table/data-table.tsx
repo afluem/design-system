@@ -1,0 +1,225 @@
+import type * as React from "react";
+import { useEffect, useRef } from "react";
+import { cx } from "../internal/cx";
+import { Icon } from "../internal/icon";
+import { sortDirection, toggleSort } from "../list-params/list-params";
+import { useRowNavigation } from "../row-navigation/row-navigation";
+
+export interface Column<Row> {
+  id: string;
+  header: React.ReactNode;
+  /** Fixed width in px; one column without a width takes the rest. */
+  width?: number;
+  /** "end" for numbers and dates. */
+  align?: "start" | "end";
+  /** Values in IBM Plex Mono: addresses, ids, codes, counts. */
+  mono?: boolean;
+  sortable?: boolean;
+  /** The first press sorts this way; dates and counts usually start descending. */
+  firstSort?: "ascending" | "descending";
+  cell: (row: Row) => React.ReactNode;
+}
+
+export interface DataTableSelection<Row> {
+  selected: ReadonlySet<string>;
+  onChange: (next: Set<string>) => void;
+  /** Names the row for its checkbox: "Select ops@example.net". */
+  label: (row: Row) => string;
+}
+
+export interface DataTableProps<Row> {
+  /** Names the table for assistive technology. */
+  label: string;
+  columns: Column<Row>[];
+  rows: Row[];
+  rowKey: (row: Row) => string;
+  /** Makes each row one link; the link sits in `linkColumn`, the first column by default. */
+  rowHref?: (row: Row) => string;
+  linkColumn?: string;
+  sort?: string | null;
+  /** Sort headers as links, so the sort lives in the URL. */
+  getSortHref?: (sort: string) => string;
+  /** Sort headers as buttons, when there is no URL. */
+  onSortChange?: (sort: string) => void;
+  selection?: DataTableSelection<Row>;
+  /** Rows on screen stay at 60% with aria-busy while new rows load. */
+  pending?: boolean;
+  /** Shown in place of the rows when there are none; the header stays. */
+  empty?: React.ReactNode;
+  /** The `af-table-foot` row: the count and the pager. */
+  footer?: React.ReactNode;
+  /** J and K move through the rows. Turn it on for the page's main list only. */
+  rowNavigation?: boolean;
+}
+
+function RowNavigation({ container }: { container: React.RefObject<HTMLElement | null> }) {
+  useRowNavigation(container);
+  return null;
+}
+
+function SelectAll<Row>({
+  rows,
+  rowKey,
+  selection,
+}: {
+  rows: Row[];
+  rowKey: (row: Row) => string;
+  selection: DataTableSelection<Row>;
+}) {
+  const input = useRef<HTMLInputElement>(null);
+  const keys = rows.map(rowKey);
+  const count = keys.filter((key) => selection.selected.has(key)).length;
+  const all = keys.length > 0 && count === keys.length;
+  useEffect(() => {
+    if (input.current) input.current.indeterminate = count > 0 && !all;
+  }, [count, all]);
+  return (
+    <input
+      ref={input}
+      type="checkbox"
+      aria-label="Select all rows"
+      checked={all}
+      onChange={() => {
+        const next = new Set(selection.selected);
+        for (const key of keys) {
+          if (all) next.delete(key);
+          else next.add(key);
+        }
+        selection.onChange(next);
+      }}
+    />
+  );
+}
+
+export function DataTable<Row>({
+  label,
+  columns,
+  rows,
+  rowKey,
+  rowHref,
+  linkColumn,
+  sort = null,
+  getSortHref,
+  onSortChange,
+  selection,
+  pending = false,
+  empty,
+  footer,
+  rowNavigation = false,
+}: DataTableProps<Row>) {
+  const box = useRef<HTMLDivElement>(null);
+  const linkId = linkColumn ?? columns[0]?.id;
+  const span = columns.length + (selection ? 1 : 0);
+
+  const header = (column: Column<Row>) => {
+    if (!column.sortable) return column.header;
+    const direction = sortDirection(sort, column.id);
+    const next = toggleSort(sort, column.id, column.firstSort);
+    const arrow = (
+      <span className="af-sort-icon">
+        <Icon name={direction === "ascending" ? "arrowUp" : "arrowDown"} size={12} />
+      </span>
+    );
+    return getSortHref ? (
+      <a className="af-sort" href={getSortHref(next)}>
+        {column.header}
+        {arrow}
+      </a>
+    ) : (
+      <button type="button" className="af-sort" onClick={() => onSortChange?.(next)}>
+        {column.header}
+        {arrow}
+      </button>
+    );
+  };
+
+  return (
+    <div
+      ref={box}
+      className={cx("af-table-box", pending && "af-pending")}
+      aria-busy={pending || undefined}
+    >
+      {rowNavigation ? <RowNavigation container={box} /> : null}
+      <div className="af-table-scroll">
+        <table className="af-table" style={{ tableLayout: "fixed" }} aria-label={label}>
+          <colgroup>
+            {selection ? <col style={{ width: 44 }} /> : null}
+            {columns.map((column) => (
+              <col key={column.id} style={column.width ? { width: column.width } : undefined} />
+            ))}
+          </colgroup>
+          <thead>
+            <tr>
+              {selection ? (
+                <th>
+                  <SelectAll rows={rows} rowKey={rowKey} selection={selection} />
+                </th>
+              ) : null}
+              {columns.map((column) => (
+                <th
+                  key={column.id}
+                  className={column.align === "end" ? "af-num" : undefined}
+                  aria-sort={
+                    column.sortable ? (sortDirection(sort, column.id) ?? "none") : undefined
+                  }
+                >
+                  {header(column)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 && empty ? (
+              <tr>
+                <td colSpan={span} style={{ height: "auto" }}>
+                  {empty}
+                </td>
+              </tr>
+            ) : null}
+            {rows.map((row) => {
+              const key = rowKey(row);
+              const selected = selection?.selected.has(key) ?? false;
+              return (
+                <tr key={key} aria-selected={selection ? selected : undefined}>
+                  {selection ? (
+                    <td>
+                      <input
+                        type="checkbox"
+                        aria-label={selection.label(row)}
+                        checked={selected}
+                        onChange={() => {
+                          const next = new Set(selection.selected);
+                          if (selected) next.delete(key);
+                          else next.add(key);
+                          selection.onChange(next);
+                        }}
+                      />
+                    </td>
+                  ) : null}
+                  {columns.map((column) => {
+                    const content = column.cell(row);
+                    return (
+                      <td
+                        key={column.id}
+                        className={cx(column.align === "end" && "af-num", column.mono && "af-mono")}
+                      >
+                        {rowHref && column.id === linkId ? (
+                          <a className="af-rowlink" href={rowHref(row)}>
+                            {content}
+                          </a>
+                        ) : (
+                          content
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {footer ? <div className="af-table-foot">{footer}</div> : null}
+    </div>
+  );
+}
