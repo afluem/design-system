@@ -12,6 +12,8 @@ export interface PagerProps {
   getHref?: (page: number) => string;
   /** Used when there is no href. */
   onPageChange?: (page: number) => void;
+  /** Shows the J, K and Enter hint before the pages, for the list that `useRowNavigation` drives. */
+  keysHint?: boolean;
 }
 
 /** 1, 2, 3, ..., the last page; always the first, the last and the neighbours of the current one. */
@@ -28,7 +30,7 @@ export function pageList(page: number, pageCount: number): (number | "gap")[] {
   return out;
 }
 
-export function Pager({ page, pageCount, getHref, onPageChange }: PagerProps) {
+export function Pager({ page, pageCount, getHref, onPageChange, keysHint = false }: PagerProps) {
   const link = useLink();
   const last = Math.max(1, pageCount);
   const current = Math.min(Math.max(1, page), last);
@@ -45,6 +47,15 @@ export function Pager({ page, pageCount, getHref, onPageChange }: PagerProps) {
     );
   return (
     <nav className="af-pager" aria-label="Pagination">
+      {keysHint ? (
+        <span className="af-pager-keys" aria-hidden="true">
+          <span className="af-kbd">J</span>
+          <span className="af-kbd">K</span>
+          <span>move</span>
+          <span className="af-kbd">Enter</span>
+          <span>open</span>
+        </span>
+      ) : null}
       {step(current - 1, "Previous", current > 1)}
       {list.map((p, index) => {
         if (p === "gap") {

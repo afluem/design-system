@@ -29,6 +29,13 @@ describe("Pager", () => {
     expect(screen.getByRole("button", { name: "Next" }).hasAttribute("disabled")).toBe(true);
   });
 
+  it("keeps the keys hint out of the accessibility tree", () => {
+    const { container } = render(<Pager page={1} pageCount={3} onPageChange={() => {}} keysHint />);
+    const hint = container.querySelector(".af-pager-keys");
+    expect(hint?.getAttribute("aria-hidden")).toBe("true");
+    expect(hint?.textContent).toBe("JKmoveEnteropen");
+  });
+
   it("uses buttons when there is no URL", async () => {
     const onPageChange = vi.fn();
     render(<Pager page={1} pageCount={5} onPageChange={onPageChange} />);

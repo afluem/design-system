@@ -868,6 +868,11 @@
   --af-st-line: var(--af-color-airmail-line);
 }
 
+.af-status-group {
+  display: inline-flex;
+  gap: 6px;
+}
+
 .af-tag {
   display: inline-flex;
   align-items: center;
@@ -1284,8 +1289,15 @@
   gap: var(--af-space-2);
 }
 
+.af-toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--af-space-2);
+  margin-left: auto;
+}
+
 .af-toolbar > .af-input {
-  width: 340px;
+  width: 320px;
   max-width: 100%;
 }
 
@@ -3243,6 +3255,16 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   display: contents;
 }
 
+.af-pager-keys > span:not(.af-kbd) {
+  min-width: 0;
+  padding: 0 var(--af-space-2) 0 2px;
+  font-family: var(--af-font-family-sans);
+}
+
+.af-pager-keys > span:last-child {
+  padding-right: var(--af-space-3);
+}
+
 .af-pager :is(a, button)[aria-current="page"]:not(.af-button) {
   background: var(--af-color-surface-raised);
   box-shadow: 0 0 0 1px var(--af-color-line-strong);
@@ -3615,6 +3637,10 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   box-shadow: inset 0 0 0 1px var(--af-color-line);
   border-radius: var(--af-radius-md);
   font-size: var(--af-text-caption-size);
+}
+
+.af-health--foot {
+  margin-top: auto;
 }
 
 .af-health header {

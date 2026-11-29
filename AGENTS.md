@@ -51,6 +51,9 @@ infrastructure its operators run themselves. The repository is
   maintainer's action.
 - The Storybook runs on React (`@storybook/react-vite`). A CSS component's
   story returns its HTML as a string; a React component's story returns JSX.
+  A new screen is a React component under `storybook/stories/screens/`,
+  rendered inside `Console` (the real `AppShell`); the screens that still
+  return HTML strings are being migrated and get no new HTML.
 - Components use only `--af-*` variables; no color literal outside the token
   files and the generated mark. Every `af-*` element is `border-box`, so a
   size token is the rendered size. Every `font-size` is a `--af-text-*-size`

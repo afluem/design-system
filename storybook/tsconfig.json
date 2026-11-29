@@ -10,7 +10,9 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "types": [],
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": false
   },
   "include": ["stories/**/*.tsx"]
 }

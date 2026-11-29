@@ -128,6 +128,16 @@ describe("DataTable", () => {
     expect(document.activeElement).toBe(links[1]);
   });
 
+  it("keeps a cell's second line out of the row link's name", () => {
+    const columns = COLUMNS.map((column, index) =>
+      index === 0 ? { ...column, detail: () => "Welcome series. Email 1, version 3" } : column,
+    );
+    render(<DataTable {...base} columns={columns} rows={ROWS} rowHref={(row) => `/m/${row.id}`} />);
+    const link = screen.getAllByRole("link")[0];
+    expect(link?.textContent).not.toContain("Welcome series");
+    expect(link?.closest("td")?.textContent).toContain("Welcome series. Email 1, version 3");
+  });
+
   it("lets the keyboard scroll a table that has nothing to focus", () => {
     const plain = { ...base, columns: COLUMNS.map((column) => ({ ...column, sortable: false })) };
     const { rerender } = render(<DataTable {...plain} rows={ROWS} />);

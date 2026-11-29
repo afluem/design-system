@@ -21,6 +21,8 @@ export interface Column<Row> {
   /** The first press sorts this way; dates and counts usually start descending. */
   firstSort?: "ascending" | "descending";
   cell: (row: Row) => React.ReactNode;
+  /** A second, quieter line under the value. It stays out of the row link's name. */
+  detail?: (row: Row) => React.ReactNode;
 }
 
 export interface DataTableSelection<Row> {
@@ -237,6 +239,12 @@ export function DataTable<Row>({
                         {rowHref && column.id === linkId
                           ? link({ className: "af-rowlink", href: rowHref(row), children: content })
                           : content}
+                        {column.detail ? (
+                          <>
+                            <br />
+                            <span className="af-muted af-text-caption">{column.detail(row)}</span>
+                          </>
+                        ) : null}
                       </td>
                     );
                   })}

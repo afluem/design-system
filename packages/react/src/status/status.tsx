@@ -17,15 +17,20 @@ export interface StatusProps extends React.ComponentProps<"span"> {
   status: StatusKind;
   /** The word. Status is never color alone. */
   children: React.ReactNode;
+  /**
+   * Replaces the icon of the kind when it would misstate the state: a pause for Paused,
+   * a clock for Deferred. Keep the default everywhere else, so one icon means one thing.
+   */
+  icon?: React.ReactNode;
 }
 
-export function Status({ status, children, className, ...rest }: StatusProps) {
+export function Status({ status, children, icon, className, ...rest }: StatusProps) {
   return (
     <span
       {...rest}
       className={cx("af-status", status !== "unknown" && `af-status--${status}`, className)}
     >
-      <Icon name={ICON[status]} size={14} />
+      {icon ?? <Icon name={ICON[status]} size={14} />}
       {children}
     </span>
   );
