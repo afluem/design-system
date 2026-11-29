@@ -186,7 +186,7 @@ importers:
         version: 0.3.25
 
   packages/brand:
-    dependencies:
+    devDependencies:
       '@afluem/tokens':
         specifier: workspace:*
         version: link:../tokens

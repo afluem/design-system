@@ -1,6 +1,7 @@
 # Changelog
 
-`@afluem/tokens`, `@afluem/ui` and `@afluem/react` share one version.
+`@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
+version.
 
 ## [0.1.1](https://github.com/afluem/design-system/compare/v0.1.0...v0.1.1) (2026-11-29)
 

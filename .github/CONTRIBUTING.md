@@ -37,8 +37,8 @@ published (Releases, below), not on every merge to `main`.
 
 ## Releases
 
-`@afluem/tokens`, `@afluem/ui` and `@afluem/react` are published to npm and
-share one version, the version of this repository.
+`@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` are
+published to npm and share one version, the version of this repository.
 
 - Commit titles decide the release. A `feat` or a `fix` (also `perf` and
   `revert`) that touches anything outside `.github`, `storybook` and
@@ -55,12 +55,12 @@ share one version, the version of this repository.
 - On every push to `main`, the `release` workflow runs
   [release-please](https://github.com/googleapis/release-please), which
   opens or updates one pull request, `chore(main): release <version>`,
-  with the four `package.json` versions, `.release-please-manifest.json`
+  with the five `package.json` versions, `.release-please-manifest.json`
   and `CHANGELOG.md`, which Biome leaves alone because release-please
   writes it. `ci` runs on it as on any pull request.
 - Merging that pull request is the release: the workflow tags
   `v<version>`, writes the GitHub release, runs `just check` on the tag,
-  packs the three packages and publishes the versions npm does not have
+  packs the four packages and publishes the versions npm does not have
   yet, tokens first. Once they are published it builds the Storybook from
   the same tag and deploys it to GitHub Pages (`pages.yml`, which can also
   be started by hand on `main` to deploy the site alone). Started by hand

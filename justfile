@@ -56,11 +56,11 @@ visual-update: (visual "--update-snapshots")
 [doc("Everything CI runs: check, then the story screenshots and axe")]
 check-ci: check visual
 
-[doc("Build the three published packages and pack them into dist-packages/, as the release does")]
+[doc("Build the four published packages and pack them into dist-packages/, as the release does")]
 pack: build
     pnpm --filter @afluem/react build
     rm -rf dist-packages && mkdir dist-packages
-    for p in tokens ui react; do (cd packages/$p && pnpm pack --pack-destination ../../dist-packages >/dev/null); done
+    for p in tokens brand ui react; do (cd packages/$p && pnpm pack --pack-destination ../../dist-packages >/dev/null); done
     ls dist-packages
 
 [doc("Lint the packed packages: publint on each, Are the Types Wrong on the two with types")]

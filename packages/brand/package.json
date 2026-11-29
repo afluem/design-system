@@ -1,17 +1,33 @@
 {
   "name": "@afluem/brand",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.1",
+  "description": "The Afluem mark: the SVG, PNG marks and lockups, the avatar and the favicons.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afluem/design-system.git",
+    "directory": "packages/brand"
+  },
+  "homepage": "https://afluem.github.io/design-system/",
   "type": "module",
   "exports": {
-    "./geometry": "./src/geometry.mjs",
-    "./mark.svg": "./assets/mark.svg"
+    "./mark.svg": "./assets/mark.svg",
+    "./avatar.svg": "./assets/avatar.svg",
+    "./favicons/*": "./assets/favicons/*",
+    "./png/*": "./assets/png/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "assets"
+  ],
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "node build.mjs",
     "check": "node build.mjs --check"
   },
-  "dependencies": {
+  "devDependencies": {
     "@afluem/tokens": "workspace:*"
   }
 }

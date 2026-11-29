@@ -9,7 +9,7 @@ infrastructure its operators run themselves. The repository is
 | ----------------- | -------------------------------------------------------------------------------- |
 | `design.md`       | The rules for people and agents; read before any visual or copy change           |
 | `packages/tokens` | DTCG JSON in `src/`, built by Style Dictionary into `dist/` with a contrast gate |
-| `packages/brand`  | The mark geometry (`src/geometry.mjs`) and the generated `assets/mark.svg`       |
+| `packages/brand`  | `@afluem/brand`: the mark geometry (`src/geometry.mjs`) and the generated files  |
 | `packages/ui`     | `src/components.css`: every component, plain CSS on the tokens                   |
 | `packages/react`  | `@afluem/react`: React components on Base UI rendering the `af-*` classes        |
 | `storybook`       | Every component, foundations and screens; the site published to GitHub Pages     |
@@ -43,8 +43,8 @@ infrastructure its operators run themselves. The repository is
   screenshot cannot show. Relative imports name the file with its extension
   (`./button.tsx`, `../dialog/index.ts`); `tsc` rewrites them in `dist`. A
   test fails on any `console.error` or `console.warn`.
-- `@afluem/tokens`, `@afluem/ui` and `@afluem/react` are published with one
-  shared version. release-please writes it from the commit titles
+- `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` are
+  published with one shared version. release-please writes it from the commit titles
   (`.github/CONTRIBUTING.md`, Releases): a `feat` or `fix` that reaches a
   package releases it and its title is the changelog line; a change that
   ships nothing new to a user of the packages takes another type. Never

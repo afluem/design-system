@@ -10,12 +10,13 @@ sites and self-hosted console.
 
 ## Use
 
-Three packages on npm, released together under one version
+Four packages on npm, released together under one version
 ([changelog](CHANGELOG.md)):
 
 | Package          | What                                                          |
 | ---------------- | ------------------------------------------------------------- |
 | `@afluem/tokens` | `tokens.css`, a Tailwind CSS 4 theme and resolved values      |
+| `@afluem/brand`  | The mark as SVG and PNG, the avatar and the favicons          |
 | `@afluem/ui`     | `components.css`: every component as plain CSS, and fonts     |
 | `@afluem/react`  | The console components in React, on Base UI and those classes |
 
