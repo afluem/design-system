@@ -35,3 +35,4 @@ export * from "./tabs/index.ts";
 export * from "./timeline/index.ts";
 export * from "./toast/index.ts";
 export * from "./toolbar/index.ts";
+export * from "./tooltip/index.ts";

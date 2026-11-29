@@ -1696,6 +1696,10 @@ button.af-chip:hover {
   margin-left: auto;
 }
 
+.af-narrow {
+  max-width: 560px;
+}
+
 .af-stack {
   display: grid;
   align-content: start;
@@ -2915,6 +2919,26 @@ button.af-chip:hover {
 .af-tabs a[aria-current="page"] {
   border-color: var(--af-color-ink);
   color: var(--af-color-ink);
+}
+
+.af-tooltip-positioner {
+  z-index: var(--af-z-menu);
+}
+
+.af-tooltip-popup {
+  max-width: 300px;
+  padding: var(--af-space-2) 10px;
+  background: var(--af-color-ink);
+  border-radius: var(--af-radius-md);
+  color: var(--af-color-ink-inverse);
+  font-size: var(--af-text-caption-size);
+  line-height: var(--af-text-caption-line-height);
+  transition: opacity var(--af-duration-base) var(--af-easing-out);
+}
+
+.af-tooltip-popup[data-starting-style],
+.af-tooltip-popup[data-ending-style] {
+  opacity: 0;
 }
 
 .af-tooltip {
