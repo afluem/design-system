@@ -23,46 +23,31 @@ raster: build
 fmt:
     pnpm exec biome check --write .
 
-[doc("Lint, token build with the contrast gate, mark up to date, docs kit up to date, docs build")]
+[doc("Lint, token build with the contrast gate, mark up to date, the Hugo kit fixture build and the Storybook build")]
 check:
     pnpm exec biome ci .
     pnpm --filter @ehloguild/tokens build
     pnpm --filter @ehloguild/brand check
-    just docs-kit-check
-    just docs-build
+    just kit-check
+    just storybook-build
 
-[doc("Regenerate the kit files and token data that the docs site commits")]
-docs-kit: build
-    just hugo-kit docs
-    mkdir -p docs/data/eg
-    cp packages/tokens/dist/tokens.json packages/tokens/dist/contrast.json docs/data/eg/
+[doc("Build the tokens, then serve the Storybook on http://localhost:6006/")]
+storybook: build
+    pnpm --filter @ehloguild/storybook dev
 
-[doc("Refresh the docs kit, then serve the documentation site with live reload")]
-docs: docs-kit
-    cd docs && go run {{hugo}} server
-
-[doc("Build the documentation site into docs/public (Go only, as CI runs it)")]
-docs-build:
-    cd docs && go run {{hugo}} --gc --minify --quiet
+[doc("Build the Storybook into storybook/dist, the site the Pages workflow publishes")]
+storybook-build: build
+    pnpm --filter @ehloguild/storybook build
 
 [private]
-docs-kit-check:
+kit-check: build
     #!/usr/bin/env bash
     set -euo pipefail
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
-    just hugo-kit "$tmp" >/dev/null 2>&1
-    mkdir -p "$tmp/data/eg"
-    cp packages/tokens/dist/tokens.json packages/tokens/dist/contrast.json "$tmp/data/eg/"
-    stale=0
-    while IFS= read -r f; do
-      rel="${f#"$tmp"/}"
-      if ! cmp -s "$f" "docs/$rel"; then
-        echo "docs: $rel is out of date, run just docs-kit"
-        stale=1
-      fi
-    done < <(find "$tmp" -type f)
-    exit "$stale"
+    cp -R templates/hugo/fixture/. "$tmp/"
+    just hugo-kit "$tmp" >/dev/null
+    cd "$tmp" && go run {{hugo}} --gc --minify --quiet
 
 [doc("Copy the Hugo and Hextra kit into a project's docs directory, for example ../smtpcheck/docs")]
 hugo-kit docs: build

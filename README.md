@@ -5,17 +5,15 @@
 Tokens, the stamp mark, CSS components and a Hugo kit for EHLO Guild public
 pages, docs sites and the self-hosted console.
 
-[Live components and docs](https://ehloguild.github.io/design-system/) |
-[Console kit](https://ehloguild.github.io/design-system/docs/components/console/) |
-[Rules](design.md)
+[Storybook](https://ehloguild.github.io/design-system/) | [Rules](design.md)
 
 ## Use
 
 ```
 just install
-just docs                         # docs site with live reload on http://localhost:1313/
+just storybook                    # every component on http://localhost:6006/
 just hugo-kit ../<project>/docs   # theme a project's Hugo + Hextra site
-just check                        # lint, contrast gate, mark, docs kit, docs build
+just check                        # lint, contrast gate, mark, Hugo kit, Storybook build
 ```
 
 Requires Node.js 22, pnpm 12, Go 1.27 and `just`.

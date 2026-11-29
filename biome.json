@@ -11,12 +11,8 @@
       "!**/pnpm-lock.yaml",
       "!packages/brand/assets",
       "!templates/hugo/layouts",
-      "!docs/assets",
-      "!docs/layouts",
-      "!docs/data",
-      "!docs/static",
-      "!docs/public",
-      "!docs/resources"
+      "!templates/hugo/fixture/content",
+      "!storybook/stories/console/art.js"
     ]
   },
   "formatter": {

@@ -1,4 +1,0 @@
-{{- $status := .Get "status" | default "unknown" -}}
-{{- $words := dict "ok" "Delivered" "warn" "Deferred" "fail" "Returned" "unknown" "Unsorted" -}}
-{{- if not (isset $words $status) }}{{ errorf "rubber: status must be ok, warn, fail or unknown (%s)" .Position }}{{ end -}}
-<span class="eg-rubber eg-rubber--{{ $status }} not-prose">{{ .Get "word" | default (index $words $status) }}{{ with .Get "code" }} <code>{{ . }}</code>{{ end }}</span>

@@ -4,7 +4,7 @@ EHLO Guild builds open source tools for people who run their own email: infrastr
 
 The system covers project home pages, documentation sites, READMEs, share images, CLI output, and the console of the self-hosted platform. It is light-first (day shift); the dark theme (night shift) is designed to the same standard and ships beside it.
 
-The documentation site in `docs/` is the living reference: every component is live on its page, the console kit and a console overview can be clicked through in both themes, and it is published to GitHub Pages at https://ehloguild.github.io/design-system/. `just docs` serves it locally.
+The Storybook in `storybook/` is the living reference: foundations, every component with its states and controls, and whole console screens, in both themes and both layers. It is published to GitHub Pages at https://ehloguild.github.io/design-system/; `just storybook` serves it locally.
 
 ## Principles
 
@@ -102,7 +102,7 @@ A display line may set one phrase in `airmail-text` ("Run your own post office."
 
 ## Components
 
-`packages/ui/src/components.css` holds every component as plain CSS on the tokens, with the `eg-` prefix. Each one is live on its page in the documentation site, in both themes. Interactive states can be forced with `data-state="hover"`, `"active"` or `"focus"` for reviews and documentation.
+`packages/ui/src/components.css` holds every component as plain CSS on the tokens, with the `eg-` prefix. Each one has a story in the Storybook, in both themes. Interactive states can be forced with `data-state="hover"`, `"active"` or `"focus"` for reviews and documentation.
 
 Counter objects:
 
@@ -240,8 +240,8 @@ GitHub loads no fonts or CSS, so a README carries the mark, the order and the vo
 | `packages/tokens` | DTCG JSON in `src/` (`base.json`, `theme.light.json`, `theme.dark.json`, `layer.console.light.json`, `layer.console.dark.json`, `contrast.json`), built by Style Dictionary 5.8.0 into `dist/tokens.css`, `tailwind.css`, `hextra.css`, `index.js`, `contrast.json` |
 | `packages/brand`  | The mark geometry (`src/geometry.mjs`) and the generated `assets/mark.svg`                                                                                                                                                                                          |
 | `packages/ui`     | `src/components.css`: every component, plain CSS on the tokens                                                                                                                                                                                                      |
-| `docs`            | The documentation site and live component pages (Hugo + Hextra), themed by `just docs-kit`, published to GitHub Pages by `.github/workflows/docs.yml`; its kit files and `data/eg` token data are committed and checked by `just check`                             |
-| `templates`       | `README.md` and the Hugo + Hextra kit                                                                                                                                                                                                                               |
+| `storybook`       | The Storybook (`@storybook/html-vite`): MDX foundations and a story per component and screen, published to GitHub Pages by `.github/workflows/pages.yml`                                                                                                            |
+| `templates`       | `README.md`, the Hugo + Hextra kit, and `hugo/fixture`, the site `just check` builds with the kit to prove every shortcode renders                                                                                                                                  |
 
 - `dist/tokens.css`: `--eg-*` variables, light first, dark under `prefers-color-scheme: dark`, `[data-theme]` on any element, the console overrides under `[data-layer="console"]`, durations 0s under reduced motion.
 - `dist/tailwind.css`: a Tailwind CSS 4 `@theme inline` block without the default palette.

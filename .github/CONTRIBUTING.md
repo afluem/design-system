@@ -19,18 +19,17 @@ Project-specific styles belong here only when a second project needs them.
 ## Development
 
 Requirements: Node.js 22, pnpm 12 (through `corepack enable`), Go 1.27 for
-the docs site, and [just](https://github.com/casey/just).
+the Hugo kit check, and [just](https://github.com/casey/just).
 
 ```
 just install   # pnpm install --frozen-lockfile
-just docs      # the documentation site on http://localhost:1313/
+just storybook # every component on http://localhost:6006/
 just fmt       # Biome format and lint fixes
-just check     # Biome, the contrast gate, the mark, the docs kit, a docs build
+just check     # Biome, the contrast gate, the mark, the Hugo kit, the Storybook build
 ```
 
-`dist/` is generated and not committed. After a change to tokens,
-components, the mark or the Hugo templates, run `just docs-kit` and
-commit what it writes under `docs/`.
+`dist/` is generated and not committed. Merging to `main` publishes the
+Storybook to GitHub Pages.
 
 Coding agents: see [AGENTS.md](../AGENTS.md).
 
@@ -40,7 +39,6 @@ Coding agents: see [AGENTS.md](../AGENTS.md).
 - A title in [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
   form with a scope from `AGENTS.md`, for example
   `fix(ui): keep the receipt tear inside the card`.
-- `design.md` and the matching page under `docs/content` updated in the
-  same pull request when a rule changes; a new component or variant also
-  gets a live example on its docs page.
+- `design.md` and the matching story updated in the same pull request when
+  a rule changes; a new component or variant also gets a story.
 - `just check` passing.

@@ -1,0 +1,21 @@
+{
+  "name": "@ehloguild/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev --port 6006 --no-open",
+    "build": "storybook build --quiet --output-dir dist"
+  },
+  "dependencies": {
+    "@ehloguild/tokens": "workspace:*",
+    "@ehloguild/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "10.6.7",
+    "@storybook/addon-docs": "10.6.7",
+    "@storybook/html-vite": "10.6.7",
+    "storybook": "10.6.7",
+    "vite": "8.3.8"
+  }
+}

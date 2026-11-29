@@ -1,3 +1,0 @@
-{{- $command := .Get "command" -}}
-{{- if not $command }}{{ errorf "install: command is required (%s)" .Position }}{{ end -}}
-<div class="eg-install not-prose"><span class="eg-prompt" aria-hidden="true">$</span><code>{{ $command }}</code><button type="button" class="eg-copy" data-copy="{{ $command }}" aria-label="Copy the command {{ $command }}">Copy</button></div>
