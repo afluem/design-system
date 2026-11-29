@@ -2,16 +2,16 @@
 
 title: "Introduction"
 weight: 1
-description: "What Postmaster is, what it covers, and where its rules and values live."
+description: "What the EHLO Guild design system is, what it covers, and where its rules and values live."
 ---
 
-Postmaster is the design system of EHLO Guild, the open source guild that
+The EHLO Guild design system is the identity of the open source guild that
 builds infrastructure and developer tools for people who send their own email.
 It treats the guild as a sorting office: every tool is a stamp, every session
 gets a receipt, every result gets a rubber stamp, printed in one warm ink on
 envelope paper by day and on warm charcoal by night.
 
-{{< example source="false" label="Postmaster at a glance" >}}
+{{< example source="false" label="The design system at a glance" >}}
 {{< stamp port="587" caption="Submission" name="smtpcheck" >}}
 {{< postmark day="28 NOV" year="2026" >}}
 {{< rubber status="ok" word="Delivered" code="250" >}}

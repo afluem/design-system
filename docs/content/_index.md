@@ -1,6 +1,6 @@
 ---
 
-title: "Postmaster"
+title: "EHLO Guild design system"
 layout: hextra-home
 description: "The EHLO Guild design system. Every tool a stamp, every session a receipt, every result a rubber stamp."
 ---
@@ -9,7 +9,7 @@ description: "The EHLO Guild design system. Every tool a stamp, every session a 
 <div>
 <span class="eg-eyebrow">EHLO Guild design system</span>
 <h1 class="eg-display">Every tool a stamp.<br><em>Every session a receipt.</em></h1>
-<p class="eg-lead">Postmaster is how EHLO Guild looks and reads: tokens, a stamp mark, postal components and a Hugo kit for every project's docs.</p>
+<p class="eg-lead">The EHLO Guild design system is how the guild looks and reads: tokens, a stamp mark, postal components and a Hugo kit for every project's docs.</p>
 <div class="eg-actions">
 <a class="eg-button eg-button--primary" href="docs/getting-started/">Get started</a>
 <a class="eg-button" href="docs/components/">Browse components</a>

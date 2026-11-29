@@ -6,8 +6,9 @@ description: "Why the guild looks like a sorting office, and the seven rules tha
 ---
 
 The post office and SMTP share a vocabulary: envelope, relay, deferred,
-returned to sender, postmaster. Postmaster uses only metaphors the protocol
-already uses, so the identity explains the tools instead of decorating them.
+returned to sender, postmaster. The design system uses only metaphors the
+protocol already uses, so the identity explains the tools instead of
+decorating them.
 
 1. **Postal objects carry meaning, never decoration.** A stamp is a tool, a
    postmark is a date and a result, a rubber stamp is a verdict, a receipt is

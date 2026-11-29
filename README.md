@@ -1,9 +1,9 @@
 <img alt="EHLO Guild" src="packages/brand/assets/mark.svg" width="48" height="48">
 
-# Postmaster
+# EHLO Guild design system
 
-The EHLO Guild design system: tokens, the stamp mark, CSS components and a
-Hugo kit for public pages, docs sites and the self-hosted console.
+Tokens, the stamp mark, CSS components and a Hugo kit for EHLO Guild public
+pages, docs sites and the self-hosted console.
 
 [Live components and docs](https://ehloguild.github.io/design-system/) |
 [Console kit](https://ehloguild.github.io/design-system/docs/components/console/) |

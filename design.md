@@ -1,6 +1,6 @@
-# EHLO Guild design system: Postmaster
+# EHLO Guild design system
 
-EHLO Guild builds open source tools for people who run their own email: infrastructure and developer tools for sending, receiving and checking mail without a provider in the middle. Postmaster is its identity. The guild is a sorting office: every tool is a stamp, every session gets a receipt, every result gets a rubber stamp, printed in one warm ink on envelope paper by day and on warm charcoal by night. Postmaster replaced Pigeonhole, the first version of this identity, on 2026-11-29.
+EHLO Guild builds open source tools for people who run their own email: infrastructure and developer tools for sending, receiving and checking mail without a provider in the middle. Its design system treats the guild as a sorting office: every tool is a stamp, every session gets a receipt, every result gets a rubber stamp, printed in one warm ink on envelope paper by day and on warm charcoal by night.
 
 The system covers project home pages, documentation sites, READMEs, share images, CLI output, and the console of the self-hosted platform. It is light-first (day shift); the dark theme (night shift) is designed to the same standard and ships beside it.
 

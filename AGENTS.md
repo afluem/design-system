@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Rules for agents working in this repository: the EHLO Guild design system,
-Postmaster. EHLO Guild publishes open source infrastructure and developer tools
+Rules for agents working in this repository: the EHLO Guild design system.
+EHLO Guild publishes open source infrastructure and developer tools
 for people who send their own email, and a self-hosted platform to run it.
 
 | Path              | What                                                                             |
