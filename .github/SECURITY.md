@@ -33,4 +33,5 @@ scripts. In scope:
   access;
 - the `release` workflow publishing anything but the tarballs its own
   `pack` job built from `main`, or holding `id-token: write` outside the
-  `publish` job, which checks out no code and installs nothing.
+  `publish` job and the Pages `deploy` job, which check out no code and
+  install nothing.

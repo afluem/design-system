@@ -31,8 +31,9 @@ just check     # Biome, the contrast gate, the mark, the type scale gate, React 
 just visual    # every story against its reference screenshot, plus axe (needs Docker)
 ```
 
-`dist/` is generated and not committed. Merging to `main` publishes the
-Storybook to GitHub Pages.
+`dist/` is generated and not committed. The Storybook on GitHub Pages is
+the Storybook of the latest release: it is deployed after a release is
+published (Releases, below), not on every merge to `main`.
 
 ## Releases
 
@@ -60,9 +61,11 @@ share one version, the version of this repository.
 - Merging that pull request is the release: the workflow tags
   `v<version>`, writes the GitHub release, runs `just check` on the tag,
   packs the three packages and publishes the versions npm does not have
-  yet, tokens first. Started by hand on `main`, the workflow skips
-  release-please and publishes what npm lacks, to finish a release whose
-  publish failed.
+  yet, tokens first. Once they are published it builds the Storybook from
+  the same tag and deploys it to GitHub Pages (`pages.yml`, which can also
+  be started by hand on `main` to deploy the site alone). Started by hand
+  on `main`, the `release` workflow skips release-please and publishes
+  what npm lacks, to finish a release whose publish failed.
 - Publishing uses npm trusted publishing: no token is stored anywhere. Each
   package on npmjs.com names this repository, the workflow `release.yml`
   and the environment `npm-publish` as its trusted publisher, with
