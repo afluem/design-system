@@ -34,17 +34,30 @@ Storybook to GitHub Pages.
 
 ## Releases
 
-`@afluem/tokens`, `@afluem/ui` and `@afluem/react` are published to npm;
-`@afluem/ui` and `@afluem/react` always share a version.
+`@afluem/tokens`, `@afluem/ui` and `@afluem/react` are published to npm and
+share one version, the version of this repository.
 
-- A change to one of them comes with a changeset (`just changeset`): the
-  packages, the bump and one sentence for the changelog. Before 1.0 a
-  breaking change is a minor bump.
-- To release, a maintainer runs `just version`, which turns the pending
-  changesets into versions and `CHANGELOG.md` entries, commits the result
-  to `main`, and starts the `release` workflow by hand. It runs
-  `just check`, packs the three packages and publishes the versions npm
-  does not have yet, tokens first.
+- Commit titles decide the release. A `feat` or a `fix` (also `perf` and
+  `revert`) that touches anything outside `.github`, `storybook` and
+  `templates` goes into the next version, and its title is the line readers
+  get in `CHANGELOG.md`, so it says what changed for someone using the
+  package. `feat` is a minor bump and `fix` a patch; before 1.0 a breaking
+  change (`!` and a `BREAKING CHANGE:` footer) is a minor bump. Other types
+  release nothing: a `refactor` that changes what a package ships is a
+  `fix` or a `feat`.
+- On every push to `main`, the `release` workflow runs
+  [release-please](https://github.com/googleapis/release-please), which
+  opens or updates one pull request, `chore(main): release <version>`,
+  with the four `package.json` versions, `.release-please-manifest.json`
+  and `CHANGELOG.md`, which Biome leaves alone because release-please
+  writes it. CI does not run on that pull request, because it is opened
+  with the workflow's own token.
+- Merging that pull request is the release: the workflow tags
+  `v<version>`, writes the GitHub release, runs `just check` on the tag,
+  packs the three packages and publishes the versions npm does not have
+  yet, tokens first. Started by hand on `main`, the workflow skips
+  release-please and publishes what npm lacks, to finish a release whose
+  publish failed.
 - Publishing uses npm trusted publishing: no token is stored anywhere. Each
   package on npmjs.com names this repository, the workflow `release.yml`
   and the environment `npm-publish` as its trusted publisher, with
@@ -53,9 +66,9 @@ Storybook to GitHub Pages.
 - npm sets up a trusted publisher only for a package that already exists,
   so the first version of a new package is published by hand: `just pack`,
   then `npm publish ./dist-packages/<file>.tgz --access public` from a
-  logged-in machine with two-factor authentication, tokens first. A trusted
-  publisher that does not publish within 2 days of being set up expires, so
-  it is configured right before the next release, not earlier.
+  logged-in machine with two-factor authentication, and its `package.json`
+  joins `extra-files` in `release-please-config.json`. A trusted publisher
+  that does not publish within 2 days of being set up expires.
 - `just pack` writes the same tarballs to `dist-packages/` for a look
   before releasing.
 
@@ -69,7 +82,8 @@ Coding agents: see [AGENTS.md](../AGENTS.md).
   `fix(ui): keep the receipt tear inside the card`.
 - `design.md` and the matching story updated in the same pull request when
   a rule changes; a new component or variant also gets a story.
-- A changeset when the change reaches a published package.
+- `feat` or `fix` as the type when the change reaches a published package
+  (Releases, above).
 - `just check` and `just visual` passing. When the change is meant to be
   seen, run `just visual-update` and include the changed reference
   screenshots; the image diff is how the change gets reviewed. When

@@ -68,12 +68,3 @@ package-check: pack
     for t in dist-packages/*.tgz; do pnpm exec publint run "$t" --strict; done
     pnpm exec attw dist-packages/afluem-tokens-*.tgz --profile esm-only --no-definitely-typed --exclude-entrypoints tokens.css tailwind.css
     pnpm exec attw dist-packages/afluem-react-*.tgz --profile esm-only --no-definitely-typed --include-entrypoints $(cd packages/react/src && ls -d */ | tr -d / | grep -v '^internal$' | tr '\n' ' ')
-
-[doc("Write a changeset for a change to a published package")]
-changeset:
-    pnpm exec changeset
-
-[doc("Turn the pending changesets into versions and CHANGELOG.md entries; commit the result")]
-version:
-    pnpm exec changeset version
-    pnpm install --lockfile-only

@@ -14,7 +14,6 @@ infrastructure its operators run themselves. The repository is
 | `packages/react`  | `@afluem/react`: React components on Base UI rendering the `af-*` classes        |
 | `storybook`       | Every component, foundations and screens; the site published to GitHub Pages     |
 | `storybook/tests` | Every story as a test: reference screenshots and axe, run by `just visual`       |
-| `.changeset`      | Pending changesets for the three published packages                              |
 | `templates`       | The README template for the organization's tools                                 |
 
 - Tokens are the source of truth. Change values only in `packages/tokens/src`;
@@ -44,11 +43,14 @@ infrastructure its operators run themselves. The repository is
   screenshot cannot show. Relative imports name the file with its extension
   (`./button.tsx`, `../dialog/index.ts`); `tsc` rewrites them in `dist`. A
   test fails on any `console.error` or `console.warn`.
-- `@afluem/tokens`, `@afluem/ui` and `@afluem/react` are published. A change
-  to one of them adds a changeset under `.changeset` (the packages, the
-  bump, one sentence); never edit a version or a `CHANGELOG.md` by hand, and
-  never run `just version` or the `release` workflow: releasing is the
-  maintainer's action.
+- `@afluem/tokens`, `@afluem/ui` and `@afluem/react` are published with one
+  shared version. release-please writes it from the commit titles
+  (`.github/CONTRIBUTING.md`, Releases): a `feat` or `fix` that reaches a
+  package releases it and its title is the changelog line; a change that
+  ships nothing new to a user of the packages takes another type. Never
+  edit a version, `CHANGELOG.md` or `.release-please-manifest.json` by
+  hand, and never merge the release pull request or start the `release`
+  workflow: releasing is the maintainer's action.
 - The Storybook runs on React (`@storybook/react-vite`). A CSS component's
   story returns its HTML as a string; a React component's story returns JSX.
   A React component belongs to one group under `storybook/stories/react/`:
@@ -101,4 +103,4 @@ the image digest in the `justfile` move together.
 
 Commit titles follow Conventional Commits: `<type>(<scope>): <summary>`,
 imperative, lowercase, at most 72 characters. Scopes: `tokens`, `brand`,
-`ui`, `storybook`, `templates`, `design`.
+`ui`, `react`, `storybook`, `templates`, `design`.

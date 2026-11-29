@@ -1,6 +1,8 @@
 name: release
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions: {}
@@ -10,8 +12,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  release-please:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      released: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
   pack:
-    if: github.ref == 'refs/heads/main'
+    needs: release-please
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.release-please.outputs.released == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -19,6 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.release-please.outputs.tag || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -36,6 +57,7 @@ jobs:
 
   publish:
     needs: pack
+    if: ${{ !cancelled() && needs.pack.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: npm-publish
@@ -63,7 +85,7 @@ jobs:
             tarball="$(ls ./dist-packages/afluem-"$package"-*.tgz)"
             spec="$(tar -xzOf "$tarball" package/package.json | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>{const p=JSON.parse(s);console.log(p.name+"@"+p.version)})')"
             if [ "${spec##*@}" = "0.0.0" ]; then
-              echo "$spec has no version yet: run just version and commit first"
+              echo "$spec has no version yet"
               exit 1
             fi
             if npm view "$spec" version >/dev/null 2>&1; then

@@ -1,5 +1,6 @@
 {
   "name": "afluem-design-system",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.21.0",
@@ -9,7 +10,6 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
     "@biomejs/biome": "2.6.7",
-    "@changesets/cli": "3.0.3",
     "publint": "0.3.25"
   }
 }
