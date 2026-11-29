@@ -52,7 +52,7 @@
   color: var(--af-color-ink);
   box-shadow: var(--af-button-edge), var(--af-shadow-stamp);
   font-family: var(--af-font-family-sans);
-  font-size: 15px;
+  font-size: var(--af-text-action-size);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -124,7 +124,7 @@
 .af-button--sm {
   height: var(--af-size-control-md);
   padding: 0 var(--af-space-3);
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
 }
 
 .af-button--icon {
@@ -169,6 +169,13 @@
 }
 
 .af-link {
+  color: var(--af-color-airmail-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:where(.af-content, .af-panel, .af-card, .af-dialog, .af-toast) a:where(:not([class])) {
   color: var(--af-color-airmail-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -357,6 +364,14 @@
   letter-spacing: 0;
 }
 
+.af-rubber--sm {
+  font-size: 16px;
+}
+
+.af-rubber--sm code {
+  font-size: 12px;
+}
+
 .af-rubber--ok {
   --af-rubber: var(--af-color-ok);
 }
@@ -425,7 +440,7 @@
 
 .af-address dt {
   color: var(--af-color-ink-muted);
-  font-size: 11px;
+  font-size: var(--af-text-data-xs-size);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -462,7 +477,7 @@
   border-bottom: 1px dashed var(--af-color-line-strong);
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 12px;
+  font-size: var(--af-text-data-s-size);
   line-height: 16px;
 }
 
@@ -600,7 +615,7 @@
   border-radius: var(--af-radius-sm);
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 11px;
+  font-size: var(--af-text-data-xs-size);
   font-weight: 500;
   line-height: 1;
 }
@@ -626,7 +641,7 @@
   margin: 0;
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 12px;
+  font-size: var(--af-text-data-s-size);
   line-height: 16px;
 }
 
@@ -812,7 +827,7 @@
   color: var(--af-st);
   border-radius: var(--af-radius-sm);
   font-family: var(--af-font-family-sans);
-  font-size: 12px;
+  font-size: var(--af-text-caption-size);
   line-height: 1;
   font-weight: 500;
   white-space: nowrap;
@@ -858,7 +873,7 @@
   color: var(--af-color-ink);
   border-radius: var(--af-radius-sm);
   font-family: var(--af-font-family-mono);
-  font-size: 11.5px;
+  font-size: var(--af-text-data-s-size);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -868,7 +883,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
   white-space: nowrap;
 }
 
@@ -905,7 +920,7 @@
   background: var(--af-color-surface-active);
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 11px;
+  font-size: var(--af-text-data-xs-size);
   font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -925,7 +940,7 @@
   height: var(--af-size-control-md);
   padding: 0 var(--af-space-3);
   border-radius: var(--af-radius-md);
-  font-size: 13.5px;
+  font-size: var(--af-text-label-size);
   font-weight: 500;
   gap: 6px;
 }
@@ -933,13 +948,13 @@
 [data-layer="console"] .af-button--sm {
   height: var(--af-size-control-sm);
   padding: 0 10px;
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
 }
 
 [data-layer="console"] .af-button--lg {
   height: var(--af-size-control-lg);
   padding: 0 var(--af-space-4);
-  font-size: 14.5px;
+  font-size: var(--af-text-body-l-size);
 }
 
 [data-layer="console"] .af-button--icon {
@@ -1036,7 +1051,7 @@
   background: transparent;
   color: var(--af-color-ink);
   font-family: var(--af-font-family-sans);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
   outline: none;
 }
 
@@ -1046,7 +1061,7 @@
 
 .af-input--mono :is(input, select) {
   font-family: var(--af-font-family-mono);
-  font-size: 13px;
+  font-size: var(--af-text-data-size);
 }
 
 .af-input > svg {
@@ -1071,7 +1086,7 @@
   border-radius: calc(var(--af-radius-md) - 1px) 0 0 calc(var(--af-radius-md) - 1px);
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 13px;
+  font-size: var(--af-text-data-size);
   white-space: nowrap;
 }
 
@@ -1099,8 +1114,8 @@
   align-items: flex-start;
   gap: 10px;
   color: var(--af-color-ink);
-  font-size: 13.5px;
-  line-height: 20px;
+  font-size: var(--af-text-body-size);
+  line-height: var(--af-text-body-line-height);
   cursor: pointer;
 }
 
@@ -1159,8 +1174,8 @@
   justify-content: space-between;
   gap: var(--af-space-4);
   color: var(--af-color-ink);
-  font-size: 13.5px;
-  line-height: 20px;
+  font-size: var(--af-text-body-size);
+  line-height: var(--af-text-body-line-height);
 }
 
 .af-switch input {
@@ -1204,7 +1219,7 @@
 
 .af-switch-state {
   margin-left: auto;
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
 }
 
 :is(.af-check, .af-switch) input:focus-visible {
@@ -1231,9 +1246,9 @@
   border-radius: var(--af-radius-sm);
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-sans);
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
   font-weight: 500;
-  line-height: 18px;
+  line-height: var(--af-text-label-line-height);
   cursor: pointer;
   transition:
     color var(--af-duration-fast) var(--af-easing-out),
@@ -1279,7 +1294,7 @@
   border: 1px dashed var(--af-color-line-strong);
   border-radius: var(--af-radius-md);
   color: var(--af-color-ink-muted);
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
   white-space: nowrap;
 }
 
@@ -1355,7 +1370,7 @@ button.af-chip:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
   line-height: 20px;
   color: var(--af-color-ink-muted);
   white-space: nowrap;
@@ -1385,7 +1400,7 @@ button.af-chip:hover {
   align-items: baseline;
   gap: var(--af-space-2);
   margin-bottom: var(--af-space-1);
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
 }
 
 .af-msg-head b {
@@ -1394,15 +1409,15 @@ button.af-chip:hover {
 
 .af-msg-head time {
   font-family: var(--af-font-family-mono);
-  font-size: 11.5px;
+  font-size: var(--af-text-data-s-size);
   color: var(--af-color-ink-muted);
 }
 
 .af-msg-body {
   display: grid;
   gap: var(--af-space-3);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--af-text-body-l-size);
+  line-height: var(--af-text-body-l-line-height);
 }
 
 .af-msg-body p {
@@ -1444,13 +1459,13 @@ button.af-chip:hover {
 }
 
 .af-file-head b {
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
   font-weight: 500;
 }
 
 .af-file-head small {
   font-family: var(--af-font-family-mono);
-  font-size: 11.5px;
+  font-size: var(--af-text-data-s-size);
   color: var(--af-color-ink-muted);
 }
 
@@ -1467,8 +1482,8 @@ button.af-chip:hover {
   align-items: start;
   gap: 10px;
   padding: 9px 14px;
-  font-size: 13.5px;
-  line-height: 20px;
+  font-size: var(--af-text-body-size);
+  line-height: var(--af-text-body-line-height);
 }
 
 .af-readout-row + .af-readout-row {
@@ -1482,7 +1497,7 @@ button.af-chip:hover {
 .af-readout-row small {
   display: block;
   color: var(--af-color-ink-muted);
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-proposal {
@@ -1505,13 +1520,13 @@ button.af-chip:hover {
 
 .af-proposal-head h4 {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--af-text-heading-size);
   font-weight: 600;
 }
 
 .af-proposal-head p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
   color: var(--af-color-ink-muted);
 }
 
@@ -1529,7 +1544,7 @@ button.af-chip:hover {
   align-items: center;
   gap: 10px;
   padding: 7px 14px;
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
 }
 
 .af-steps li::before {
@@ -1542,13 +1557,13 @@ button.af-chip:hover {
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px var(--af-color-line-strong);
   font-family: var(--af-font-family-mono);
-  font-size: 11px;
+  font-size: var(--af-text-data-xs-size);
   color: var(--af-color-ink-muted);
 }
 
 .af-steps .af-step-kind {
   font-family: var(--af-font-family-mono);
-  font-size: 11.5px;
+  font-size: var(--af-text-data-xs-size);
   color: var(--af-color-ink-muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1566,7 +1581,7 @@ button.af-chip:hover {
 .af-proposal-foot small {
   margin-left: auto;
   color: var(--af-color-ink-muted);
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-composer {
@@ -1591,7 +1606,7 @@ button.af-chip:hover {
   background: transparent;
   color: var(--af-color-ink);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--af-text-body-l-size);
   resize: none;
   outline: none;
 }
@@ -1600,6 +1615,17 @@ button.af-chip:hover {
   box-shadow:
     0 0 0 1px var(--af-color-focus),
     0 0 0 3px var(--af-color-airmail-soft);
+}
+
+.af-composer--compact {
+  padding: var(--af-space-2) 10px;
+  border-radius: var(--af-radius-lg);
+  box-shadow: 0 0 0 1px var(--af-color-control-border);
+}
+
+.af-composer--compact textarea {
+  min-height: 36px;
+  font-size: var(--af-text-body-size);
 }
 
 .af-composer textarea::placeholder {
@@ -1648,7 +1674,7 @@ button.af-chip:hover {
 .af-panel h4 {
   margin: 0;
   font-family: var(--af-font-family-mono);
-  font-size: 11px;
+  font-size: var(--af-text-data-xs-size);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1661,7 +1687,7 @@ button.af-chip:hover {
   align-items: center;
   justify-content: space-between;
   gap: var(--af-space-2);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
 }
 
 .af-email-meta {
@@ -1673,7 +1699,7 @@ button.af-chip:hover {
   border-radius: 6px 6px 0 0;
   font-family: var(--af-font-family-sans);
   color: var(--af-color-ink);
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
 }
 
 .af-email-meta span {
@@ -1720,7 +1746,7 @@ button.af-chip:hover {
   padding: var(--af-space-2) var(--af-space-3);
   border-bottom: 1px solid var(--af-color-line);
   font-family: var(--af-font-family-mono);
-  font-size: 11px;
+  font-size: var(--af-text-data-xs-size);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--af-color-ink-muted);
@@ -1737,12 +1763,12 @@ button.af-chip:hover {
 }
 
 .af-node-body b {
-  font-size: 14px;
+  font-size: var(--af-text-heading-size);
   font-weight: 600;
 }
 
 .af-node-body small {
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
   color: var(--af-color-ink-muted);
 }
 
@@ -1753,7 +1779,7 @@ button.af-chip:hover {
   padding: var(--af-space-2) var(--af-space-3);
   border-top: 1px solid var(--af-color-line);
   font-family: var(--af-font-family-mono);
-  font-size: 11.5px;
+  font-size: var(--af-text-data-s-size);
   color: var(--af-color-ink-muted);
 }
 
@@ -1849,7 +1875,7 @@ button.af-chip:hover {
 
 .af-device > small {
   font-family: var(--af-font-family-mono);
-  font-size: 11.5px;
+  font-size: var(--af-text-data-s-size);
   color: var(--af-color-ink-muted);
 }
 
@@ -1879,7 +1905,7 @@ button.af-chip:hover {
   border-bottom: 1px solid var(--af-color-line);
   background: var(--af-color-surface-sunken);
   font-family: var(--af-font-family-mono);
-  font-size: 11px;
+  font-size: var(--af-text-data-xs-size);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1893,8 +1919,8 @@ button.af-chip:hover {
   align-items: start;
   padding: 10px var(--af-space-4);
   border-bottom: 1px solid var(--af-color-line);
-  font-size: 13.5px;
-  line-height: 20px;
+  font-size: var(--af-text-body-size);
+  line-height: var(--af-text-body-line-height);
 }
 
 .af-checklist-row svg {
@@ -1904,12 +1930,12 @@ button.af-chip:hover {
 .af-checklist-row small {
   display: block;
   color: var(--af-color-ink-muted);
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-checklist-row > :last-child {
   font-family: var(--af-font-family-mono);
-  font-size: 11.5px;
+  font-size: var(--af-text-data-s-size);
   color: var(--af-color-ink-muted);
 }
 
@@ -1918,7 +1944,7 @@ button.af-chip:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
   color: var(--af-color-ink-muted);
 }
 
@@ -1996,14 +2022,14 @@ button.af-chip:hover {
   border-radius: var(--af-radius-lg);
   color: var(--af-color-ink);
   font-family: var(--af-font-family-sans);
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
   line-height: 19px;
 }
 
 .af-diff {
   display: grid;
   gap: var(--af-space-1);
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-diff del {
@@ -2049,7 +2075,7 @@ button.af-chip:hover {
 .af-panel-note {
   margin: 0;
   color: var(--af-color-ink-muted);
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
   line-height: 19px;
 }
 
@@ -2104,7 +2130,7 @@ button.af-chip:hover {
   border-collapse: separate;
   border-spacing: 0;
   color: var(--af-color-ink);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
 }
 
 .af-table th {
@@ -2113,7 +2139,7 @@ button.af-chip:hover {
   background: var(--af-color-surface-sunken);
   border-bottom: 1px solid var(--af-color-line);
   color: var(--af-color-ink-muted);
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
   font-weight: 500;
   text-align: left;
   white-space: nowrap;
@@ -2170,21 +2196,21 @@ button.af-chip:hover {
 
 .af-mono {
   font-family: var(--af-font-family-mono);
-  font-size: 12.5px;
+  font-size: var(--af-text-data-s-size);
 }
 
 .af-file .af-table th {
   height: 28px;
-  font-size: 12px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-file .af-table tbody tr td {
   height: 32px;
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
 }
 
 .af-readout-row .af-mono {
-  font-size: 12.5px;
+  font-size: var(--af-text-data-s-size);
 }
 
 .af-muted {
@@ -2194,7 +2220,7 @@ button.af-chip:hover {
 .af-table td.af-muted {
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 12.5px;
+  font-size: var(--af-text-data-s-size);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2255,8 +2281,8 @@ button.af-chip:hover {
 
 .af-metric-value {
   font-family: var(--af-font-family-mono);
-  font-size: 24px;
-  line-height: 30px;
+  font-size: var(--af-text-metric-size);
+  line-height: var(--af-text-metric-line-height);
   font-weight: 500;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -2265,7 +2291,7 @@ button.af-chip:hover {
 .af-metric-value small {
   margin-left: 2px;
   color: var(--af-color-ink-muted);
-  font-size: 14px;
+  font-size: var(--af-text-body-l-size);
   letter-spacing: 0;
 }
 
@@ -2276,7 +2302,7 @@ button.af-chip:hover {
   gap: var(--af-space-2);
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 12px;
+  font-size: var(--af-text-data-s-size);
   line-height: 16px;
 }
 
@@ -2350,15 +2376,15 @@ button.af-chip:hover {
 }
 
 .af-dns-kind b {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: var(--af-text-label-size);
+  line-height: var(--af-text-label-line-height);
   font-weight: 600;
 }
 
 .af-dns-kind span {
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 11.5px;
+  font-size: var(--af-text-data-s-size);
   line-height: 16px;
   overflow-wrap: anywhere;
 }
@@ -2392,7 +2418,7 @@ button.af-chip:hover {
   border: 1px solid var(--af-color-line);
   border-radius: var(--af-radius-sm);
   font-family: var(--af-font-family-mono);
-  font-size: 12px;
+  font-size: var(--af-text-data-s-size);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2517,7 +2543,7 @@ button.af-chip:hover {
 }
 
 .af-timeline-body b {
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
   font-weight: 500;
 }
 
@@ -2536,14 +2562,14 @@ button.af-chip:hover {
   border: 1px solid var(--af-color-line);
   border-radius: var(--af-radius-sm);
   font-family: var(--af-font-family-mono);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--af-text-data-s-size);
+  line-height: var(--af-text-data-s-line-height);
 }
 
 .af-timeline time {
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 12px;
+  font-size: var(--af-text-data-s-size);
   line-height: 20px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -2561,8 +2587,8 @@ button.af-chip:hover {
   box-shadow: inset 0 0 0 1px var(--af-al-line);
   border-radius: var(--af-radius-md);
   color: var(--af-color-ink);
-  font-size: 13.5px;
-  line-height: 20px;
+  font-size: var(--af-text-body-size);
+  line-height: var(--af-text-body-line-height);
 }
 
 .af-alert > svg {
@@ -2614,8 +2640,8 @@ button.af-chip:hover {
   border-radius: var(--af-radius-lg);
   box-shadow: var(--af-shadow-lg);
   color: var(--af-color-ink);
-  font-size: 13.5px;
-  line-height: 20px;
+  font-size: var(--af-text-body-size);
+  line-height: var(--af-text-body-line-height);
 }
 
 .af-toast > svg {
@@ -2664,8 +2690,8 @@ button.af-chip:hover {
 .af-dialog-body h3,
 .af-dialog-body h4 {
   margin: 0;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: var(--af-text-title-size);
+  line-height: var(--af-text-title-line-height);
   font-weight: 600;
 }
 
@@ -2673,8 +2699,8 @@ button.af-chip:hover {
   margin: 6px 0 0;
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 11px;
-  line-height: 16px;
+  font-size: var(--af-text-data-xs-size);
+  line-height: var(--af-text-data-xs-line-height);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2683,7 +2709,7 @@ button.af-chip:hover {
 .af-dialog-body > p {
   margin: 0;
   color: var(--af-color-ink-muted);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
   line-height: 21px;
 }
 
@@ -2733,7 +2759,7 @@ button.af-chip:hover {
   max-width: 36ch;
   margin: 0;
   color: var(--af-color-ink-muted);
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
   line-height: 20px;
 }
 
@@ -2752,7 +2778,7 @@ button.af-chip:hover {
   padding: var(--af-space-2) 0 10px;
   border-bottom: 2px solid transparent;
   color: var(--af-color-ink-muted);
-  font-size: 13.5px;
+  font-size: var(--af-text-label-size);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
@@ -2783,7 +2809,7 @@ button.af-chip:hover {
   background: var(--af-color-ink);
   border-radius: var(--af-radius-sm);
   color: var(--af-color-ink-inverse);
-  font-size: 12px;
+  font-size: var(--af-text-caption-size);
   line-height: 16px;
   white-space: nowrap;
   transform: translateX(-50%);
@@ -2796,7 +2822,7 @@ button.af-chip:hover {
   background: color-mix(in srgb, var(--af-color-ink-inverse) 22%, transparent);
   box-shadow: none;
   color: inherit;
-  font-size: 10.5px;
+  font-size: var(--af-text-data-xs-size);
 }
 
 .af-command {
@@ -2830,7 +2856,7 @@ button.af-chip:hover {
   background: transparent;
   color: var(--af-color-ink);
   font-family: var(--af-font-family-sans);
-  font-size: 14.5px;
+  font-size: var(--af-text-body-l-size);
   outline: none;
 }
 
@@ -2850,7 +2876,7 @@ button.af-chip:hover {
   display: block;
   padding: 6px var(--af-space-2) 4px;
   color: var(--af-color-ink-muted);
-  font-size: 11.5px;
+  font-size: var(--af-text-caption-size);
   font-weight: 500;
 }
 
@@ -2861,7 +2887,7 @@ button.af-chip:hover {
   height: 34px;
   padding: 0 var(--af-space-2);
   border-radius: var(--af-radius-md);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
 }
 
 .af-command-item[aria-selected="true"] {
@@ -2881,7 +2907,7 @@ button.af-chip:hover {
   gap: var(--af-space-1);
   margin-left: auto;
   color: var(--af-color-ink-muted);
-  font-size: 12px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-view-switch {
@@ -2913,7 +2939,7 @@ button.af-chip:hover {
 
 .af-view-switch b {
   overflow: hidden;
-  font-size: 14px;
+  font-size: var(--af-text-heading-size);
   font-weight: 600;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -2921,7 +2947,7 @@ button.af-chip:hover {
 
 .af-view-switch small {
   color: var(--af-color-ink-muted);
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-view-switch > svg {
@@ -2956,7 +2982,7 @@ button.af-chip:hover {
 .af-menu small {
   padding: var(--af-space-2) var(--af-space-2) var(--af-space-1);
   color: var(--af-color-ink-muted);
-  font-size: 12px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-menu hr {
@@ -2973,7 +2999,7 @@ button.af-chip:hover {
   padding: 0 var(--af-space-2);
   border-radius: var(--af-radius-md);
   color: var(--af-color-ink);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
   text-decoration: none;
 }
 
@@ -2998,14 +3024,14 @@ button.af-chip:hover {
   gap: var(--af-space-1);
   margin-left: auto;
   color: var(--af-color-ink-muted);
-  font-size: 12px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-menu-user {
   display: grid;
   padding: var(--af-space-2) var(--af-space-2) 6px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: var(--af-text-label-size);
+  line-height: var(--af-text-label-line-height);
 }
 
 .af-menu-user span {
@@ -3030,7 +3056,7 @@ button.af-chip:hover {
     0 0 0 1px var(--af-color-line),
     var(--af-shadow-lg);
   border-radius: var(--af-radius-lg);
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-shortcut-hint span {
@@ -3164,7 +3190,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   border-radius: var(--af-radius-md);
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 12.5px;
+  font-size: var(--af-text-data-s-size);
   text-decoration: none;
   border: 0;
   background: transparent;
@@ -3187,7 +3213,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
     0 0 0 1px var(--af-color-line-strong),
     var(--af-shadow-lg);
   border-radius: var(--af-radius-lg);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
 }
 
 .af-selection-bar > b {
@@ -3211,7 +3237,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   border-radius: var(--af-radius-lg);
   background: var(--af-color-surface-sunken);
   color: var(--af-color-ink-muted);
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
 }
 
 .af-filedrop--filled {
@@ -3233,7 +3259,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 .af-filedrop--filled small {
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 12px;
+  font-size: var(--af-text-data-s-size);
 }
 
 .af-progress {
@@ -3262,7 +3288,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   box-shadow: inset 0 0 0 1px var(--af-color-line);
   border-radius: var(--af-radius-md);
   font-family: var(--af-font-family-mono);
-  font-size: 13px;
+  font-size: var(--af-text-data-size);
 }
 
 .af-secret > code {
@@ -3286,7 +3312,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--af-space-2) var(--af-space-4);
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
 }
 
 .af-shortcut-list dd {
@@ -3295,7 +3321,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   gap: var(--af-space-1);
   margin: 0;
   color: var(--af-color-ink-muted);
-  font-size: 12px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-backdrop {
@@ -3344,7 +3370,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 .af-dialog-foot-note {
   margin-right: auto;
   align-self: center;
-  font-size: 13px;
+  font-size: var(--af-text-label-size);
 }
 
 .af-toast-viewport {
@@ -3374,7 +3400,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 
 .af-kbd-then {
   color: var(--af-color-ink-muted);
-  font-size: 12px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-command-list {
@@ -3387,7 +3413,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   margin: 0;
   padding: var(--af-space-6);
   color: var(--af-color-ink-muted);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
   text-align: center;
 }
 
@@ -3401,7 +3427,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   box-shadow: 0 0 0 1px var(--af-color-line-strong);
   border-radius: var(--af-radius-md);
   color: var(--af-color-ink);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
   transform: translateY(-200%);
 }
 
@@ -3421,7 +3447,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   padding: 0 var(--af-space-3);
   border-bottom: 1px solid var(--af-color-line);
   background: var(--af-color-surface-sunken);
-  font-size: 14px;
+  font-size: var(--af-text-body-l-size);
 }
 
 .af-topbar > span {
@@ -3480,7 +3506,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 .af-nav small {
   padding: 10px var(--af-space-2) 4px;
   color: var(--af-color-ink-muted);
-  font-size: 11.5px;
+  font-size: var(--af-text-caption-size);
   font-weight: 500;
 }
 
@@ -3492,7 +3518,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   padding: 0 var(--af-space-2);
   border-radius: var(--af-radius-md);
   color: var(--af-color-ink-muted);
-  font-size: 14px;
+  font-size: var(--af-text-body-l-size);
   text-decoration: none;
   transition:
     background-color var(--af-duration-fast) var(--af-easing-out),
@@ -3542,7 +3568,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   background: var(--af-color-surface);
   box-shadow: inset 0 0 0 1px var(--af-color-line);
   border-radius: var(--af-radius-md);
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-health header {
@@ -3556,7 +3582,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 .af-health li > span:last-child {
   color: var(--af-color-ink-muted);
   font-family: var(--af-font-family-mono);
-  font-size: 11.5px;
+  font-size: var(--af-text-data-s-size);
   font-variant-numeric: tabular-nums;
 }
 
@@ -3575,7 +3601,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 }
 
 .af-health .af-dot {
-  font-size: 12.5px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-health-update {
@@ -3585,7 +3611,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   padding-top: var(--af-space-2);
   border-top: 1px solid var(--af-color-line);
   color: var(--af-color-airmail-text);
-  font-size: 12px;
+  font-size: var(--af-text-caption-size);
 }
 
 .af-content {
@@ -3617,10 +3643,15 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   letter-spacing: var(--af-text-page-title-tracking);
 }
 
+.af-page-header h2 > .af-mono {
+  font-size: var(--af-text-data-size);
+  font-weight: 400;
+}
+
 .af-page-header p {
   margin: 0;
   color: var(--af-color-ink-muted);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
 }
 
 .af-page-header-actions {
@@ -3649,7 +3680,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   gap: var(--af-space-3);
   padding: var(--af-space-3) var(--af-space-4);
   border-top: 1px solid var(--af-color-line);
-  font-size: 13.5px;
+  font-size: var(--af-text-body-size);
 }
 
 .af-attention li:first-child {
@@ -3671,6 +3702,53 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   color: var(--af-color-ink-muted);
   font-size: var(--af-text-caption-size);
   line-height: var(--af-text-caption-line-height);
+}
+
+.af-text-title {
+  font-size: var(--af-text-title-size);
+  font-weight: var(--af-text-title-weight);
+  line-height: var(--af-text-title-line-height);
+}
+
+.af-text-heading {
+  font-size: var(--af-text-heading-size);
+  font-weight: var(--af-text-heading-weight);
+  line-height: var(--af-text-heading-line-height);
+}
+
+.af-text-body-l {
+  font-size: var(--af-text-body-l-size);
+  line-height: var(--af-text-body-l-line-height);
+}
+
+.af-text-body {
+  font-size: var(--af-text-body-size);
+  line-height: var(--af-text-body-line-height);
+}
+
+.af-text-label {
+  font-size: var(--af-text-label-size);
+  line-height: var(--af-text-label-line-height);
+}
+
+.af-text-caption {
+  font-size: var(--af-text-caption-size);
+  line-height: var(--af-text-caption-line-height);
+}
+
+.af-text-data {
+  font-size: var(--af-text-data-size);
+  line-height: var(--af-text-data-line-height);
+}
+
+.af-text-data-s {
+  font-size: var(--af-text-data-s-size);
+  line-height: var(--af-text-data-s-line-height);
+}
+
+.af-text-data-xs {
+  font-size: var(--af-text-data-xs-size);
+  line-height: var(--af-text-data-xs-line-height);
 }
 
 :is(

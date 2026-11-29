@@ -232,7 +232,7 @@ function Messages() {
           </>
         }
       />
-      <p className="af-mono af-muted" style={{ margin: 0, fontSize: 12 }}>
+      <p className="af-mono af-muted" style={{ margin: 0 }}>
         URL: {url}
       </p>
     </div>

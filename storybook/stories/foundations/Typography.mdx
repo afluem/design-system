@@ -25,8 +25,22 @@ column, with tabular figures.
 
 ## Console
 
-<Row label="page-title 20/28" style={{ font: "600 20px/28px var(--af-font-family-sans)", letterSpacing: "-0.015em" }}>Domains</Row>
-<Row label="heading 14/20" style={{ font: "600 14px/20px var(--af-font-family-sans)" }}>DNS records for example.com</Row>
-<Row label="body 13.5/20" style={{ font: "400 13.5px/20px var(--af-font-family-sans)" }}>Add these records at your DNS provider. Verification runs every 10 minutes for 72 hours.</Row>
-<Row label="caption 12.5/18" style={{ font: "400 12.5px/18px var(--af-font-family-sans)", color: "var(--af-color-ink-muted)" }}>Last checked 2026-11-29 09:41 UTC</Row>
-<Row label="data 13/20" style={{ font: "400 13px/20px var(--af-font-family-mono)", fontVariantNumeric: "tabular-nums" }}>451 4.7.1   18,402   203.0.113.25   131.4ms</Row>
+Four sizes carry the console: 11, 12, 13 and 14px. Each step is one whole
+pixel, and every size in `components.css` is one of these tokens; the build
+stops on a raw font size.
+
+<Row label="page-title 20/28" style={{ font: "600 var(--af-text-page-title-size)/var(--af-text-page-title-line-height) var(--af-font-family-sans)", letterSpacing: "-0.015em" }}>Domains</Row>
+<Row label="title 16/24" style={{ font: "600 var(--af-text-title-size)/var(--af-text-title-line-height) var(--af-font-family-sans)" }}>Remove domain</Row>
+<Row label="heading 14/20" style={{ font: "600 var(--af-text-heading-size)/var(--af-text-heading-line-height) var(--af-font-family-sans)" }}>DNS records for example.com</Row>
+<Row label="body-l 14/22" style={{ font: "400 var(--af-text-body-l-size)/var(--af-text-body-l-line-height) var(--af-font-family-sans)" }}>Draft a welcome series for the trial sign-ups from November.</Row>
+<Row label="body 13/20" style={{ font: "400 var(--af-text-body-size)/var(--af-text-body-line-height) var(--af-font-family-sans)" }}>Add these records at your DNS provider. Verification runs every 10 minutes for 72 hours.</Row>
+<Row label="label 13/18" style={{ font: "500 var(--af-text-label-size)/var(--af-text-label-line-height) var(--af-font-family-sans)" }}>Sending domain</Row>
+<Row label="caption 12/18" style={{ font: "400 var(--af-text-caption-size)/var(--af-text-caption-line-height) var(--af-font-family-sans)", color: "var(--af-color-ink-muted)" }}>Last checked 2026-11-29 09:41 UTC</Row>
+
+## Data
+
+<Row label="metric 24/30" style={{ font: "500 var(--af-text-metric-size)/var(--af-text-metric-line-height) var(--af-font-family-mono)", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.03em" }}>98.4%</Row>
+<Row label="code 13/22" style={{ font: "400 var(--af-text-code-size)/var(--af-text-code-line-height) var(--af-font-family-mono)" }}>S: 250 2.0.0 Ok: queued as 4F2A1</Row>
+<Row label="data 13/20" style={{ font: "400 var(--af-text-data-size)/var(--af-text-data-line-height) var(--af-font-family-mono)", fontVariantNumeric: "tabular-nums" }}>brew install smtpcheck</Row>
+<Row label="data-s 12/18" style={{ font: "400 var(--af-text-data-s-size)/var(--af-text-data-s-line-height) var(--af-font-family-mono)", fontVariantNumeric: "tabular-nums" }}>451 4.7.1   18,402   203.0.113.25   131.4ms</Row>
+<Row label="data-xs 11/16" style={{ font: "500 var(--af-text-data-xs-size)/var(--af-text-data-xs-line-height) var(--af-font-family-mono)", letterSpacing: "0.01em" }}>G   H   214   CONTENT</Row>

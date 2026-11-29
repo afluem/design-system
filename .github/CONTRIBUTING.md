@@ -25,7 +25,7 @@ Requirements: Node.js 22, pnpm 12 (through `corepack enable`) and
 just install   # pnpm install --frozen-lockfile
 just storybook # every component on http://localhost:6006/
 just fmt       # Biome format and lint fixes
-just check     # Biome, the contrast gate, the mark, React typecheck and tests, the Storybook build
+just check     # Biome, the contrast gate, the mark, the type scale gate, React typecheck and tests, the Storybook build
 ```
 
 `dist/` is generated and not committed. Merging to `main` publishes the

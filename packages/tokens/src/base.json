@@ -95,6 +95,21 @@
       },
       "$description": "Marketing: the paragraph under a hero or section headline, in ink-muted."
     },
+    "action": {
+      "size": {
+        "$type": "dimension",
+        "$value": "15px"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "$description": "Marketing: the label of a home page button."
+    },
     "doc-title": {
       "size": {
         "$type": "dimension",
@@ -201,6 +216,21 @@
       },
       "$description": "Console: the h1 of a page, one per view."
     },
+    "title": {
+      "size": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "$description": "Console: the title of a dialog."
+    },
     "heading": {
       "size": {
         "$type": "dimension",
@@ -216,10 +246,25 @@
       },
       "$description": "Console: card and section titles."
     },
+    "body-l": {
+      "size": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "22px"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "$description": "Console: navigation, the composer and chat messages, the command menu input."
+    },
     "body": {
       "size": {
         "$type": "dimension",
-        "$value": "13.5px"
+        "$value": "13px"
       },
       "line-height": {
         "$type": "dimension",
@@ -229,7 +274,7 @@
         "$type": "fontWeight",
         "$value": 400
       },
-      "$description": "Console: running text, table cells, field values."
+      "$description": "Console: running text, table cells, field values, menu items."
     },
     "label": {
       "size": {
@@ -244,12 +289,12 @@
         "$type": "fontWeight",
         "$value": 500
       },
-      "$description": "UI: form labels, buttons, badges, the sidebar group name."
+      "$description": "UI: form labels, buttons, tabs, secondary lines."
     },
     "caption": {
       "size": {
         "$type": "dimension",
-        "$value": "12.5px"
+        "$value": "12px"
       },
       "line-height": {
         "$type": "dimension",
@@ -259,12 +304,12 @@
         "$type": "fontWeight",
         "$value": 400
       },
-      "$description": "Console: help text, metadata, table footers; receipt headers."
+      "$description": "Console: help text, metadata, table headers and footers, badges, group labels; receipt headers."
     },
     "code": {
       "size": {
         "$type": "dimension",
-        "$value": "13.5px"
+        "$value": "13px"
       },
       "line-height": {
         "$type": "dimension",
@@ -289,9 +334,24 @@
         "$type": "fontWeight",
         "$value": 400
       },
-      "$description": "Data: inline code, reply codes, durations and identifiers in tables."
+      "$description": "Data: inline code, the install line, mono field values and secrets."
     },
     "data-s": {
+      "size": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "18px"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "$description": "Data: mono values in table rows, timestamps, tags and metadata beside body text."
+    },
+    "data-xs": {
       "size": {
         "$type": "dimension",
         "$value": "11px"
@@ -308,7 +368,26 @@
         "$type": "dimension",
         "$value": "0.01em"
       },
-      "$description": "Data: keycaps, chart ticks, badge counts."
+      "$description": "Data: keycaps, counts, chart ticks and the uppercase mono headings of a group."
+    },
+    "metric": {
+      "size": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "30px"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "tracking": {
+        "$type": "dimension",
+        "$value": "-0.03em"
+      },
+      "$description": "Data: the one large number of a metric card."
     },
     "eyebrow": {
       "size": {

@@ -52,7 +52,7 @@ export const Approval = {
 <span class="af-status af-status--ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Approved</span>
 </div>
 <div class="af-states"><span>or back from review:</span><span class="af-status af-status--warn"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Changes requested</span></div>
-<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0 2px"><span class="af-rubber af-rubber--ok" style="font-size: 16px">Approved<code style="font-size: 12px">v3</code></span><span class="af-panel-note">Tiago Ferraz<br>29 Nov, 14:52</span></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0 2px"><span class="af-rubber af-rubber--ok af-rubber--sm">Approved<code>v3</code></span><span class="af-panel-note">Tiago Ferraz<br>29 Nov, 14:52</span></div>
 
 </section>
 </div></div>`,

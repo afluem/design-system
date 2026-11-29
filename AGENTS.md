@@ -44,7 +44,9 @@ infrastructure its operators run themselves. The repository is
   story returns its HTML as a string; a React component's story returns JSX.
 - Components use only `--af-*` variables; no color literal outside the token
   files and the generated mark. Every `af-*` element is `border-box`, so a
-  size token is the rendered size. Stacking uses the `z-*` tokens; an
+  size token is the rendered size. Every `font-size` is a `--af-text-*-size`
+  token (`design.md`, Typography); the gate in `packages/ui/check.mjs` stops
+  on a raw size outside printed lettering. Stacking uses the `z-*` tokens; an
   interactive element shows the 2px `focus` ring on keyboard focus. A new
   component or variant gets a story under `storybook/stories` and an entry in
   `design.md` (Components) in the same change.
