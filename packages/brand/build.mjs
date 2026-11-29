@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { tokens } from "@ehloguild/tokens";
-import { BARS, BOX, EDGE, FACE, HOLES, hole, PAPER, rect } from "./src/geometry.mjs";
+import { tokens } from "@afluem/tokens";
+import { BARS, BOX, EDGE, FACE, PAPER, rect } from "./src/geometry.mjs";
 
 const ROOT = import.meta.dirname;
 const check = process.argv.includes("--check");
@@ -9,9 +9,7 @@ const color = tokens.light.color;
 
 const mark = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${BOX} ${BOX}">`,
-  `<mask id="perf"><rect width="${BOX}" height="${BOX}" fill="#fff"/><g fill="#000">${HOLES.map(hole).join("")}</g></mask>`,
-  `<g mask="url(#perf)" fill="${color["stamp-paper"]}">${rect(PAPER)}</g>`,
-  `<g mask="url(#perf)" fill="none" stroke="${color["stamp-edge"]}" stroke-width="${EDGE.stroke}">${rect(EDGE)}</g>`,
+  `<g fill="${color["stamp-paper"]}" stroke="${color["stamp-edge"]}" stroke-width="${EDGE.stroke}">${rect(PAPER)}</g>`,
   `<g fill="${color["stamp-airmail"]}">${rect(FACE)}</g>`,
   `<g fill="${color["stamp-paper"]}">${BARS.filter((b) => !b.reply)
     .map(rect)

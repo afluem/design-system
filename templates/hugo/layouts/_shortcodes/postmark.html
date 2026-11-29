@@ -1,11 +1,11 @@
 {{- $day := .Get "day" | default "" -}}
 {{- $year := .Get "year" | default "" -}}
 {{- if or (not $day) (not $year) }}{{ errorf "postmark: day and year are required (%s)" .Position }}{{ end -}}
-{{- $top := .Get "top" | default "EHLO GUILD" -}}
+{{- $top := .Get "top" | default "AFLUEM" -}}
 {{- $bottom := .Get "bottom" | default "250 OK" -}}
 {{- $wide := eq (.Get "wide") "true" -}}
 {{- $id := printf "pm-%d" .Ordinal -}}
-<svg class="eg-postmark{{ if $wide }} eg-postmark--wide{{ end }} not-prose" viewBox="0 0 {{ if $wide }}220{{ else }}112{{ end }} 112" role="img" aria-label="Postmark: {{ $top }}, {{ $day }} {{ $year }}, {{ $bottom }}">
+<svg class="af-postmark{{ if $wide }} af-postmark--wide{{ end }} not-prose" viewBox="0 0 {{ if $wide }}220{{ else }}112{{ end }} 112" role="img" aria-label="Postmark: {{ $top }}, {{ $day }} {{ $year }}, {{ $bottom }}">
 <defs><path id="{{ $id }}t" d="M 21 56 A 35 35 0 0 1 91 56"/><path id="{{ $id }}b" d="M 12 56 A 44 44 0 0 0 100 56"/></defs>
 <circle cx="56" cy="56" r="51" fill="none" stroke="currentColor" stroke-width="3"/>
 <circle cx="56" cy="56" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>

@@ -58,7 +58,7 @@
     "airmail": {
       "$type": "color",
       "$value": "#3065cc",
-      "$description": "The guild blue, the only brand color in the interface: primary button fill, checked controls, the selected row rule."
+      "$description": "The Afluem blue, the only brand color in the interface: primary button fill, checked controls, the selected row rule."
     },
     "airmail-hover": {
       "$type": "color",
@@ -228,7 +228,7 @@
     "stamp-edge": {
       "$type": "color",
       "$value": "#d8ccb3",
-      "$description": "Stamp edge: the hairline that outlines the perforated paper of the mark, so it holds on paper grounds. Same in both themes."
+      "$description": "Stamp edge: the stroke around the mark's paper frame, so it holds on paper grounds. Same in both themes."
     }
   },
   "shadow": {

@@ -1,5 +1,5 @@
 {
-  "name": "@ehloguild/brand",
+  "name": "@afluem/brand",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,6 +12,6 @@
     "check": "node build.mjs --check"
   },
   "dependencies": {
-    "@ehloguild/tokens": "workspace:*"
+    "@afluem/tokens": "workspace:*"
   }
 }

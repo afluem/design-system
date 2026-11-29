@@ -1,8 +1,9 @@
 # AGENTS.md
 
-Rules for agents working in this repository: the EHLO Guild design system.
-EHLO Guild publishes open source infrastructure and developer tools
-for people who send their own email, and a self-hosted platform to run it.
+Rules for agents working in this repository: the Afluem design system.
+Afluem is the open email platform where agents and people build journeys, on
+infrastructure its operators run themselves. The repository lives under the
+`ehloguild` GitHub organization.
 
 | Path              | What                                                                             |
 | ----------------- | -------------------------------------------------------------------------------- |
@@ -20,13 +21,13 @@ for people who send their own email, and a self-hosted platform to run it.
   `src/contrast.json`. `layer.console.light.json` and `layer.console.dark.json`
   override existing theme tokens only, the same names in both; the console layer
   rules are in `design.md` (Layers).
-- CSS variables are `--eg-<path>` (for example `--eg-color-surface`).
+- CSS variables are `--af-<path>` (for example `--af-color-surface`).
 - Postal objects carry meaning: a stamp is a tool, a postmark is a date and a
   result, a rubber stamp is a verdict, a receipt is a session, an envelope is
   one target. Airmail is the only brand color in the interface; vermilion and
   kraft are printed inks (`stamp-*`). Status uses `ok` (2xx), `warn` (4xx),
   `fail` (5xx) and `unknown`, each with an icon and a word.
-- Components use only `--eg-*` variables; no color literal outside the token
+- Components use only `--af-*` variables; no color literal outside the token
   files and the generated mark. A new component or variant gets a story under
   `storybook/stories` and an entry in `design.md` (Components) in the same
   change; a new Hugo shortcode also goes into

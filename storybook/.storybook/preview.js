@@ -1,5 +1,5 @@
-import "@ehloguild/tokens/tokens.css";
-import "@ehloguild/ui/components.css";
+import "@afluem/tokens/tokens.css";
+import "@afluem/ui/components.css";
 import "./preview.css";
 import theme from "./theme.js";
 

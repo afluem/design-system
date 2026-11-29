@@ -1,4 +1,4 @@
-import { tokens } from "@ehloguild/tokens";
+import { tokens } from "@afluem/tokens";
 import { create } from "storybook/theming";
 
 const c = tokens.light.color;
@@ -6,7 +6,7 @@ const f = tokens.base.font.family;
 
 export default create({
   base: "light",
-  brandTitle: `<span style="display: inline-flex; align-items: center; gap: 10px"><img src="mark.svg" width="26" height="26" alt=""><span style="display: grid; gap: 3px"><span style="font: 700 15px/1 ${f.display}; letter-spacing: -0.01em">EHLO Guild</span><span style="font: 500 11px/1 ${f.mono}; letter-spacing: 0.08em; text-transform: uppercase; color: ${c["ink-muted"]}">Design system</span></span></span>`,
+  brandTitle: `<span style="display: inline-flex; align-items: center; gap: 10px"><img src="mark.svg" width="26" height="26" alt=""><span style="display: grid; gap: 3px"><span style="font: 700 15px/1 ${f.display}; letter-spacing: -0.01em">afluem</span><span style="font: 500 11px/1 ${f.mono}; letter-spacing: 0.08em; text-transform: uppercase; color: ${c["ink-muted"]}">Design system</span></span></span>`,
   brandUrl: "https://github.com/ehloguild/design-system",
   brandTarget: "_blank",
   colorPrimary: c.airmail,

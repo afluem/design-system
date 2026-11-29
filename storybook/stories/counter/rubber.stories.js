@@ -14,7 +14,7 @@ export default {
   argTypes: { status: { control: "inline-radio", options: ["ok", "warn", "fail", "unknown"] } },
   args: { status: "ok", code: "250" },
   render: ({ status, code }) =>
-    `<span class="eg-rubber eg-rubber--${status}">${STATUS[status].word}${code ? ` <code>${code}</code>` : ""}</span>`,
+    `<span class="af-rubber af-rubber--${status}">${STATUS[status].word}${code ? ` <code>${code}</code>` : ""}</span>`,
 };
 
 export const Delivered = {};
@@ -28,7 +28,7 @@ export const AllVerdicts = {
     ]
       .map(
         (s) =>
-          `<span class="eg-rubber eg-rubber--${s}">${STATUS[s].word}${STATUS[s].reply ? ` <code>${STATUS[s].reply}</code>` : ""}</span>`,
+          `<span class="af-rubber af-rubber--${s}">${STATUS[s].word}${STATUS[s].reply ? ` <code>${STATUS[s].reply}</code>` : ""}</span>`,
       )
       .join("")}</div>`,
 };

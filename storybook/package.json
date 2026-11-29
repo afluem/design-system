@@ -1,5 +1,5 @@
 {
-  "name": "@ehloguild/storybook",
+  "name": "@afluem/storybook",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,8 +8,8 @@
     "build": "storybook build --quiet --output-dir dist"
   },
   "dependencies": {
-    "@ehloguild/tokens": "workspace:*",
-    "@ehloguild/ui": "workspace:*"
+    "@afluem/tokens": "workspace:*",
+    "@afluem/ui": "workspace:*"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "10.6.7",

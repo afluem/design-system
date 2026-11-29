@@ -12,8 +12,8 @@ install:
 
 [doc("Build the tokens into packages/tokens/dist, then regenerate the mark files")]
 build:
-    pnpm --filter @ehloguild/tokens build
-    pnpm --filter @ehloguild/brand build
+    pnpm --filter @afluem/tokens build
+    pnpm --filter @afluem/brand build
 
 [doc("Rasterize the mark into favicons and transparent PNG marks and lockups (macOS, needs Chrome and Pillow); commit the result")]
 raster: build
@@ -26,18 +26,18 @@ fmt:
 [doc("Lint, token build with the contrast gate, mark up to date, the Hugo kit fixture build and the Storybook build")]
 check:
     pnpm exec biome ci .
-    pnpm --filter @ehloguild/tokens build
-    pnpm --filter @ehloguild/brand check
+    pnpm --filter @afluem/tokens build
+    pnpm --filter @afluem/brand check
     just kit-check
     just storybook-build
 
 [doc("Build the tokens, then serve the Storybook on http://localhost:6006/")]
 storybook: build
-    pnpm --filter @ehloguild/storybook dev
+    pnpm --filter @afluem/storybook dev
 
 [doc("Build the Storybook into storybook/dist, the site the Pages workflow publishes")]
 storybook-build: build
-    pnpm --filter @ehloguild/storybook build
+    pnpm --filter @afluem/storybook build
 
 [private]
 kit-check: build

@@ -8,7 +8,7 @@ themes when color is involved, and a screenshot or the HTML.
 
 ## Scope
 
-The EHLO Guild design system is the identity of EHLO Guild: tokens, the
+The Afluem design system is the identity of Afluem: tokens, the
 stamp mark, the CSS components (including the console kit of the
 self-hosted platform), the Hugo kit and the rules in `design.md`. A new
 component stands for one object (a tool, a date and result, a verdict, a

@@ -56,22 +56,22 @@ export const STATUS = {
 
 export const status = (kind, word) => {
   const s = STATUS[kind];
-  const cls = kind === "unknown" ? "eg-status" : `eg-status eg-status--${kind}`;
+  const cls = kind === "unknown" ? "af-status" : `af-status af-status--${kind}`;
   return `<span class="${cls}">${icon(s.icon)}${esc(word ?? s.list)}</span>`;
 };
 
 export const stamp = ({ port, name, caption = "Port", face = "airmail", size = "md" }) => {
   const cls = [
-    "eg-stamp",
-    face === "airmail" ? "" : `eg-stamp--${face}`,
-    size === "lg" ? "eg-stamp--lg" : "",
+    "af-stamp",
+    face === "airmail" ? "" : `af-stamp--${face}`,
+    size === "lg" ? "af-stamp--lg" : "",
   ]
     .filter(Boolean)
     .join(" ");
-  return `<span class="${cls}"><span class="eg-stamp-cols"><span class="eg-stamp-sheet"><span class="eg-stamp-face"><span class="eg-stamp-caption">${esc(caption)}</span><span class="eg-stamp-value">${esc(port)}</span><span class="eg-stamp-name">${esc(name)}</span></span></span></span></span>`;
+  return `<span class="${cls}"><span class="af-stamp-cols"><span class="af-stamp-sheet"><span class="af-stamp-face"><span class="af-stamp-caption">${esc(caption)}</span><span class="af-stamp-value">${esc(port)}</span><span class="af-stamp-name">${esc(name)}</span></span></span></span></span>`;
 };
 
-export const postmark = ({ top = "EHLO GUILD", bottom = "250 OK", day, year, wide = false }) => {
+export const postmark = ({ top = "AFLUEM", bottom = "250 OK", day, year, wide = false }) => {
   const id = `pm-${uid++}`;
   const waves = wide
     ? [0, 1, 2, 3, 4]
@@ -81,7 +81,7 @@ export const postmark = ({ top = "EHLO GUILD", bottom = "250 OK", day, year, wid
         )
         .join("")
     : "";
-  return `<svg class="eg-postmark${wide ? " eg-postmark--wide" : ""}" viewBox="0 0 ${wide ? 220 : 112} 112" role="img" aria-label="Postmark: ${esc(top)}, ${esc(day)} ${esc(year)}, ${esc(bottom)}"><defs><path id="${id}t" d="M 21 56 A 35 35 0 0 1 91 56"/><path id="${id}b" d="M 12 56 A 44 44 0 0 0 100 56"/></defs><circle cx="56" cy="56" r="51" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="56" cy="56" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-size="9.5"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">${esc(top)}</textPath></text><text font-size="9.5"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${esc(bottom)}</textPath></text><text x="56" y="54" text-anchor="middle" font-size="11">${esc(day)}</text><text x="56" y="67" text-anchor="middle" font-size="9">${esc(year)}</text>${waves}</svg>`;
+  return `<svg class="af-postmark${wide ? " af-postmark--wide" : ""}" viewBox="0 0 ${wide ? 220 : 112} 112" role="img" aria-label="Postmark: ${esc(top)}, ${esc(day)} ${esc(year)}, ${esc(bottom)}"><defs><path id="${id}t" d="M 21 56 A 35 35 0 0 1 91 56"/><path id="${id}b" d="M 12 56 A 44 44 0 0 0 100 56"/></defs><circle cx="56" cy="56" r="51" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="56" cy="56" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-size="9.5"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">${esc(top)}</textPath></text><text font-size="9.5"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${esc(bottom)}</textPath></text><text x="56" y="54" text-anchor="middle" font-size="11">${esc(day)}</text><text x="56" y="67" text-anchor="middle" font-size="9">${esc(year)}</text>${waves}</svg>`;
 };
 
 export const icons = (html) =>

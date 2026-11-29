@@ -7,7 +7,7 @@ command -v sips >/dev/null || { echo "raster: sips not found; this script needs 
 python3 -c "import PIL" 2>/dev/null || { echo "raster: python3 with Pillow is required" >&2; exit 1; }
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-color() { node -p "require('@ehloguild/tokens').tokens.$1"; }
+color() { node -p "require('@afluem/tokens').tokens.$1"; }
 ground="$(color light.color.surface)"
 ink_light="$(color light.color.ink)"
 ink_dark="$(color dark.color.ink)"
@@ -69,7 +69,7 @@ body { margin: 0; padding: 40px; background: transparent; }
 .lockup img { display: block; width: 112px; height: 112px; }
 .lockup span { font-family: $display; font-size: 88px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: $1; white-space: nowrap; }
 </style></head>
-<body><div class="lockup"><img src="$mark" alt=""><span>EHLO Guild</span></div></body>
+<body><div class="lockup"><img src="$mark" alt=""><span>afluem</span></div></body>
 HTML
   shoot 00000000 2 1000,200 "$tmp/lockup-raw.png" "$tmp/lockup.html"
   trim "$tmp/lockup-raw.png" "$2"

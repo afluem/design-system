@@ -3,7 +3,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 <Meta title="Foundations/Typography" />
 
 export const Row = ({ label, style, children }) => (
-  <div style={{ display: "grid", gridTemplateColumns: "150px minmax(0, 1fr)", gap: 16, alignItems: "baseline", padding: "14px 0", borderBottom: "1px solid var(--eg-color-line)" }}>
+  <div style={{ display: "grid", gridTemplateColumns: "150px minmax(0, 1fr)", gap: 16, alignItems: "baseline", padding: "14px 0", borderBottom: "1px solid var(--af-color-line)" }}>
     <code>{label}</code>
     <div style={style}>{children}</div>
   </div>
@@ -18,15 +18,15 @@ column, with tabular figures.
 
 ## Counter
 
-<Row label="display-xl 76/72" style={{ font: "800 76px/72px var(--eg-font-family-display)", letterSpacing: "-0.035em" }}>Return to sender.</Row>
-<Row label="display-m 34/38" style={{ font: "700 34px/38px var(--eg-font-family-display)", letterSpacing: "-0.02em" }}>With the reason attached</Row>
-<Row label="lead 18/30" style={{ font: "400 18px/30px var(--eg-font-family-sans)", color: "var(--eg-color-ink-muted)" }}>smtpcheck turns one SMTP session into structured evidence.</Row>
-<Row label="doc-body 16/28" style={{ font: "400 16px/28px var(--eg-font-family-sans)" }}>A connect timeout on port 25 from a laptop usually means outbound 25 is blocked on that network.</Row>
+<Row label="display-xl 76/72" style={{ font: "800 76px/72px var(--af-font-family-display)", letterSpacing: "-0.035em" }}>Return to sender.</Row>
+<Row label="display-m 34/38" style={{ font: "700 34px/38px var(--af-font-family-display)", letterSpacing: "-0.02em" }}>With the reason attached</Row>
+<Row label="lead 18/30" style={{ font: "400 18px/30px var(--af-font-family-sans)", color: "var(--af-color-ink-muted)" }}>smtpcheck turns one SMTP session into structured evidence.</Row>
+<Row label="doc-body 16/28" style={{ font: "400 16px/28px var(--af-font-family-sans)" }}>A connect timeout on port 25 from a laptop usually means outbound 25 is blocked on that network.</Row>
 
 ## Console
 
-<Row label="page-title 20/28" style={{ font: "600 20px/28px var(--eg-font-family-sans)", letterSpacing: "-0.015em" }}>Domains</Row>
-<Row label="heading 14/20" style={{ font: "600 14px/20px var(--eg-font-family-sans)" }}>DNS records for example.com</Row>
-<Row label="body 13.5/20" style={{ font: "400 13.5px/20px var(--eg-font-family-sans)" }}>Add these records at your DNS provider. Verification runs every 10 minutes for 72 hours.</Row>
-<Row label="caption 12.5/18" style={{ font: "400 12.5px/18px var(--eg-font-family-sans)", color: "var(--eg-color-ink-muted)" }}>Last checked 2026-11-29 09:41 UTC</Row>
-<Row label="data 13/20" style={{ font: "400 13px/20px var(--eg-font-family-mono)", fontVariantNumeric: "tabular-nums" }}>451 4.7.1   18,402   203.0.113.25   131.4ms</Row>
+<Row label="page-title 20/28" style={{ font: "600 20px/28px var(--af-font-family-sans)", letterSpacing: "-0.015em" }}>Domains</Row>
+<Row label="heading 14/20" style={{ font: "600 14px/20px var(--af-font-family-sans)" }}>DNS records for example.com</Row>
+<Row label="body 13.5/20" style={{ font: "400 13.5px/20px var(--af-font-family-sans)" }}>Add these records at your DNS provider. Verification runs every 10 minutes for 72 hours.</Row>
+<Row label="caption 12.5/18" style={{ font: "400 12.5px/18px var(--af-font-family-sans)", color: "var(--af-color-ink-muted)" }}>Last checked 2026-11-29 09:41 UTC</Row>
+<Row label="data 13/20" style={{ font: "400 13px/20px var(--af-font-family-mono)", fontVariantNumeric: "tabular-nums" }}>451 4.7.1   18,402   203.0.113.25   131.4ms</Row>

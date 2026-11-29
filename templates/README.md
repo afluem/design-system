@@ -1,4 +1,4 @@
-<img alt="EHLO Guild" src="https://raw.githubusercontent.com/ehloguild/design-system/main/packages/brand/assets/mark.svg" width="48" height="48">
+<img alt="Afluem" src="https://raw.githubusercontent.com/ehloguild/design-system/main/packages/brand/assets/mark.svg" width="48" height="48">
 
 # <project>
 

@@ -12,18 +12,18 @@ export default {
   args: { target: "smtp.example.com:587" },
   render: ({
     target,
-  }) => `<figure class="eg-receipt" style="max-width: 760px; margin: 0" aria-label="Session receipt for ${target}">
-<figcaption class="eg-receipt-head"><span>Session receipt</span><span>${target}</span></figcaption>
-<pre><span class="eg-c">C:</span> connect 203.0.113.25:587                          <span class="eg-dim">24.1ms</span>
-<span class="eg-s">S:</span> 220 smtp.example.com ESMTP ready                   <span class="eg-dim">18.4ms</span>
-<span class="eg-c">C:</span> EHLO probe.example.net
-<span class="eg-s">S:</span> 250 smtp.example.com, 3 extensions                 <span class="eg-dim">12.0ms</span>
-<span class="eg-c">C:</span> STARTTLS
-<span class="eg-s">S:</span> 220 2.0.0 Ready to start TLS                        <span class="eg-dim">5.3ms</span>
-   certificate <span class="eg-ok">trusted</span>, expires 2026-12-28
-   <span class="eg-warn">extensions_changed_after_tls</span>
-<span class="eg-c">C:</span> QUIT
-<span class="eg-s">S:</span> 221 2.0.0 Bye                                       <span class="eg-dim">2.0ms</span>
+  }) => `<figure class="af-receipt" style="max-width: 760px; margin: 0" aria-label="Session receipt for ${target}">
+<figcaption class="af-receipt-head"><span>Session receipt</span><span>${target}</span></figcaption>
+<pre><span class="af-c">C:</span> connect 203.0.113.25:587                          <span class="af-dim">24.1ms</span>
+<span class="af-s">S:</span> 220 smtp.example.com ESMTP ready                   <span class="af-dim">18.4ms</span>
+<span class="af-c">C:</span> EHLO probe.example.net
+<span class="af-s">S:</span> 250 smtp.example.com, 3 extensions                 <span class="af-dim">12.0ms</span>
+<span class="af-c">C:</span> STARTTLS
+<span class="af-s">S:</span> 220 2.0.0 Ready to start TLS                        <span class="af-dim">5.3ms</span>
+   certificate <span class="af-ok">trusted</span>, expires 2026-12-28
+   <span class="af-warn">extensions_changed_after_tls</span>
+<span class="af-c">C:</span> QUIT
+<span class="af-s">S:</span> 221 2.0.0 Bye                                       <span class="af-dim">2.0ms</span>
                                                       ------
                                                      131.4ms</pre>
 </figure>`,

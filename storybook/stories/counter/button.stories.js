@@ -20,9 +20,9 @@ export default {
   args: { label: "Run a probe", variant: "primary", size: "md", state: "rest" },
   render: ({ label, variant, size, state }) => {
     const cls = [
-      "eg-button",
-      variant === "secondary" ? "" : `eg-button--${variant}`,
-      size === "md" ? "" : `eg-button--${size}`,
+      "af-button",
+      variant === "secondary" ? "" : `af-button--${variant}`,
+      size === "md" ? "" : `af-button--${size}`,
     ]
       .filter(Boolean)
       .join(" ");
@@ -34,7 +34,7 @@ export default {
           : state === "rest"
             ? ""
             : ` data-state="${state}"`;
-    const spin = state === "loading" ? '<span class="eg-spinner"></span>' : "";
+    const spin = state === "loading" ? '<span class="af-spinner"></span>' : "";
     return `<button type="button" class="${cls}"${attrs}>${spin}${label}</button>`;
   },
 };
@@ -42,5 +42,5 @@ export default {
 export const Primary = {};
 export const Secondary = { args: { variant: "secondary", label: "Read the docs" } };
 export const Link = {
-  render: () => '<a class="eg-link" href="#top">Read the quickstart</a>',
+  render: () => '<a class="af-link" href="#top">Read the quickstart</a>',
 };

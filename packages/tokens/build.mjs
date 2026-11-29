@@ -6,7 +6,7 @@ const ROOT = import.meta.dirname;
 const src = (file) => join(ROOT, "src", file);
 const dist = (file) => join(ROOT, "dist", file);
 
-const PREFIX = "eg";
+const PREFIX = "af";
 const THEMES = ["dark", "light"];
 const THEMED = ["color", "shadow", "offset"];
 
@@ -383,7 +383,7 @@ body {
   line-height: ${v("text-doc-h3-line-height")};
 }
 
-.content :where(a):not(:where(.not-prose, .not-prose *, [class*="eg-"])) {
+.content :where(a):not(:where(.not-prose, .not-prose *, [class*="af-"])) {
   color: ${v("color-airmail-text")};
   text-decoration-color: currentColor;
   text-underline-offset: 3px;
@@ -498,19 +498,19 @@ a.hextra-feature-card:hover {
   letter-spacing: -0.01em;
 }
 
-:is(.eg-install, .eg-receipt, .eg-note):not(.eg-hero *, .eg-section > *) {
+:is(.af-install, .af-receipt, .af-note):not(.af-hero *, .af-section > *) {
   margin-top: ${v("space-6")};
 }
 
-.eg-rubber {
+.af-rubber {
   margin-top: ${v("space-4")};
 }
 
-.hextra-max-page-width:has(.eg-demo--flush) .hextra-toc {
+.hextra-max-page-width:has(.af-demo--flush) .hextra-toc {
   display: none;
 }
 
-.hextra-max-page-width:has(.eg-demo--flush) .hextra-max-content-width {
+.hextra-max-page-width:has(.af-demo--flush) .hextra-max-content-width {
   max-width: none;
 }
 `;

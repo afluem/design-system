@@ -1,9 +1,10 @@
-<img alt="EHLO Guild" src="packages/brand/assets/mark.svg" width="48" height="48">
+<img alt="Afluem" src="packages/brand/assets/mark.svg" width="48" height="48">
 
-# EHLO Guild design system
+# Afluem design system
 
-Tokens, the stamp mark, CSS components and a Hugo kit for EHLO Guild public
-pages, docs sites and the self-hosted console.
+Tokens, the stamp mark, CSS components and a Hugo kit for Afluem, the open
+email platform where agents and people build journeys: its public pages,
+docs sites and self-hosted console.
 
 [Storybook](https://ehloguild.github.io/design-system/) | [Rules](design.md)
 

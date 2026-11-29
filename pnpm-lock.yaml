@@ -181,7 +181,7 @@ importers:
 
   packages/brand:
     dependencies:
-      '@ehloguild/tokens':
+      '@afluem/tokens':
         specifier: workspace:*
         version: link:../tokens
 
@@ -193,16 +193,16 @@ importers:
 
   packages/ui:
     dependencies:
-      '@ehloguild/tokens':
+      '@afluem/tokens':
         specifier: workspace:*
         version: link:../tokens
 
   storybook:
     dependencies:
-      '@ehloguild/tokens':
+      '@afluem/tokens':
         specifier: workspace:*
         version: link:../packages/tokens
-      '@ehloguild/ui':
+      '@afluem/ui':
         specifier: workspace:*
         version: link:../packages/ui
     devDependencies:
