@@ -2030,7 +2030,11 @@ ul.af-readout {
   justify-items: center;
 }
 
-.af-device > small {
+figure.af-device {
+  margin: 0;
+}
+
+.af-device > :is(small, figcaption) {
   font-family: var(--af-font-family-mono);
   font-size: var(--af-text-data-s-size);
   color: var(--af-color-ink-muted);
@@ -2053,7 +2057,7 @@ ul.af-readout {
   display: grid;
 }
 
-.af-checklist-group > h4 {
+.af-checklist-group > :is(h3, h4) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2078,6 +2082,26 @@ ul.af-readout {
   border-bottom: 1px solid var(--af-color-line);
   font-size: var(--af-text-body-size);
   line-height: var(--af-text-body-line-height);
+}
+
+.af-checklist-row b {
+  font-weight: 500;
+}
+
+.af-checklist {
+  overflow: hidden;
+}
+
+.af-checklist > section:first-child {
+  gap: 6px;
+}
+
+.af-checklist-group:last-child .af-checklist-row:last-child {
+  border-bottom: 0;
+}
+
+.af-checklist-row > div > .af-button {
+  margin-top: var(--af-space-2);
 }
 
 .af-checklist-row svg {
@@ -2182,6 +2206,12 @@ ul.af-readout {
   font-family: var(--af-font-family-sans);
   font-size: var(--af-text-label-size);
   line-height: 19px;
+}
+
+.af-change-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .af-diff {

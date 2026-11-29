@@ -76,7 +76,7 @@ export const Densities = {
     docs: {
       description: {
         story:
-          "Journeys use comfortable rows (row-comfortable, 44px); Infrastructure uses dense rows (row-dense, 36px). viewShell sets the attribute on the shell.",
+          "Journeys use comfortable rows (row-comfortable, 44px); Infrastructure uses dense rows (row-dense, 36px). AppShell sets data-density on the shell from the view.",
       },
     },
   },

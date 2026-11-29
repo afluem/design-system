@@ -34,8 +34,7 @@ infrastructure its operators run themselves. The repository is
 - The console has two views (`design.md`, Views): Journeys (comfortable
   density) and Infrastructure (dense). A new console page belongs to one view,
   takes a free `G` letter across both, and goes into `VIEWS` in
-  `storybook/stories/screens/console.tsx` (and in `storybook/stories/lib.js`
-  while HTML screens remain). The console does not explain itself: rules go
+  `storybook/stories/screens/console.tsx`. The console does not explain itself: rules go
   in `design.md` and story descriptions, never in the screen.
 - `@afluem/react` follows `design.md` (React): TypeScript, Base UI parts in a
   namespace, `render` instead of `asChild`, `variant` and `size` mapped to
@@ -52,9 +51,9 @@ infrastructure its operators run themselves. The repository is
   maintainer's action.
 - The Storybook runs on React (`@storybook/react-vite`). A CSS component's
   story returns its HTML as a string; a React component's story returns JSX.
-  A new screen is a React component under `storybook/stories/screens/`,
-  rendered inside `Console` (the real `AppShell`); the screens that still
-  return HTML strings are being migrated and get no new HTML.
+  A screen is a React component under `storybook/stories/screens/`,
+  rendered inside `Console` or `Settings` (the real shells); no screen
+  returns HTML.
 - Components use only `--af-*` variables; no color literal outside the token
   files and the generated mark. Every `af-*` element is `border-box`, so a
   size token is the rendered size. Every `font-size` is a `--af-text-*-size`

@@ -84,12 +84,6 @@ export const STATUS = {
   info: { icon: "clock", word: "Queued", list: "Pending", reply: "" },
 };
 
-export const status = (kind, word) => {
-  const s = STATUS[kind];
-  const cls = kind === "unknown" ? "af-status" : `af-status af-status--${kind}`;
-  return `<span class="${cls}">${icon(s.icon)}${esc(word ?? s.list)}</span>`;
-};
-
 export const stamp = ({ port, name, caption = "Port", face = "airmail", size = "md" }) => {
   const cls = [
     "af-stamp",
@@ -101,82 +95,11 @@ export const stamp = ({ port, name, caption = "Port", face = "airmail", size = "
   return `<span class="${cls}"><span class="af-stamp-cols"><span class="af-stamp-sheet"><span class="af-stamp-face"><span class="af-stamp-issuer">Afluem</span><span class="af-stamp-value">${esc(port)}</span><span class="af-stamp-caption">${esc(caption)}</span><span class="af-stamp-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="af-stamp-name">${esc(name)}</span></span></span></span></span>`;
 };
 
-export const icons = (html) =>
-  html.replace(/\{\{< lucide "([a-z]+)" >\}\}/g, (_, name) => icon(name));
-
-export const MARK = new URL("../../packages/brand/assets/mark.svg", import.meta.url).href;
-
 export const agent = (size = "md") =>
   `<span class="af-avatar af-avatar--agent${size === "lg" ? " af-avatar--lg" : ""}" title="Agent"><svg viewBox="0 0 12 12" width="${size === "lg" ? 14 : 11}" height="${size === "lg" ? 14 : 11}" fill="currentColor" aria-hidden="true"><rect x="1" y="1.6" width="6" height="2.2" rx="1.1"/><rect x="3.4" y="4.9" width="7.6" height="2.2" rx="1.1"/><rect x="5.4" y="8.2" width="5.6" height="2.2" rx="1.1"/></svg></span>`;
 
 export const person = (initials, size = "md") =>
   `<span class="af-avatar af-avatar--person${size === "lg" ? " af-avatar--lg" : ""}">${esc(initials)}</span>`;
 
-export const VIEWS = {
-  Journeys: [
-    ["Home", "home", "H"],
-    ["Review", "review", "R", "3"],
-    null,
-    ["Agent", "chat", "A"],
-    ["Journeys", "route", "J"],
-    ["Templates", "mail", "T"],
-    ["Contacts", "users", "C"],
-  ],
-  Infrastructure: [
-    ["Overview", "activity", "O"],
-    ["Messages", "inbox", "M"],
-    ["Queues", "layers", "Q", "214"],
-    null,
-    ["Domains", "globe", "D"],
-    ["IPs and pools", "server", "I"],
-    ["Suppressions", "ban", "U"],
-    ["Webhooks", "zap", "W"],
-  ],
-};
-
-export const kbd = (...keys) => keys.map((k) => `<span class="af-kbd">${k}</span>`).join("then");
-
 export const viewSwitch = (view, open = false) =>
   `<button type="button" class="af-view-switch" aria-haspopup="menu" aria-expanded="${open}"><span class="af-initials" aria-hidden="true">AC</span><span><b>Acme</b><small>${view}</small></span>${icon("updown")}</button>`;
-
-export const viewNav = (view, current) =>
-  `<nav class="af-nav" aria-label="${view}">${VIEWS[view]
-    .map((item) =>
-      item
-        ? `<a href="#top"${item[0] === current ? ' aria-current="page"' : ""}>${icon(item[1])}${item[0]}${item[3] ? `<span class="af-count">${item[3]}</span>` : ""}</a>`
-        : "<hr>",
-    )
-    .join("")}</nav>`;
-
-const HEALTH = `<div class="af-health" style="margin-top: auto"><header>mail.example.com<span>v0.4.0</span></header><ul><li><span class="af-dot af-dot--ok">SMTP :25</span><span>listening</span></li><li><span class="af-dot af-dot--ok">Submission :587</span><span>listening</span></li><li><span class="af-dot af-dot--warn">Queue</span><span>214 / 3m</span></li><li><span class="af-dot af-dot--ok">Disk</span><span>38% used</span></li></ul><span class="af-health-update">${icon("up")}v0.5.0 available</span></div>`;
-
-export const viewShell = (view, current, content) =>
-  `<div class="af-shell" data-density="${view === "Infrastructure" ? "dense" : "comfortable"}"><aside class="af-sidebar">${viewSwitch(view)}${viewNav(view, current)}${view === "Infrastructure" ? HEALTH : ""}</aside><div class="af-content" style="position: relative">${content}</div></div>`;
-
-const SETTINGS = [
-  [
-    "Workspace",
-    [
-      ["General", "settings"],
-      ["Members", "users"],
-      ["Consent sources", "ok"],
-    ],
-  ],
-  [
-    "Infrastructure",
-    [
-      ["Instance", "server"],
-      ["Sending limits", "activity"],
-    ],
-  ],
-  [
-    "Developers",
-    [
-      ["API keys", "key"],
-      ["SMTP credentials", "mail"],
-    ],
-  ],
-];
-
-export const settingsShell = (current, content) =>
-  `<div class="af-shell" data-density="comfortable"><aside class="af-sidebar"><nav class="af-nav" aria-label="Settings"><a href="#top">${icon("left")}Back to app</a>${SETTINGS.map(([group, items]) => `<small>${group}</small>${items.map(([name, ic]) => `<a href="#top"${name === current ? ' aria-current="page"' : ""}>${icon(ic)}${name}</a>`).join("")}`).join("")}</nav></aside><div class="af-content" style="position: relative">${content}</div></div>`;

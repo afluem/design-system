@@ -16,7 +16,7 @@ export interface PanelRowProps extends Omit<React.ComponentProps<"div">, "childr
   /** A quieter second line under the label: the name of the thing, a condition. */
   note?: React.ReactNode;
   /** The value, or the one control of the row. */
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 /** One setting or fact of a section: its name at the left, its value or control at the right. */
