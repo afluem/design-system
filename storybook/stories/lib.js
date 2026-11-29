@@ -1,4 +1,9 @@
 const PATHS = {
+  chevronup: '<path d="m18 15-6-6-6 6"/>',
+  cloudoff:
+    '<path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/>',
+  eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   command: '<path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>',
   home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   keyboard:
@@ -146,7 +151,7 @@ export const viewNav = (view, current) =>
 const HEALTH = `<div class="af-health" style="margin-top: auto"><header>mail.example.com<span>v0.4.0</span></header><ul><li><span class="af-dot af-dot--ok">SMTP :25</span><span>listening</span></li><li><span class="af-dot af-dot--ok">Submission :587</span><span>listening</span></li><li><span class="af-dot af-dot--warn">Queue</span><span>214 / 3m</span></li><li><span class="af-dot af-dot--ok">Disk</span><span>38% used</span></li></ul><span class="af-health-update">${icon("up")}v0.5.0 available</span></div>`;
 
 export const viewShell = (view, current, content) =>
-  `<div class="af-shell" data-density="${view === "Infrastructure" ? "dense" : "comfortable"}"><aside class="af-sidebar">${viewSwitch(view)}${viewNav(view, current)}${view === "Infrastructure" ? HEALTH : ""}</aside><div class="af-content">${content}</div></div>`;
+  `<div class="af-shell" data-density="${view === "Infrastructure" ? "dense" : "comfortable"}"><aside class="af-sidebar">${viewSwitch(view)}${viewNav(view, current)}${view === "Infrastructure" ? HEALTH : ""}</aside><div class="af-content" style="position: relative">${content}</div></div>`;
 
 const SETTINGS = [
   [

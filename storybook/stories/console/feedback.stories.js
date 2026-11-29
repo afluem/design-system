@@ -33,7 +33,7 @@ export const ToastAndDialog = {
 export const TabsAndEmptyState = {
   render: () => `<div class="af-demo-pane">
 <nav class="af-tabs" aria-label="Domain"><a href="#top" aria-current="page">Records</a><a href="#top">Messages <span class="af-count">18k</span></a><a href="#top">Suppressions</a><a href="#top">Settings</a></nav>
-<div class="af-empty"><span class="af-empty-icon">${icon("ban")}</span><h3>No suppressions yet</h3><p>Addresses that hard bounce or complain appear here and stop receiving mail.</p><button type="button" class="af-button af-button--sm">${icon("plus")}Add address</button></div>
+<div class="af-empty"><span class="af-empty-icon">${icon("ban")}</span><h3>No suppressions yet.</h3><button type="button" class="af-button af-button--sm">${icon("plus")}Add address</button></div>
 </div>`,
 };
 
