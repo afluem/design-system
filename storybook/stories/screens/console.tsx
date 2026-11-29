@@ -2,6 +2,8 @@ import {
   AppShell,
   type CommandItem,
   CommandMenu,
+  IconButton,
+  Menu,
   type SettingsGroup,
   SettingsShell,
   type ShellView,
@@ -206,5 +208,21 @@ export function Settings({ page: current, children }: { page: string; children: 
         </SettingsShell>
       </ToastProvider>
     </ShortcutsProvider>
+  );
+}
+
+/** The actions of one row, behind a button named for the row. */
+export function RowMenu({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <Menu.Root>
+      <Menu.Trigger
+        render={
+          <IconButton label={`More actions for ${name}`}>
+            <Ico name="more" />
+          </IconButton>
+        }
+      />
+      <Menu.Popup>{children}</Menu.Popup>
+    </Menu.Root>
   );
 }

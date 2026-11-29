@@ -2,32 +2,16 @@ import {
   Button,
   type Column,
   DataTable,
-  IconButton,
   Identity,
   Menu,
   PageHeader,
   SecretDialog,
   useShortcut,
 } from "@afluem/react";
-import { type ReactNode, useState } from "react";
-import { Ico, Settings } from "./console.tsx";
+import { useState } from "react";
+import { RowMenu, Settings } from "./console.tsx";
 
 const none = <span className="af-muted">No access</span>;
-
-function RowMenu({ name, children }: { name: string; children: ReactNode }) {
-  return (
-    <Menu.Root>
-      <Menu.Trigger
-        render={
-          <IconButton label={`More actions for ${name}`}>
-            <Ico name="more" />
-          </IconButton>
-        }
-      />
-      <Menu.Popup>{children}</Menu.Popup>
-    </Menu.Root>
-  );
-}
 
 const actions = <span className="af-sr">Actions</span>;
 

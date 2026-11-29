@@ -1721,7 +1721,7 @@ button.af-chip:hover {
   border-top: 1px solid var(--af-color-line);
 }
 
-.af-panel h4 {
+.af-panel :is(h2, h4) {
   margin: 0;
   font-family: var(--af-font-family-mono);
   font-size: var(--af-text-data-xs-size);
@@ -2162,8 +2162,7 @@ button.af-chip:hover {
   border-bottom: 1px solid var(--af-color-line);
 }
 
-.af-card-head h3,
-.af-card-head h4 {
+.af-card-head :is(h2, h3, h4) {
   display: flex;
   align-items: center;
   gap: var(--af-space-2);
@@ -2171,6 +2170,12 @@ button.af-chip:hover {
   font-size: var(--af-text-heading-size);
   line-height: var(--af-text-heading-line-height);
   font-weight: var(--af-text-heading-weight);
+}
+
+.af-card-body {
+  display: grid;
+  gap: var(--af-space-2);
+  padding: 14px var(--af-space-4);
 }
 
 .af-card-head p {
