@@ -18,8 +18,10 @@ Project-specific styles belong here only when a second project needs them.
 
 ## Development
 
-Requirements: Node.js 22, pnpm 12 (through `corepack enable`) and
-[just](https://github.com/casey/just).
+Requirements: Node.js 26, the active LTS (`.nvmrc`; `nvm install` reads
+it), pnpm 12 and [just](https://github.com/casey/just). Node.js 26 ships
+without corepack, so pnpm is installed on its own; `packageManager` in
+`package.json` names the version.
 
 ```
 just install   # pnpm install --frozen-lockfile
@@ -54,8 +56,7 @@ share one version, the version of this repository.
   opens or updates one pull request, `chore(main): release <version>`,
   with the four `package.json` versions, `.release-please-manifest.json`
   and `CHANGELOG.md`, which Biome leaves alone because release-please
-  writes it. CI does not run on that pull request, because it is opened
-  with the workflow's own token.
+  writes it. `ci` runs on it as on any pull request.
 - Merging that pull request is the release: the workflow tags
   `v<version>`, writes the GitHub release, runs `just check` on the tag,
   packs the three packages and publishes the versions npm does not have

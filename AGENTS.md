@@ -76,7 +76,12 @@ infrastructure its operators run themselves. The repository is
   matching story or MDX page under `storybook/stories` in the same change.
 - A change to a rule updates `design.md` in the same change. `README.md` and
   `templates/README.md` follow the README rules in `design.md`.
-- Dependencies are pinned to exact versions (`.npmrc` has `save-exact=true`),
+- Node.js 26, the active LTS, runs everything: `.nvmrc`, `engines` in
+  `package.json` and `node-version` in every workflow move together, and
+  pnpm stops on another major (`engineStrict` in `pnpm-workspace.yaml`,
+  where pnpm 12 reads its settings; it ignores them in `.npmrc`).
+- Dependencies are pinned to exact versions (`saveExact` in
+  `pnpm-workspace.yaml`),
   each published at least 14 days before it was added. pnpm enforces the age
   for direct and transitive packages (`minimumReleaseAge: 20160` in
   `pnpm-workspace.yaml`): an install fails on a younger lockfile entry, and

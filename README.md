@@ -32,7 +32,7 @@ just check       # lint, contrast gate, mark, type scale gate, React typecheck a
 just visual      # every story against its reference screenshot, plus axe (needs Docker)
 ```
 
-Requires Node.js 22, pnpm 12 and `just`.
+Requires Node.js 26, pnpm 12 and `just`.
 
 ## Project
 
