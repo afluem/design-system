@@ -10,8 +10,6 @@
       "**",
       "!**/pnpm-lock.yaml",
       "!packages/brand/assets",
-      "!templates/hugo/layouts",
-      "!templates/hugo/fixture/content",
       "!storybook/stories/console/art.js"
     ]
   },

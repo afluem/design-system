@@ -135,9 +135,9 @@ Counter objects:
 - Rubber stamp (`af-rubber`, `--ok`, `--warn`, `--fail`, `--unknown`): the verdict of one session or check: the word in display 800 uppercase and the reply code in mono, double ruled, rotated -4deg. One per result.
 - Session receipt (`af-receipt`): the signature component; see below.
 - Envelope (`af-envelope`, `--airmail`): a card for one target with an address list (`af-address`: From, To, Via, Stage, Reply, Reason), the stamp in the corner (`af-envelope-top`, `af-envelope-corner`), and the rubber stamp. Its edge and shadow follow the button tokens. The airmail edge is for hero use only.
-- Install line (`af-install`): one command on `surface-sunken` with a dashed border, the `$` prompt in `airmail-text` outside the copyable text, and a Copy button (`af-copy`) that copies the command and reads "Copied" for 1.5 seconds. In Hugo the `install` shortcode draws it and the kit's head partial carries the copy script. One per page, for the command the page asks the reader to run.
+- Install line (`af-install`): one command on `surface-sunken` with a dashed border, the `$` prompt in `airmail-text` outside the copyable text, and a Copy button (`af-copy`) that copies the command and reads "Copied" for 1.5 seconds. One per page, for the command the page asks the reader to run.
 - Note (`af-note`): a dashed card with a `control-border` left rule and a "Note" eyebrow. For facts that prevent a wrong conclusion, not for tips.
-- Home page layout: `af-hero` (two columns: the text and the hero object, one column under 860px), `af-hero-object` (a large stamp, `af-stamp--lg`), `af-display` (the display-l headline, one phrase in `em` set in `airmail-text`), `af-lead`, `af-actions`, and `af-section` with `af-title` for the blocks below the hero. Hextra's own hero shortcodes are not used.
+- Home page layout: `af-hero` (two columns: the text and the hero object, one column under 860px), `af-hero-object` (a large stamp, `af-stamp--lg`), `af-display` (the display-l headline, one phrase in `em` set in `airmail-text`), `af-lead`, `af-actions`, and `af-section` with `af-title` for the blocks below the hero.
 - Docs utilities: `af-example` with `af-example-stage` (the dashed frame that shows a live component above its HTML), `af-swatch` (a color chip in reference tables), `af-sr` (text for assistive technology only), and the demo layout for showing console screens on a docs page: `af-demo` (the sunken canvas, `--flush` for a full screen), `af-demo-group`, `af-demo-label`, `af-demo-pane`, `af-demo-row`, `af-demo-grid` (`--3`), `af-demo-matrix` and `af-demo-scrim`.
 
 Both layers:
@@ -225,13 +225,8 @@ S: 250 smtp.example.com, 3 extensions                12.0ms
 
 ## Documentation sites
 
-Docs sites are Hugo with the Hextra theme. `just hugo-kit <docs-dir>` writes into the site:
+Docs sites are built from a separate Hugo template repository, focused on documentation for the organization's small tools. It consumes `@afluem/tokens` and `@afluem/ui` and owns its theme mapping, shortcodes and build; this file sets how the sites look (Layout, Components, Voice and copy).
 
-- `assets/css/custom.css`: `packages/tokens/dist/hextra.css` (Hextra mapped onto the tokens, fonts, code, the hero headline and button) followed by `packages/ui/src/components.css`. Generated; a project adds no CSS of its own.
-- `layouts/_shortcodes/`: `install` (`command=`), `receipt` (`target=`, `title=` defaulting to "Session receipt", inner HTML with the `af-c`, `af-s`, `af-dim`, `af-ok`, `af-warn`, `af-fail` spans), `rubber` (`status=`, `word=` defaulting to the status word, `code=`), `status` (`status=`, `word=`), `stamp` (`port=`, `name=`, `caption=`, `face=`, `size=lg`, `href=`), `note` (`label=`, inner Markdown), `example` (`source=`, `label=`, inner HTML). A missing required parameter (`command`, `target`, `port` and `name`) or a `status` or `face` outside its list stops the build.
-- `layouts/_partials/custom/head-end.html`: the three font families from Google Fonts and one script: copy buttons, `af-segmented` buttons (`aria-pressed`) and `af-tabs` links to `#` (`aria-current`). Fonts are not imported from CSS, because Hugo bundles `custom.css` after Hextra's rules and a late `@import` is ignored.
-- `static/images/logo.svg`, `static/images/logo-dark.svg` and `static/favicon.svg`: the mark.
-- `templates/hugo/hugo.yaml` lists the settings to merge by hand. Hextra's `.dark` class switches the theme in docs sites.
 - Feature cards and hero elements carry no inline `style=` colors or gradients.
 - Every page has a Markdown version and the site serves `llms.txt`.
 - `static/favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png` and `android-chrome-512x512.png` from `packages/brand/assets/favicons`, rasterized from the mark by `just raster` (macOS with Chrome and Pillow) and committed. A site's `site.webmanifest` uses `surface` (#f6efe1) for `theme_color` and `background_color`.
@@ -257,9 +252,8 @@ GitHub loads no fonts or CSS, so a README carries the mark, the order and the vo
 ## Themes
 
 - Pages built on `tokens.css`: light by default, dark under `prefers-color-scheme: dark`; `data-theme="light"` or `"dark"` on any element forces a theme for that subtree. No `dark:` variant, no per-component theme prop.
-- Docs sites: Hextra's `.dark` class, bound to the same tokens by `hextra.css`.
 - A new color token goes into both theme files with the grounds it reads on and its pairs in `contrast.json`. Stamp inks keep the same value in both files. Theme files hold color, shadow and offset tokens only.
-- `data-layer="console"` switches the sorting floor on any subtree and combines with `data-theme` (Layers). In docs sites it follows Hextra's `.dark` class.
+- `data-layer="console"` switches the sorting floor on any subtree and combines with `data-theme` (Layers).
 
 ## Iconography
 
@@ -281,16 +275,15 @@ GitHub loads no fonts or CSS, so a README carries the mark, the order and the vo
 
 ## Implementation
 
-| Path              | What                                                                                                                                                                                                                                                                |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/tokens` | DTCG JSON in `src/` (`base.json`, `theme.light.json`, `theme.dark.json`, `layer.console.light.json`, `layer.console.dark.json`, `contrast.json`), built by Style Dictionary 5.8.0 into `dist/tokens.css`, `tailwind.css`, `hextra.css`, `index.js`, `contrast.json` |
-| `packages/brand`  | The mark geometry (`src/geometry.mjs`) and the generated `assets/mark.svg`                                                                                                                                                                                          |
-| `packages/ui`     | `src/components.css`: every component, plain CSS on the tokens                                                                                                                                                                                                      |
-| `storybook`       | The Storybook (`@storybook/html-vite`): MDX foundations and a story per component and screen, published to GitHub Pages by `.github/workflows/pages.yml`                                                                                                            |
-| `templates`       | `README.md`, the Hugo + Hextra kit, and `hugo/fixture`, the site `just check` builds with the kit to prove every shortcode renders                                                                                                                                  |
+| Path              | What                                                                                                                                                                                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/tokens` | DTCG JSON in `src/` (`base.json`, `theme.light.json`, `theme.dark.json`, `layer.console.light.json`, `layer.console.dark.json`, `contrast.json`), built by Style Dictionary 5.8.0 into `dist/tokens.css`, `tailwind.css`, `index.js`, `contrast.json` |
+| `packages/brand`  | The mark geometry (`src/geometry.mjs`) and the generated `assets/mark.svg`                                                                                                                                                                            |
+| `packages/ui`     | `src/components.css`: every component, plain CSS on the tokens                                                                                                                                                                                        |
+| `storybook`       | The Storybook (`@storybook/html-vite`): MDX foundations and a story per component and screen, published to GitHub Pages by `.github/workflows/pages.yml`                                                                                              |
+| `templates`       | `README.md`, the README template for the organization's tools                                                                                                                                                                                         |
 
 - `dist/tokens.css`: `--af-*` variables, light first, dark under `prefers-color-scheme: dark`, `[data-theme]` on any element, the console overrides under `[data-layer="console"]`, durations 0s under reduced motion.
 - `dist/tailwind.css`: a Tailwind CSS 4 `@theme inline` block without the default palette.
-- `dist/hextra.css`: the Hextra mapping, including Hextra's primary color derived from `airmail`.
 - `dist/index.js`: resolved values for SVG generation and other places without CSS variables; `tokens.layers.console.light` and `.dark` hold the full console set.
 - The build stops when the theme files hold different tokens, a layer file overrides a token its theme does not define or the two layer files differ, a theme file holds anything but color, shadow and offset tokens, a text style lacks a size, line height or weight, or a contrast pair is under its WCAG or APCA floor. Colors appear only in token files and the generated mark; the `#000` and `#0000` values in `components.css` are mask alpha and `transparent` is an empty shadow, not colors.

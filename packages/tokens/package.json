@@ -9,8 +9,7 @@
       "default": "./dist/index.js"
     },
     "./tokens.css": "./dist/tokens.css",
-    "./tailwind.css": "./dist/tailwind.css",
-    "./hextra.css": "./dist/hextra.css"
+    "./tailwind.css": "./dist/tailwind.css"
   },
   "files": [
     "dist"

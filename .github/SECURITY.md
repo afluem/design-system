@@ -19,18 +19,12 @@ Only the `main` branch receives fixes.
 
 ## Scope
 
-The design system ships CSS, generated SVG and PNG files, Hugo templates
-and build scripts. In scope:
+The design system ships CSS, generated SVG and PNG files and build
+scripts. In scope:
 
-- script injection or HTML injection through a Hugo shortcode parameter
-  or the script in the kit's head partial (copy buttons, segmented
-  controls and tabs);
 - a build script (`packages/tokens/build.mjs`, `packages/brand/build.mjs`,
   `packages/brand/raster.sh`) that writes outside the repository or its
   temporary directory, or sends data anywhere other than Google Fonts;
 - a workflow under `.github/workflows` that grants more than the
   permissions it declares, or runs code from a pull request with write
   access.
-
-Content a docs site writes inside shortcodes is trusted: the kit renders
-the inner HTML of `example` and `receipt` as written.

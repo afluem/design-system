@@ -1,7 +1,0 @@
-{{- $title := .Get "title" | default "Session receipt" -}}
-{{- $target := .Get "target" -}}
-{{- if not $target }}{{ errorf "receipt: target is required (%s)" .Position }}{{ end -}}
-<figure class="af-receipt not-prose" aria-label="{{ $title }} for {{ $target }}">
-<figcaption class="af-receipt-head"><span>{{ $title }}</span><span>{{ $target }}</span></figcaption>
-<pre>{{ .Inner | strings.TrimLeft "\n" | strings.TrimRight "\n " | safeHTML }}</pre>
-</figure>

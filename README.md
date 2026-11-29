@@ -2,9 +2,9 @@
 
 # Afluem design system
 
-Tokens, the stamp mark, CSS components and a Hugo kit for Afluem, the open
-email platform where agents and people build journeys: its public pages,
-docs sites and self-hosted console.
+Tokens, the stamp mark and CSS components for Afluem, the open email
+platform where agents and people build journeys: its public pages, docs
+sites and self-hosted console.
 
 [Storybook](https://afluem.github.io/design-system/) | [Rules](design.md)
 
@@ -12,12 +12,11 @@ docs sites and self-hosted console.
 
 ```
 just install
-just storybook                    # every component on http://localhost:6006/
-just hugo-kit ../<project>/docs   # theme a project's Hugo + Hextra site
-just check                        # lint, contrast gate, mark, Hugo kit, Storybook build
+just storybook   # every component on http://localhost:6006/
+just check       # lint, contrast gate, mark, Storybook build
 ```
 
-Requires Node.js 22, pnpm 12, Go 1.27 and `just`.
+Requires Node.js 22, pnpm 12 and `just`.
 
 ## Project
 

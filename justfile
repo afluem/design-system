@@ -1,6 +1,5 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-hugo := "github.com/gohugoio/hugo@v0.170.1"
 
 [private]
 default:
@@ -23,12 +22,11 @@ raster: build
 fmt:
     pnpm exec biome check --write .
 
-[doc("Lint, token build with the contrast gate, mark up to date, the Hugo kit fixture build and the Storybook build")]
+[doc("Lint, token build with the contrast gate, mark up to date and the Storybook build")]
 check:
     pnpm exec biome ci .
     pnpm --filter @afluem/tokens build
     pnpm --filter @afluem/brand check
-    just kit-check
     just storybook-build
 
 [doc("Build the tokens, then serve the Storybook on http://localhost:6006/")]
@@ -39,24 +37,3 @@ storybook: build
 storybook-build: build
     pnpm --filter @afluem/storybook build
 
-[private]
-kit-check: build
-    #!/usr/bin/env bash
-    set -euo pipefail
-    tmp="$(mktemp -d)"
-    trap 'rm -rf "$tmp"' EXIT
-    cp -R templates/hugo/fixture/. "$tmp/"
-    just hugo-kit "$tmp" >/dev/null
-    cd "$tmp" && go run {{hugo}} --gc --minify --quiet
-
-[doc("Copy the Hugo and Hextra kit into a project's docs directory, for example ../smtpcheck/docs")]
-hugo-kit docs: build
-    mkdir -p "{{docs}}/assets/css" "{{docs}}/layouts/_shortcodes" "{{docs}}/layouts/_partials/custom" "{{docs}}/static/images"
-    cat packages/tokens/dist/hextra.css packages/ui/src/components.css > "{{docs}}/assets/css/custom.css"
-    cp templates/hugo/layouts/_shortcodes/*.html "{{docs}}/layouts/_shortcodes/"
-    cp templates/hugo/layouts/_partials/custom/head-end.html "{{docs}}/layouts/_partials/custom/head-end.html"
-    cp packages/brand/assets/mark.svg "{{docs}}/static/images/logo.svg"
-    cp packages/brand/assets/mark.svg "{{docs}}/static/images/logo-dark.svg"
-    cp packages/brand/assets/mark.svg "{{docs}}/static/favicon.svg"
-    cp packages/brand/assets/favicons/* "{{docs}}/static/"
-    @echo "hugo-kit: merge templates/hugo/hugo.yaml into {{docs}}/hugo.yaml by hand"
