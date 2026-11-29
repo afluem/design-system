@@ -323,27 +323,6 @@
   translate: -0.5px 0.5px;
 }
 
-.af-postmark {
-  display: inline-block;
-  width: 112px;
-  height: 112px;
-  color: var(--af-color-ink);
-  opacity: 0.8;
-  rotate: -9deg;
-  pointer-events: none;
-}
-
-.af-postmark--wide {
-  width: 220px;
-}
-
-.af-postmark text {
-  font-family: var(--af-font-family-mono);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  fill: currentColor;
-}
-
 .af-rubber {
   --af-rubber: var(--af-color-ink);
   display: inline-flex;
@@ -399,6 +378,10 @@
   box-shadow: var(--af-shadow-edge), var(--af-shadow-stamp);
 }
 
+.af-envelope > .af-rubber {
+  justify-self: start;
+}
+
 .af-envelope--airmail {
   border: 8px solid transparent;
   border-image: repeating-linear-gradient(
@@ -421,15 +404,8 @@
 }
 
 .af-envelope-corner {
-  position: relative;
   flex: none;
   margin-left: auto;
-}
-
-.af-envelope-corner .af-postmark {
-  position: absolute;
-  left: -64px;
-  bottom: -36px;
 }
 
 .af-address {
@@ -626,16 +602,6 @@
   background: color-mix(in srgb, var(--af-color-on-airmail) 14%, transparent);
   color: var(--af-color-on-airmail);
   box-shadow: none;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .af-postmark {
-    mix-blend-mode: multiply;
-  }
-}
-
-[data-theme="light"] .af-postmark {
-  mix-blend-mode: multiply;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -844,15 +810,7 @@
 }
 
 .af-hero-object {
-  position: relative;
   justify-self: center;
-  margin: 0 0 var(--af-space-16) var(--af-space-16);
-}
-
-.af-hero-object .af-postmark {
-  position: absolute;
-  left: -72px;
-  bottom: -96px;
 }
 
 .af-stamp--lg .af-stamp-face {
@@ -899,7 +857,7 @@
 
   .af-hero-object {
     justify-self: start;
-    margin: var(--af-space-4) 0 var(--af-space-12) var(--af-space-16);
+    margin-top: var(--af-space-4);
   }
 
   .af-display {

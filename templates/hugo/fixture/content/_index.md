@@ -7,11 +7,9 @@ renders in a Hugo + Hextra site. Not published.
 
 {{< install command="go install github.com/ehloguild/smtpcheck/cmd/smtpcheck@latest" >}}
 
-{{< example label="Stamps and postmarks" >}}
+{{< example label="Stamps" >}}
 {{< stamp port="587" caption="Submission" name="smtpcheck" >}}
 {{< stamp port="25" caption="Relay" name="Specimen" face="vermilion" size="lg" href="https://example.com/" >}}
-{{< postmark day="29 NOV" year="2026" >}}
-{{< postmark top="AFLUEM" bottom="RELEASED" day="29 NOV" year="2026" wide="true" >}}
 {{< /example >}}
 
 {{< receipt target="smtp.example.com:587" >}}

@@ -35,8 +35,6 @@ const PATHS = {
   zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
 };
 
-let uid = 0;
-
 const esc = (value) =>
   String(value).replace(
     /[&<>"]/g,
@@ -69,19 +67,6 @@ export const stamp = ({ port, name, caption = "Port", face = "airmail", size = "
     .filter(Boolean)
     .join(" ");
   return `<span class="${cls}"><span class="af-stamp-cols"><span class="af-stamp-sheet"><span class="af-stamp-face"><span class="af-stamp-issuer">Afluem</span><span class="af-stamp-value">${esc(port)}</span><span class="af-stamp-caption">${esc(caption)}</span><span class="af-stamp-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="af-stamp-name">${esc(name)}</span></span></span></span></span>`;
-};
-
-export const postmark = ({ top = "AFLUEM", bottom = "250 OK", day, year, wide = false }) => {
-  const id = `pm-${uid++}`;
-  const waves = wide
-    ? [0, 1, 2, 3, 4]
-        .map(
-          (i) =>
-            `<path d="M 112 ${28 + i * 14}${" q 6.5 -5 13 0".repeat(8)}" fill="none" stroke="currentColor" stroke-width="2.2"/>`,
-        )
-        .join("")
-    : "";
-  return `<svg class="af-postmark${wide ? " af-postmark--wide" : ""}" viewBox="0 0 ${wide ? 220 : 112} 112" role="img" aria-label="Postmark: ${esc(top)}, ${esc(day)} ${esc(year)}, ${esc(bottom)}"><defs><path id="${id}t" d="M 21 56 A 35 35 0 0 1 91 56"/><path id="${id}b" d="M 12 56 A 44 44 0 0 0 100 56"/></defs><circle cx="56" cy="56" r="51" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="56" cy="56" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-size="9.5"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">${esc(top)}</textPath></text><text font-size="9.5"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${esc(bottom)}</textPath></text><text x="56" y="54" text-anchor="middle" font-size="11">${esc(day)}</text><text x="56" y="67" text-anchor="middle" font-size="9">${esc(year)}</text>${waves}</svg>`;
 };
 
 export const icons = (html) =>

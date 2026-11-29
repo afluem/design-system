@@ -1,4 +1,4 @@
-import { postmark, stamp } from "../lib.js";
+import { stamp } from "../lib.js";
 
 export default {
   title: "Counter/Envelope",
@@ -24,7 +24,7 @@ export const Airmail = {
   render: () => `<div class="af-envelope af-envelope--airmail" style="max-width: 520px">
 <div class="af-envelope-top">
 <dl class="af-address"><dt>From</dt><dd>probe.example.net</dd><dt>To</dt><dd>smtp.example.com:587</dd><dt>Via</dt><dd>STARTTLS, TLS 1.3</dd><dt>Sent</dt><dd>EHLO, STARTTLS, QUIT</dd></dl>
-<div class="af-envelope-corner">${stamp({ port: "587", name: "smtpcheck" })}${postmark({ day: "29 NOV", year: "2026" })}</div>
+<div class="af-envelope-corner">${stamp({ port: "587", name: "smtpcheck" })}</div>
 </div>
 <span class="af-rubber af-rubber--ok">Delivered <code>250</code></span>
 </div>`,

@@ -22,9 +22,8 @@ infrastructure its operators run themselves. The repository is
   override existing theme tokens only, the same names in both; the console layer
   rules are in `design.md` (Layers).
 - CSS variables are `--af-<path>` (for example `--af-color-surface`).
-- Postal objects carry meaning: a stamp is a tool, a postmark is a date and a
-  result, a rubber stamp is a verdict, a receipt is a session, an envelope is
-  one target. Airmail is the only brand color in the interface; vermilion and
+- Postal objects carry meaning: a stamp is a tool, a rubber stamp is a
+  verdict, a receipt is a session, an envelope is one target. Airmail is the only brand color in the interface; vermilion and
   kraft are printed inks (`stamp-*`). Status uses `ok` (2xx), `warn` (4xx),
   `fail` (5xx) and `unknown`, each with an icon and a word.
 - Components use only `--af-*` variables; no color literal outside the token
