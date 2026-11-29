@@ -25,7 +25,7 @@ const source = ({ kind, name }: Source) => (
   <span className={kind === "key" ? "af-mono af-muted" : "af-muted"}>{name}</span>
 );
 
-function Author({ by, when }: { by: "agent" | string; when: string }) {
+export function Author({ by, when }: { by: "agent" | string; when: string }) {
   return (
     <span className="af-author">
       {by === "agent" ? <Avatar kind="agent" /> : <Avatar kind="person" name={by} />}
@@ -34,7 +34,7 @@ function Author({ by, when }: { by: "agent" | string; when: string }) {
   );
 }
 
-function Search({ label }: { label: string }) {
+export function Search({ label }: { label: string }) {
   const [q, setQ] = useState("");
   return <ListSearch value={q} onSearch={setQ} label={label} />;
 }
@@ -44,7 +44,7 @@ function Pages({ pageCount, keysHint = false }: { pageCount: number; keysHint?: 
   return <Pager page={page} pageCount={pageCount} onPageChange={setPage} keysHint={keysHint} />;
 }
 
-const footer = (count: ReactNode, pageCount: number, keysHint = false) => (
+export const footer = (count: ReactNode, pageCount: number, keysHint = false) => (
   <>
     <span className="af-mono">{count}</span>
     <Pages pageCount={pageCount} keysHint={keysHint} />
@@ -326,7 +326,7 @@ export function SuppressionsScreen() {
   );
 }
 
-type Journey = {
+export type Journey = {
   name: string;
   status: StatusKind;
   word: string;
@@ -339,7 +339,7 @@ type Journey = {
   when: string;
 };
 
-const JOURNEYS: Journey[] = [
+export const JOURNEYS: Journey[] = [
   {
     name: "Welcome series",
     status: "ok",

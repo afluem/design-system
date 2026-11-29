@@ -1,5 +1,6 @@
 import { createElement } from "react";
 import { agent, icon, person, viewShell } from "./lib.js";
+import { ContactsImportScreen, HomeScreen } from "./screens/home.tsx";
 import { JourneyListScreen, ReviewScreen, TemplatesScreen } from "./screens/lists.tsx";
 
 export default {
@@ -9,24 +10,7 @@ export default {
 };
 
 export const Home = {
-  render: () =>
-    `${viewShell(
-      "Journeys",
-      "Home",
-      `<div class="af-page-header"><div><h2>Home</h2></div><div class="af-page-header-actions"><button type="button" class="af-button">${icon("upload")}Import contacts</button><button type="button" class="af-button af-button--primary" aria-keyshortcuts="c">${icon("chat")}Ask the agent</button></div></div>
-<div class="af-alert af-alert--warn">${icon("warn")}<div><p><b>DMARC is not published for mail.example.com.</b></p><small>Large receivers apply their own policy to journey mail until it is. <a href="#top">Open in Infrastructure</a></small></div></div>
-<div class="af-metrics">
-<a class="af-metric" href="#top" style="text-decoration: none; color: inherit"><span class="af-metric-label">${icon("route")}Live journeys</span><span class="af-metric-value">2</span><span class="af-metric-delta"><span>1 paused, 1 draft</span></span></a>
-<a class="af-metric" href="#top" style="text-decoration: none; color: inherit"><span class="af-metric-label">${icon("users")}In a journey now</span><span class="af-metric-value">1,251</span><span class="af-metric-delta"><span>of 6,480 contacts</span></span></a>
-<a class="af-metric" href="#top" style="text-decoration: none; color: inherit"><span class="af-metric-label">${icon("send")}Sent, 7 days</span><span class="af-metric-value">9,812</span><span class="af-metric-delta"><span class="af-ok">+12%</span></span></a>
-<a class="af-metric" href="#top" style="text-decoration: none; color: inherit"><span class="af-metric-label">${icon("ok")}Delivered, 7 days</span><span class="af-metric-value">98.4<small>%</small></span><span class="af-metric-delta"><span>139 deferred, 18 returned</span></span></a>
-</div>
-<div class="af-columns" style="--af-columns: minmax(0, 1.4fr) minmax(0, 1fr)">
-<div class="af-card"><div class="af-card-head"><h3>Waiting on you</h3><span class="af-count">3</span></div><ul class="af-attention"><li><span>${agent()}</span><div>Welcome to Acme, {first_name}<p>Welcome series. Requested by Ana Souza, 14:30</p></div><a class="af-button af-button--sm" href="#top">Review</a></li><li><span>${agent()}</span><div>Your first campaign in five minutes<p>Welcome series. Requested by Ana Souza, 14:30</p></div><a class="af-button af-button--sm" href="#top">Review</a></li><li><span>${agent()}</span><div>What teams send in their first week<p>Welcome series. Requested by Ana Souza, 14:30</p></div><a class="af-button af-button--sm" href="#top">Review</a></li></ul></div>
-<div class="af-card"><div class="af-card-head"><h3>Agent</h3><a class="af-button af-button--ghost af-button--sm" href="#top">All chats</a></div><ul class="af-attention"><li><span>${person("AS")}</span><div>Welcome series for November trials</div><span class="af-mono af-muted">14:02</span></li><li><span>${person("TF")}</span><div>Win back quiet trials</div><span class="af-mono af-muted">Yesterday</span></li><li><span>${person("CM")}</span><div>Black Friday reminder</div><span class="af-mono af-muted">27 Nov</span></li></ul></div>
-</div>
-<div style="display: grid; gap: 12px"><div class="af-page-header"><h3 class="af-text-heading" style="margin: 0">Journeys</h3><a class="af-button af-button--ghost af-button--sm" href="#top">All journeys</a></div><div class="af-table-box"><div class="af-table-scroll"><table class="af-table af-table--fixed" style="--af-table-min: 750px"><colgroup><col><col style="width: 120px"><col style="width: 140px"><col style="width: 120px"><col style="width: 110px"><col style="width: 140px"></colgroup><thead><tr><th>Journey</th><th>Status</th><th class="af-num">In it now</th><th class="af-num">Sent, 7 days</th><th class="af-num">Delivered</th><th>Last change</th></tr></thead><tbody><tr><td><a class="af-rowlink" href="#top">Welcome series</a></td><td><span class="af-status af-status--ok">${icon("ok")}Live</span></td><td class="af-num af-mono">1,037</td><td class="af-num af-mono">1,650</td><td class="af-num af-mono">97.9%</td><td><span class="af-author">${agent()}<span class="af-mono">14:26</span></span></td></tr><tr><td><a class="af-rowlink" href="#top">Renewal reminders</a></td><td><span class="af-status af-status--ok">${icon("ok")}Live</span></td><td class="af-num af-mono">214</td><td class="af-num af-mono">7,610</td><td class="af-num af-mono">98.6%</td><td><span class="af-author">${person("AS")}<span class="af-mono">25 Nov</span></span></td></tr><tr><td><a class="af-rowlink" href="#top">Product updates</a></td><td><span class="af-status af-status--warn">${icon("pause")}Paused</span></td><td class="af-num af-mono">0</td><td class="af-num af-mono">552</td><td class="af-num af-mono">97.1%</td><td><span class="af-author">${person("CM")}<span class="af-mono">20 Nov</span></span></td></tr><tr><td><a class="af-rowlink" href="#top">Win back quiet trials</a></td><td><span class="af-status">${icon("unknown")}Draft</span></td><td class="af-num af-mono"><span class="af-muted">-</span></td><td class="af-num af-mono"><span class="af-muted">-</span></td><td class="af-num af-mono"><span class="af-muted">-</span></td><td><span class="af-author">${person("TF")}<span class="af-mono">Yesterday</span></span></td></tr></tbody></table></div></div></div>`,
-    )}`,
+  render: () => createElement(HomeScreen),
 };
 
 export const AgentChat = {
@@ -424,23 +408,5 @@ export const ContactsImport = {
       },
     },
   },
-  render: () =>
-    `${viewShell(
-      "Journeys",
-      "Contacts",
-      `<div class="af-page-header"><div><h2>Contacts <span class="af-mono af-muted">6,480</span></h2></div><div class="af-page-header-actions"><button type="button" class="af-button">Export CSV</button><button type="button" class="af-button af-button--primary">${icon("upload")}Import contacts</button></div></div>
-<div class="af-toolbar"><div class="af-input" style="width: 320px">${icon("search")}<input placeholder="Search email or name" aria-label="Search email or name"><span class="af-kbd">/</span></div><span class="af-chip">${icon("plus")}List</span><span class="af-chip">${icon("plus")}Status</span><span class="af-chip">${icon("plus")}In journey</span></div>
-<div class="af-table-box"><div class="af-table-scroll"><table class="af-table af-table--fixed" style="--af-table-min: 910px"><colgroup><col><col style="width: 120px"><col style="width: 140px"><col style="width: 220px"><col style="width: 140px"><col style="width: 170px"></colgroup><thead><tr><th>Email</th><th>First name</th><th>Company</th><th>List</th><th>Status</th><th>In journey</th></tr></thead><tbody><tr><td><a class="af-rowlink af-mono" href="#top">lena@example.org</a></td><td>Lena</td><td><span style="color: var(--af-color-ink-muted)">Northfield</span></td><td>Trial sign-ups, November</td><td><span class="af-status af-status--ok">${icon("ok")}Subscribed</span></td><td>Welcome series</td></tr><tr><td><a class="af-rowlink af-mono" href="#top">rafael@example.net</a></td><td>Rafael</td><td><span style="color: var(--af-color-ink-muted)">Casa Lume</span></td><td>Trial sign-ups, November</td><td><span class="af-status af-status--ok">${icon("ok")}Subscribed</span></td><td>Welcome series</td></tr><tr><td><a class="af-rowlink af-mono" href="#top">kim@example.com</a></td><td>Kim</td><td><span style="color: var(--af-color-ink-muted)">Orbit Labs</span></td><td>Customers</td><td><span class="af-status af-status--ok">${icon("ok")}Subscribed</span></td><td>Renewal reminders</td></tr><tr><td><a class="af-rowlink af-mono" href="#top">noor@example.org</a></td><td>Noor</td><td><span style="color: var(--af-color-ink-muted)">Fernhill</span></td><td>Customers</td><td><span class="af-status">${icon("ban")}Unsubscribed</span></td><td><span class="af-muted">-</span></td></tr><tr><td><a class="af-rowlink af-mono" href="#top">ola@example.net</a></td><td>Ola</td><td><span style="color: var(--af-color-ink-muted)">Brightside</span></td><td>Customers</td><td><span class="af-status af-status--fail">${icon("fail")}Suppressed</span></td><td><span class="af-muted">-</span></td></tr></tbody></table></div>
-<div class="af-table-foot"><span class="af-mono">1-25 of 6,480</span><span class="af-pager"><button type="button" class="af-button af-button--sm" disabled>Previous</button><a href="#top" aria-current="page">1</a><a href="#top">2</a><a href="#top">3</a><span>...</span><a href="#top">260</a><button type="button" class="af-button af-button--sm">Next</button></span></div></div>
-<div class="af-demo-scrim" style="position: absolute; inset: 0; display: grid; place-items: start center; padding-top: 72px; border-radius: var(--af-radius-lg); background: color-mix(in srgb, var(--af-color-surface) 80%, transparent)">
-<div class="af-dialog" role="dialog" aria-modal="true" aria-labelledby="imp" style="width: 560px">
-<div class="af-dialog-body" style="display: grid; gap: 16px"><h3 id="imp">Import contacts</h3>
-<div class="af-filedrop af-filedrop--filled"><span class="af-file-icon">${icon("file")}</span><div><b class="af-text-body" style="font-weight: 500">trial-signups-nov.csv</b><small>1,240 rows, 6 columns</small></div><button type="button" class="af-button af-button--ghost af-button--sm">Replace</button><button type="button" class="af-button af-button--ghost af-button--sm">Remove</button></div>
-<div class="af-field"><label class="af-field-label" for="lst">Add to list</label><div class="af-input"><input id="lst" value="Trial sign-ups, November"></div></div>
-<fieldset style="display: grid; gap: 8px; margin: 0; padding: 0; border: 0"><legend class="af-field-label" style="margin-bottom: 8px">Consent</legend>
-<label class="af-check"><input type="radio" name="cons" checked><span>Onboarding and account mail only</span></label>
-<label class="af-check"><input type="radio" name="cons"><span>Marketing, from the column <span class="af-mono">opted_in</span></span></label></fieldset>
-<p class="af-text-body" style="margin: 0">Adds 1,225 contacts. 12 duplicates and 3 invalid addresses are skipped.</p></div>
-<div class="af-dialog-foot"><button type="button" class="af-button">Cancel</button><button type="button" class="af-button af-button--primary">Import 1,225 contacts</button></div></div></div>`,
-    )}`,
+  render: () => createElement(ContactsImportScreen),
 };

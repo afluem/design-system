@@ -1,5 +1,8 @@
+"use client";
+
 import type * as React from "react";
 import { cx } from "../internal/cx.ts";
+import { useLink } from "../link/link.tsx";
 
 export interface MetricProps extends Omit<React.ComponentProps<"div">, "children"> {
   /** What is counted: "Queued", "Delivered, 7 days". */
@@ -15,6 +18,8 @@ export interface MetricProps extends Omit<React.ComponentProps<"div">, "children
   tone?: "ok" | "fail";
   /** A `Sparkline`, at the end of the detail line. */
   spark?: React.ReactNode;
+  /** Makes the whole metric a link to the list behind the number. */
+  href?: string;
 }
 
 /** One number the page is about, with what it counts and one fact beside it. */
@@ -26,11 +31,13 @@ export function Metric({
   detail,
   tone,
   spark,
+  href,
   className,
   ...rest
 }: MetricProps) {
-  return (
-    <div {...rest} className={cx("af-metric", className)}>
+  const link = useLink();
+  const content = (
+    <>
       <span className="af-metric-label">
         {icon}
         {label}
@@ -45,6 +52,12 @@ export function Metric({
           {spark}
         </span>
       ) : null}
+    </>
+  );
+  if (href) return link({ href, className: cx("af-metric", className), children: content });
+  return (
+    <div {...rest} className={cx("af-metric", className)}>
+      {content}
     </div>
   );
 }
