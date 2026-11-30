@@ -13,7 +13,7 @@
     "surface-sunken": {
       "$type": "color",
       "$value": "#efe7d8",
-      "$description": "The tray under the paper: code blocks, table headers, keycaps, the docs sidebar, the console window ground."
+      "$description": "The tray under the paper: code blocks, keycaps, the docs sidebar, the console window ground."
     },
     "surface-overlay": {
       "$type": "color",

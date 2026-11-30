@@ -259,7 +259,7 @@
         "$type": "fontWeight",
         "$value": 400
       },
-      "$description": "Console: navigation, the composer and chat messages, the command menu input."
+      "$description": "Console: the composer and chat messages, the command menu input, navigation in the drawer."
     },
     "body": {
       "size": {
@@ -274,7 +274,7 @@
         "$type": "fontWeight",
         "$value": 400
       },
-      "$description": "Console: running text, table cells, field values, menu items."
+      "$description": "Console: running text, table cells, field values, menu items, the sidebar navigation."
     },
     "label": {
       "size": {

@@ -2248,7 +2248,6 @@ figure.af-device {
 .af-table th {
   height: 34px;
   padding: 0 var(--af-space-3);
-  background: var(--af-color-surface-sunken);
   border-bottom: 1px solid var(--af-color-line);
   color: var(--af-color-ink-muted);
   font-size: var(--af-text-caption-size);
@@ -3716,12 +3715,12 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 .af-nav a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 36px;
+  gap: var(--af-space-2);
+  height: var(--af-size-control-sm);
   padding: 0 var(--af-space-2);
   border-radius: var(--af-radius-md);
   color: var(--af-color-ink-muted);
-  font-size: var(--af-text-body-l-size);
+  font-size: var(--af-text-body-size);
   text-decoration: none;
   transition:
     background-color var(--af-duration-fast) var(--af-easing-out),
@@ -3729,9 +3728,14 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 }
 
 .af-nav a svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   flex: none;
+}
+
+.af-drawer .af-nav a {
+  height: 36px;
+  font-size: var(--af-text-body-l-size);
 }
 
 .af-nav hr {
@@ -3747,10 +3751,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 }
 
 .af-nav a[aria-current="page"] {
-  background: var(--af-color-surface);
-  box-shadow:
-    0 0 0 1px var(--af-color-line),
-    var(--af-shadow-xs);
+  background: var(--af-color-surface-active);
   color: var(--af-color-ink);
   font-weight: 500;
 }
