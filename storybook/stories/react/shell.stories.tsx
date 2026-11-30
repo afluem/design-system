@@ -71,6 +71,7 @@ const VIEWS: ShellView[] = [
     icon: <PageIcon name="queue" />,
     density: "dense",
     pages: [
+      { group: "Now" },
       {
         id: "overview",
         label: "Overview",
@@ -93,7 +94,7 @@ const VIEWS: ShellView[] = [
         icon: <PageIcon name="queue" />,
         count: 214,
       },
-      "separator",
+      { group: "Setup" },
       {
         id: "domains",
         label: "Domains",
@@ -159,7 +160,7 @@ function Console() {
   const [commandOpen, setCommandOpen] = useState(false);
   const [viewId, pageId] = where.slice(1).split("/") as [string, string];
   const allPages = VIEWS.flatMap((v) =>
-    v.pages.filter((p) => p !== "separator").map((p) => ({ ...p, view: v })),
+    v.pages.flatMap((p) => (p === "separator" || "group" in p ? [] : [{ ...p, view: v }])),
   );
   const page = allPages.find((p) => p.href === where);
   const items: CommandItem[] = useMemo(
@@ -218,7 +219,7 @@ export default {
       story: { inline: false, iframeHeight: 640 },
       description: {
         component:
-          "The frame of the console: a skip link, the sidebar of the current view (a drawer under 1000px), the G key of every page, and the content. `SettingsShell` is the same frame for the settings area. Give either your router's link once, through `renderLink`.",
+          "The frame of the console: a skip link, the sidebar of the current view with its pages in named groups (a drawer under 1000px), the G key of every page, and the content. `SettingsShell` is the same frame for the settings area. Give either your router's link once, through `renderLink`.",
       },
     },
   },

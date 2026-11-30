@@ -4471,7 +4471,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 .af-nav {
   position: relative;
   display: grid;
-  gap: 1px;
+  gap: 2px;
 }
 
 .af-nav-highlight {
@@ -4493,22 +4493,26 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 }
 
 .af-nav small {
-  padding: 12px var(--af-space-2) 4px;
+  padding: 20px var(--af-space-2) 6px;
   color: var(--af-color-ink-muted);
   font-size: var(--af-text-caption-size);
   font-weight: 500;
+}
+
+.af-nav-highlight + small {
+  padding-top: 2px;
 }
 
 .af-nav a {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: var(--af-size-control-md);
+  gap: 12px;
+  height: 36px;
   padding: 0 var(--af-space-2);
   border-radius: var(--af-radius-md);
   color: var(--af-color-ink-muted);
-  font-size: var(--af-text-body-l-size);
+  font-size: var(--af-text-nav-size);
   text-decoration: none;
   transition:
     background-color var(--af-duration-fast) var(--af-easing-out),
@@ -4517,19 +4521,14 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 }
 
 .af-nav a svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   flex: none;
-}
-
-.af-drawer .af-nav a {
-  height: 36px;
-  font-size: var(--af-text-body-l-size);
 }
 
 .af-nav hr {
   width: 100%;
-  margin: 6px 0;
+  margin: 12px 0;
   border: 0;
   border-top: 1px solid var(--af-color-line);
 }

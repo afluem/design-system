@@ -22,21 +22,31 @@ const VIEWS: ShellView[] = [
     id: "infrastructure",
     label: "Infrastructure",
     density: "dense",
-    pages: [{ id: "overview", label: "Overview", href: "/overview", key: "o" }],
+    pages: [
+      { group: "Now" },
+      { id: "overview", label: "Overview", href: "/overview", key: "o" },
+      { group: "Setup" },
+      { id: "domains", label: "Domains", href: "/domains", key: "d" },
+    ],
   },
 ];
 
 type Row = { id: string; name: string };
 const COLUMNS: Column<Row>[] = [{ id: "name", header: "Journey", cell: (row) => row.name }];
 
-const shell = (onNavigate = vi.fn(), children: React.ReactNode = <p>content</p>) => (
+const shell = (
+  onNavigate = vi.fn(),
+  children: React.ReactNode = <p>content</p>,
+  view = "journeys",
+  page = "home",
+) => (
   <ShortcutsProvider defaultEnabled>
     <AppShell
       workspace={{ name: "Acme", initials: "AC" }}
       user={{ name: "Ana Souza", email: "ana@acme.example" }}
       views={VIEWS}
-      view="journeys"
-      page="home"
+      view={view}
+      page={page}
       settingsHref="/settings"
       onNavigate={onNavigate}
       renderLink={(props) => <a {...props} data-router="" />}
@@ -49,6 +59,15 @@ const shell = (onNavigate = vi.fn(), children: React.ReactNode = <p>content</p>)
 );
 
 describe("AppShell", () => {
+  it("names each group of pages above its first page", () => {
+    const { container } = render(shell(vi.fn(), <p>content</p>, "infrastructure", "overview"));
+    const nav = container.querySelector(".af-nav") as HTMLElement;
+    const order = [...nav.querySelectorAll("small, a")].map(
+      (el) => `${el.tagName}:${el.textContent}`,
+    );
+    expect(order).toEqual(["SMALL:Now", "A:Overview", "SMALL:Setup", "A:Domains"]);
+  });
+
   it("starts with a skip link to the content", () => {
     render(shell());
     const skip = screen.getByRole("link", { name: "Skip to content" });

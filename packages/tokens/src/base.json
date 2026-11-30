@@ -259,7 +259,22 @@
         "$type": "fontWeight",
         "$value": 400
       },
-      "$description": "Console: the composer and chat messages, the command menu input, navigation in the drawer."
+      "$description": "Console: the composer and chat messages, the command menu input, menu items."
+    },
+    "nav": {
+      "size": {
+        "$type": "dimension",
+        "$value": "15px"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "$description": "Console: the page links of the sidebar and the settings nav."
     },
     "body": {
       "size": {

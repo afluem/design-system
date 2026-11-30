@@ -64,12 +64,13 @@ export const VIEWS: ShellView[] = [
     icon: <PageIcon name="queue" />,
     density: "dense",
     pages: [
+      { group: "Now" },
       page("infrastructure", "Overview", "sparkline", "o"),
       page("infrastructure", "Messages", "envelope", "m"),
       page("infrastructure", "Queues", "queue", "q", 214),
-      "separator",
+      { group: "Delivery" },
       page("infrastructure", "Metrics", "bars", "e"),
-      "separator",
+      { group: "Setup" },
       page("infrastructure", "Domains", "at", "d"),
       page("infrastructure", "IPs and pools", "pin", "i"),
       page("infrastructure", "Suppressions", "ban", "u"),
@@ -125,7 +126,7 @@ export function Console({
     () =>
       VIEWS.flatMap((v) =>
         v.pages.flatMap((p) =>
-          p === "separator"
+          p === "separator" || "group" in p
             ? []
             : [
                 {

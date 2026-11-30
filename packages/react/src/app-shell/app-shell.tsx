@@ -21,13 +21,18 @@ export interface ShellPage {
   count?: number;
 }
 
+/** The name of the group of pages that follows it in the sidebar. */
+export interface ShellGroup {
+  group: string;
+}
+
 export interface ShellView {
   id: string;
   label: string;
   icon?: React.ReactNode;
   density: "comfortable" | "dense";
-  /** Pages in sidebar order; "separator" draws the line between groups. */
-  pages: (ShellPage | "separator")[];
+  /** Pages in sidebar order; a `{ group }` names the pages after it, "separator" draws a line instead. */
+  pages: (ShellPage | ShellGroup | "separator")[];
 }
 
 export interface AppShellProps {
@@ -49,7 +54,10 @@ export interface AppShellProps {
   children: React.ReactNode;
 }
 
-const pagesOf = (view: ShellView) => view.pages.filter((p): p is ShellPage => p !== "separator");
+const isPage = (p: ShellView["pages"][number]): p is ShellPage =>
+  p !== "separator" && !("group" in p);
+
+const pagesOf = (view: ShellView) => view.pages.filter(isPage);
 
 function PageShortcut({ page, navigate }: { page: ShellPage; navigate: (href: string) => void }) {
   useShortcut({
@@ -178,10 +186,9 @@ function Sidebar({
         {current.pages.map((p, index) => {
           if (p === "separator") {
             const before = current.pages[index - 1];
-            return (
-              <hr key={`separator-after-${before && before !== "separator" ? before.id : index}`} />
-            );
+            return <hr key={`separator-after-${before && isPage(before) ? before.id : index}`} />;
           }
+          if (!isPage(p)) return <small key={`group-${p.group}`}>{p.group}</small>;
           return (
             <Fragment key={p.id}>
               {link({
