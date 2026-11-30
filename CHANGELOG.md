@@ -3,6 +3,28 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.5.0](https://github.com/afluem/design-system/compare/v0.4.0...v0.5.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ui:** carry the mark's brush circle on tool stamps
+
+### Added
+
+* **brand:** replace the mark's three bars with a brush enso ([7eff246](https://github.com/afluem/design-system/commit/7eff246e66103af49b292b7650cbb7a501b5a687))
+* **ui:** carry the mark's brush circle on tool stamps ([7624a33](https://github.com/afluem/design-system/commit/7624a33d298aa8891dea15a9a003682c4a1f6d99))
+* **ui:** glide the nav highlight and play an icon motion on hover ([aa96e17](https://github.com/afluem/design-system/commit/aa96e1727898cdd25be81cb22d1a734a75c8c320))
+* **ui:** outline containers in line-strong at the new size-edge width ([a5d3d74](https://github.com/afluem/design-system/commit/a5d3d74fc8203cad25c3e7a2eff1b862628caa97))
+
+
+### Fixed
+
+* **ui:** give every action in an item list one width and one style ([a83c92d](https://github.com/afluem/design-system/commit/a83c92d1eaecb4088cf3eed791acedd41f254c57))
+* **ui:** give small console buttons the same edge, shadow and press ([873a566](https://github.com/afluem/design-system/commit/873a5669b26b7b9eadad2396aa78e12ad378535a))
+* **ui:** line up cards in a row and their headers at one height ([d4c8e3a](https://github.com/afluem/design-system/commit/d4c8e3a86337e42c78958884b4916dbeb21841e5))
+* **ui:** make the view switch, sidebar and menu highlight ([d5f627e](https://github.com/afluem/design-system/commit/d5f627e2e314d8579b89854bf5c4c80a4a5fa1cf))
+
 ## [0.4.0](https://github.com/afluem/design-system/compare/v0.3.0...v0.4.0) (2026-11-30)
 
 
