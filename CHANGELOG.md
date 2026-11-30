@@ -3,6 +3,26 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.3.0](https://github.com/afluem/design-system/compare/v0.2.0...v0.3.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **react:** replace numbered pages with a count and load more
+* **tokens:** remove the unused unknown-soft and unknown-line tokens
+* **ui:** put the console on envelope paper and add the session receipt
+
+### Added
+
+* **react:** add CodeBlock and the webhook delivery and smtp credential screens ([c2821dc](https://github.com/afluem/design-system/commit/c2821dcfac06704499ddd62fe8787e02f8b8fbf5))
+* **react:** let SecretDialog name its value and wire invite and credential forms ([ac41c3f](https://github.com/afluem/design-system/commit/ac41c3f3259d84e6f741d8ca1d47304593e297c9))
+* **react:** replace numbered pages with a count and load more ([36c0895](https://github.com/afluem/design-system/commit/36c08955398f5b77200e32b0db8e74e8898d278d))
+* **react:** set people's names and email addresses in sans ([62d760a](https://github.com/afluem/design-system/commit/62d760a3151fb131ae1aa93e4e78a2634f697415))
+* **tokens:** remove the unused unknown-soft and unknown-line tokens ([10e0cde](https://github.com/afluem/design-system/commit/10e0cde8046de3c6e6b287456ed29fbd204994a1))
+* **ui:** color the status icon only and draw bulk chart series neutral ([22558f2](https://github.com/afluem/design-system/commit/22558f2f3d65a718c9cb835cb042567f96018468))
+* **ui:** drop the table header fill and tighten the sidebar navigation ([9ed7c2c](https://github.com/afluem/design-system/commit/9ed7c2c373a0c0d45fd20cb09f05691e796c48e2))
+* **ui:** put the console on envelope paper and add the session receipt ([fffeaf4](https://github.com/afluem/design-system/commit/fffeaf499679e0ce7364114867e4c081f33a8bc8))
+
 ## [0.2.0](https://github.com/afluem/design-system/compare/v0.1.1...v0.2.0) (2026-11-29)
 
 
