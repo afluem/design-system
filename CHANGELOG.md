@@ -3,6 +3,22 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.7.0](https://github.com/afluem/design-system/compare/v0.6.0...v0.7.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **react:** add the page icons, each one brush stroke of the mark
+
+### Added
+
+* **react:** add the page icons, each one brush stroke of the mark ([717a164](https://github.com/afluem/design-system/commit/717a16402d474fb61deada1950c54abbafc8b2dc))
+
+
+### Fixed
+
+* **ui:** keep dns hosts whole and drop the space before percent ([d9c1e59](https://github.com/afluem/design-system/commit/d9c1e59ab96ba159baa880b8c99aefc261cb039e))
+
 ## [0.6.0](https://github.com/afluem/design-system/compare/v0.5.0...v0.6.0) (2026-11-30)
 
 
