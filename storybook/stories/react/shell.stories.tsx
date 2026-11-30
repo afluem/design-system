@@ -19,6 +19,7 @@ const VIEWS: ShellView[] = [
     icon: <PageIcon name="loop" />,
     density: "comfortable",
     pages: [
+      { group: "Now" },
       {
         id: "home",
         label: "Home",
@@ -34,7 +35,7 @@ const VIEWS: ShellView[] = [
         icon: <PageIcon name="rubberStamp" />,
         count: 3,
       },
-      "separator",
+      { group: "Build" },
       {
         id: "agent",
         label: "Agent",
@@ -56,6 +57,7 @@ const VIEWS: ShellView[] = [
         key: "t",
         icon: <PageIcon name="page" />,
       },
+      { group: "Audience" },
       {
         id: "contacts",
         label: "Contacts",
