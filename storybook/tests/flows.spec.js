@@ -1,0 +1,84 @@
+import { expect, test } from "@playwright/test";
+
+const open = async (page, id) => {
+  await page.goto(`iframe.html?viewMode=story&id=${id}&globals=theme:light;a11y.manual:!true`);
+  await page.locator("body.sb-show-main").waitFor();
+  await page.locator("#storybook-root > *").first().waitFor({ state: "attached" });
+};
+
+test.describe("flows", () => {
+  test("send test: C opens the form, Enter sends, the result shows the receipt", async ({
+    page,
+  }) => {
+    await open(page, "screens-infrastructure--overview");
+    await page.keyboard.press("c");
+    const form = page.getByRole("dialog", { name: "Send test" });
+    await expect(form).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "To" })).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("button", { name: "Send test" }).last()).toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
+    const result = page.getByRole("dialog", { name: "Test to ops@example.org" });
+    await expect(result).toBeVisible();
+    await expect(
+      result.getByRole("figure", { name: "Session receipt for mx.example.org:25" }),
+    ).toBeVisible();
+    await expect(result.getByRole("button", { name: "Done" })).toBeFocused();
+
+    await result.getByRole("button", { name: "Send another" }).click();
+    await expect(page.getByRole("textbox", { name: "To" })).toHaveValue("ops@example.org");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("message: picking an attempt shows its session receipt", async ({ page }) => {
+    await open(page, "screens-infrastructure--message");
+    await expect(
+      page.getByRole("figure", { name: "Attempt 3 for mx2.example.net:25" }),
+    ).toBeVisible();
+    await page.getByRole("group", { name: "Attempt" }).getByRole("button", { name: "1" }).click();
+    await expect(
+      page.getByRole("figure", { name: "Attempt 1 for mx1.example.net:25" }),
+    ).toBeVisible();
+  });
+
+  test("domain: Check DNS now runs the check and updates its time", async ({ page }) => {
+    await open(page, "screens-infrastructure--domain");
+    await expect(page.getByText("Checked 14:30 UTC")).toBeVisible();
+    const check = page.getByRole("button", { name: "Check DNS now" });
+    await check.click();
+    await expect(check).toHaveAttribute("aria-busy", "true");
+    await expect(page.getByText("Checked 14:32 UTC")).toBeVisible();
+    await expect(check).not.toHaveAttribute("aria-busy", "true");
+  });
+
+  test("webhook delivery: Redeliver now adds a delivered attempt", async ({ page }) => {
+    await open(page, "screens-infrastructure--webhook-delivery");
+    const redeliver = page.getByRole("button", { name: "Redeliver now" });
+    await redeliver.click();
+    await expect(page.getByText("Attempt 3: 200")).toBeVisible();
+    await expect(page.getByText("3 of 5")).toBeVisible();
+    await expect(redeliver).toBeDisabled();
+  });
+
+  test("messages screen: Load more adds the next 25 to the count", async ({ page }) => {
+    await open(page, "screens-infrastructure--messages");
+    const count = page.getByRole("status").filter({ hasText: "of 18,402" });
+    await expect(count).toHaveText("25 of 18,402");
+    await page.getByRole("button", { name: "Load 25 more" }).click();
+    await expect(count).toHaveText("50 of 18,402");
+  });
+
+  test("react list: Load more shows the remaining rows and then leaves", async ({ page }) => {
+    await open(page, "react-lists--messages-list");
+    await expect(page.getByRole("status").filter({ hasText: "of 7" })).toHaveText("4 of 7");
+    await expect(page.getByRole("table", { name: "Messages" }).locator("tbody tr")).toHaveCount(4);
+    await page.getByRole("button", { name: "Load 3 more" }).click();
+    await expect(page.getByRole("table", { name: "Messages" }).locator("tbody tr")).toHaveCount(7);
+    await expect(page.getByRole("status").filter({ hasText: "of 7" })).toHaveText("7 of 7");
+    await expect(page.getByRole("button", { name: /^Load/ })).toHaveCount(0);
+  });
+});

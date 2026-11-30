@@ -10,7 +10,7 @@ import {
   Select,
   useShortcut,
 } from "@afluem/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Ico } from "./console.tsx";
 
 export type SendTestPhase = "form" | "sending" | "result";
@@ -61,6 +61,11 @@ export function SendTestDialog({
   const [to, setTo] = useState("ops@example.org");
   const first = useRef<HTMLInputElement>(null);
   const done = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    if (phase === "result") done.current?.focus();
+    if (phase === "form") first.current?.focus();
+  }, [open, phase]);
   const send = () => {
     onPhaseChange("sending");
     window.setTimeout(() => onPhaseChange("result"), 600);

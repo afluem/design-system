@@ -13,7 +13,7 @@ infrastructure its operators run themselves. The repository is
 | `packages/ui`     | `src/components.css`: every component, plain CSS on the tokens                   |
 | `packages/react`  | `@afluem/react`: React components on Base UI rendering the `af-*` classes        |
 | `storybook`       | Every component, foundations and screens; the site published to GitHub Pages     |
-| `storybook/tests` | Every story as a test: reference screenshots and axe, run by `just visual`       |
+| `storybook/tests` | Every story as a test (screenshots and axe) and every flow (`flows.spec.js`)     |
 | `templates`       | The README template for the organization's tools                                 |
 
 - Tokens are the source of truth. Change values only in `packages/tokens/src`;
@@ -99,8 +99,9 @@ just check
 just visual      # needs Docker; `just check-ci` runs both
 ```
 
-`just visual` compares every story with its reference screenshot and runs
-axe. After an intended visual change, run `just visual-update`, look at the
+`just visual` compares every story with its reference screenshot, runs
+axe, and drives each screen flow in `storybook/tests/flows.spec.js`; a new
+flow on a screen gets a test there. After an intended visual change, run `just visual-update`, look at the
 changed images under `storybook/tests/__screenshots__` and hand them back
 with the change. Never update references to make an unintended difference
 pass, and never add a line to `storybook/tests/a11y-exceptions.json` without

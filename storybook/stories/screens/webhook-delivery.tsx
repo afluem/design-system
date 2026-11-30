@@ -9,6 +9,7 @@ import {
   Status,
   Timeline,
 } from "@afluem/react";
+import { useState } from "react";
 import { Console, Ico } from "./console.tsx";
 
 const REQUEST = `POST /afluem HTTP/1.1
@@ -39,6 +40,12 @@ Content-Length: 47
 <html><body>upstream unavailable</body></html>`;
 
 export function WebhookDeliveryScreen() {
+  const [state, setState] = useState<"retrying" | "sending" | "delivered">("retrying");
+  const redeliver = () => {
+    setState("sending");
+    window.setTimeout(() => setState("delivered"), 600);
+  };
+  const delivered = state === "delivered";
   return (
     <Console view="infrastructure" page="webhooks">
       <PageHeader
@@ -46,7 +53,12 @@ export function WebhookDeliveryScreen() {
         title="message.returned"
         mono
         actions={
-          <Button variant="primary">
+          <Button
+            variant="primary"
+            loading={state === "sending"}
+            disabled={delivered}
+            onClick={redeliver}
+          >
             <Ico name="refresh" />
             Redeliver now
           </Button>
@@ -57,9 +69,13 @@ export function WebhookDeliveryScreen() {
           <Card
             title="Attempts"
             aside={
-              <Status status="warn" icon={<Ico name="refresh" size={14} />}>
-                Retrying
-              </Status>
+              delivered ? (
+                <Status status="ok">Delivered</Status>
+              ) : (
+                <Status status="warn" icon={<Ico name="refresh" size={14} />}>
+                  Retrying
+                </Status>
+              )
             }
           >
             <Timeline
@@ -78,7 +94,15 @@ export function WebhookDeliveryScreen() {
                   detail: "Service Unavailable after 1,204 ms. Retry-After 120.",
                   time: "14:30:18.611",
                 },
-                { id: "3", status: "pending", title: "Attempt 3", time: "14:32:18" },
+                delivered
+                  ? {
+                      id: "3",
+                      status: "ok",
+                      title: "Attempt 3: 200",
+                      detail: "OK after 212 ms. Redelivered by Ana Souza.",
+                      time: "14:31:02.540",
+                    }
+                  : { id: "3", status: "pending", title: "Attempt 3", time: "14:32:18" },
               ]}
             />
           </Card>
@@ -108,8 +132,8 @@ export function WebhookDeliveryScreen() {
             <KeyValue
               wide
               items={[
-                { label: "Attempt", value: "2 of 5", mono: true },
-                { label: "Next try", value: "14:32:18", mono: true },
+                { label: "Attempt", value: delivered ? "3 of 5" : "2 of 5", mono: true },
+                { label: "Next try", value: delivered ? "-" : "14:32:18", mono: true },
                 { label: "Gives up", value: "2026-12-01 14:28", mono: true },
               ]}
             />
