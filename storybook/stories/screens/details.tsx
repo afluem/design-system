@@ -12,18 +12,79 @@ import {
   Panel,
   PanelSection,
   Progress,
+  Receipt,
+  type ReceiptLine,
+  Segmented,
   Status,
   type StatusKind,
   Tabs,
   Timeline,
+  Toolbar,
 } from "@afluem/react";
+import { useState } from "react";
 import { Console, Ico, RowMenu } from "./console.tsx";
 
 const dash = <span className="af-muted">-</span>;
 const actions = <span className="af-sr">Actions</span>;
 const mono = (text: string) => <span className="af-mono">{text}</span>;
 
+const greeting: ReceiptLine[] = [
+  { from: "C", text: "connect 203.0.113.26 -> mx1.example.net:25", ms: 31.2 },
+  { from: "S", text: "220 mx1.example.net ESMTP", ms: 44.8 },
+  { from: "C", text: "EHLO mail.example.com" },
+  { from: "S", text: "250 mx1.example.net, 6 extensions", ms: 12.6 },
+  { from: "C", text: "STARTTLS" },
+  {
+    from: "S",
+    text: "220 2.0.0 Ready to start TLS",
+    ms: 6.1,
+    notes: [{ text: "TLS 1.3, certificate trusted, expires 2027-03-14", tone: "ok" }],
+  },
+  { from: "C", text: "MAIL FROM:<bounce+01JDX4Q8ZK3V@example.com>" },
+];
+
+const ATTEMPTS: Record<string, { target: string; lines: ReceiptLine[] }> = {
+  "1": {
+    target: "mx1.example.net:25",
+    lines: [
+      ...greeting,
+      {
+        from: "S",
+        text: "421 4.7.0 Too many connections from your IP",
+        ms: 9.4,
+        notes: [{ text: "deferred, next try in 60s", tone: "warn" }],
+      },
+    ],
+  },
+  "2": {
+    target: "mx1.example.net:25",
+    lines: [
+      ...greeting,
+      {
+        from: "S",
+        text: "421 4.7.0 Too many connections from your IP",
+        ms: 8.7,
+        notes: [{ text: "deferred, next try in 120s", tone: "warn" }],
+      },
+    ],
+  },
+  "3": {
+    target: "mx2.example.net:25",
+    lines: [
+      ...greeting.map((line) => ({ ...line, text: line.text.replace("mx1.", "mx2.") })),
+      {
+        from: "S",
+        text: "421 4.7.0 Too many connections from your IP",
+        ms: 10.2,
+        notes: [{ text: "deferred, next try at 14:33:52", tone: "warn" }],
+      },
+    ],
+  },
+};
+
 export function MessageScreen() {
+  const [attempt, setAttempt] = useState("3");
+  const session = ATTEMPTS[attempt];
   return (
     <Console view="infrastructure" page="messages">
       <PageHeader
@@ -56,58 +117,82 @@ export function MessageScreen() {
         ]}
       />
       <div className="af-split af-split--narrow">
-        <Card
-          title="Invoice 2026-1184"
-          aside={
-            <Status status="warn" icon={<Ico name="clock" size={14} />}>
-              Deferred
-            </Status>
-          }
-        >
-          <Timeline
-            items={[
-              {
-                id: "accepted",
-                status: "ok",
-                title: "Accepted from API",
-                detail: (
-                  <>
-                    Key {mono("prod-billing")}, message id {mono("01JDX4Q8ZK3V")}
-                  </>
-                ),
-                time: "14:28:40.118",
-              },
-              {
-                id: "queued",
-                status: "waiting",
-                title: "Queued for example.net",
-                detail: "Pool default, IP 203.0.113.26",
-                time: "14:28:40.121",
-              },
-              {
-                id: "attempt-1",
-                status: "warn",
-                title: "Attempt 1: 421 4.7.0",
-                detail: "mx1.example.net said: Too many connections from your IP. Next try in 60s.",
-                time: "14:28:41.502",
-              },
-              {
-                id: "attempt-2",
-                status: "warn",
-                title: "Attempt 2: 421 4.7.0",
-                detail: "Same reply. Next try in 120s.",
-                time: "14:29:42.030",
-              },
-              {
-                id: "attempt-3",
-                status: "warn",
-                title: "Attempt 3: 421 4.7.0",
-                detail: "Same reply. Next try at 14:33:52.",
-                time: "14:30:52.411",
-              },
-            ]}
-          />
-        </Card>
+        <div className="af-stack af-stack--loose">
+          <Card
+            title="Invoice 2026-1184"
+            aside={
+              <Status status="warn" icon={<Ico name="clock" size={14} />}>
+                Deferred
+              </Status>
+            }
+          >
+            <Timeline
+              items={[
+                {
+                  id: "accepted",
+                  status: "ok",
+                  title: "Accepted from API",
+                  detail: (
+                    <>
+                      Key {mono("prod-billing")}, message id {mono("01JDX4Q8ZK3V")}
+                    </>
+                  ),
+                  time: "14:28:40.118",
+                },
+                {
+                  id: "queued",
+                  status: "waiting",
+                  title: "Queued for example.net",
+                  detail: "Pool default, IP 203.0.113.26",
+                  time: "14:28:40.121",
+                },
+                {
+                  id: "attempt-1",
+                  status: "warn",
+                  title: "Attempt 1: 421 4.7.0",
+                  detail:
+                    "mx1.example.net said: Too many connections from your IP. Next try in 60s.",
+                  time: "14:28:41.502",
+                },
+                {
+                  id: "attempt-2",
+                  status: "warn",
+                  title: "Attempt 2: 421 4.7.0",
+                  detail: "Same reply. Next try in 120s.",
+                  time: "14:29:42.030",
+                },
+                {
+                  id: "attempt-3",
+                  status: "warn",
+                  title: "Attempt 3: 421 4.7.0",
+                  detail: "Same reply. Next try at 14:33:52.",
+                  time: "14:30:52.411",
+                },
+              ]}
+            />
+          </Card>
+          <section className="af-stack" aria-labelledby="session-heading">
+            <Toolbar
+              end={
+                <Segmented
+                  label="Attempt"
+                  value={attempt}
+                  onValueChange={setAttempt}
+                  options={[
+                    { value: "1", label: "1" },
+                    { value: "2", label: "2" },
+                    { value: "3", label: "3" },
+                  ]}
+                />
+              }
+            >
+              <h2 id="session-heading">Session</h2>
+            </Toolbar>
+            {session ? (
+              <Receipt title={`Attempt ${attempt}`} target={session.target} lines={session.lines} />
+            ) : null}
+          </section>
+        </div>
         <Panel label="Message facts">
           <PanelSection title="Message">
             <KeyValue

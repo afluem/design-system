@@ -32,9 +32,9 @@ export default {
       },
     },
     layer: {
-      description: "Public pages or the self-hosted console",
+      description: "The counter scale of public pages or the console scale of the platform",
       toolbar: {
-        title: "Layer",
+        title: "Scale",
         icon: "component",
         items: [
           { value: "counter", title: "Counter" },
@@ -83,15 +83,7 @@ export default {
     a11y: { test: "error" },
     options: {
       storySort: {
-        order: [
-          "Introduction",
-          "Getting started",
-          "Foundations",
-          "Counter",
-          "Console",
-          "React",
-          "Screens",
-        ],
+        order: ["Introduction", "Getting started", "Foundations", "Counter", "React", "Screens"],
       },
     },
   },

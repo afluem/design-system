@@ -246,11 +246,11 @@
     },
     "stamp": {
       "$value": "3px 3px 0 0 {color.ink}",
-      "$description": "The hard offset of counter buttons, envelopes and stamps: paper on a desk. Day shift on the counter only."
+      "$description": "The hard offset of buttons, envelopes and stamps: paper on a desk. Day shift only; small buttons in rows and toolbars do not cast it."
     },
     "edge": {
       "$value": "inset 0 0 0 2px {color.ink}",
-      "$description": "The edge of a secondary button and an envelope: 2px ink on the counter in light."
+      "$description": "The edge of a secondary button and an envelope: 2px ink in day shift, a line-strong hairline at night."
     },
     "edge-primary": {
       "$value": "inset 0 0 0 2px {color.ink}",
@@ -265,7 +265,7 @@
     "press": {
       "$type": "dimension",
       "$value": "3px",
-      "$description": "How far a counter button moves when pressed: the length of the stamp shadow. 0 in night shift and on the console."
+      "$description": "How far a button moves when pressed: the length of the stamp shadow. 0 in night shift."
     }
   }
 }

@@ -1,7 +1,7 @@
 # @afluem/tokens
 
 The design tokens of the Afluem design system: color, type, space, radius,
-shadow and motion, in two themes and two layers.
+shadow and motion, in two themes.
 
 ```sh
 npm install @afluem/tokens
@@ -17,7 +17,7 @@ import { tokens } from "@afluem/tokens"; // resolved values, for SVG and scripts
 ```
 
 Dark follows `prefers-color-scheme`, or `data-theme="dark"` on any element.
-`data-layer="console"` switches to the console palette. The build checks
+`data-layer="console"` switches the console scale in `@afluem/ui`; it changes no token. The build checks
 every text and ground pair against WCAG and APCA floors.
 
 Rules: [design.md](https://github.com/afluem/design-system/blob/main/design.md).

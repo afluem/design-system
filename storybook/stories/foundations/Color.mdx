@@ -12,10 +12,8 @@ export const GROUPS = [
 ];
 
 export const SETS = [
-  ["Counter, day", tokens.light.color],
-  ["Counter, night", tokens.dark.color],
-  ["Console, day", tokens.layers.console.light.color],
-  ["Console, night", tokens.layers.console.dark.color],
+  ["Day shift", tokens.light.color],
+  ["Night shift", tokens.dark.color],
 ];
 
 export const Chip = ({ value }) => (
@@ -57,11 +55,11 @@ export const Table = ({ names }) => (
 One warm ink, day and night: grounds, lines and ink share hue 85 in both
 themes, envelope paper by day and warm charcoal by night. Airmail blue is the
 only brand color in the interface. Status follows the SMTP reply class: ok
-2xx, warn 4xx, fail 5xx, unknown when nothing ran. The console keeps the hue
-and drops the chroma to almost zero.
+2xx, warn 4xx, fail 5xx, unknown when nothing ran. The console uses the same
+colors as the public pages.
 
 The token build checks every pair in `packages/tokens/src/contrast.json` in
-both themes and both layers: WCAG 2 4.5:1 for text and 3:1 for marks, plus
+both themes: WCAG 2 4.5:1 for text and 3:1 for marks, plus
 APCA Lc 75 for `ink`, Lc 58 for `ink-muted` and Lc 55 for `airmail-text` on
 every ground.
 

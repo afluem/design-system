@@ -18,7 +18,7 @@ import "@afluem/ui/components.css";
 <body data-layer="console">
 ```
 
-The console layer goes on `html` or `body`: dialogs, menus and toasts render
+The console scale goes on `html` or `body`: dialogs, menus and toasts render
 in a portal on `body` and would miss an attribute set on a wrapper. An app
 that orders its cascade with layers imports `@afluem/ui/layered.css` instead
 of `components.css` and declares `@layer af, app;`.
@@ -26,9 +26,10 @@ of `components.css` and declares `@layer af, app;`.
 - **Theme** in the toolbar: day shift, night shift or the system setting.
   Pages set `data-theme="light"` or `"dark"`, or leave it to
   `prefers-color-scheme`.
-- **Layer** in the toolbar: the counter is the public pages; the console is
-  the self-hosted platform, switched on by `data-layer="console"`. Console
-  stories open in the console layer.
+- **Scale** in the toolbar: the counter is the public pages; the console is
+  the self-hosted platform, switched on by `data-layer="console"`. Both use
+  the same colors; the console is smaller and denser. React and screen
+  stories open at the console scale.
 - **Accessibility** in the panel below each story runs axe on what you see.
 
 ## Use it in React

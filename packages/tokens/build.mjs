@@ -57,58 +57,10 @@ for (const theme of rest) {
   }
 }
 
-const LAYERS = ["console"];
-const leafNames = (node, path = []) =>
-  Object.entries(node).flatMap(([k, val]) => {
-    if (k.startsWith("$")) return [];
-    if (val && typeof val === "object" && "$value" in val) return [[...path, k].join("-")];
-    return val && typeof val === "object" ? leafNames(val, [...path, k]) : [];
-  });
-const layers = {};
-for (const layer of LAYERS) {
-  const declared = {};
-  const merged = {};
-  for (const theme of THEMES) {
-    const file = `layer.${layer}.${theme}.json`;
-    declared[theme] = leafNames(JSON.parse(await readFile(src(file), "utf8")));
-    const known = new Set(themes[theme].map((t) => t.name));
-    const unknown = declared[theme].filter((n) => !known.has(n));
-    if (unknown.length > 0) {
-      fail(`${file} may only override tokens of theme.${theme}.json, found ${unknown.join(", ")}`);
-    }
-    merged[theme] = (await load([src("base.json"), src(`theme.${theme}.json`), src(file)])).filter(
-      (t) => known.has(t.name),
-    );
-  }
-  const a = declared[first];
-  const b = new Set(declared[rest[0]]);
-  const missing = a.filter((n) => !b.has(n)).concat([...b].filter((n) => !a.includes(n)));
-  if (missing.length > 0) {
-    fail(
-      `layer.${layer}.${first}.json and layer.${layer}.${rest[0]}.json differ in: ${missing.join(", ")}`,
-    );
-  }
-  const changed = new Set(a);
-  for (const theme of THEMES) {
-    for (const t of merged[theme]) {
-      if (themes[theme].find((x) => x.name === t.name)?.value !== t.value) changed.add(t.name);
-    }
-  }
-  layers[layer] = Object.fromEntries(
-    THEMES.map((theme) => [theme, merged[theme].filter((t) => changed.has(t.name))]),
-  );
-}
-
-const resolved = (theme, layer) => {
-  if (layer === "brand") return themes[theme];
-  const over = new Map(layers[layer][theme].map((t) => [t.name, t]));
-  return themes[theme].map((t) => over.get(t.name) ?? t);
-};
-
-const hex = (theme, name, layer = "brand") => {
-  const t = resolved(theme, layer).find((x) => x.name === `color-${name}`);
+const hex = (theme, name) => {
+  const t = themes[theme].find((x) => x.name === `color-${name}`);
   if (!t) fail(`contrast.json names color.${name}, which ${theme} does not define`);
-  if (!/^#[0-9a-f]{6}$/i.test(t.value)) fail(`color.${name} in ${theme} ${layer} is not #rrggbb`);
+  if (!/^#[0-9a-f]{6}$/i.test(t.value)) fail(`color.${name} in ${theme} is not #rrggbb`);
   return t.value;
 };
 const luminance = (value) => {
@@ -143,31 +95,15 @@ const ratio = (a, b) => {
 const { pairs } = JSON.parse(await readFile(src("contrast.json"), "utf8"));
 const report = [];
 const failures = [];
-for (const layer of ["brand", ...LAYERS]) {
-  for (const theme of THEMES) {
-    for (const [fg, bg, min, lc = 0] of pairs) {
-      const [f, b] = [hex(theme, fg, layer), hex(theme, bg, layer)];
-      const r = ratio(f, b);
-      const a = apca(f, b);
-      report.push({
-        layer,
-        theme,
-        fg,
-        bg,
-        min,
-        ratio: Number(r.toFixed(2)),
-        lc,
-        apca: Math.round(a),
-      });
-      if (r < min) {
-        failures.push(`${layer} ${theme}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
-      }
-      if (a < lc) {
-        failures.push(
-          `${layer} ${theme}: ${fg} on ${bg} is APCA Lc ${a.toFixed(0)}, needs Lc ${lc}`,
-        );
-      }
-    }
+for (const theme of THEMES) {
+  for (const [fg, bg, min, lc = 0] of pairs) {
+    const [f, b] = [hex(theme, fg), hex(theme, bg)];
+    const r = ratio(f, b);
+    const a = apca(f, b);
+    report.push({ theme, fg, bg, min, ratio: Number(r.toFixed(2)), lc, apca: Math.round(a) });
+    if (r < min) failures.push(`${theme}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
+    if (a < lc)
+      failures.push(`${theme}: ${fg} on ${bg} is APCA Lc ${a.toFixed(0)}, needs Lc ${lc}`);
   }
 }
 if (failures.length > 0) fail(`contrast below the floor\n  ${failures.join("\n  ")}`);
@@ -198,28 +134,6 @@ ${themeVars("dark", "    ")}
 [data-theme="dark"] {
 ${themeVars("dark", "  ")}
 }
-${LAYERS.map((layer) => {
-  const at = `[data-layer="${layer}"]`;
-  const notLight = `:not([data-theme="light"], [data-theme="light"] *)`;
-  return `
-${at},
-${at} [data-theme="light"] {
-${decl(layers[layer].light, "  ")}
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"])${at},
-  :root:not([data-theme="light"]) ${at}${notLight} {
-${decl(layers[layer].dark, "    ")}
-  }
-}
-
-[data-theme="dark"]${at},
-[data-theme="dark"] ${at}${notLight},
-${at} [data-theme="dark"] {
-${decl(layers[layer].dark, "  ")}
-}`;
-}).join("\n")}
 
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -285,12 +199,6 @@ const values = {
   base: nest(base, 0),
   dark: nest(themes.dark, 0),
   light: nest(themes.light, 0),
-  layers: Object.fromEntries(
-    LAYERS.map((layer) => [
-      layer,
-      { dark: nest(resolved("dark", layer), 0), light: nest(resolved("light", layer), 0) },
-    ]),
-  ),
 };
 
 const table = [
@@ -309,19 +217,6 @@ const table = [
     dark: themes.dark.find((d) => d.name === t.name)?.value,
     description: t.description,
   })),
-  ...LAYERS.flatMap((layer) =>
-    layers[layer].light.map((t) => ({
-      name: t.name,
-      variable: cssVar(t.name),
-      group: `layer-${layer}`,
-      light: t.value,
-      dark: layers[layer].dark.find((d) => d.name === t.name)?.value,
-      description:
-        t.description !== themes.light.find((x) => x.name === t.name)?.description
-          ? t.description
-          : `Console: derived from the overrides above.`,
-    })),
-  ),
 ];
 
 const indexJs = `export const tokens = ${JSON.stringify(values, null, 2)};\n`;
@@ -343,5 +238,5 @@ await Promise.all([
   writeFile(dist("tokens.json"), `${JSON.stringify(table, null, 2)}\n`),
 ]);
 console.log(
-  `tokens: ${base.length} base, ${themes.dark.length} per theme, ${LAYERS.map((l) => `${layers[l].dark.length} in layer ${l}`).join(", ")}, ${report.length} contrast pairs -> dist/`,
+  `tokens: ${base.length} base, ${themes.dark.length} per theme, ${report.length} contrast pairs -> dist/`,
 );

@@ -11,7 +11,7 @@ export default {
     docs: {
       description: {
         component:
-          "The React components render the same af-* classes as the CSS stories. Props pick classes; `render` swaps the element; `className` accepts a string or a function of state.",
+          "The React components render the af-* classes of @afluem/ui. Buttons are the counter buttons at the console scale: a 2px ink edge and a 3px hard shadow in day shift, 32px, and `sm` without the shadow for rows and toolbars. Props pick classes; `render` swaps the element; `className` accepts a string or a function of state.",
       },
     },
   },

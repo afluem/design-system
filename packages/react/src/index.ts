@@ -32,6 +32,7 @@ export * from "./page-header/index.ts";
 export * from "./pager/index.ts";
 export * from "./panel/index.ts";
 export * from "./progress/index.ts";
+export * from "./receipt/index.ts";
 export * from "./row-navigation/index.ts";
 export * from "./rubber-stamp/index.ts";
 export * from "./secret-dialog/index.ts";

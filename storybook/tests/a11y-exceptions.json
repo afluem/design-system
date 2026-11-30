@@ -2,6 +2,6 @@
   {
     "story": "screens-states--pending",
     "rule": "color-contrast",
-    "reason": "Rows already on screen stay at 60% opacity while the list is aria-busy (design.md, Views). Status badges and muted text fall under 4.5:1 for the length of one request and return at full contrast."
+    "reason": "Rows already on screen stay at 60% opacity while the list is aria-busy (design.md, Views). Status icons and muted text fall under 4.5:1 for the length of one request and return at full contrast."
   }
 ]

@@ -304,7 +304,7 @@
         "$type": "fontWeight",
         "$value": 400
       },
-      "$description": "Console: help text, metadata, table headers and footers, badges, group labels; receipt headers."
+      "$description": "Console: help text, metadata, table headers and footers, status words, group labels; receipt headers."
     },
     "code": {
       "size": {

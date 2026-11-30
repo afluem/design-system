@@ -73,17 +73,6 @@ const esc = (value) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
   );
 
-export const icon = (name) =>
-  `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`;
-
-export const STATUS = {
-  ok: { icon: "ok", word: "Delivered", list: "Ok", reply: "250" },
-  warn: { icon: "warn", word: "Deferred", list: "Warn", reply: "451" },
-  fail: { icon: "fail", word: "Returned", list: "Fail", reply: "550" },
-  unknown: { icon: "unknown", word: "Unsorted", list: "Unknown", reply: "" },
-  info: { icon: "clock", word: "Queued", list: "Pending", reply: "" },
-};
-
 export const stamp = ({ port, name, caption = "Port", face = "airmail", size = "md" }) => {
   const cls = [
     "af-stamp",
@@ -94,12 +83,3 @@ export const stamp = ({ port, name, caption = "Port", face = "airmail", size = "
     .join(" ");
   return `<span class="${cls}"><span class="af-stamp-cols"><span class="af-stamp-sheet"><span class="af-stamp-face"><span class="af-stamp-issuer">Afluem</span><span class="af-stamp-value">${esc(port)}</span><span class="af-stamp-caption">${esc(caption)}</span><span class="af-stamp-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="af-stamp-name">${esc(name)}</span></span></span></span></span>`;
 };
-
-export const agent = (size = "md") =>
-  `<span class="af-avatar af-avatar--agent${size === "lg" ? " af-avatar--lg" : ""}" title="Agent"><svg viewBox="0 0 12 12" width="${size === "lg" ? 14 : 11}" height="${size === "lg" ? 14 : 11}" fill="currentColor" aria-hidden="true"><rect x="1" y="1.6" width="6" height="2.2" rx="1.1"/><rect x="3.4" y="4.9" width="7.6" height="2.2" rx="1.1"/><rect x="5.4" y="8.2" width="5.6" height="2.2" rx="1.1"/></svg></span>`;
-
-export const person = (initials, size = "md") =>
-  `<span class="af-avatar af-avatar--person${size === "lg" ? " af-avatar--lg" : ""}">${esc(initials)}</span>`;
-
-export const viewSwitch = (view, open = false) =>
-  `<button type="button" class="af-view-switch" aria-haspopup="menu" aria-expanded="${open}"><span class="af-initials" aria-hidden="true">AC</span><span><b>Acme</b><small>${view}</small></span>${icon("updown")}</button>`;

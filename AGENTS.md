@@ -20,9 +20,8 @@ infrastructure its operators run themselves. The repository is
   `dist/` is generated and not committed. `theme.dark.json` and
   `theme.light.json` hold the same color, shadow and offset tokens. A new color token
   gets a description that names the grounds it reads on and its pairs in
-  `src/contrast.json`. `layer.console.light.json` and `layer.console.dark.json`
-  override existing theme tokens only, the same names in both; the console layer
-  rules are in `design.md` (Layers).
+  `src/contrast.json`. The console uses the same tokens as the public pages;
+  `data-layer="console"` changes sizes only (`design.md`, Scales).
 - CSS variables are `--af-<path>` (for example `--af-color-surface`).
 - Postal objects carry meaning: a stamp is a tool, a rubber stamp is a
   verdict, a receipt is a session, an envelope is one target. Airmail is the only brand color in the interface; vermilion and
@@ -51,8 +50,10 @@ infrastructure its operators run themselves. The repository is
   edit a version, `CHANGELOG.md` or `.release-please-manifest.json` by
   hand, and never merge the release pull request or start the `release`
   workflow: releasing is the maintainer's action.
-- The Storybook runs on React (`@storybook/react-vite`). A CSS component's
-  story returns its HTML as a string; a React component's story returns JSX.
+- The Storybook runs on React (`@storybook/react-vite`). One story per
+  component: a component with a React component has its React story only,
+  returning JSX; a public-page object without one (stamp, envelope, hero,
+  small parts) has an HTML-string story under `Counter`.
   A React component belongs to one group under `storybook/stories/react/`:
   it appears in a story there and in that file's `subcomponents`, and each
   of its props has a comment, because the props table is written from them.

@@ -7,6 +7,7 @@ import {
   JourneyNode,
   JourneyPath,
   RubberStamp,
+  Status,
   Tag,
 } from "@afluem/react";
 import { useState } from "react";
@@ -118,22 +119,35 @@ export const Verdicts = {
   parameters: {
     docs: {
       description: {
-        story: "A rubber stamp is the verdict on one thing, said once. Lists use `Status`.",
+        story:
+          "A rubber stamp is the verdict on one thing, said once: Delivered (2xx), Deferred (4xx), Returned (5xx), Unsorted (no result). A version moves Draft, In review, Approved, or back with Changes requested. Lists use `Status`.",
       },
     },
   },
   render: () => (
-    <div className="af-row">
-      <RubberStamp tone="ok" code="250">
-        Delivered
-      </RubberStamp>
-      <RubberStamp tone="fail" code="550">
-        Returned
-      </RubberStamp>
-      <RubberStamp tone="ok" size="sm" code="v3">
-        Approved
-      </RubberStamp>
-      <Tag>trial-signups-nov</Tag>
+    <div style={{ display: "grid", gap: 24 }}>
+      <div className="af-row" style={{ gap: 32 }}>
+        <RubberStamp tone="ok" code="250">
+          Delivered
+        </RubberStamp>
+        <RubberStamp tone="warn" code="451">
+          Deferred
+        </RubberStamp>
+        <RubberStamp tone="fail" code="550">
+          Returned
+        </RubberStamp>
+        <RubberStamp>Unsorted</RubberStamp>
+      </div>
+      <div className="af-states">
+        <Status status="unknown">Draft</Status>
+        <Status status="info">In review</Status>
+        <Status status="warn">Changes requested</Status>
+        <Status status="ok">Approved</Status>
+        <RubberStamp tone="ok" size="sm" code="v3">
+          Approved
+        </RubberStamp>
+        <Tag>trial-signups-nov</Tag>
+      </div>
     </div>
   ),
 };

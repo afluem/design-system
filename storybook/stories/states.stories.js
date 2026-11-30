@@ -6,8 +6,6 @@ import {
   NoMatchScreen,
   NothingYetScreen,
   PendingScreen,
-  ShortcutsDialogScreen,
-  ToastWithUndoScreen,
 } from "./screens/states.tsx";
 
 export default {
@@ -70,26 +68,4 @@ export const DisabledWithReason = {
     },
   },
   render: () => createElement(DisabledWithReasonScreen),
-};
-
-export const ToastWithUndo = {
-  parameters: {
-    docs: {
-      description: {
-        story: "A toast names what happened and offers Undo when the action can be undone.",
-      },
-    },
-  },
-  render: () => createElement(ToastWithUndoScreen),
-};
-
-export const ShortcutsDialog = {
-  parameters: {
-    docs: {
-      description: {
-        story: "? opens the list. The switch turns every single-key shortcut off (WCAG 2.1.4).",
-      },
-    },
-  },
-  render: () => createElement(ShortcutsDialogScreen),
 };

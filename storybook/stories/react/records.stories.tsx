@@ -15,6 +15,7 @@ import {
   PanelRow,
   PanelSection,
   Progress,
+  Receipt,
   SecretField,
   Sparkline,
   Status,
@@ -36,6 +37,7 @@ export default {
     Metrics,
     Metric,
     Progress,
+    Receipt,
     ItemList,
     Attention,
     Checklist,
@@ -80,6 +82,36 @@ export const History = {
         <Timeline {...args} />
       </Card>
     </div>
+  ),
+};
+
+export const Session = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "One SMTP session as a receipt: what was sent, what came back, a timing per step and the total. A detail page shows the receipt of each delivery attempt; a stage that never ran is absent.",
+      },
+    },
+  },
+  render: () => (
+    <Receipt
+      title="Attempt 1"
+      target="mx1.example.net:25"
+      lines={[
+        { from: "C", text: "connect 203.0.113.26 -> mx1.example.net:25", ms: 31.2 },
+        { from: "S", text: "220 mx1.example.net ESMTP", ms: 44.8 },
+        { from: "C", text: "EHLO mail.example.com" },
+        { from: "S", text: "250 mx1.example.net, 6 extensions", ms: 12.6 },
+        { from: "C", text: "MAIL FROM:<bounce@example.com>" },
+        {
+          from: "S",
+          text: "421 4.7.0 Too many connections from your IP",
+          ms: 9.4,
+          notes: [{ text: "deferred, next try in 60s", tone: "warn" }],
+        },
+      ]}
+    />
   ),
 };
 

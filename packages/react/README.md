@@ -19,7 +19,7 @@ import { AppShell, CommandMenu, ShortcutsProvider, ToastProvider } from "@afluem
 ```
 
 Dialogs, menus, toasts and the navigation drawer render in a portal on
-`body`, so the console layer goes on `html` or `body`, not on a wrapper.
+`body`, so the console scale goes on `html` or `body`, not on a wrapper.
 
 Wrap the app in `ShortcutsProvider` (G keys, Cmd K, `?` and the off switch)
 and `ToastProvider`. Give `AppShell` your router's link once

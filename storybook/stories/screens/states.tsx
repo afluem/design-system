@@ -3,16 +3,11 @@ import {
   type Column,
   DataTable,
   EmptyState,
-  ShortcutsProvider,
   Status,
   type StatusKind,
-  ToastProvider,
   Tooltip,
-  useShortcut,
-  useShortcuts,
-  useToast,
 } from "@afluem/react";
-import { type ReactNode, useEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import { Ico } from "./console.tsx";
 
 const Narrow = ({ children }: { children: ReactNode }) => (
@@ -149,76 +144,5 @@ export function DisabledWithReasonScreen() {
         </Button>
       </Tooltip>
     </Narrow>
-  );
-}
-
-function Approve() {
-  const toast = useToast();
-  const shown = useRef(false);
-  const approve = () =>
-    toast.add({
-      title: "Approved 2 emails",
-      description: "Welcome series sends them from the next contact on.",
-      undo: () => toast.add({ title: "2 emails are back in review" }),
-      timeout: 0,
-    });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the story opens with the toast already shown, once
-  useEffect(() => {
-    if (shown.current) return;
-    shown.current = true;
-    approve();
-  }, []);
-  return (
-    <Button variant="primary" onClick={approve}>
-      <Ico name="check" />
-      Approve 2
-    </Button>
-  );
-}
-
-export function ToastWithUndoScreen() {
-  return (
-    <ToastProvider>
-      <Narrow>
-        <Approve />
-      </Narrow>
-    </ToastProvider>
-  );
-}
-
-const KEYS: [string, string, string][] = [
-  ["g h", "Go to Home", "Go to"],
-  ["g r", "Go to Review", "Go to"],
-  ["g m", "Go to Messages", "Go to"],
-  ["g s", "Go to Settings", "Go to"],
-  ["mod+k", "Command menu", "Anywhere"],
-  ["c", "Ask the agent", "Journeys"],
-  ["y", "Approve the selection, in Review", "Journeys"],
-  ["/", "Search this page", "Lists"],
-  ["j", "Next row", "Lists"],
-  ["k", "Previous row", "Lists"],
-];
-
-function Key({ keys, description, group }: { keys: string; description: string; group: string }) {
-  useShortcut({ keys, description, group, run: () => {} });
-  return null;
-}
-
-function OpenHelp() {
-  const { openHelp } = useShortcuts();
-  useEffect(() => openHelp(), [openHelp]);
-  return <Button onClick={openHelp}>Keyboard shortcuts</Button>;
-}
-
-export function ShortcutsDialogScreen() {
-  return (
-    <ShortcutsProvider defaultEnabled>
-      {KEYS.map(([keys, description, group]) => (
-        <Key key={keys} keys={keys} description={description} group={group} />
-      ))}
-      <Narrow>
-        <OpenHelp />
-      </Narrow>
-    </ShortcutsProvider>
   );
 }
