@@ -16,6 +16,7 @@ export * from "./data-table/index.ts";
 export * from "./delta/index.ts";
 export * from "./dialog/index.ts";
 export * from "./dns-record/index.ts";
+export * from "./email-input/index.ts";
 export * from "./email-preview/index.ts";
 export * from "./empty-state/index.ts";
 export * from "./field/index.ts";

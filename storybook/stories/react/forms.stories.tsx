@@ -1,10 +1,19 @@
-import { Checkbox, Field, FileDrop, Input, RadioGroup, Select, Switch } from "@afluem/react";
+import {
+  Checkbox,
+  EmailInput,
+  Field,
+  FileDrop,
+  Input,
+  RadioGroup,
+  Select,
+  Switch,
+} from "@afluem/react";
 import { useState } from "react";
 
 export default {
   title: "React/Forms",
   component: Field,
-  subcomponents: { Input, Select, Checkbox, RadioGroup, Switch, FileDrop },
+  subcomponents: { Input, EmailInput, Select, Checkbox, RadioGroup, Switch, FileDrop },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
@@ -91,6 +100,29 @@ function ChoicesDemo() {
     </div>
   );
 }
+
+function EmailDemo() {
+  const [to, setTo] = useState("ops@");
+  return (
+    <div className="af-form" style={{ maxWidth: 420, paddingBottom: 280 }}>
+      <Field label="To">
+        <EmailInput value={to} onValueChange={setTo} domains={["example.org"]} defaultOpen />
+      </Field>
+    </div>
+  );
+}
+
+export const EmailAddress = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "After @, the domains the app passes, then the popular mailbox domains; typing narrows them, the arrow keys move and Enter fills the address.",
+      },
+    },
+  },
+  render: () => <EmailDemo />,
+};
 
 export const Choices = { render: () => <ChoicesDemo /> };
 

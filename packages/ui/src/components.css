@@ -3898,6 +3898,16 @@ a.af-metric--current:hover {
   color: var(--af-color-ink);
 }
 
+.af-autocomplete {
+  width: var(--anchor-width);
+  max-height: min(288px, var(--available-height));
+  overflow-y: auto;
+}
+
+.af-autocomplete[data-empty] {
+  display: none;
+}
+
 .af-menu small {
   padding: var(--af-space-2) var(--af-space-2) var(--af-space-1);
   color: var(--af-color-ink-muted);

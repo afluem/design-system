@@ -7,6 +7,8 @@ import { Icon } from "../internal/icon.tsx";
 
 interface FieldContextValue {
   id: string;
+  /** The id of the label, for a control whose list hides the rest of the page while open. */
+  labelId: string;
   describedBy: string | undefined;
   invalid: boolean;
   required: boolean;
@@ -47,11 +49,11 @@ export function Field({
   const describedBy = error || help ? messageId : undefined;
   return (
     <div {...rest} className={cx("af-field", className)}>
-      <label className="af-field-label" htmlFor={id}>
+      <label className="af-field-label" htmlFor={id} id={`${id}-label`}>
         {label}
         {required ? <small>Required</small> : null}
       </label>
-      <FieldContext.Provider value={{ id, describedBy, invalid, required }}>
+      <FieldContext.Provider value={{ id, labelId: `${id}-label`, describedBy, invalid, required }}>
         {children}
       </FieldContext.Provider>
       {error ? (
