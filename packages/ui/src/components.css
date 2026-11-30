@@ -4035,6 +4035,8 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 }
 
 .af-item-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -4042,7 +4044,8 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 
 .af-item-list li {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: start;
   gap: var(--af-space-3);
   padding: var(--af-space-3) var(--af-space-4);
@@ -4062,6 +4065,15 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 .af-item-list li > :first-child svg {
   width: 16px;
   height: 16px;
+}
+
+.af-item-list li > :nth-child(3) {
+  justify-self: end;
+}
+
+.af-item-list li > .af-button:nth-child(3) {
+  align-self: center;
+  justify-self: stretch;
 }
 
 .af-item-list p {

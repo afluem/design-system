@@ -259,11 +259,7 @@ export function OverviewScreen({ test }: { test?: SendTestPhase } = {}) {
                 icon: <Ico name="clock" />,
                 title: "DMARC record pending for 2 days",
                 detail: "Without DMARC, large receivers apply their own policy.",
-                action: (
-                  <Button variant="ghost" size="sm">
-                    Copy record
-                  </Button>
-                ),
+                action: <Button size="sm">Copy record</Button>,
               },
             ]}
           />
