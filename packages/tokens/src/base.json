@@ -549,6 +549,11 @@
       "$value": "12px",
       "$description": "Distance between perforation hole centers."
     },
+    "edge": {
+      "$type": "dimension",
+      "$value": "1.5px",
+      "$description": "The outline of a container in line-strong: cards, panels, metrics, table boxes, the instance health. Dividers inside a container stay 1px line."
+    },
     "stamp-shift": {
       "$type": "dimension",
       "$value": "3px",
