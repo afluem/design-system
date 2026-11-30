@@ -2264,14 +2264,23 @@ figure.af-device {
   border-radius: var(--af-radius-lg);
 }
 
+.af-columns > .af-card {
+  align-self: stretch;
+}
+
 .af-card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--af-space-3);
-  padding: var(--af-space-3) var(--af-space-4);
+  min-height: calc(var(--af-size-control-md) + var(--af-space-2) * 2);
+  padding: var(--af-space-2) var(--af-space-4);
   border-bottom: 1px solid var(--af-color-line);
+}
+
+[data-layer="console"] .af-card-head > .af-button--ghost.af-button--sm:last-child {
+  margin-right: -10px;
 }
 
 .af-card-head :is(h2, h3, h4) {
