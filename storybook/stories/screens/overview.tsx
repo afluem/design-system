@@ -24,6 +24,7 @@ import {
 } from "@afluem/react";
 import { useState } from "react";
 import { Console, Ico } from "./console.tsx";
+import { SendTestButton, SendTestDialog, type SendTestPhase } from "./send-test.tsx";
 
 const SERIES: BarSeries[] = [
   { id: "delivered", label: "Delivered", tone: "neutral" },
@@ -147,8 +148,10 @@ const REPLY_COLUMNS: Column<Reply>[] = [
   },
 ];
 
-export function OverviewScreen() {
+export function OverviewScreen({ test }: { test?: SendTestPhase } = {}) {
   const [range, setRange] = useState("24h");
+  const [testOpen, setTestOpen] = useState(test !== undefined);
+  const [phase, setPhase] = useState<SendTestPhase>(test ?? "form");
   return (
     <Console view="infrastructure" page="overview">
       <PageHeader
@@ -167,12 +170,15 @@ export function OverviewScreen() {
               <Ico name="refresh" />
               Refresh
             </Button>
-            <Button variant="primary">
-              <Ico name="send" />
-              Send test
-            </Button>
+            <SendTestButton onOpen={() => setTestOpen(true)} />
           </>
         }
+      />
+      <SendTestDialog
+        open={testOpen}
+        onOpenChange={setTestOpen}
+        phase={phase}
+        onPhaseChange={setPhase}
       />
       <Metrics>
         <Metric

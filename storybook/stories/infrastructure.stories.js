@@ -18,6 +18,30 @@ export const Overview = {
   render: () => createElement(OverviewScreen),
 };
 
+export const SendTest = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The primary action of Infrastructure, from the page header or the C key: one message to an address the operator owns, from a chosen sender and IP pool.",
+      },
+    },
+  },
+  render: () => createElement(OverviewScreen, { test: "form" }),
+};
+
+export const SendTestResult = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The result replaces the form in the same dialog: the rubber stamp with the reply code, the message it created, and the session receipt of the delivery.",
+      },
+    },
+  },
+  render: () => createElement(OverviewScreen, { test: "result" }),
+};
+
 export const Messages = {
   render: () => createElement(MessagesScreen),
 };
