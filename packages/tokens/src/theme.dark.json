@@ -30,6 +30,11 @@
       "$value": "#2a2723",
       "$description": "Pressed and selected fills; the eyebrow chip."
     },
+    "surface-highlight": {
+      "$type": "color",
+      "$value": "#302d28",
+      "$description": "The highlighted item on surface-overlay: the menu item under the pointer or the arrow keys, the selected command. Reads with ink, ink-muted and airmail-text."
+    },
     "line": {
       "$type": "color",
       "$value": "#2b2924",
