@@ -93,7 +93,7 @@ const MESSAGES: Message[] = [
 ];
 
 const COLUMNS: Column<Message>[] = [
-  { id: "to", header: "Recipient", mono: true, cell: (m) => m.to },
+  { id: "to", header: "Recipient", cell: (m) => m.to },
   {
     id: "status",
     header: "Status",

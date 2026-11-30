@@ -80,7 +80,7 @@ One identity at two scales. The counter is what the public sees; the sorting flo
 - Sorting floor (`console`): the self-hosted platform UI for messages, queues, domains, logs and settings. `data-layer="console"` on the app root, or on any subtree, switches the console scale; it works with `data-theme` on the same element, above it or below it. No token changes value under it: it changes sizes only.
 - Buttons on the floor are 32px (`control-md`) with the `label` size. Small buttons (`--sm`, 28px) sit in table rows, lists and toolbars: they keep the edge and drop the offset shadow and the press, so a column of buttons does not cast a column of shadows.
 - Postal objects on the floor: the session receipt prints each SMTP session (every delivery attempt of a message, a test send, a domain check); the rubber stamp appears once, on the verdict of one message or version; lists and tables use status. Stamps, envelopes and the airmail band stay on public pages.
-- Type: IBM Plex Sans on the console scale and IBM Plex Mono for every address, host, id, code and timing. Bricolage Grotesque appears in the lockup and on rubber stamps.
+- Type: IBM Plex Sans on the console scale, also for people's names and email addresses, and IBM Plex Mono for what a machine reads or writes: hosts, IPs, ports, ids, keys, codes, timings and the numbers of a table. Bricolage Grotesque appears in the lockup and on rubber stamps.
 - Copy on the floor follows the documentation voice: no wordplay.
 
 ## Views: Journeys and Infrastructure
@@ -92,7 +92,7 @@ The console is one app with two views, so each person sees the work they do and 
 | For            | People who plan and send journeys: marketing, lifecycle, support                                        | People who run the mail server: platform and on-call engineers                                                                        |
 | Answers        | Who gets what, when, and did it work?                                                                   | Is mail leaving, and if not, why?                                                                                                     |
 | Pages and keys | `G H` Home, `G R` Review (with its count), `G A` Agent, `G J` Journeys, `G T` Templates, `G C` Contacts | `G O` Overview, `G M` Messages, `G Q` Queues (with its count), `G D` Domains, `G I` IPs and pools, `G U` Suppressions, `G W` Webhooks |
-| Density        | `data-density="comfortable"`: `row-comfortable` (44px) rows, cards                                      | `data-density="dense"`: `row-dense` (36px) rows, every value in mono                                                                  |
+| Density        | `data-density="comfortable"`: `row-comfortable` (44px) rows, cards                                      | `data-density="dense"`: `row-dense` (36px) rows, machine values in mono                                                               |
 | Primary action | Ask the agent (`C`)                                                                                     | Send test                                                                                                                             |
 | Access         | No access, Edit, or Edit and approve                                                                    | No access, Read, or Operate                                                                                                           |
 
@@ -128,7 +128,7 @@ Scales (size/line height in px):
 - Text utilities for a one-off: `af-text-title`, `af-text-heading`, `af-text-body-l`, `af-text-body`, `af-text-label`, `af-text-caption`, `af-text-data`, `af-text-data-s`, `af-text-data-xs`. A component's own rule wins over them; when a component needs another size, it gets a variant (`af-composer--compact`).
 - A link without a class inside console text (`af-content`, `af-panel`, `af-card`, `af-dialog`, `af-toast`) is `airmail-text`, underlined; `af-link` is the same link anywhere else.
 
-A display line may set one phrase in `airmail-text` ("Run your own post office." with "post office." in blue). Mono marks what a machine reads or writes, plus the postal labels listed above.
+A display line may set one phrase in `airmail-text` ("Run your own post office." with "post office." in blue). Mono marks what a machine reads or writes, plus the postal labels listed above. A person's name and email address are read by people, so they stay in sans, also in a table, a title or a form field; an address pattern such as `*@example.com` is syntax and takes mono.
 
 ## Components
 
@@ -146,7 +146,7 @@ Postal objects and public-page parts:
 - Install line (`af-install`): one command on `surface-sunken` with a dashed border, the `$` prompt in `airmail-text` outside the copyable text, and a Copy button (`af-copy`) that copies the command and reads "Copied" for 1.5 seconds. One per page, for the command the page asks the reader to run.
 - Note (`af-note`): a dashed card with a `control-border` left rule and a "Note" eyebrow. For facts that prevent a wrong conclusion, not for tips.
 - Home page layout: `af-hero` (two columns: the text and the hero object, one column under 860px), `af-hero-object` (a large stamp, `af-stamp--lg`), `af-display` (the display-l headline, one phrase in `em` set in `airmail-text`), `af-lead`, `af-actions`, and `af-title` for the blocks below the hero.
-- Utilities: `af-sr` (text for assistive technology only), `af-muted` (`ink-muted` on any element), `af-strong` (ink at weight 500, for the name in a row), `af-identity` (a person in a list: avatar, name and one mono line), `af-kv` (labels and values in two columns; `--wide` for 90px labels), `af-link` (an inline link in `airmail-text`), and `af-skip` (the skip link, the first tab stop of a page).
+- Utilities: `af-sr` (text for assistive technology only), `af-muted` (`ink-muted` on any element), `af-strong` (ink at weight 500, for the name in a row), `af-identity` (a person in a list: avatar, name and one muted line), `af-kv` (labels and values in two columns; `--wide` for 90px labels), `af-link` (an inline link in `airmail-text`), and `af-skip` (the skip link, the first tab stop of a page).
 
 Everywhere:
 
@@ -295,7 +295,7 @@ GitHub loads no fonts or CSS, so a README carries the mark, the order and the vo
 - Notices and short lists: `Alert` (`role="alert"` only for a failure), `ItemList` (who, what, and one thing to do or know about each), and `Metric` with `href` when the number opens the list behind it.
 - Tooltips: `Tooltip` shows one sentence on hover and on keyboard focus. With `describe` the sentence is also the control's description, read without hover: the way a disabled `Button` carries its reason, with `focusableWhenDisabled` so a keyboard reaches it.
 - Menus: `Menu.Root`, `Menu.Trigger`, `Menu.Popup` (the portal and the positioner, ending at its trigger), `Menu.Item` (`variant="danger"`), `Menu.Separator` and `Menu.GroupLabel`. A row's actions open from an `IconButton` named for the row.
-- People: `Avatar`, and `Identity` for a person in a list (avatar, name, one mono line); it says the name once.
+- People: `Avatar`, and `Identity` for a person in a list (avatar, name, one muted line); it says the name once.
 - Pages: `PageHeader` (crumbs, the h1, a count, one line, actions), `Toolbar` (search, chips and an `end` control) and `Segmented` (one choice out of a few, applied at once). `IconButton` is the 24px icon-only button; its `label` is required.
 - Screens: a screen in the Storybook is a React component under `storybook/stories/screens/`, inside the real `AppShell` or `SettingsShell` with shortcuts, the command menu and toasts working. All 30 screens are built this way; a story that returns an HTML string documents one public-page object, never a screen. Overlays (toasts, the shortcuts dialog) are shown in `React/Overlays`, not as screens.
 - Components: `AppShell` (the two views, the view menu, the nav and its G keys, the skip link, and the drawer under 1000px), `CommandMenu` (Cmd K, words in any order across both views; `filter={false}` with `onQueryChange` for results from the server), `Dialog` (`Popup` draws the portal and the backdrop, `wide` for 520px; `Portal` and `Backdrop` for composing them), `SecretDialog` (a value shown once; it opens with the focus on Copy key; when the clipboard refuses, it says so and selects the key), `ToastProvider` with `useToast` (Undo, `priority: "high"` for failures), `Button` (on Base UI: while `loading` it keeps the focus and ignores presses; with `render` a link stays a link and is `aria-disabled` when disabled), `Status`, `Avatar`, `Kbd`, `Pager` (real links through `getHref` so the page lives in the URL; `keysHint` for the list the keyboard drives), `SelectionBar` and `useRowNavigation` (J and K over `.af-rowlink`).

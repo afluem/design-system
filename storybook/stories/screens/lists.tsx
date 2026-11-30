@@ -139,7 +139,7 @@ const MESSAGES: Message[] = [
 ];
 
 const MESSAGE_COLUMNS: Column<Message>[] = [
-  { id: "to", header: "Recipient", width: 230, mono: true, cell: (m) => m.to },
+  { id: "to", header: "Recipient", width: 230, cell: (m) => m.to },
   { id: "subject", header: "Subject", cell: (m) => m.subject },
   { id: "source", header: "Source", width: 150, cell: (m) => source(m.source) },
   {
@@ -256,7 +256,7 @@ const SUPPRESSIONS: Suppression[] = [
 ];
 
 const SUPPRESSION_COLUMNS: Column<Suppression>[] = [
-  { id: "address", header: "Address", width: 260, mono: true, cell: (s) => s.address },
+  { id: "address", header: "Address", width: 260, cell: (s) => s.address },
   {
     id: "reason",
     header: "Reason",

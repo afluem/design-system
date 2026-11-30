@@ -121,7 +121,6 @@ export function SendTestDialog({
               <Field label="To">
                 <Input
                   ref={first}
-                  mono
                   type="email"
                   required
                   value={to}

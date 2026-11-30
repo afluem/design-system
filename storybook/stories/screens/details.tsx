@@ -90,7 +90,6 @@ export function MessageScreen() {
       <PageHeader
         crumbs="Messages"
         title="ops@example.net"
-        mono
         actions={
           <>
             <span className="af-mono af-muted">2 of 18,402</span>
@@ -199,8 +198,8 @@ export function MessageScreen() {
               wide
               items={[
                 { label: "Id", value: "01JDX4Q8ZK3V", mono: true },
-                { label: "From", value: "billing@example.com", mono: true },
-                { label: "To", value: "ops@example.net", mono: true },
+                { label: "From", value: "billing@example.com" },
+                { label: "To", value: "ops@example.net" },
                 { label: "Size", value: "42 KB", mono: true },
                 {
                   label: "Source",

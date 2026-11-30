@@ -49,7 +49,7 @@ describe("Identity", () => {
     render(<Identity name="Ana Souza" detail="ana@acme.example" />);
     expect(screen.getAllByText("Ana Souza")).toHaveLength(1);
     expect(screen.queryByRole("img")).toBeNull();
-    expect(screen.getByText("ana@acme.example").className).toBe("af-mono");
+    expect(screen.getByText("ana@acme.example").closest(".af-mono")).toBeNull();
   });
 });
 

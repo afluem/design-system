@@ -260,7 +260,7 @@ const CONTACTS: Contact[] = [
 ];
 
 const CONTACT_COLUMNS: Column<Contact>[] = [
-  { id: "email", header: "Email", mono: true, cell: (c) => c.email },
+  { id: "email", header: "Email", cell: (c) => c.email },
   { id: "name", header: "First name", width: 120, cell: (c) => c.name },
   {
     id: "company",

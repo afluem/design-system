@@ -4,7 +4,7 @@ import { Avatar } from "./avatar.tsx";
 
 export interface IdentityProps extends Omit<React.ComponentProps<"span">, "children"> {
   name: string;
-  /** The line under the name, in mono: an address, a handle. */
+  /** The line under the name, in muted sans: an email address, a role. */
   detail?: React.ReactNode;
 }
 
@@ -17,7 +17,7 @@ export function Identity({ name, detail, className, ...rest }: IdentityProps) {
       </span>
       <span>
         <b>{name}</b>
-        {detail ? <span className="af-mono">{detail}</span> : null}
+        {detail ? <span>{detail}</span> : null}
       </span>
     </span>
   );

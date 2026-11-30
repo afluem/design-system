@@ -8,7 +8,7 @@ export interface PageHeaderProps extends Omit<React.ComponentProps<"header">, "t
   crumbs?: React.ReactNode;
   /** How many records the page lists, beside the title. */
   count?: React.ReactNode;
-  /** Sets the title in mono: an address, a domain, a URL. */
+  /** Sets the title in mono: a domain, a URL, an event name, an id. */
   mono?: boolean;
   /** One line under the title. */
   description?: React.ReactNode;
