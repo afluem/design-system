@@ -955,12 +955,6 @@
   height: var(--af-size-control-sm);
   padding: 0 10px;
   font-size: var(--af-text-label-size);
-  box-shadow: var(--af-button-edge);
-}
-
-[data-layer="console"] .af-button--sm:active,
-[data-layer="console"] .af-button--sm[data-state="active"] {
-  transform: none;
 }
 
 [data-layer="console"] .af-button--lg {

@@ -241,7 +241,7 @@
     },
     "stamp": {
       "$value": "3px 3px 0 0 {color.ink}",
-      "$description": "The hard offset of buttons, envelopes and stamps: paper on a desk. Day shift only; small buttons in rows and toolbars do not cast it."
+      "$description": "The hard offset of buttons, envelopes and stamps: paper on a desk. Day shift only; every button casts it, at every size."
     },
     "edge": {
       "$value": "inset 0 0 0 2px {color.ink}",
