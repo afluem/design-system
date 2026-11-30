@@ -15,6 +15,7 @@ import { PATHS } from "../lib.js";
 
 const LUCIDE: Record<string, string> = {
   home: "house",
+  chart: "chart-column",
   review: "list-checks",
   chat: "message-square",
   ok: "circle-check",
@@ -73,6 +74,8 @@ export const VIEWS: ShellView[] = [
       page("infrastructure", "Overview", "activity", "o"),
       page("infrastructure", "Messages", "inbox", "m"),
       page("infrastructure", "Queues", "layers", "q", 214),
+      "separator",
+      page("infrastructure", "Metrics", "chart", "e"),
       "separator",
       page("infrastructure", "Domains", "globe", "d"),
       page("infrastructure", "IPs and pools", "server", "i"),

@@ -1,4 +1,5 @@
 import {
+  AgeMatrix,
   Button,
   Card,
   type Column,
@@ -15,6 +16,7 @@ import {
   Receipt,
   type ReceiptLine,
   Segmented,
+  ShareBar,
   Status,
   type StatusKind,
   Tabs,
@@ -431,6 +433,29 @@ const QUEUE_COLUMNS: Column<Queue>[] = [
   },
 ];
 
+type Limit = { provider: string; rate: number; limit: number };
+
+const LIMITS: Limit[] = [
+  { provider: "Microsoft 365", rate: 38, limit: 40 },
+  { provider: "Gmail", rate: 22, limit: 120 },
+  { provider: "Yahoo", rate: 6, limit: 60 },
+];
+
+const LIMIT_COLUMNS: Column<Limit>[] = [
+  { id: "provider", header: "Provider", width: 180, cell: (l) => l.provider },
+  {
+    id: "rate",
+    header: "Rate",
+    cell: (l) => (
+      <ShareBar value={l.rate / l.limit} tone={l.rate / l.limit > 0.85 ? "warn" : "neutral"}>
+        {`${Math.round((l.rate / l.limit) * 100)}%`}
+      </ShareBar>
+    ),
+  },
+  { id: "now", header: "Per minute", width: 110, align: "end", mono: true, cell: (l) => l.rate },
+  { id: "limit", header: "Limit", width: 90, align: "end", mono: true, cell: (l) => l.limit },
+];
+
 export function QueuesScreen() {
   return (
     <Console view="infrastructure" page="queues">
@@ -473,6 +498,28 @@ export function QueuesScreen() {
           detail="then returns 4.4.7"
         />
       </Metrics>
+      <Card title="Age by provider" aside={<p>Now</p>}>
+        <AgeMatrix
+          label="Messages in queue by provider and age"
+          rowHeader="Provider"
+          columns={["5m", "10m", "20m", "40m", "80m", "160m", "320m", "640m+"]}
+          rows={[
+            { id: "m365", label: "Microsoft 365", values: [14, 11, 16, 21, 18, 9, 0, 0] },
+            { id: "gmail", label: "Gmail", values: [6, 2, 1, 0, 0, 0, 0, 0] },
+            { id: "other", label: "Other", values: [5, 3, 2, 3, 2, 1, 2, 1] },
+          ]}
+          total
+        />
+      </Card>
+      <Card title="Rate against provider limit" aside={<p>Per minute</p>}>
+        <DataTable
+          bare
+          label="Sending rate against provider limit"
+          columns={LIMIT_COLUMNS}
+          rows={LIMITS}
+          rowKey={(l) => l.provider}
+        />
+      </Card>
       <DataTable
         label="Queues by destination"
         columns={QUEUE_COLUMNS}

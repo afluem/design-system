@@ -1,5 +1,4 @@
 import {
-  AgeMatrix,
   Attention,
   Button,
   Card,
@@ -53,9 +52,9 @@ function MetricPage({ page, children }: { page: Page; children: ReactNode }) {
     returned: "Returned",
   }[page];
   return (
-    <Console view="infrastructure" page="overview">
+    <Console view="infrastructure" page="metrics">
       <PageHeader
-        crumbs="Overview"
+        crumbs="Metrics"
         title={title}
         description="Last 24 hours, times in UTC."
         actions={
@@ -79,7 +78,7 @@ function MetricPage({ page, children }: { page: Page; children: ReactNode }) {
       />
       <MetricTabs label="Metric">
         <Metric
-          href="#infrastructure/sent"
+          href="#infrastructure/metrics/sent"
           current={page === "sent"}
           icon={<Ico name="send" />}
           label="Sent"
@@ -87,7 +86,7 @@ function MetricPage({ page, children }: { page: Page; children: ReactNode }) {
           detail="-1.7%"
         />
         <Metric
-          href="#infrastructure/delivered"
+          href="#infrastructure/metrics/delivered"
           current={page === "delivered"}
           icon={<Ico name="ok" />}
           label="Delivered"
@@ -97,7 +96,7 @@ function MetricPage({ page, children }: { page: Page; children: ReactNode }) {
           tone="fail"
         />
         <Metric
-          href="#infrastructure/deferred"
+          href="#infrastructure/metrics/deferred"
           current={page === "deferred"}
           icon={<Ico name="clock" />}
           label="Deferred"
@@ -106,7 +105,7 @@ function MetricPage({ page, children }: { page: Page; children: ReactNode }) {
           detail="124 in queue"
         />
         <Metric
-          href="#infrastructure/returned"
+          href="#infrastructure/metrics/returned"
           current={page === "returned"}
           icon={<Ico name="fail" />}
           label="Returned"
@@ -303,7 +302,7 @@ export function DeliveredScreen() {
           columns={PROVIDER_COLUMNS}
           rows={PROVIDERS}
           rowKey={(p) => p.name}
-          rowHref={(p) => `#infrastructure/delivered?provider=${p.name}`}
+          rowHref={(p) => `#infrastructure/metrics/delivered?provider=${p.name}`}
         />
       </Card>
     </MetricPage>
@@ -321,24 +320,29 @@ export function DeferredScreen() {
             title: "Microsoft 365 is deferring 1 in 6 attempts",
             detail:
               "421 4.7.28 since 10:02. 38 per minute against a limit of 40 for this provider.",
-            action: <Button size="sm">Sending limits</Button>,
+            action: (
+              <Button size="sm" render={<a href="#infrastructure/queues" />}>
+                Queues
+              </Button>
+            ),
           },
         ]}
       />
       <MetricHero
-        label="In queue now"
-        value="124"
+        label="Deferred"
+        value="0.9"
+        unit="%"
         change={
           <>
             <Delta value={0.2} unit="pt" better="down" />
-            0.9% deferred
+            from 0.7%
           </>
         }
+        count="124 of 13,756 in queue"
         facts={[
-          { label: "Retrying", value: "106" },
-          { label: "Not attempted yet", value: "18" },
-          { label: "Oldest", value: "3h 12m" },
-          { label: "Expire within 24h", value: "0" },
+          { label: "Deferred attempts", value: "441" },
+          { label: "Deferred first, then delivered", value: "296" },
+          { label: "In queue now", value: <a href="#infrastructure/queues">124</a> },
         ]}
       >
         <Legend
@@ -385,20 +389,6 @@ export function DeferredScreen() {
             meta="27 attempts, last at 13:58"
           />
         </div>
-      </Card>
-      <Card title="Queue age by provider" aside={<p>Now</p>}>
-        <AgeMatrix
-          label="Messages in queue by provider and age"
-          rowHeader="Provider"
-          columns={["5m", "10m", "20m", "40m", "80m", "160m", "320m", "640m+"]}
-          rows={[
-            { id: "m365", label: "Microsoft 365", values: [14, 11, 16, 21, 18, 9, 0, 0] },
-            { id: "gmail", label: "Gmail", values: [6, 2, 1, 0, 0, 0, 0, 0] },
-            { id: "outlook", label: "Outlook.com", values: [3, 1, 2, 1, 0, 0, 0, 0] },
-            { id: "other", label: "Other", values: [5, 3, 2, 3, 2, 1, 2, 1] },
-          ]}
-          total
-        />
       </Card>
     </MetricPage>
   );
