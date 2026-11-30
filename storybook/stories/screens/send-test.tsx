@@ -78,31 +78,37 @@ export function SendTestDialog({
         if (!next) onPhaseChange("form");
       }}
     >
-      <Dialog.Popup className="af-paper" wide initialFocus={phase === "result" ? done : first}>
+      <Dialog.Popup
+        className={phase === "result" ? "af-paper af-dialog--lg" : "af-paper"}
+        wide
+        initialFocus={phase === "result" ? done : first}
+      >
         {phase === "result" ? (
           <>
             <Dialog.Body className="af-form">
               <Dialog.Title>Test to {to}</Dialog.Title>
-              <div className="af-row">
-                <RubberStamp tone="ok" code="250">
-                  Delivered
-                </RubberStamp>
-                <KeyValue
-                  items={[
-                    {
-                      label: "Message",
-                      value: (
-                        <a className="af-link af-mono" href="#infrastructure/messages/4Yb2kQ">
-                          01JDX7R2M8QF
-                        </a>
-                      ),
-                    },
-                    { label: "Took", value: "173.6ms", mono: true },
-                  ]}
-                />
-              </div>
-              <div className="af-tray">
-                <Receipt target="mx.example.org:25" lines={SESSION} />
+              <div className="af-verdict">
+                <div>
+                  <RubberStamp tone="ok" code="250">
+                    Delivered
+                  </RubberStamp>
+                  <KeyValue
+                    items={[
+                      {
+                        label: "Message",
+                        value: (
+                          <a className="af-link af-mono" href="#infrastructure/messages/4Yb2kQ">
+                            01JDX7R2M8QF
+                          </a>
+                        ),
+                      },
+                      { label: "Took", value: "173.6ms", mono: true },
+                    ]}
+                  />
+                </div>
+                <div className="af-tray">
+                  <Receipt target="mx.example.org:25" lines={SESSION} />
+                </div>
               </div>
             </Dialog.Body>
             <Dialog.Footer>

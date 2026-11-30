@@ -127,6 +127,19 @@ test.describe("flows", () => {
     ).toContainText("Never used");
   });
 
+  test("send test result at 800px: the whole receipt fits, with no scroll", async ({ page }) => {
+    await page.setViewportSize({ width: 1100, height: 800 });
+    await open(page, "screens-infrastructure--send-test-result");
+    const result = page.getByRole("dialog", { name: "Test to ops@example.org" });
+    await expect(result).toBeVisible();
+    const overflow = await result.evaluate((dialog) => {
+      const body = dialog.querySelector(".af-dialog-body");
+      return body ? body.scrollHeight - body.clientHeight : -1;
+    });
+    expect(overflow).toBeLessThanOrEqual(0);
+    await expect(result.getByText("173.6ms").last()).toBeInViewport();
+  });
+
   for (const height of [300, 420]) {
     test(`send test result at ${height}px: the dialog scrolls to the end of the receipt`, async ({
       page,
