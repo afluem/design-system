@@ -584,12 +584,17 @@
     "icon": {
       "$type": "duration",
       "$value": "700ms",
-      "$description": "One part of a navigation icon motion: long enough to watch the icon act out its page. With duration-loader, the only motion above duration-slow."
+      "$description": "One part of a navigation icon motion: long enough to watch the icon act out its page. With duration-loader and duration-sparkline, the only motions above duration-slow."
     },
     "icon-stagger": {
       "$type": "duration",
       "$value": "160ms",
       "$description": "Delay between the parts of a navigation icon motion. Never a duration on its own."
+    },
+    "sparkline": {
+      "$type": "duration",
+      "$value": "1200ms",
+      "$description": "A sparkline replaying its series from the oldest value when its metric is hovered: long enough to read the series as time passing."
     },
     "loader": {
       "$type": "duration",
@@ -605,6 +610,10 @@
     "in": {
       "$value": "cubic-bezier(0.7, 0, 0.84, 0)",
       "$description": "Exits only, at duration-fast."
+    },
+    "trace": {
+      "$value": "cubic-bezier(0.25, 0.1, 0.4, 0.85)",
+      "$description": "The sparkline replay only: eases in and lands on the last value without braking to a stop."
     },
     "in-out": {
       "$value": "cubic-bezier(0.65, 0, 0.35, 1)",

@@ -2624,6 +2624,33 @@ a.af-metric:hover {
   overflow: visible;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .af-metric:is(:hover, :focus-visible) .af-sparkline-trace {
+    animation: af-spark-trace var(--af-duration-sparkline) var(--af-easing-trace) backwards;
+  }
+
+  .af-metric:is(:hover, :focus-visible) .af-sparkline-dot {
+    animation: af-spark-dot var(--af-duration-base) linear
+      calc(var(--af-duration-sparkline) - var(--af-duration-fast)) backwards;
+  }
+}
+
+@keyframes af-spark-trace {
+  from {
+    clip-path: inset(-2px 100% -2px -2px);
+  }
+
+  to {
+    clip-path: inset(-2px 0 -2px -2px);
+  }
+}
+
+@keyframes af-spark-dot {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (max-width: 900px) {
   .af-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
