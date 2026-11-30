@@ -49,7 +49,6 @@
     ["fail", "surface-sunken", 4.5],
     ["fail-solid", "surface", 3],
     ["fail-solid", "surface-raised", 3],
-    ["unknown", "unknown-soft", 4.5],
     ["unknown-solid", "surface", 3],
     ["stamp-paper", "stamp-airmail", 4.5],
     ["stamp-paper", "stamp-vermilion", 4.5],

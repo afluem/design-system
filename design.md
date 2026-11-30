@@ -67,7 +67,7 @@ Light (day shift) is the first theme and the fallback; dark (night shift) applie
   - `airmail-text` is links, the `C:` prefix of a receipt, selected nav icons and the focus ring.
   - `airmail-soft` is the selected row, the input focus halo and the info ground; `airmail-line` borders active filter chips and info alerts.
   - In dark, airmail stays a deep blue fill (#3065cc) with white text; only `airmail-text` lightens (#97bbfb).
-- Status follows the SMTP reply class and always carries an icon and a word: `ok` (2xx), `warn` (4xx), `fail` (5xx), `unknown` (no result). Each has four steps: the text color, `-soft` (alert ground), `-line` (alert border) and `-solid` (status dots and chart series, 3:1). A status in a table or list colors its icon only; the word stays in `ink`. Airmail blue never means success; a status color never decorates.
+- Status follows the SMTP reply class and always carries an icon and a word: `ok` (2xx), `warn` (4xx), `fail` (5xx), `unknown` (no result). `ok`, `warn` and `fail` have four steps: the text color, `-soft` (alert ground), `-line` (alert border) and `-solid` (status dots and chart series, 3:1); `unknown` has the text color and `-solid`, because no alert is unknown. A status in a table or list colors its icon only; the word stays in `ink`. Airmail blue never means success; a status color never decorates.
 - `danger` and `on-danger` are for destructive buttons only; form errors use `fail`.
 - Focus is `focus` (`airmail-text`): a 2px solid ring offset 2px.
 - Printed inks are the same in both themes and never appear as interface color: `stamp-airmail`, `stamp-vermilion`, `stamp-kraft`, `stamp-ink`, `stamp-paper`, `on-stamp-kraft`, `stamp-reply`, `stamp-edge`. They draw the mark, the tool stamps and the airmail band.

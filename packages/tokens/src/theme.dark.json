@@ -170,16 +170,6 @@
       "$value": "{color.ink-muted}",
       "$description": "Status unknown: the UNSORTED stamp, a stage that never ran. Alias of ink-muted."
     },
-    "unknown-soft": {
-      "$type": "color",
-      "$value": "{color.surface-sunken}",
-      "$description": "Badge ground behind unknown text."
-    },
-    "unknown-line": {
-      "$type": "color",
-      "$value": "{color.line-strong}",
-      "$description": "Border of an unknown badge."
-    },
     "unknown-solid": {
       "$type": "color",
       "$value": "{color.control-border}",
