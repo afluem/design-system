@@ -3,6 +3,20 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.4.0](https://github.com/afluem/design-system/compare/v0.3.0...v0.4.0) (2026-11-30)
+
+
+### Added
+
+* **react:** add InTransit, the moving airmail band, for a test send ([b19ba07](https://github.com/afluem/design-system/commit/b19ba078246a59f983ba6c7fe20b577d72c5c7a5))
+* **ui:** give the console the counter's title, eyebrow, band and paper ([44f6175](https://github.com/afluem/design-system/commit/44f6175322b4694571a1f6ace8b5cd66ea6a9ec5))
+* **ui:** show a test result in a large two-column dialog ([f5be193](https://github.com/afluem/design-system/commit/f5be1937b8e8abf69f529fb3ad76446a3ad33f96))
+
+
+### Fixed
+
+* **ui:** close the console layout and the paper edge, space buttons apart ([b6fdbe5](https://github.com/afluem/design-system/commit/b6fdbe5396f64724fa6e1db9194a71b89b808b90))
+
 ## [0.3.0](https://github.com/afluem/design-system/compare/v0.2.0...v0.3.0) (2026-11-30)
 
 
