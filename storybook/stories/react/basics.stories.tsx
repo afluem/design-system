@@ -1,10 +1,10 @@
-import { Avatar, Button, Kbd, Pager, SelectionBar, Status } from "@afluem/react";
+import { Avatar, Button, Kbd, SelectionBar, Status } from "@afluem/react";
 import { useState } from "react";
 
 export default {
   title: "React/Basics",
   component: Button,
-  subcomponents: { Status, Avatar, Kbd, Pager, SelectionBar },
+  subcomponents: { Status, Avatar, Kbd, SelectionBar },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
@@ -58,17 +58,10 @@ export const StatusAndAvatars = {
   ),
 };
 
-function ListFooter() {
-  const [page, setPage] = useState(1);
+function SelectionDemo() {
   const [selected, setSelected] = useState(2);
   return (
-    <div style={{ display: "grid", gap: 16, maxWidth: 760 }}>
-      <div className="af-table-foot">
-        <span className="af-mono">
-          {(page - 1) * 25 + 1}-{page * 25} of 18,402
-        </span>
-        <Pager page={page} pageCount={737} onPageChange={setPage} />
-      </div>
+    <div style={{ maxWidth: 760 }}>
       <SelectionBar count={selected} fact={selected > 0 ? "No failed checks" : undefined}>
         <Button size="sm" onClick={() => setSelected(0)}>
           Clear
@@ -81,4 +74,4 @@ function ListFooter() {
   );
 }
 
-export const PagerAndSelection = { render: () => <ListFooter /> };
+export const Selection = { render: () => <SelectionDemo /> };

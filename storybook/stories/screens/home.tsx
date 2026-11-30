@@ -321,7 +321,7 @@ export function ContactsImportScreen() {
         rowKey={(c) => c.email}
         rowHref={(c) => `#journeys/contacts/${c.email}`}
         rowNavigation
-        footer={footer("1-25 of 6,480", 260)}
+        footer={footer(6480)}
       />
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Popup wide initialFocus={list}>

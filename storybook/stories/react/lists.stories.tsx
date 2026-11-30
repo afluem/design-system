@@ -5,8 +5,8 @@ import {
   EmptyState,
   FilterChip,
   ListSearch,
+  LoadMore,
   listSearch,
-  Pager,
   parseListParams,
   SelectionBar,
   ShortcutsProvider,
@@ -93,16 +93,16 @@ const MESSAGES: Message[] = [
 ];
 
 const STATUS = {
-  delivered: { kind: "ok", word: "Delivered", tone: "af-ok" },
-  deferred: { kind: "warn", word: "Deferred", tone: "af-warn" },
-  returned: { kind: "fail", word: "Returned", tone: "af-fail" },
+  delivered: { kind: "ok", word: "Delivered" },
+  deferred: { kind: "warn", word: "Deferred" },
+  returned: { kind: "fail", word: "Returned" },
 } as const;
 
 const OPTIONS = { defaultSort: "-time", filterKeys: ["status"] };
 const PAGE_SIZE = 4;
 
 const COLUMNS: Column<Message>[] = [
-  { id: "to", header: "Recipient", width: 210, mono: true, sortable: true, cell: (m) => m.to },
+  { id: "to", header: "Recipient", width: 210, sortable: true, cell: (m) => m.to },
   { id: "subject", header: "Subject", cell: (m) => m.subject },
   { id: "source", header: "Source", width: 160, cell: (m) => m.source },
   {
@@ -116,7 +116,7 @@ const COLUMNS: Column<Message>[] = [
     header: "Reply",
     width: 110,
     mono: true,
-    cell: (m) => <span className={STATUS[m.status].tone}>{m.reply}</span>,
+    cell: (m) => m.reply,
   },
   {
     id: "time",
@@ -160,8 +160,7 @@ function Messages() {
     return rows;
   }, [visible]);
 
-  const pageCount = Math.max(1, Math.ceil(result.length / PAGE_SIZE));
-  const rows = result.slice((visible.page - 1) * PAGE_SIZE, visible.page * PAGE_SIZE);
+  const rows = result.slice(0, visible.page * PAGE_SIZE);
   const statuses = params.filters.status ?? [];
 
   return (
@@ -221,15 +220,12 @@ function Messages() {
           />
         }
         footer={
-          <>
-            <span className="af-mono">
-              {result.length === 0
-                ? "0"
-                : `${(visible.page - 1) * PAGE_SIZE + 1}-${Math.min(visible.page * PAGE_SIZE, result.length)}`}{" "}
-              of {result.length}
-            </span>
-            <Pager page={params.page} pageCount={pageCount} onPageChange={(page) => go({ page })} />
-          </>
+          <LoadMore
+            shown={rows.length}
+            total={result.length}
+            step={PAGE_SIZE}
+            onLoadMore={() => go({ page: visible.page + 1 })}
+          />
         }
       />
       <p className="af-mono af-muted" style={{ margin: 0 }}>
@@ -242,14 +238,14 @@ function Messages() {
 export default {
   title: "React/Lists",
   component: DataTable,
-  subcomponents: { ListSearch, FilterChip, Pager, SelectionBar, EmptyState },
+  subcomponents: { ListSearch, FilterChip, LoadMore, SelectionBar, EmptyState },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
     docs: {
       description: {
         component:
-          "A list whose search, filters, sort and page live in the URL. Sorting and filtering run on the server; `parseListParams` and `listSearch` read and write the query string.",
+          "A list whose search, filters, sort and the number of pages on screen live in the URL. Load more adds the next rows under the ones shown. Sorting and filtering run on the server; `parseListParams` and `listSearch` read and write the query string.",
       },
     },
   },
@@ -300,7 +296,7 @@ function Suppressions() {
       <DataTable
         label="Suppressions"
         columns={[
-          { id: "address", header: "Address", mono: true, cell: (r) => r.address },
+          { id: "address", header: "Address", cell: (r) => r.address },
           { id: "reason", header: "Reason", width: 160, cell: (r) => r.reason },
           { id: "evidence", header: "Evidence", width: 220, mono: true, cell: (r) => r.evidence },
         ]}

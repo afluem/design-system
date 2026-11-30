@@ -51,7 +51,7 @@ export interface DataTableProps<Row> {
   pending?: boolean;
   /** Shown in place of the rows when there are none; the header stays. */
   empty?: React.ReactNode;
-  /** The `af-table-foot` row: the count and the pager. */
+  /** The `af-table-foot` row: a `LoadMore`, or a count alone. */
   footer?: React.ReactNode;
   /** J and K move through the rows. Turn it on for the page's main list only. */
   rowNavigation?: boolean;

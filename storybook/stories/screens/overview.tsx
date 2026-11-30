@@ -8,10 +8,10 @@ import {
   DataTable,
   FilterChip,
   Legend,
+  LoadMore,
   Metric,
   Metrics,
   PageHeader,
-  Pager,
   Panel,
   PanelRow,
   PanelSection,
@@ -386,9 +386,9 @@ const DELIVERY_COLUMNS: Column<Delivery>[] = [
   { id: "time", header: "Time, UTC", width: 110, align: "end", mono: true, cell: (d) => d.time },
 ];
 
-function DeliveryPages() {
-  const [page, setPage] = useState(1);
-  return <Pager page={page} pageCount={157} onPageChange={setPage} />;
+function DeliveryMore() {
+  const [shown, setShown] = useState(25);
+  return <LoadMore shown={shown} total={3912} onLoadMore={() => setShown((n) => n + 25)} />;
 }
 
 export function WebhookScreen() {
@@ -420,12 +420,7 @@ export function WebhookScreen() {
             rowKey={(d) => d.id}
             rowHref={(d) => `#infrastructure/webhooks/hooks/deliveries/${d.id}`}
             rowNavigation
-            footer={
-              <>
-                <span className="af-mono">1-25 of 3,912</span>
-                <DeliveryPages />
-              </>
-            }
+            footer={<DeliveryMore />}
           />
         </div>
         <Panel label="Webhook settings">

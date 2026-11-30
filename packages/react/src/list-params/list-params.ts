@@ -1,7 +1,7 @@
 export interface ListParams {
   /** The search text; "" when none. */
   q: string;
-  /** From 1. */
+  /** How many pages of the list are on screen, from 1, so a reload shows the same rows. */
   page: number;
   /** A column id, "-" first for descending ("-time"); null when the list has no sort. */
   sort: string | null;

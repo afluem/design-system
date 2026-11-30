@@ -6,15 +6,15 @@ import {
   FilterChip,
   IconButton,
   ListSearch,
+  LoadMore,
   PageHeader,
-  Pager,
   Segmented,
   SelectionBar,
   Status,
   type StatusKind,
   Toolbar,
 } from "@afluem/react";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { Console, Ico } from "./console.tsx";
 
 const dash = <span className="af-muted">-</span>;
@@ -39,16 +39,28 @@ export function Search({ label }: { label: string }) {
   return <ListSearch value={q} onSearch={setQ} label={label} />;
 }
 
-function Pages({ pageCount, keysHint = false }: { pageCount: number; keysHint?: boolean }) {
-  const [page, setPage] = useState(1);
-  return <Pager page={page} pageCount={pageCount} onPageChange={setPage} keysHint={keysHint} />;
+function More({ total, keysHint }: { total: number; keysHint: boolean }) {
+  const [shown, setShown] = useState(25);
+  const [loading, setLoading] = useState(false);
+  return (
+    <LoadMore
+      shown={shown}
+      total={total}
+      loading={loading}
+      keysHint={keysHint}
+      onLoadMore={() => {
+        setLoading(true);
+        window.setTimeout(() => {
+          setShown((n) => n + 25);
+          setLoading(false);
+        }, 400);
+      }}
+    />
+  );
 }
 
-export const footer = (count: ReactNode, pageCount: number, keysHint = false) => (
-  <>
-    <span className="af-mono">{count}</span>
-    <Pages pageCount={pageCount} keysHint={keysHint} />
-  </>
+export const footer = (total: number, keysHint = false) => (
+  <More total={total} keysHint={keysHint} />
 );
 
 type Message = {
@@ -197,7 +209,7 @@ export function MessagesScreen() {
         rowKey={(m) => m.to}
         rowHref={(m) => `#infrastructure/messages/${m.to}`}
         rowNavigation
-        footer={footer("1-25 of 18,402", 737, true)}
+        footer={footer(18402, true)}
       />
     </Console>
   );
@@ -320,7 +332,7 @@ export function SuppressionsScreen() {
         rowKey={(s) => s.address}
         rowHref={(s) => `#infrastructure/suppressions/${s.address}`}
         rowNavigation
-        footer={footer("1-25 of 1,204", 49)}
+        footer={footer(1204)}
       />
     </Console>
   );
@@ -494,7 +506,7 @@ export function JourneyListScreen() {
         rowKey={(j) => j.name}
         rowHref={(j) => `#journeys/journeys/${j.name}`}
         rowNavigation
-        footer={footer("1-5 of 5", 1)}
+        footer={footer(5)}
       />
     </Console>
   );
@@ -642,7 +654,7 @@ export function TemplatesScreen() {
         rowKey={(t) => t.name}
         rowHref={(t) => `#journeys/templates/${t.name}`}
         rowNavigation
-        footer={footer("1-6 of 6", 1)}
+        footer={footer(6)}
       />
     </Console>
   );
@@ -728,7 +740,7 @@ export function ReviewScreen() {
         rowHref={(t) => `#journeys/review/${t.name}`}
         selection={{ selected, onChange: setSelected, label: (t) => `Select ${t.name}` }}
         rowNavigation
-        footer={footer("3 waiting", 1)}
+        footer={<span className="af-mono">3 waiting</span>}
       />
       <SelectionBar count={selected.size} fact="No failed checks">
         <Button size="sm" onClick={() => setSelected(new Set())}>
