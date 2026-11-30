@@ -36,6 +36,20 @@ test.describe("flows", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
+  test("overview: Refresh dims the page under the loader until the numbers return", async ({
+    page,
+  }) => {
+    await open(page, "screens-infrastructure--overview");
+    const loader = page.getByRole("status").filter({ hasText: "Refreshing overview" });
+    await expect(loader).toHaveCount(0);
+    await page.getByRole("button", { name: "Refresh" }).click();
+    await expect(loader).toBeVisible();
+    await expect(page.locator(".af-refreshing")).toHaveAttribute("aria-busy", "true");
+    await expect(page.getByRole("button", { name: "Refresh" })).toBeFocused();
+    await expect(loader).toHaveCount(0);
+    await expect(page.locator(".af-refreshing")).not.toHaveAttribute("aria-busy");
+  });
+
   test("message: picking an attempt shows its session receipt", async ({ page }) => {
     await open(page, "screens-infrastructure--message");
     await expect(

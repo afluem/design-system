@@ -15,6 +15,7 @@ import {
   Panel,
   PanelRow,
   PanelSection,
+  Refreshing,
   SecretField,
   Segmented,
   Sparkline,
@@ -22,7 +23,7 @@ import {
   type StatusKind,
   Toolbar,
 } from "@afluem/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Console, Ico } from "./console.tsx";
 import { SendTestButton, SendTestDialog, type SendTestPhase } from "./send-test.tsx";
 
@@ -148,8 +149,20 @@ const REPLY_COLUMNS: Column<Reply>[] = [
   },
 ];
 
-export function OverviewScreen({ test }: { test?: SendTestPhase } = {}) {
+export function OverviewScreen({
+  test,
+  refreshing: held,
+}: {
+  test?: SendTestPhase;
+  refreshing?: boolean;
+} = {}) {
   const [range, setRange] = useState("24h");
+  const [refreshing, setRefreshing] = useState(held ?? false);
+  useEffect(() => {
+    if (!refreshing || held) return;
+    const done = setTimeout(() => setRefreshing(false), 1800);
+    return () => clearTimeout(done);
+  }, [refreshing, held]);
   const [testOpen, setTestOpen] = useState(test !== undefined);
   const [phase, setPhase] = useState<SendTestPhase>(test ?? "form");
   return (
@@ -166,7 +179,7 @@ export function OverviewScreen({ test }: { test?: SendTestPhase } = {}) {
               onValueChange={setRange}
               options={["1h", "24h", "7d"].map((value) => ({ value, label: value }))}
             />
-            <Button>
+            <Button onClick={() => setRefreshing(true)}>
               <Ico name="refresh" />
               Refresh
             </Button>
@@ -180,100 +193,102 @@ export function OverviewScreen({ test }: { test?: SendTestPhase } = {}) {
         phase={phase}
         onPhaseChange={setPhase}
       />
-      <Metrics>
-        <Metric
-          icon={<Ico name="send" />}
-          label="Sent"
-          value="18,402"
-          detail="+6.2%"
-          tone="ok"
-          spark={<Sparkline values={TREND.sent} />}
-        />
-        <Metric
-          icon={<Ico name="ok" />}
-          label="Delivered"
-          value="97.8"
-          unit="%"
-          detail="+0.4 pt"
-          tone="ok"
-          spark={<Sparkline values={TREND.delivered} tone="ok" />}
-        />
-        <Metric
-          icon={<Ico name="warn" />}
-          label="Deferred"
-          value="1.6"
-          unit="%"
-          detail="212 greylisted"
-          spark={<Sparkline values={TREND.deferred} tone="warn" />}
-        />
-        <Metric
-          icon={<Ico name="fail" />}
-          label="Returned"
-          value="0.6"
-          unit="%"
-          detail="+0.2 pt"
-          tone="fail"
-          spark={<Sparkline values={TREND.returned} tone="fail" />}
-        />
-      </Metrics>
-      <Card title="Volume by hour" aside={<Legend series={SERIES} />}>
-        <BarChart
-          label="Messages per hour over 24 hours, stacked by status"
-          series={SERIES}
-          data={HOURS}
-        />
-      </Card>
-      <Card title="Sources" aside={<span className="af-muted af-text-caption">24h</span>}>
-        <DataTable
-          bare
-          label="Sources"
-          columns={SOURCE_COLUMNS}
-          rows={SOURCES}
-          rowKey={(s) => s.name}
-          rowHref={(s) => `#infrastructure/messages?source=${s.name}`}
-        />
-      </Card>
-      <div className="af-columns">
-        <Card title="Needs attention" aside={<span className="af-count">3</span>}>
-          <Attention
-            items={[
-              {
-                id: "return-path",
-                tone: "fail",
-                title: "Return-Path CNAME does not match",
-                detail:
-                  "bounce.example.com points to bounce.example.net. Bounces will not reach this instance.",
-                action: <Button size="sm">Fix</Button>,
-              },
-              {
-                id: "ptr",
-                tone: "warn",
-                title: "203.0.113.25 has no matching PTR",
-                detail:
-                  "The HELO name is mail.example.com; reverse DNS returns nothing. Some receivers defer on this.",
-                action: <Button size="sm">Details</Button>,
-              },
-              {
-                id: "dmarc",
-                tone: "warn",
-                icon: <Ico name="clock" />,
-                title: "DMARC record pending for 2 days",
-                detail: "Without DMARC, large receivers apply their own policy.",
-                action: <Button size="sm">Copy record</Button>,
-              },
-            ]}
+      <Refreshing busy={refreshing} label="Refreshing overview">
+        <Metrics>
+          <Metric
+            icon={<Ico name="send" />}
+            label="Sent"
+            value="18,402"
+            detail="+6.2%"
+            tone="ok"
+            spark={<Sparkline values={TREND.sent} />}
+          />
+          <Metric
+            icon={<Ico name="ok" />}
+            label="Delivered"
+            value="97.8"
+            unit="%"
+            detail="+0.4 pt"
+            tone="ok"
+            spark={<Sparkline values={TREND.delivered} tone="ok" />}
+          />
+          <Metric
+            icon={<Ico name="warn" />}
+            label="Deferred"
+            value="1.6"
+            unit="%"
+            detail="212 greylisted"
+            spark={<Sparkline values={TREND.deferred} tone="warn" />}
+          />
+          <Metric
+            icon={<Ico name="fail" />}
+            label="Returned"
+            value="0.6"
+            unit="%"
+            detail="+0.2 pt"
+            tone="fail"
+            spark={<Sparkline values={TREND.returned} tone="fail" />}
+          />
+        </Metrics>
+        <Card title="Volume by hour" aside={<Legend series={SERIES} />}>
+          <BarChart
+            label="Messages per hour over 24 hours, stacked by status"
+            series={SERIES}
+            data={HOURS}
           />
         </Card>
-        <Card title="Top reply codes" aside={<p>24h</p>}>
+        <Card title="Sources" aside={<span className="af-muted af-text-caption">24h</span>}>
           <DataTable
             bare
-            label="Top reply codes"
-            columns={REPLY_COLUMNS}
-            rows={REPLIES}
-            rowKey={(r) => r.code}
+            label="Sources"
+            columns={SOURCE_COLUMNS}
+            rows={SOURCES}
+            rowKey={(s) => s.name}
+            rowHref={(s) => `#infrastructure/messages?source=${s.name}`}
           />
         </Card>
-      </div>
+        <div className="af-columns">
+          <Card title="Needs attention" aside={<span className="af-count">3</span>}>
+            <Attention
+              items={[
+                {
+                  id: "return-path",
+                  tone: "fail",
+                  title: "Return-Path CNAME does not match",
+                  detail:
+                    "bounce.example.com points to bounce.example.net. Bounces will not reach this instance.",
+                  action: <Button size="sm">Fix</Button>,
+                },
+                {
+                  id: "ptr",
+                  tone: "warn",
+                  title: "203.0.113.25 has no matching PTR",
+                  detail:
+                    "The HELO name is mail.example.com; reverse DNS returns nothing. Some receivers defer on this.",
+                  action: <Button size="sm">Details</Button>,
+                },
+                {
+                  id: "dmarc",
+                  tone: "warn",
+                  icon: <Ico name="clock" />,
+                  title: "DMARC record pending for 2 days",
+                  detail: "Without DMARC, large receivers apply their own policy.",
+                  action: <Button size="sm">Copy record</Button>,
+                },
+              ]}
+            />
+          </Card>
+          <Card title="Top reply codes" aside={<p>24h</p>}>
+            <DataTable
+              bare
+              label="Top reply codes"
+              columns={REPLY_COLUMNS}
+              rows={REPLIES}
+              rowKey={(r) => r.code}
+            />
+          </Card>
+        </div>
+      </Refreshing>
     </Console>
   );
 }

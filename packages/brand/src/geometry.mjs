@@ -70,6 +70,14 @@ function circle() {
 
 export const STROKE = circle();
 
+function trace() {
+  const { samples } = CIRCLE;
+  const points = Array.from({ length: samples + 1 }, (_, i) => center(i / samples));
+  return `M${points.map(([px, py]) => `${n(px)} ${n(py)}`).join("L")}`;
+}
+
+export const TRACE = trace();
+
 export function rect(r) {
   return `<rect x="${n(r.x)}" y="${n(r.y)}" width="${n(r.width ?? r.size)}" height="${n(r.height ?? r.size)}" rx="${n(r.rx ?? 0)}"/>`;
 }

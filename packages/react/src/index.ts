@@ -29,6 +29,7 @@ export * from "./link/index.ts";
 export * from "./list-params/index.ts";
 export * from "./list-search/index.ts";
 export * from "./load-more/index.ts";
+export * from "./loader/index.ts";
 export * from "./menu/index.ts";
 export * from "./metric/index.ts";
 export * from "./page-header/index.ts";

@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tokens } from "@afluem/tokens";
-import { AVATAR, BOX, EDGE, FACE, GLYPH, PAPER, rect, STROKE } from "./src/geometry.mjs";
+import { AVATAR, BOX, EDGE, FACE, GLYPH, PAPER, rect, STROKE, TRACE } from "./src/geometry.mjs";
 
 const ROOT = import.meta.dirname;
 const check = process.argv.includes("--check");
@@ -41,6 +41,13 @@ const files = {
       /(data:image\/svg\+xml,%3Csvg xmlns='http:\/\/www\.w3\.org\/2000\/svg' viewBox=')[^']*('%3E%3Cpath d=')[^']*(')/g,
       `$1${box}$2${STROKE}$3`,
     ),
+  "../react/src/loader/loader.tsx": (tsx) =>
+    [
+      [/(const BOX = )[^;]*(;)/, `$1${BOX}$2`],
+      [/(const SCALE = )[^;]*(;)/, `$1${AVATAR.scale}$2`],
+      [/(const STROKE =\s*")[^"]*(";)/, `$1${STROKE}$2`],
+      [/(const TRACE =\s*")[^"]*(";)/, `$1${TRACE}$2`],
+    ].reduce((text, [pattern, replacement]) => swap(text, pattern, replacement), tsx),
   "../react/src/avatar/avatar.tsx": (tsx) =>
     swap(
       swap(tsx, /(const GLYPH_BOX = ")[^"]*(";)/, `$1${box}$2`),

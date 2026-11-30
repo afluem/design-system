@@ -19,6 +19,18 @@ export const Overview = {
   render: () => createElement(OverviewScreen),
 };
 
+export const OverviewRefreshing = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "After Refresh: the page stays in place at 60% while the numbers load again, and the loader floats over it with no card: the avatar of the mark, its brush drawing the circle and lifting off through the gap. It shows after 200ms, so a fast refresh never flashes it, and stands still under reduced motion.",
+      },
+    },
+  },
+  render: () => createElement(OverviewScreen, { refreshing: true }),
+};
+
 export const SendTest = {
   parameters: {
     docs: {

@@ -584,12 +584,17 @@
     "icon": {
       "$type": "duration",
       "$value": "700ms",
-      "$description": "One part of a navigation icon motion: long enough to watch the icon act out its page. The only motion above duration-slow."
+      "$description": "One part of a navigation icon motion: long enough to watch the icon act out its page. With duration-loader, the only motion above duration-slow."
     },
     "icon-stagger": {
       "$type": "duration",
       "$value": "160ms",
       "$description": "Delay between the parts of a navigation icon motion. Never a duration on its own."
+    },
+    "loader": {
+      "$type": "duration",
+      "$value": "2400ms",
+      "$description": "One cycle of the loader, repeated while the work runs: the brush draws the mark's circle, holds, and lifts off through the gap."
     }
   },
   "easing": {

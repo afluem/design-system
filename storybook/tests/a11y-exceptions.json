@@ -3,5 +3,10 @@
     "story": "screens-states--pending",
     "rule": "color-contrast",
     "reason": "Rows already on screen stay at 60% opacity while the list is aria-busy (design.md, Views). Status icons and muted text fall under 4.5:1 for the length of one request and return at full contrast."
+  },
+  {
+    "story": "screens-infrastructure--overview-refreshing",
+    "rule": "color-contrast",
+    "reason": "After Refresh the page stays at 60% opacity while it is aria-busy under the loader (design.md, Views). Muted text and status icons fall under 4.5:1 for the length of one request and return at full contrast."
   }
 ]

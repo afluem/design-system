@@ -1,10 +1,19 @@
-import { Avatar, Button, InTransit, Kbd, SelectionBar, Status } from "@afluem/react";
+import {
+  Avatar,
+  Button,
+  InTransit,
+  Kbd,
+  Loader,
+  Refreshing,
+  SelectionBar,
+  Status,
+} from "@afluem/react";
 import { useState } from "react";
 
 export default {
   title: "React/Basics",
   component: Button,
-  subcomponents: { Status, Avatar, Kbd, SelectionBar, InTransit },
+  subcomponents: { Status, Avatar, Kbd, SelectionBar, InTransit, Loader, Refreshing },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
@@ -95,6 +104,24 @@ export const Sending = {
           </>
         }
       />
+    </div>
+  ),
+};
+
+export const Loading = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Work of unknown length: the avatar of the mark, its brush circle drawn clockwise from the landing, held, and lifted off through the gap, in a loop. The label is announced, not shown. It shows after 200ms and stands still, fully drawn, under reduced motion. `Refreshing` keeps content in place at 60% and floats the large loader over it, with no card behind it.",
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: "flex", gap: 40, alignItems: "end" }}>
+      <Loader size="sm" label="Loading" />
+      <Loader label="Loading" />
+      <Loader size="lg" label="Loading" />
     </div>
   ),
 };

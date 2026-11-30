@@ -57,6 +57,118 @@
   font-size: var(--af-text-data-s-size);
 }
 
+.af-loader {
+  --af-loader-size: 32px;
+  display: inline-block;
+  line-height: 0;
+}
+
+.af-loader--sm {
+  --af-loader-size: 24px;
+}
+
+.af-loader--lg {
+  --af-loader-size: 48px;
+}
+
+.af-loader svg {
+  display: block;
+  width: var(--af-loader-size);
+  height: var(--af-loader-size);
+  border-radius: calc(var(--af-loader-size) / 5);
+}
+
+.af-loader-face {
+  fill: var(--af-color-stamp-airmail);
+}
+
+.af-loader-brush {
+  fill: var(--af-color-stamp-paper);
+}
+
+.af-loader mask {
+  mask-type: alpha;
+}
+
+.af-loader-trace {
+  fill: none;
+  stroke: #000;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.af-refreshing {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--af-space-5);
+  min-width: 0;
+}
+
+.af-refreshing:not([aria-busy="true"]) {
+  display: contents;
+}
+
+.af-refreshing > :not(.af-refreshing-loader) {
+  min-width: 0;
+}
+
+.af-refreshing[aria-busy="true"] > :not(.af-refreshing-loader) {
+  opacity: 0.6;
+}
+
+.af-refreshing-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: var(--af-space-12);
+  pointer-events: none;
+}
+
+.af-refreshing-loader .af-loader {
+  position: sticky;
+  top: 30vh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .af-loader {
+    animation: af-loader-in var(--af-duration-base) var(--af-easing-out) var(--af-duration-slow)
+      backwards;
+  }
+
+  .af-loader-trace {
+    stroke-dasharray: 1 2;
+    animation: af-loader-brush var(--af-duration-loader) infinite;
+  }
+}
+
+@keyframes af-loader-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes af-loader-brush {
+  0% {
+    stroke-dashoffset: 1.05;
+    animation-timing-function: var(--af-easing-in-out);
+  }
+
+  45%,
+  70% {
+    stroke-dashoffset: 0;
+    animation-timing-function: var(--af-easing-in);
+  }
+
+  92%,
+  100% {
+    stroke-dashoffset: -1.05;
+  }
+}
+
 .af-eyebrow {
   display: inline-flex;
   justify-self: start;
