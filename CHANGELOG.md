@@ -3,6 +3,13 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.8.0](https://github.com/afluem/design-system/compare/v0.7.0...v0.8.0) (2026-11-30)
+
+
+### Added
+
+* **react:** name the sidebar groups and give its rows more room ([2669d42](https://github.com/afluem/design-system/commit/2669d421e2d8fa2af74a0020318292445f609d01))
+
 ## [0.7.0](https://github.com/afluem/design-system/compare/v0.6.0...v0.7.0) (2026-11-30)
 
 
