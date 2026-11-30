@@ -21,15 +21,6 @@ export const Chip = ({ color, label, note }) => (
   </div>
 );
 
-export const Bar = ({ x, w, coral, label, first, last }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-    <svg width="220" height="44" viewBox="0 0 220 44" aria-hidden="true" style={{ display: "block", background: "var(--af-color-stamp-airmail)", borderRadius: first ? "12px 12px 0 0" : last ? "0 0 12px 12px" : 0 }}>
-      <rect x={x} y="8" width={w} height="28" rx="14" fill={coral ? "var(--af-color-stamp-reply)" : "var(--af-color-stamp-paper)"} />
-    </svg>
-    <code style={{ fontSize: 14 }}>{label}</code>
-  </div>
-);
-
 <div style={{ display: "flex", alignItems: "center", gap: 20, margin: "8px 0 40px" }}>
   <img src="mark.svg" width="88" height="88" alt="The Afluem mark" />
   <span style={{ font: "800 64px/1 var(--af-font-family-display)", letterSpacing: "-0.035em" }}>afluem</span>
@@ -62,21 +53,16 @@ converge into a single journey, and the journey flows out as mail.
 
 The mark is a postage stamp, because email kept the post office's words:
 envelope, relay, deferred, returned to sender, postmaster. On its airmail
-face, three bars draw the moment mail is accepted.
+face, an enso: one brush circle drawn in a single pass.
 
-<div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 40, margin: "24px 0" }}>
+<div style={{ margin: "24px 0" }}>
   <img src="mark.svg" width="200" height="200" alt="The Afluem mark, large" />
-  <div style={{ display: "grid", gap: 0 }}>
-    <Bar first x={16} w={95} label="EHLO, the client speaks" />
-    <Bar x={60} w={115} label="250-, the server answers" />
-    <Bar last x={90} w={85} coral label="250 OK, the mail is accepted" />
-  </div>
 </div>
 
-The client's line starts at the left. The server's reply ends at the right, in
-two lines, as a real EHLO reply does, and its last line is coral: `250 OK`, the
-one reply every sender waits for. The paper frame is rounded and has no
-perforations, so the same drawing holds from a 16 pixel favicon to a slide.
+The brush lands full at the top and lifts off thin before the circle closes.
+The gap is where the mail leaves; the hand-made stroke is the person who
+decides what goes out. The paper frame is rounded and has no perforations,
+so the same drawing holds from a 16 pixel favicon to a slide.
 
 ## One ink, day and night
 
@@ -84,7 +70,7 @@ perforations, so the same drawing holds from a 16 pixel favicon to a slide.
   <Chip color={tokens.light.color.surface} label="Envelope paper" note="The day shift ground." />
   <Chip color={tokens.dark.color.surface} label="Warm charcoal" note="The night shift ground, the same hue as the paper." />
   <Chip color={tokens.light.color["stamp-airmail"]} label="Airmail blue" note="The only brand color in the interface." />
-  <Chip color={tokens.light.color["stamp-reply"]} label="Coral" note="The accepted reply, in the mark and the tool stamps." />
+  <Chip color={tokens.light.color["stamp-reply"]} label="Coral" note="The accepted reply, in the tool stamps." />
   <Chip color={tokens.light.color["ok-solid"]} label="2xx, 4xx, 5xx" note="Status follows the SMTP reply class, never the brand." />
 </div>
 
@@ -146,5 +132,8 @@ dates, with dry humor on the counter and none in the logbook.
 6. **Modernist issues.** Engraved, ornamented tool stamps were tried and
    dropped: a 1910 frame around today's type read as fake. The tool stamps
    became flat 1950s and 60s issues built from the mark's own three bars.
+7. **By hand.** The three bars gave way to an enso, one brush circle left
+   open, so the mark reads as made by a person; the tool stamps keep the
+   geometric bars.
 
 Ready to build with it: [Getting started](?path=/docs/getting-started--docs).
