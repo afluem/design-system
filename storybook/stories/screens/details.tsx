@@ -235,7 +235,44 @@ export function MessageScreen() {
   );
 }
 
+const DNS_CHECK: ReceiptLine[] = [
+  { from: "C", text: "TXT mail.example.com" },
+  {
+    from: "S",
+    text: '"v=spf1 ip4:203.0.113.24/30 -all"',
+    ms: 12.4,
+    notes: [{ text: "SPF matches", tone: "ok" }],
+  },
+  { from: "C", text: "TXT af1._domainkey.mail.example.com" },
+  {
+    from: "S",
+    text: '"v=DKIM1; k=ed25519; p=11qYAYKx..."',
+    ms: 14.1,
+    notes: [{ text: "DKIM matches", tone: "ok" }],
+  },
+  { from: "C", text: "TXT _dmarc.mail.example.com" },
+  { from: "S", text: "NXDOMAIN", ms: 22.8, notes: [{ text: "DMARC missing", tone: "warn" }] },
+  { from: "C", text: "CNAME bounce.mail.example.com" },
+  {
+    from: "S",
+    text: "bounce.example.net",
+    ms: 13.0,
+    notes: [{ text: "expected mail.example.com", tone: "fail" }],
+  },
+  { from: "C", text: "MX mail.example.com" },
+  { from: "S", text: "10 mail.example.com", ms: 11.6, notes: [{ text: "MX matches", tone: "ok" }] },
+];
+
 export function DomainScreen() {
+  const [checking, setChecking] = useState(false);
+  const [checked, setChecked] = useState("14:30");
+  const check = () => {
+    setChecking(true);
+    window.setTimeout(() => {
+      setChecking(false);
+      setChecked("14:32");
+    }, 600);
+  };
   return (
     <Console view="infrastructure" page="domains">
       <PageHeader
@@ -244,8 +281,8 @@ export function DomainScreen() {
         mono
         actions={
           <>
-            <span className="af-mono af-muted">Checked 14:30 UTC</span>
-            <Button variant="primary">
+            <span className="af-mono af-muted">Checked {checked} UTC</span>
+            <Button variant="primary" loading={checking} onClick={check}>
               <Ico name="refresh" />
               Check DNS now
             </Button>
@@ -305,6 +342,12 @@ export function DomainScreen() {
           word="Verified"
         />
       </Card>
+      <section className="af-stack" aria-labelledby="check-heading">
+        <Toolbar>
+          <h2 id="check-heading">Last check</h2>
+        </Toolbar>
+        <Receipt title="DNS check" target="resolver 192.0.2.53:53" lines={DNS_CHECK} />
+      </section>
     </Console>
   );
 }

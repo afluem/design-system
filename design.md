@@ -216,7 +216,7 @@ S: 250 smtp.example.com, 3 extensions                12.0ms
 - Timings sit in a right-aligned column in `ink-muted` (`af-dim`); the total sits under a dashed rule. A stage that never ran is absent, not zero.
 - Check words use `af-ok`, `af-warn` and `af-fail`. Reply codes are not colored; the rubber stamp or status word next to the receipt carries the verdict.
 - The receipt has a dashed rule under its header and a torn bottom edge. The header names "Session receipt" (uppercase) and the target (as written, never uppercased).
-- In the console, the message page shows the receipt of each delivery attempt under its timeline, picked by attempt number (`Receipt` in `@afluem/react`, `Segmented` for the attempt); a test send and a domain check print one too. The header names the attempt and the host it reached.
+- In the console, the message page shows the receipt of each delivery attempt under its timeline, picked by attempt number (`Receipt` in `@afluem/react`, `Segmented` for the attempt); a test send prints one in its result. The header names the attempt and the host it reached. The domain page shows the receipt of its last DNS check under the records: `C:` is the query (type and name), `S:` the answer, a note under each answer says whether it matches, and the header names the resolver.
 - The `pre` of a receipt takes `tabindex="0"`, so a keyboard reaches it when a narrow screen scrolls it sideways.
 - On a terminal the tool prints the same layout without the header and the tear, with color only when stdout is a TTY and `NO_COLOR` is unset.
 

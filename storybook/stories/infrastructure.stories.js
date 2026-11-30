@@ -67,7 +67,7 @@ export const Domain = {
     docs: {
       description: {
         story:
-          "Each record shows the expected value with a copy button and, when it differs, what DNS returned.",
+          "Each record shows the expected value with a copy button and, when it differs, what DNS returned. Under the records, the receipt of the last check: one query and answer per record, and the resolver that answered.",
       },
     },
   },
