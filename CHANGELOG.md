@@ -3,6 +3,15 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.6.0](https://github.com/afluem/design-system/compare/v0.5.0...v0.6.0) (2026-11-30)
+
+
+### Added
+
+* **react:** add a loader that draws the mark and use it on refresh ([2d940e8](https://github.com/afluem/design-system/commit/2d940e813c2e753ad0bf3092cf16758e18f8f12b))
+* **react:** add the metric page components and their screens ([541bdbc](https://github.com/afluem/design-system/commit/541bdbcf8229029d6953437967e40a8dc9109f2b))
+* **ui:** replay a metric's sparkline left to right on hover ([27d0fe7](https://github.com/afluem/design-system/commit/27d0fe76426927cc900af7a1862de7da8680262e))
+
 ## [0.5.0](https://github.com/afluem/design-system/compare/v0.4.0...v0.5.0) (2026-11-30)
 
 
