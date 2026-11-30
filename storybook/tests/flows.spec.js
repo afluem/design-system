@@ -81,4 +81,49 @@ test.describe("flows", () => {
     await expect(page.getByRole("status").filter({ hasText: "of 7" })).toHaveText("7 of 7");
     await expect(page.getByRole("button", { name: /^Load/ })).toHaveCount(0);
   });
+
+  test("members: C invites a person, who shows in the list as invited", async ({ page }) => {
+    await open(page, "screens-settings--members");
+    await page.keyboard.press("c");
+    const dialog = page.getByRole("dialog", { name: "Invite members" });
+    await expect(dialog).toBeVisible();
+    const email = dialog.getByRole("textbox", { name: "Email address" });
+    await expect(email).toBeFocused();
+    await email.fill("lia@acme.example");
+    await dialog.getByRole("combobox", { name: "Infrastructure" }).selectOption("Read");
+    await dialog.getByRole("button", { name: "Send invite" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByText("Invited lia@acme.example")).toBeVisible();
+    const row = page
+      .getByRole("table", { name: "Members" })
+      .getByRole("row", { name: /lia@acme\.example/ });
+    await expect(row).toContainText("Invite sent");
+    await expect(row).toContainText("Read");
+  });
+
+  test("smtp credentials: the password shows once and Done asks when nothing was copied", async ({
+    page,
+  }) => {
+    await open(page, "screens-settings--smtp-credentials");
+    await page.keyboard.press("c");
+    const form = page.getByRole("dialog", { name: "Create SMTP credential" });
+    await expect(form.getByRole("textbox", { name: "Username" })).toBeFocused();
+    await page.keyboard.type("crm-sync");
+    await page.keyboard.press("Enter");
+    const secret = page.getByRole("dialog", { name: "SMTP credential crm-sync created" });
+    await expect(secret).toBeVisible();
+    await expect(secret.getByRole("button", { name: "Copy password" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(secret).toBeVisible();
+    await secret.getByRole("button", { name: "Done" }).click();
+    await expect(
+      secret.getByText("Close without copying? You will not see this password again."),
+    ).toBeVisible();
+    await expect(secret.getByRole("button", { name: "Go back" })).toBeFocused();
+    await secret.getByRole("button", { name: "Close anyway" }).click();
+    await expect(secret).toHaveCount(0);
+    await expect(
+      page.getByRole("table", { name: "SMTP credentials" }).getByRole("row", { name: /crm-sync/ }),
+    ).toContainText("Never used");
+  });
 });

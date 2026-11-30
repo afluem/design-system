@@ -17,6 +17,9 @@ export interface SecretDialogProps {
   secret: string;
   /** Facts about the value, such as its access and expiry. */
   children?: React.ReactNode;
+  /** What the value is, one word: "key", "password". It names the copy button and the warning. */
+  noun?: string;
+  /** The copy button; "Copy" and the noun by default. */
   copyLabel?: string;
   /** Writes to the clipboard; defaults to `navigator.clipboard.writeText`. */
   writeText?: (value: string) => Promise<void>;
@@ -33,7 +36,8 @@ export function SecretDialog({
   title,
   secret,
   children,
-  copyLabel = "Copy key",
+  noun = "key",
+  copyLabel = `Copy ${noun}`,
   writeText,
 }: SecretDialogProps) {
   const [copied, setCopied] = useState(false);
@@ -112,7 +116,7 @@ export function SecretDialog({
           {confirming ? (
             <>
               <span className="af-dialog-foot-note" role="alert">
-                Close without copying? You will not see this key again.
+                Close without copying? You will not see this {noun} again.
               </span>
               <Button ref={goBack} onClick={() => setConfirming(false)}>
                 Go back

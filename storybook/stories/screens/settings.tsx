@@ -3,14 +3,20 @@ import {
   Card,
   type Column,
   DataTable,
+  Dialog,
+  Field,
   Identity,
+  Input,
   KeyValue,
   Menu,
   PageHeader,
+  RadioGroup,
   SecretDialog,
+  Select,
   useShortcut,
+  useToast,
 } from "@afluem/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Ico, RowMenu, Settings } from "./console.tsx";
 
 const none = <span className="af-muted">No access</span>;
@@ -24,6 +30,7 @@ type Member = {
   journeys: string | null;
   infrastructure: string | null;
   active: string;
+  invited?: boolean;
 };
 
 const MEMBERS: Member[] = [
@@ -62,7 +69,16 @@ const MEMBERS: Member[] = [
 ];
 
 const MEMBER_COLUMNS: Column<Member>[] = [
-  { id: "member", header: "Member", cell: (m) => <Identity name={m.name} detail={m.email} /> },
+  {
+    id: "member",
+    header: "Member",
+    cell: (m) =>
+      m.invited ? (
+        <Identity name={m.email} detail="Invite sent" />
+      ) : (
+        <Identity name={m.name} detail={m.email} />
+      ),
+  },
   { id: "role", header: "Role", width: 110, cell: (m) => m.role },
   { id: "journeys", header: "Journeys", width: 170, cell: (m) => m.journeys ?? none },
   {
@@ -93,16 +109,120 @@ const MEMBER_COLUMNS: Column<Member>[] = [
   },
 ];
 
-export function MembersScreen() {
+function InviteButton({ onOpen }: { onOpen: () => void }) {
+  useShortcut({ keys: "c", description: "Invite members", group: "Members", run: onOpen });
   return (
-    <Settings page="members">
+    <Button variant="primary" onClick={onOpen}>
+      <Ico name="plus" />
+      Invite members
+    </Button>
+  );
+}
+
+function InviteDialog({
+  open,
+  onOpenChange,
+  onInvite,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onInvite: (member: Member) => void;
+}) {
+  const email = useRef<HTMLInputElement>(null);
+  const [role, setRole] = useState<"Member" | "Admin">("Member");
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Popup initialFocus={email}>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            const data = new FormData(event.currentTarget);
+            const access = (key: string) => {
+              const value = String(data.get(key));
+              return value === "none" ? null : value;
+            };
+            onInvite({
+              name: "",
+              email: String(data.get("email")),
+              role,
+              journeys: access("journeys"),
+              infrastructure: access("infrastructure"),
+              active: "-",
+              invited: true,
+            });
+          }}
+        >
+          <Dialog.Body className="af-form">
+            <Dialog.Title>Invite members</Dialog.Title>
+            <Field label="Email address">
+              <Input ref={email} name="email" type="email" required />
+            </Field>
+            <RadioGroup
+              label="Role"
+              value={role}
+              onValueChange={setRole}
+              options={[
+                { value: "Member", label: "Member" },
+                { value: "Admin", label: "Admin" },
+              ]}
+            />
+            <Field label="Journeys">
+              <Select name="journeys" defaultValue="Edit">
+                <option value="none">No access</option>
+                <option>Edit</option>
+                <option>Edit and approve</option>
+              </Select>
+            </Field>
+            <Field label="Infrastructure">
+              <Select name="infrastructure" defaultValue="none">
+                <option value="none">No access</option>
+                <option>Read</option>
+                <option>Operate</option>
+              </Select>
+            </Field>
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Dialog.Close render={<Button>Cancel</Button>} />
+            <Button variant="primary" type="submit">
+              Send invite
+            </Button>
+          </Dialog.Footer>
+        </form>
+      </Dialog.Popup>
+    </Dialog.Root>
+  );
+}
+
+function Members({ inviting }: { inviting: boolean }) {
+  const [members, setMembers] = useState(MEMBERS);
+  const [open, setOpen] = useState(inviting);
+  const toast = useToast();
+  return (
+    <>
       <PageHeader
         crumbs="Settings"
         title="Members"
-        count={4}
-        actions={<Button variant="primary">Invite members</Button>}
+        count={members.length}
+        actions={<InviteButton onOpen={() => setOpen(true)} />}
       />
-      <DataTable label="Members" columns={MEMBER_COLUMNS} rows={MEMBERS} rowKey={(m) => m.email} />
+      <DataTable label="Members" columns={MEMBER_COLUMNS} rows={members} rowKey={(m) => m.email} />
+      <InviteDialog
+        open={open}
+        onOpenChange={setOpen}
+        onInvite={(member) => {
+          setMembers((list) => [...list, member]);
+          setOpen(false);
+          toast.add({ title: `Invited ${member.email}` });
+        }}
+      />
+    </>
+  );
+}
+
+export function MembersScreen({ inviting = false }: { inviting?: boolean } = {}) {
+  return (
+    <Settings page="members">
+      <Members inviting={inviting} />
     </Settings>
   );
 }
@@ -305,30 +425,78 @@ const CREDENTIAL_COLUMNS: Column<SmtpCredential>[] = [
   },
 ];
 
-function CreateCredential() {
-  const create = () => {};
+function CreateCredentialButton({ onOpen }: { onOpen: () => void }) {
   useShortcut({
     keys: "c",
     description: "Create SMTP credential",
     group: "SMTP credentials",
-    run: create,
+    run: onOpen,
   });
   return (
-    <Button variant="primary" onClick={create}>
+    <Button variant="primary" onClick={onOpen}>
       <Ico name="plus" />
       Create credential
     </Button>
   );
 }
 
-export function SmtpCredentialsScreen() {
+function CredentialDialog({
+  open,
+  onOpenChange,
+  onCreate,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onCreate: (credential: SmtpCredential) => void;
+}) {
+  const username = useRef<HTMLInputElement>(null);
   return (
-    <Settings page="smtp-credentials">
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Popup initialFocus={username}>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            const data = new FormData(event.currentTarget);
+            onCreate({
+              username: String(data.get("username")),
+              from: String(data.get("from")),
+              created: "2026-11-30",
+              used: "Never used",
+            });
+          }}
+        >
+          <Dialog.Body className="af-form">
+            <Dialog.Title>Create SMTP credential</Dialog.Title>
+            <Field label="Username">
+              <Input ref={username} name="username" mono required />
+            </Field>
+            <Field label="May send as">
+              <Input name="from" mono required defaultValue="*@example.com" />
+            </Field>
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Dialog.Close render={<Button>Cancel</Button>} />
+            <Button variant="primary" type="submit">
+              Create credential
+            </Button>
+          </Dialog.Footer>
+        </form>
+      </Dialog.Popup>
+    </Dialog.Root>
+  );
+}
+
+function Credentials() {
+  const [credentials, setCredentials] = useState(CREDENTIALS);
+  const [open, setOpen] = useState(false);
+  const [created, setCreated] = useState<SmtpCredential | null>(null);
+  return (
+    <>
       <PageHeader
         crumbs="Settings"
         title="SMTP credentials"
-        count={CREDENTIALS.length}
-        actions={<CreateCredential />}
+        count={credentials.length}
+        actions={<CreateCredentialButton onOpen={() => setOpen(true)} />}
       />
       <div className="af-stack af-stack--loose">
         <Card title="Connection" padded>
@@ -344,10 +512,43 @@ export function SmtpCredentialsScreen() {
         <DataTable
           label="SMTP credentials"
           columns={CREDENTIAL_COLUMNS}
-          rows={CREDENTIALS}
+          rows={credentials}
           rowKey={(c) => c.username}
         />
       </div>
+      <CredentialDialog
+        open={open}
+        onOpenChange={setOpen}
+        onCreate={(credential) => {
+          setCredentials((list) => [credential, ...list]);
+          setOpen(false);
+          setCreated(credential);
+        }}
+      />
+      <SecretDialog
+        open={created !== null}
+        onOpenChange={(next) => {
+          if (!next) setCreated(null);
+        }}
+        title={`SMTP credential ${created?.username ?? ""} created`}
+        secret="Vq7mR2xK9tLp4Nc8Wz3bHd6F"
+        noun="password"
+      >
+        <dl className="af-kv af-kv--wide">
+          <dt>Username</dt>
+          <dd className="af-mono">{created?.username}</dd>
+          <dt>May send as</dt>
+          <dd className="af-mono">{created?.from}</dd>
+        </dl>
+      </SecretDialog>
+    </>
+  );
+}
+
+export function SmtpCredentialsScreen() {
+  return (
+    <Settings page="smtp-credentials">
+      <Credentials />
     </Settings>
   );
 }

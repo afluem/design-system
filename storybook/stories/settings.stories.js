@@ -11,6 +11,18 @@ export const Members = {
   render: () => createElement(MembersScreen),
 };
 
+export const InviteMembers = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "C or Invite members: the address, the role and the access to each view. The person shows in the list with Invite sent until they join.",
+      },
+    },
+  },
+  render: () => createElement(MembersScreen, { inviting: true }),
+};
+
 export const ApiKeys = {
   name: "API keys",
   parameters: {

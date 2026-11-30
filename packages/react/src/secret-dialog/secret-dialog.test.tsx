@@ -80,4 +80,21 @@ describe("SecretDialog", () => {
     expect(onOpenChange).not.toHaveBeenCalled();
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Go back" }));
   });
+
+  it("names the value it shows in the copy button and the warning", async () => {
+    render(
+      <SecretDialog
+        open
+        onOpenChange={vi.fn()}
+        title="SMTP credential crm-sync created"
+        secret="Vq7mR2xK9t"
+        noun="password"
+      />,
+    );
+    await screen.findByRole("button", { name: "Copy password" });
+    await userEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(
+      screen.getByText("Close without copying? You will not see this password again."),
+    ).toBeTruthy();
+  });
 });
