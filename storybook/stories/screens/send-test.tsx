@@ -3,6 +3,7 @@ import {
   Dialog,
   Field,
   Input,
+  InTransit,
   KeyValue,
   Receipt,
   type ReceiptLine,
@@ -14,6 +15,15 @@ import { useEffect, useRef, useState } from "react";
 import { Ico } from "./console.tsx";
 
 export type SendTestPhase = "form" | "sending" | "result";
+
+const STAGES = [
+  "connect 203.0.113.26 -> mx.example.org:25",
+  "EHLO mail.example.com",
+  "STARTTLS",
+  "MAIL FROM:<postmaster@mail.example.com>",
+  "RCPT TO:<ops@example.org>",
+  "DATA, 3.1 KB",
+];
 
 const SESSION: ReceiptLine[] = [
   { from: "C", text: "connect 203.0.113.26 -> mx.example.org:25", ms: 28.4 },
@@ -59,6 +69,8 @@ export function SendTestDialog({
   onPhaseChange: (phase: SendTestPhase) => void;
 }) {
   const [to, setTo] = useState("ops@example.org");
+  const [from, setFrom] = useState("postmaster@mail.example.com");
+  const [pool, setPool] = useState("default");
   const first = useRef<HTMLInputElement>(null);
   const done = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -66,10 +78,21 @@ export function SendTestDialog({
     if (phase === "result") done.current?.focus();
     if (phase === "form") first.current?.focus();
   }, [open, phase]);
-  const send = () => {
-    onPhaseChange("sending");
-    window.setTimeout(() => onPhaseChange("result"), 600);
-  };
+  const [stage, setStage] = useState(0);
+  useEffect(() => {
+    if (phase !== "sending") return;
+    setStage(0);
+    const timer = window.setInterval(() => {
+      setStage((at) => {
+        if (at + 1 < STAGES.length) return at + 1;
+        window.clearInterval(timer);
+        onPhaseChange("result");
+        return at;
+      });
+    }, 260);
+    return () => window.clearInterval(timer);
+  }, [phase, onPhaseChange]);
+  const send = () => onPhaseChange("sending");
   return (
     <Dialog.Root
       open={open}
@@ -131,27 +154,41 @@ export function SendTestDialog({
           >
             <Dialog.Body className="af-form">
               <Dialog.Title>Send test</Dialog.Title>
-              <Field label="To">
-                <Input
-                  ref={first}
-                  type="email"
-                  required
-                  value={to}
-                  onChange={(event) => setTo(event.currentTarget.value)}
+              {phase === "sending" ? (
+                <InTransit
+                  label={`Sending to ${to}`}
+                  stage={
+                    <>
+                      <span className="af-c">C:</span> {STAGES[stage]}
+                    </>
+                  }
                 />
-              </Field>
-              <Field label="From">
-                <Select defaultValue="postmaster@mail.example.com">
-                  <option>postmaster@mail.example.com</option>
-                  <option>billing@example.com</option>
-                </Select>
-              </Field>
-              <Field label="IP pool">
-                <Select defaultValue="default">
-                  <option value="default">default, 203.0.113.26</option>
-                  <option value="warmup">warmup, 203.0.113.40</option>
-                </Select>
-              </Field>
+              ) : null}
+              {phase === "sending" ? null : (
+                <>
+                  <Field label="To">
+                    <Input
+                      ref={first}
+                      type="email"
+                      required
+                      value={to}
+                      onChange={(event) => setTo(event.currentTarget.value)}
+                    />
+                  </Field>
+                  <Field label="From">
+                    <Select value={from} onChange={(event) => setFrom(event.currentTarget.value)}>
+                      <option>postmaster@mail.example.com</option>
+                      <option>billing@example.com</option>
+                    </Select>
+                  </Field>
+                  <Field label="IP pool">
+                    <Select value={pool} onChange={(event) => setPool(event.currentTarget.value)}>
+                      <option value="default">default, 203.0.113.26</option>
+                      <option value="warmup">warmup, 203.0.113.40</option>
+                    </Select>
+                  </Field>
+                </>
+              )}
             </Dialog.Body>
             <Dialog.Footer>
               <Dialog.Close render={<Button>Cancel</Button>} />

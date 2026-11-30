@@ -20,6 +20,7 @@ export * from "./field/index.ts";
 export * from "./file-drop/index.ts";
 export * from "./filter-chip/index.ts";
 export * from "./icon-button/index.ts";
+export * from "./in-transit/index.ts";
 export * from "./item-list/index.ts";
 export * from "./journey/index.ts";
 export * from "./kbd/index.ts";

@@ -21,6 +21,8 @@ test.describe("flows", () => {
       "aria-busy",
       "true",
     );
+    await expect(form.getByRole("status")).toHaveText("Sending to ops@example.org");
+    await expect(form.getByRole("textbox", { name: "To" })).toBeHidden();
     const result = page.getByRole("dialog", { name: "Test to ops@example.org" });
     await expect(result).toBeVisible();
     await expect(

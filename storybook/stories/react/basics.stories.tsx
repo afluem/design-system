@@ -1,10 +1,10 @@
-import { Avatar, Button, Kbd, SelectionBar, Status } from "@afluem/react";
+import { Avatar, Button, InTransit, Kbd, SelectionBar, Status } from "@afluem/react";
 import { useState } from "react";
 
 export default {
   title: "React/Basics",
   component: Button,
-  subcomponents: { Status, Avatar, Kbd, SelectionBar },
+  subcomponents: { Status, Avatar, Kbd, SelectionBar, InTransit },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
@@ -75,3 +75,26 @@ function SelectionDemo() {
 }
 
 export const Selection = { render: () => <SelectionDemo /> };
+
+export const Sending = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Something on its way: the airmail band moves, the sentence is announced once, and the stage it has reached changes under it without being announced. It stands still under reduced motion.",
+      },
+    },
+  },
+  render: () => (
+    <div style={{ maxWidth: 480 }}>
+      <InTransit
+        label="Sending to ops@example.org"
+        stage={
+          <>
+            <span className="af-c">C:</span> EHLO mail.example.com
+          </>
+        }
+      />
+    </div>
+  ),
+};

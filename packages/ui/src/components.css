@@ -5,6 +5,10 @@
   box-sizing: border-box;
 }
 
+[class*="af-"][hidden] {
+  display: none;
+}
+
 /* Counter: the public pages */
 
 .af-airmail {
@@ -17,6 +21,40 @@
     var(--af-color-stamp-airmail) calc(var(--af-stripe) * 1.5) calc(var(--af-stripe) * 2.5),
     var(--af-color-stamp-paper) calc(var(--af-stripe) * 2.5) calc(var(--af-stripe) * 3)
   );
+}
+
+.af-airmail--moving {
+  --af-stripe-run: calc(var(--af-stripe) * 4.24264);
+  background-size: var(--af-stripe-run) 100%;
+  animation: af-transit 0.9s linear infinite;
+}
+
+@keyframes af-transit {
+  to {
+    background-position-x: var(--af-stripe-run);
+  }
+}
+
+.af-transit {
+  display: grid;
+  gap: var(--af-space-3);
+  padding: var(--af-space-2) 0;
+}
+
+.af-transit .af-airmail {
+  border-radius: var(--af-radius-xs);
+}
+
+.af-transit p {
+  margin: 0;
+  color: var(--af-color-ink);
+  font-size: var(--af-text-body-size);
+}
+
+.af-transit-stage {
+  color: var(--af-color-ink-muted);
+  font-family: var(--af-font-family-mono);
+  font-size: var(--af-text-data-s-size);
 }
 
 .af-eyebrow {
@@ -679,7 +717,8 @@
     transition: none;
   }
 
-  .af-spinner {
+  .af-spinner,
+  .af-airmail--moving {
     animation: none;
   }
 }
