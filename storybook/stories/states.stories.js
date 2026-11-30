@@ -11,6 +11,7 @@ import {
 export default {
   title: "Screens/States",
   globals: { layer: "console" },
+  parameters: { stage: "flush" },
 };
 
 export const NothingYet = {

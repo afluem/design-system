@@ -588,6 +588,11 @@
     }
   },
   "z": {
+    "band": {
+      "$type": "number",
+      "$value": 30,
+      "$description": "The airmail band across the top of the console shell, over the content that scrolls under it."
+    },
     "hint": {
       "$type": "number",
       "$value": 40,

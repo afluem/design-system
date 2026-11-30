@@ -3,20 +3,25 @@ import {
   type Column,
   DataTable,
   EmptyState,
+  PageHeader,
   Status,
   type StatusKind,
   Tooltip,
 } from "@afluem/react";
 import type { ReactNode } from "react";
-import { Ico } from "./console.tsx";
+import { Console, Ico } from "./console.tsx";
 
-const Narrow = ({ children }: { children: ReactNode }) => (
-  <div className="af-narrow">{children}</div>
+const Messages = ({ children }: { children: ReactNode }) => (
+  <Console view="infrastructure" page="messages">
+    <PageHeader crumbs="Infrastructure" title="Messages" />
+    {children}
+  </Console>
 );
 
 export function NothingYetScreen() {
   return (
-    <Narrow>
+    <Console view="journeys" page="journeys">
+      <PageHeader crumbs="Journeys" title="Journeys" />
       <EmptyState
         icon={<Ico name="route" />}
         title="No journeys yet."
@@ -27,25 +32,25 @@ export function NothingYetScreen() {
           </Button>
         }
       />
-    </Narrow>
+    </Console>
   );
 }
 
 export function NoMatchScreen() {
   return (
-    <Narrow>
+    <Messages>
       <EmptyState
         icon={<Ico name="search" />}
         title={'No message matches "lena@exmaple.org".'}
         action={<Button size="sm">Clear filters</Button>}
       />
-    </Narrow>
+    </Messages>
   );
 }
 
 export function LoadErrorScreen() {
   return (
-    <Narrow>
+    <Messages>
       <EmptyState
         icon={<Ico name="cloudoff" />}
         title="Messages did not load."
@@ -61,19 +66,19 @@ export function LoadErrorScreen() {
           </Button>
         }
       />
-    </Narrow>
+    </Messages>
   );
 }
 
 export function NoAccessScreen() {
   return (
-    <Narrow>
+    <Console view="journeys" page="">
       <EmptyState
         icon={<Ico name="lock" />}
         title="Infrastructure is not part of your access."
         description="Ask an admin of Acme: Ana Souza."
       />
-    </Narrow>
+    </Console>
   );
 }
 
@@ -113,36 +118,40 @@ const COLUMNS: Column<Message>[] = [
 
 export function PendingScreen() {
   return (
-    <Narrow>
-      <div data-density="dense">
-        <DataTable
-          label="Messages"
-          columns={COLUMNS}
-          rows={MESSAGES}
-          rowKey={(m) => m.to}
-          rowHref={(m) => `#infrastructure/messages/${m.to}`}
-          pending
-        />
-      </div>
-    </Narrow>
+    <Messages>
+      <DataTable
+        label="Messages"
+        columns={COLUMNS}
+        rows={MESSAGES}
+        rowKey={(m) => m.to}
+        rowHref={(m) => `#infrastructure/messages/${m.to}`}
+        pending
+      />
+    </Messages>
   );
 }
 
 export function DisabledWithReasonScreen() {
   return (
-    <Narrow>
-      <Tooltip
-        content="You can edit, not approve. Ask Tiago Ferraz or Ana Souza."
-        side="bottom"
-        align="start"
-        describe
-        open
-      >
-        <Button variant="primary" disabled focusableWhenDisabled>
-          <Ico name="check" />
-          Approve version 3
-        </Button>
-      </Tooltip>
-    </Narrow>
+    <Console view="journeys" page="review">
+      <PageHeader
+        crumbs="Review"
+        title="Welcome series, version 3"
+        actions={
+          <Tooltip
+            content="You can edit, not approve. Ask Tiago Ferraz or Ana Souza."
+            side="bottom"
+            align="end"
+            describe
+            open
+          >
+            <Button variant="primary" disabled focusableWhenDisabled>
+              <Ico name="check" />
+              Approve version 3
+            </Button>
+          </Tooltip>
+        }
+      />
+    </Console>
   );
 }

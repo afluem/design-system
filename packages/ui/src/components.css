@@ -9,7 +9,7 @@
 
 .af-airmail {
   --af-stripe: 14px;
-  height: 8px;
+  height: var(--af-band-height, 8px);
   background: repeating-linear-gradient(
     -45deg,
     var(--af-color-stamp-vermilion) 0 var(--af-stripe),
@@ -498,6 +498,13 @@
   font-size: var(--af-text-code-size);
   line-height: var(--af-text-code-line-height);
   font-variant-numeric: tabular-nums;
+}
+
+.af-tray {
+  padding: var(--af-space-3);
+  background: var(--af-color-surface-sunken);
+  border: 1px solid var(--af-color-line);
+  border-radius: var(--af-radius-lg);
 }
 
 .af-receipt pre:focus-visible {
@@ -2914,7 +2921,7 @@ a.af-metric:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--af-space-2);
+  gap: var(--af-space-3);
   padding: var(--af-space-3) 20px;
   background: var(--af-color-surface-sunken);
   border-top: 1px solid var(--af-color-line);
@@ -3693,12 +3700,20 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 }
 
 .af-shell--app {
+  --af-band-height: 8px;
   position: relative;
+  grid-template-rows: var(--af-band-height) minmax(0, 1fr);
   min-height: 100dvh;
 }
 
 .af-shell > .af-airmail {
   grid-column: 1 / -1;
+}
+
+.af-shell--app > .af-airmail {
+  position: sticky;
+  top: 0;
+  z-index: var(--af-z-band);
 }
 
 .af-sidebar {
@@ -3711,8 +3726,8 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 
 .af-shell--app > .af-sidebar {
   position: sticky;
-  top: 0;
-  height: 100dvh;
+  top: var(--af-band-height);
+  height: calc(100dvh - var(--af-band-height));
   overflow-y: auto;
 }
 
@@ -3906,7 +3921,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--af-space-2);
+  gap: var(--af-space-3);
 }
 
 .af-crumbs {
@@ -4079,7 +4094,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   }
 
   .af-shell--app {
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: var(--af-band-height) auto minmax(0, 1fr);
   }
 
   .af-topbar {
@@ -4112,7 +4127,20 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   }
 }
 
+:where(.af-paper) {
+  position: relative;
+}
+
 .af-paper {
   border-color: transparent;
-  box-shadow: var(--af-shadow-edge), var(--af-shadow-stamp);
+  box-shadow: var(--af-shadow-stamp);
+}
+
+.af-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--af-shadow-edge);
+  pointer-events: none;
 }

@@ -101,7 +101,9 @@ export function SendTestDialog({
                   ]}
                 />
               </div>
-              <Receipt target="mx.example.org:25" lines={SESSION} />
+              <div className="af-tray">
+                <Receipt target="mx.example.org:25" lines={SESSION} />
+              </div>
             </Dialog.Body>
             <Dialog.Footer>
               <Button onClick={() => onPhaseChange("form")}>Send another</Button>

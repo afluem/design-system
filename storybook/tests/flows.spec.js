@@ -126,4 +126,54 @@ test.describe("flows", () => {
       page.getByRole("table", { name: "SMTP credentials" }).getByRole("row", { name: /crm-sync/ }),
     ).toContainText("Never used");
   });
+
+  for (const height of [300, 420]) {
+    test(`send test result at ${height}px: the dialog scrolls to the end of the receipt`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1100, height });
+      await open(page, "screens-infrastructure--send-test-result");
+      const result = page.getByRole("dialog", { name: "Test to ops@example.org" });
+      await expect(result).toBeVisible();
+      await expect(result.getByRole("button", { name: "Done" })).toBeInViewport();
+      const end = await result.evaluate((dialog) => {
+        const body = dialog.querySelector(".af-dialog-body");
+        const receipt = dialog.querySelector(".af-receipt");
+        if (!body || !receipt) return null;
+        body.scrollTop = body.scrollHeight;
+        return {
+          scrolls: body.scrollHeight > body.clientHeight,
+          gap: body.getBoundingClientRect().bottom - receipt.getBoundingClientRect().bottom,
+          edge: getComputedStyle(dialog, "::after").boxShadow,
+        };
+      });
+      expect(end?.scrolls).toBe(true);
+      expect(end?.gap).toBeGreaterThanOrEqual(0);
+      expect(end?.edge).toContain("inset");
+    });
+  }
+
+  for (const [width, height] of [
+    [1280, 1000],
+    [375, 740],
+  ]) {
+    test(`shell at ${width}x${height}: a short page fits the window and its panel closes`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await open(page, "screens-settings--members");
+      const box = await page.evaluate(() => {
+        const content = document.querySelector(".af-content")?.getBoundingClientRect();
+        const topbar = document.querySelector(".af-topbar")?.getBoundingClientRect();
+        return {
+          scroll: document.documentElement.scrollHeight - window.innerHeight,
+          bottom: window.innerHeight - (content?.bottom ?? 0),
+          gap: topbar && topbar.height > 0 ? (content?.top ?? 0) - topbar.bottom : null,
+        };
+      });
+      expect(box.scroll).toBeLessThanOrEqual(0);
+      expect(box.bottom).toBeGreaterThanOrEqual(8);
+      if (box.gap !== null) expect(box.gap).toBeLessThanOrEqual(8);
+    });
+  }
 });
