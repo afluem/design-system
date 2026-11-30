@@ -196,6 +196,7 @@ export function OverviewScreen({
       <Refreshing busy={refreshing} label="Refreshing overview">
         <Metrics>
           <Metric
+            href="#infrastructure/sent"
             icon={<Ico name="send" />}
             label="Sent"
             value="18,402"
@@ -204,6 +205,7 @@ export function OverviewScreen({
             spark={<Sparkline values={TREND.sent} />}
           />
           <Metric
+            href="#infrastructure/delivered"
             icon={<Ico name="ok" />}
             label="Delivered"
             value="97.8"
@@ -213,6 +215,7 @@ export function OverviewScreen({
             spark={<Sparkline values={TREND.delivered} tone="ok" />}
           />
           <Metric
+            href="#infrastructure/deferred"
             icon={<Ico name="warn" />}
             label="Deferred"
             value="1.6"
@@ -221,6 +224,7 @@ export function OverviewScreen({
             spark={<Sparkline values={TREND.deferred} tone="warn" />}
           />
           <Metric
+            href="#infrastructure/returned"
             icon={<Ico name="fail" />}
             label="Returned"
             value="0.6"

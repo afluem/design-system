@@ -6,6 +6,7 @@ import {
   QueuesScreen,
 } from "./screens/details.tsx";
 import { MessagesScreen, SuppressionsScreen } from "./screens/lists.tsx";
+import { DeferredScreen, DeliveredScreen } from "./screens/metrics.tsx";
 import { OverviewScreen, WebhookScreen } from "./screens/overview.tsx";
 import { WebhookDeliveryScreen } from "./screens/webhook-delivery.tsx";
 
@@ -117,4 +118,28 @@ export const WebhookDelivery = {
     },
   },
   render: () => createElement(WebhookDeliveryScreen),
+};
+
+export const Delivered = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The page behind the Delivered metric of the Overview: the four metrics as tabs, the rate with its previous period and its 95% floor, the facts that explain it, and the providers that moved it. A breakdown row filters the page; Messages opens the list with the same range and filters.",
+      },
+    },
+  },
+  render: () => createElement(DeliveredScreen),
+};
+
+export const Deferred = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The page behind Deferred: what is in the queue now and how old it is per provider, the deferred attempts over the range, and each reason with the reply a receiver gave.",
+      },
+    },
+  },
+  render: () => createElement(DeferredScreen),
 };

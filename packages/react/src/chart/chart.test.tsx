@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Attention } from "../attention/attention.tsx";
-import { Metric } from "../metric/metric.tsx";
+import { Metric, MetricTabs } from "../metric/metric.tsx";
 import { PanelRow } from "../panel/panel.tsx";
 import { SecretField } from "../secret-field/secret-field.tsx";
 import { BarChart, Legend } from "./bar-chart.tsx";
@@ -126,6 +126,19 @@ describe("Metric and PanelRow", () => {
     expect(container.querySelector(".af-metric-delta > span")?.className).toBe("af-ok");
     rerender(<Metric label="Deferred" value="1.6" unit="%" detail="212 greylisted" />);
     expect(container.querySelector(".af-metric-delta > span")?.className).toBe("");
+  });
+
+  it("marks the metric whose page is open inside MetricTabs", () => {
+    render(
+      <MetricTabs label="Metric">
+        <Metric label="Sent" value="13,756" href="/sent" />
+        <Metric label="Delivered" value="98.5" unit="%" href="/delivered" current />
+      </MetricTabs>,
+    );
+    expect(screen.getByRole("navigation", { name: "Metric" })).toBeTruthy();
+    const current = screen.getByRole("link", { current: "page" });
+    expect(current.textContent).toBe("Delivered98.5%");
+    expect(current.className).toBe("af-metric af-metric--current");
   });
 
   it("puts the name of a setting before its value", () => {

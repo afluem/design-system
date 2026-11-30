@@ -20,6 +20,8 @@ export interface MetricProps extends Omit<React.ComponentProps<"div">, "children
   spark?: React.ReactNode;
   /** Makes the whole metric a link to the list behind the number. */
   href?: string;
+  /** Marks the metric whose page is open, inside `MetricTabs`. */
+  current?: boolean;
 }
 
 /** One number the page is about, with what it counts and one fact beside it. */
@@ -32,6 +34,7 @@ export function Metric({
   tone,
   spark,
   href,
+  current = false,
   className,
   ...rest
 }: MetricProps) {
@@ -54,9 +57,17 @@ export function Metric({
       ) : null}
     </>
   );
-  if (href) return link({ href, className: cx("af-metric", className), children: content });
+  const classes = cx("af-metric", current && "af-metric--current", className);
+  if (href) {
+    return link({
+      href,
+      className: classes,
+      children: content,
+      ...(current ? { "aria-current": "page" as const } : {}),
+    });
+  }
   return (
-    <div {...rest} className={cx("af-metric", className)}>
+    <div {...rest} className={classes}>
       {content}
     </div>
   );
@@ -65,4 +76,17 @@ export function Metric({
 /** A row of two to four metrics that share one hairline box. */
 export function Metrics({ className, ...rest }: React.ComponentProps<"div">) {
   return <div {...rest} className={cx("af-metrics", className)} />;
+}
+
+export interface MetricTabsProps extends Omit<React.ComponentProps<"nav">, "aria-label"> {
+  /** Names the navigation: "Metric". */
+  label: string;
+}
+
+/**
+ * The metrics of the Overview as the switch between their pages: each `Metric` takes an
+ * `href`, and the open one takes `current`.
+ */
+export function MetricTabs({ label, className, ...rest }: MetricTabsProps) {
+  return <nav {...rest} aria-label={label} className={cx("af-metrics", className)} />;
 }

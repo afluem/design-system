@@ -7,8 +7,10 @@ import {
   KeyValue,
   Menu,
   PageHeader,
+  RangePicker,
   Segmented,
   Tabs,
+  type TimeRange,
   Toolbar,
   Tooltip,
 } from "@afluem/react";
@@ -18,7 +20,17 @@ import { Ico } from "../screens/console.tsx";
 export default {
   title: "React/Pages",
   component: PageHeader,
-  subcomponents: { Toolbar, Segmented, Tabs, Card, Alert, EmptyState, IconButton, Tooltip },
+  subcomponents: {
+    Toolbar,
+    Segmented,
+    RangePicker,
+    Tabs,
+    Card,
+    Alert,
+    EmptyState,
+    IconButton,
+    Tooltip,
+  },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
@@ -181,4 +193,36 @@ export const MenuAndTooltip = {
       </Tooltip>
     </div>
   ),
+};
+
+function RangeStory() {
+  const [value, setValue] = useState<"1h" | "24h" | "7d" | "30d" | "custom">("24h");
+  const [range, setRange] = useState<TimeRange | undefined>();
+  return (
+    <RangePicker
+      presets={["1h", "24h", "7d", "30d"].map((v) => ({
+        value: v as "1h" | "24h" | "7d" | "30d",
+        label: v,
+      }))}
+      value={value}
+      onValueChange={setValue}
+      range={range}
+      onRangeChange={(next) => {
+        setRange(next);
+        setValue("custom");
+      }}
+    />
+  );
+}
+
+export const TimeRangePicker = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Presets that end now apply at once. Custom opens a form for a fixed range in UTC, checks it, and once applied names the range on its button.",
+      },
+    },
+  },
+  render: () => <RangeStory />,
 };

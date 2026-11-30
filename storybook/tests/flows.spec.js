@@ -227,4 +227,27 @@ test.describe("flows", () => {
       if (box.gap !== null) expect(box.gap).toBeLessThanOrEqual(8);
     });
   }
+
+  test("metric page: the arrow keys read the chart, Custom checks a range before it applies", async ({
+    page,
+  }) => {
+    await open(page, "screens-infrastructure--delivered");
+    await expect(page.locator('a.af-metric[aria-current="page"]')).toContainText("Delivered");
+    const chart = page.getByRole("figure", { name: /Delivered rate per hour/ });
+    await chart.focus();
+    await page.keyboard.press("End");
+    const tooltip = chart.getByRole("status");
+    await expect(tooltip).toContainText("14:00, partial");
+    await page.keyboard.press("ArrowLeft");
+    await expect(tooltip).toContainText("13:00");
+    await expect(tooltip).toContainText("Sent965");
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toBeHidden();
+
+    await page.getByRole("button", { name: "Custom" }).click();
+    await page.getByRole("textbox", { name: "From" }).fill("2026-11-30 14:00");
+    await page.getByRole("textbox", { name: "To" }).fill("2026-11-24 06:00");
+    await page.getByRole("button", { name: "Apply range" }).click();
+    await expect(page.getByText("Ends before it starts.")).toBeVisible();
+  });
 });

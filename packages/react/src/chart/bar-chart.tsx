@@ -7,6 +7,8 @@ export interface BarSeries {
   /** The word in the legend: "Delivered". */
   label: string;
   tone: ChartTone;
+  /** How the legend draws it: a square for bars, a line for a series, a dash for a ghost or a threshold. */
+  mark?: "bar" | "line" | "dash";
 }
 
 export interface BarChartProps {
@@ -43,7 +45,7 @@ export function Legend({
     <div {...rest} className={cx("af-legend", className)}>
       {series.map((item) => (
         <span key={item.id}>
-          <i data-tone={item.tone} />
+          <i data-tone={item.tone} data-mark={item.mark ?? "bar"} />
           {item.label}
         </span>
       ))}

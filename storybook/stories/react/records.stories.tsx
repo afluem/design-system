@@ -6,21 +6,26 @@ import {
   Checklist,
   CodeBlock,
   CopyButton,
+  Delta,
   DnsRecord,
   Identity,
   ItemList,
   KeyValue,
   Metric,
+  MetricHero,
   Metrics,
+  MetricTabs,
   Panel,
   PanelRow,
   PanelSection,
   Progress,
   Receipt,
+  ReplySample,
   SecretField,
   Sparkline,
   Status,
   Timeline,
+  TimeSeriesChart,
 } from "@afluem/react";
 import { Ico } from "../screens/console.tsx";
 
@@ -37,8 +42,11 @@ export default {
     SecretField,
     Metrics,
     Metric,
+    MetricTabs,
+    MetricHero,
     Progress,
     Receipt,
+    ReplySample,
     CodeBlock,
     ItemList,
     Attention,
@@ -356,5 +364,102 @@ export const Checks = {
         ]}
       />
     </div>
+  ),
+};
+
+export const MetricPages = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The four Overview metrics as the switch between their pages, the open one marked. Each keeps the range and the filters of the page.",
+      },
+    },
+  },
+  render: () => (
+    <MetricTabs label="Metric">
+      <Metric href="#sent" icon={<Ico name="send" />} label="Sent" value="13,756" detail="-1.7%" />
+      <Metric
+        href="#delivered"
+        current
+        icon={<Ico name="ok" />}
+        label="Delivered"
+        value="98.5"
+        unit="%"
+        detail="-0.3 pt"
+        tone="fail"
+      />
+      <Metric
+        href="#deferred"
+        icon={<Ico name="clock" />}
+        label="Deferred"
+        value="0.9"
+        unit="%"
+        detail="124 in queue"
+      />
+      <Metric
+        href="#returned"
+        icon={<Ico name="fail" />}
+        label="Returned"
+        value="0.6"
+        unit="%"
+        detail="0.0 pt"
+      />
+    </MetricTabs>
+  ),
+};
+
+export const Replies = {
+  render: () => (
+    <div className="af-narrow af-stack">
+      <ReplySample
+        cause="Rate limited by receiver"
+        code="421 4.7.28"
+        text="421 4.7.28 Server busy, try again later from [203.0.113.25] for <recipient>"
+        meta="312 times, last at 14:31"
+      />
+      <ReplySample
+        cause="No route to the receiver"
+        code="no reply"
+        text="connect timed out after 10s on port 25 to mx.example.net"
+        meta="27 times, last at 13:58"
+      />
+    </div>
+  ),
+};
+
+export const MetricTop = {
+  render: () => (
+    <MetricHero
+      label="Returned"
+      value="0.6"
+      unit="%"
+      change={
+        <>
+          <Delta value={0.1} unit="pt" better="down" />
+          from 0.5%
+        </>
+      }
+      count="82 of 13,756"
+      facts={[
+        { label: "Recipient does not exist", value: "55" },
+        { label: "Policy and authentication", value: "16" },
+      ]}
+    >
+      <TimeSeriesChart
+        label="Returned rate per 6 hours, last 7 days, 0.6%"
+        buckets={["11-24", "", "", "", "11-25", "", "", "", "11-26", "", "", ""]}
+        series={[
+          {
+            id: "now",
+            label: "Returned",
+            tone: "fail",
+            values: [0.5, 0.6, 0.5, 0.4, 0.6, 0.7, 0.5, 0.6, 0.6, 0.7, 0.6, 0.6],
+          },
+        ]}
+        format={(v) => `${v.toFixed(1)}%`}
+        references={[{ value: 2, label: "2%", tone: "warn" }]}
+      />
+    </MetricHero>
   ),
 };
