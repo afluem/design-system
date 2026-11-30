@@ -1,8 +1,10 @@
 # AGENTS.md
 
 Rules for agents working in this repository: the Afluem design system.
-Afluem is the open email platform where agents and people build journeys, on
-infrastructure its operators run themselves. The repository is
+Afluem is the open email platform built for a world where people and AI
+agents work together: agents build journeys, draft messages and prepare
+campaigns, people decide what goes out, and the operator's infrastructure
+handles the delivery. The repository is
 `afluem/design-system` on GitHub.
 
 | Path              | What                                                                             |

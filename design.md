@@ -1,6 +1,16 @@
 # Afluem design system
 
-Afluem is the open email platform where agents and people build journeys: contacts come in from a CSV or an API, agents and people draft templates and journeys together, every template is validated before it sends, and every message leaves on infrastructure the operator runs. Its design system treats the platform as a sorting office: every tool is a stamp, every session gets a receipt, every result gets a rubber stamp, printed in one warm ink on envelope paper by day and on warm charcoal by night. The repository is `afluem/design-system` on GitHub.
+Afluem is the open email platform built for a world where people and AI agents work together.
+
+From the first idea to the final delivery, Afluem brings email creation, automation, validation, and infrastructure into one connected experience.
+
+Agents can build journeys, draft messages, and prepare campaigns. People decide what goes out. Your infrastructure handles the delivery.
+
+Every message is accountable. Every decision is visible. Every part of the journey remains under your control.
+
+Because email is an open protocol, and the tools we use to send it should reflect that.
+
+The design system treats the platform as a sorting office: every tool is a stamp, every session gets a receipt, every result gets a rubber stamp, printed in one warm ink on envelope paper by day and on warm charcoal by night. The repository is `afluem/design-system` on GitHub.
 
 The system covers project home pages, documentation sites, READMEs, share images, CLI output, and the console of the self-hosted platform. It is light-first (day shift); the dark theme (night shift) is designed to the same standard and ships beside it.
 

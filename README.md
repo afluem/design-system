@@ -3,8 +3,8 @@
 # Afluem design system
 
 Tokens, the stamp mark and CSS components for Afluem, the open email
-platform where agents and people build journeys: its public pages, docs
-sites and self-hosted console.
+platform built for a world where people and AI agents work together: its
+public pages, docs sites and self-hosted console.
 
 [Storybook](https://afluem.github.io/design-system/) | [Rules](design.md)
 
