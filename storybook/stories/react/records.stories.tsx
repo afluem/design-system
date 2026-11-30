@@ -4,6 +4,7 @@ import {
   Button,
   Card,
   Checklist,
+  CodeBlock,
   CopyButton,
   DnsRecord,
   Identity,
@@ -38,6 +39,7 @@ export default {
     Metric,
     Progress,
     Receipt,
+    CodeBlock,
     ItemList,
     Attention,
     Checklist,
@@ -111,6 +113,25 @@ export const Session = {
           notes: [{ text: "deferred, next try in 60s", tone: "warn" }],
         },
       ]}
+    />
+  ),
+};
+
+export const Code = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Machine text as it was sent or received, on the tray, named by its caption line, with a copy button that copies it exactly.",
+      },
+    },
+  },
+  render: () => (
+    <CodeBlock
+      title="Response, 503 in 1,204 ms"
+      code={
+        "HTTP/1.1 503 Service Unavailable\nContent-Type: text/html\nRetry-After: 120\n\n<html><body>upstream unavailable</body></html>"
+      }
     />
   ),
 };

@@ -1,15 +1,17 @@
 import {
   Button,
+  Card,
   type Column,
   DataTable,
   Identity,
+  KeyValue,
   Menu,
   PageHeader,
   SecretDialog,
   useShortcut,
 } from "@afluem/react";
 import { useState } from "react";
-import { RowMenu, Settings } from "./console.tsx";
+import { Ico, RowMenu, Settings } from "./console.tsx";
 
 const none = <span className="af-muted">No access</span>;
 
@@ -142,14 +144,6 @@ const KEYS: ApiKey[] = [
     used: "Through MCP, 14:26",
   },
   {
-    name: "smtp-relay-01",
-    preview: "afl_live_Sm1t...7wHn",
-    access: "SMTP",
-    created: "2026-06-12",
-    expires: "Never",
-    used: "Through SMTP, 14:31",
-  },
-  {
     name: "staging-tests",
     preview: "afl_live_Tq4e...5yJm",
     access: "Send only",
@@ -218,14 +212,14 @@ function CreateKey({ onCreate }: { onCreate: () => void }) {
   );
 }
 
-export function ApiKeyCreatedScreen() {
-  const [created, setCreated] = useState(true);
+export function ApiKeysScreen({ justCreated = false }: { justCreated?: boolean } = {}) {
+  const [created, setCreated] = useState(justCreated);
   return (
     <Settings page="api-keys">
       <PageHeader
         crumbs="Settings"
         title="API keys"
-        count={5}
+        count={KEYS.length}
         actions={<CreateKey onCreate={() => setCreated(true)} />}
       />
       <DataTable label="API keys" columns={KEY_COLUMNS} rows={KEYS} rowKey={(k) => k.name} />
@@ -242,6 +236,118 @@ export function ApiKeyCreatedScreen() {
           <dd className="af-mono">2027-02-27</dd>
         </dl>
       </SecretDialog>
+    </Settings>
+  );
+}
+
+type SmtpCredential = {
+  username: string;
+  from: string;
+  created: string;
+  used: string;
+};
+
+const CREDENTIALS: SmtpCredential[] = [
+  {
+    username: "smtp-relay-01",
+    from: "*@example.com",
+    created: "2026-06-12",
+    used: "From 198.51.100.7, 14:31",
+  },
+  {
+    username: "legacy-crm",
+    from: "crm@example.com",
+    created: "2025-12-03",
+    used: "From 198.51.100.22, 2026-11-28",
+  },
+  {
+    username: "printer-3f",
+    from: "scans@example.com",
+    created: "2026-09-18",
+    used: "Never used",
+  },
+];
+
+const CREDENTIAL_COLUMNS: Column<SmtpCredential>[] = [
+  {
+    id: "username",
+    header: "Username",
+    mono: true,
+    cell: (c) => <b className="af-strong">{c.username}</b>,
+  },
+  { id: "from", header: "May send as", width: 190, mono: true, cell: (c) => c.from },
+  {
+    id: "created",
+    header: "Created",
+    width: 120,
+    mono: true,
+    cell: (c) => <span className="af-muted">{c.created}</span>,
+  },
+  {
+    id: "used",
+    header: "Last used",
+    width: 260,
+    mono: true,
+    cell: (c) => <span className="af-muted">{c.used}</span>,
+  },
+  {
+    id: "actions",
+    header: actions,
+    width: 52,
+    cell: (c) => (
+      <RowMenu name={c.username}>
+        <Menu.Item>Reset password</Menu.Item>
+        <Menu.Item>Edit sender</Menu.Item>
+        <Menu.Separator />
+        <Menu.Item variant="danger">Delete credential</Menu.Item>
+      </RowMenu>
+    ),
+  },
+];
+
+function CreateCredential() {
+  const create = () => {};
+  useShortcut({
+    keys: "c",
+    description: "Create SMTP credential",
+    group: "SMTP credentials",
+    run: create,
+  });
+  return (
+    <Button variant="primary" onClick={create}>
+      <Ico name="plus" />
+      Create credential
+    </Button>
+  );
+}
+
+export function SmtpCredentialsScreen() {
+  return (
+    <Settings page="smtp-credentials">
+      <PageHeader
+        crumbs="Settings"
+        title="SMTP credentials"
+        count={CREDENTIALS.length}
+        actions={<CreateCredential />}
+      />
+      <div className="af-stack af-stack--loose">
+        <Card title="Connection" padded>
+          <KeyValue
+            wide
+            items={[
+              { label: "Host", value: "mail.example.com", mono: true },
+              { label: "Port", value: "587, STARTTLS; or 465, TLS", mono: true },
+              { label: "Auth", value: "PLAIN, LOGIN", mono: true },
+            ]}
+          />
+        </Card>
+        <DataTable
+          label="SMTP credentials"
+          columns={CREDENTIAL_COLUMNS}
+          rows={CREDENTIALS}
+          rowKey={(c) => c.username}
+        />
+      </div>
     </Settings>
   );
 }

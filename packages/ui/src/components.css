@@ -505,6 +505,42 @@
   outline-offset: -2px;
 }
 
+.af-code {
+  margin: 0;
+  min-width: 0;
+  background: var(--af-color-surface-sunken);
+  border: 1px solid var(--af-color-line);
+  border-radius: var(--af-radius-md);
+}
+
+.af-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--af-space-3);
+  min-height: var(--af-size-control-sm);
+  padding: 2px 4px 2px var(--af-space-3);
+  border-bottom: 1px dashed var(--af-color-line-strong);
+  color: var(--af-color-ink-muted);
+  font-size: var(--af-text-caption-size);
+  line-height: var(--af-text-caption-line-height);
+}
+
+.af-code pre {
+  margin: 0;
+  padding: var(--af-space-3);
+  overflow-x: auto;
+  color: var(--af-color-ink);
+  font-family: var(--af-font-family-mono);
+  font-size: var(--af-text-code-size);
+  line-height: var(--af-text-code-line-height);
+}
+
+.af-code pre:focus-visible {
+  outline: 2px solid var(--af-color-focus);
+  outline-offset: -2px;
+}
+
 .af-c {
   color: var(--af-color-airmail-text);
   font-weight: 600;

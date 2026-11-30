@@ -8,6 +8,7 @@ export * from "./chart/index.ts";
 export * from "./chat/index.ts";
 export * from "./checklist/index.ts";
 export * from "./choice/index.ts";
+export * from "./code-block/index.ts";
 export * from "./command-menu/index.ts";
 export * from "./copy-button/index.ts";
 export * from "./data-table/index.ts";

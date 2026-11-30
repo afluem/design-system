@@ -7,6 +7,7 @@ import {
 } from "./screens/details.tsx";
 import { MessagesScreen, SuppressionsScreen } from "./screens/lists.tsx";
 import { OverviewScreen, WebhookScreen } from "./screens/overview.tsx";
+import { WebhookDeliveryScreen } from "./screens/webhook-delivery.tsx";
 
 export default {
   title: "Screens/Infrastructure",
@@ -92,4 +93,16 @@ export const Webhook = {
     },
   },
   render: () => createElement(WebhookScreen),
+};
+
+export const WebhookDelivery = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "One delivery of one event: every attempt with what happened, then the request as sent and the response as received, each with a copy button. Redeliver now sends the same event again without waiting for the next try.",
+      },
+    },
+  },
+  render: () => createElement(WebhookDeliveryScreen),
 };

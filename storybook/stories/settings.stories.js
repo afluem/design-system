@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { ApiKeyCreatedScreen, MembersScreen } from "./screens/settings.tsx";
+import { ApiKeysScreen, MembersScreen, SmtpCredentialsScreen } from "./screens/settings.tsx";
 
 export default {
   title: "Screens/Settings",
@@ -11,6 +11,19 @@ export const Members = {
   render: () => createElement(MembersScreen),
 };
 
+export const ApiKeys = {
+  name: "API keys",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Each key shows its prefix and last four characters, its access, its expiry and how it was last used: through the API, MCP or SMTP. C creates a key.",
+      },
+    },
+  },
+  render: () => createElement(ApiKeysScreen),
+};
+
 export const ApiKeyCreated = {
   parameters: {
     docs: {
@@ -20,5 +33,18 @@ export const ApiKeyCreated = {
       },
     },
   },
-  render: () => createElement(ApiKeyCreatedScreen),
+  render: () => createElement(ApiKeysScreen, { justCreated: true }),
+};
+
+export const SmtpCredentials = {
+  name: "SMTP credentials",
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A username and password for a device or app that speaks SMTP, limited to the senders it may use. The connection values sit beside the list. C creates a credential; the password is shown once.",
+      },
+    },
+  },
+  render: () => createElement(SmtpCredentialsScreen),
 };

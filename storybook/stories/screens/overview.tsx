@@ -323,7 +323,7 @@ const DELIVERIES: Delivery[] = [
     icon: "refresh",
     code: "503",
     attempt: 2,
-    duration: "30,000 ms",
+    duration: "1,204 ms",
     time: "14:30:18",
   },
   {
@@ -365,7 +365,7 @@ const DELIVERY_COLUMNS: Column<Delivery>[] = [
     header: "Code",
     width: 70,
     mono: true,
-    cell: (d) => <span className={`af-${d.status}`}>{d.code}</span>,
+    cell: (d) => d.code,
   },
   {
     id: "attempt",
