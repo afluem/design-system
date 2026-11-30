@@ -26,7 +26,7 @@ import { useState } from "react";
 import { Console, Ico } from "./console.tsx";
 
 const SERIES: BarSeries[] = [
-  { id: "delivered", label: "Delivered", tone: "ok" },
+  { id: "delivered", label: "Delivered", tone: "neutral" },
   { id: "deferred", label: "Deferred", tone: "warn" },
   { id: "returned", label: "Returned", tone: "fail" },
 ];
@@ -118,14 +118,14 @@ const SOURCE_COLUMNS: Column<Source>[] = [
   },
 ];
 
-type Reply = { code: string; tone: "ok" | "warn" | "fail"; meaning: string; count: string };
+type Reply = { code: string; meaning: string; count: string };
 
 const REPLIES: Reply[] = [
-  { code: "250 2.0.0", tone: "ok", meaning: "Accepted", count: "17,996" },
-  { code: "451 4.7.1", tone: "warn", meaning: "Greylisted", count: "212" },
-  { code: "421 4.7.0", tone: "warn", meaning: "Rate limited by receiver", count: "83" },
-  { code: "550 5.1.1", tone: "fail", meaning: "Mailbox does not exist", count: "96" },
-  { code: "554 5.7.1", tone: "fail", meaning: "Rejected by policy", count: "15" },
+  { code: "250 2.0.0", meaning: "Accepted", count: "17,996" },
+  { code: "451 4.7.1", meaning: "Greylisted", count: "212" },
+  { code: "421 4.7.0", meaning: "Rate limited by receiver", count: "83" },
+  { code: "550 5.1.1", meaning: "Mailbox does not exist", count: "96" },
+  { code: "554 5.7.1", meaning: "Rejected by policy", count: "15" },
 ];
 
 const REPLY_COLUMNS: Column<Reply>[] = [
@@ -134,7 +134,7 @@ const REPLY_COLUMNS: Column<Reply>[] = [
     header: "Reply",
     width: 110,
     mono: true,
-    cell: (r) => <span className={`af-${r.tone}`}>{r.code}</span>,
+    cell: (r) => r.code,
   },
   { id: "meaning", header: "Meaning", cell: (r) => r.meaning },
   {

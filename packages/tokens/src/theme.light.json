@@ -88,22 +88,22 @@
     "airmail-line": {
       "$type": "color",
       "$value": "#acc5f2",
-      "$description": "Border of an info badge, an active filter chip or an info alert."
+      "$description": "Border of an active filter chip or an info alert."
     },
     "ok": {
       "$type": "color",
       "$value": "#146d34",
-      "$description": "Status ok, a 2xx reply: the DELIVERED rubber stamp, check words, ok badge text."
+      "$description": "Status ok, a 2xx reply: the DELIVERED rubber stamp, check words, the ok status icon."
     },
     "ok-soft": {
       "$type": "color",
       "$value": "#dcf7e1",
-      "$description": "Badge and alert ground behind ok text."
+      "$description": "Alert ground behind ok text."
     },
     "ok-line": {
       "$type": "color",
       "$value": "#a6daaf",
-      "$description": "Border of an ok badge or alert."
+      "$description": "Border of an ok alert."
     },
     "ok-solid": {
       "$type": "color",
@@ -113,17 +113,17 @@
     "warn": {
       "$type": "color",
       "$value": "#945a00",
-      "$description": "Status warn, a 4xx reply: the DEFERRED rubber stamp, findings to review, warn badge text."
+      "$description": "Status warn, a 4xx reply: the DEFERRED rubber stamp, findings to review, the warn status icon."
     },
     "warn-soft": {
       "$type": "color",
       "$value": "#ffeecb",
-      "$description": "Badge and alert ground behind warn text."
+      "$description": "Alert ground behind warn text."
     },
     "warn-line": {
       "$type": "color",
       "$value": "#f0cb8d",
-      "$description": "Border of a warn badge or alert."
+      "$description": "Border of a warn alert."
     },
     "warn-solid": {
       "$type": "color",
@@ -138,12 +138,12 @@
     "fail-soft": {
       "$type": "color",
       "$value": "#ffe7e3",
-      "$description": "Badge and alert ground behind fail text."
+      "$description": "Alert ground behind fail text."
     },
     "fail-line": {
       "$type": "color",
       "$value": "#f8bdb4",
-      "$description": "Border of a fail badge, alert or invalid input."
+      "$description": "Border of a fail alert or an invalid input."
     },
     "fail-solid": {
       "$type": "color",

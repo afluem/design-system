@@ -1,8 +1,9 @@
 import { cx } from "../internal/cx.ts";
 
-export type ChartTone = "airmail" | "ok" | "warn" | "fail";
+export type ChartTone = "neutral" | "airmail" | "ok" | "warn" | "fail";
 
 export const TONE: Record<ChartTone, string> = {
+  neutral: "var(--af-color-control-border)",
   airmail: "var(--af-color-airmail-text)",
   ok: "var(--af-color-ok-solid)",
   warn: "var(--af-color-warn-solid)",

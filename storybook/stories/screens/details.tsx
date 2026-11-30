@@ -269,7 +269,7 @@ const QUEUE_COLUMNS: Column<Queue>[] = [
     header: "Last reply",
     width: 120,
     mono: true,
-    cell: (q) => (q.reply ? <span className="af-warn">{q.reply}</span> : dash),
+    cell: (q) => q.reply ?? dash,
   },
   { id: "reason", header: "Reason", cell: (q) => q.reason ?? dash },
   {

@@ -8,7 +8,7 @@ export default {
     docs: {
       description: {
         component:
-          "Status badges and dots, the message table with filters, DNS records with expected and found values, and the session receipt as a timeline.",
+          "Status words and dots, the message table with filters, DNS records with expected and found values, and the session receipt as a timeline.",
       },
     },
   },

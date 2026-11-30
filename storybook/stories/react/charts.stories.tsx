@@ -1,7 +1,7 @@
 import { BarChart, type BarSeries, Card, Legend, Sparkline } from "@afluem/react";
 
 const SERIES: BarSeries[] = [
-  { id: "delivered", label: "Delivered", tone: "ok" },
+  { id: "delivered", label: "Delivered", tone: "neutral" },
   { id: "deferred", label: "Deferred", tone: "warn" },
   { id: "returned", label: "Returned", tone: "fail" },
 ];

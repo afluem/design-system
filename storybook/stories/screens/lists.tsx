@@ -160,7 +160,7 @@ const MESSAGE_COLUMNS: Column<Message>[] = [
     header: "Reply",
     width: 110,
     mono: true,
-    cell: (m) => <span className={`af-${m.status}`}>{m.reply}</span>,
+    cell: (m) => m.reply,
   },
   { id: "time", header: "Time, UTC", width: 100, align: "end", mono: true, cell: (m) => m.time },
   { id: "tries", header: "Tries", width: 80, align: "end", mono: true, cell: (m) => m.tries },
