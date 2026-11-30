@@ -7,7 +7,7 @@ export default {
     docs: {
       description: {
         component:
-          "A stamp lists one tool, in the manner of 1950s and 60s modernist issues: AFLUEM as the issuer, the port it speaks to as the value, the caption for what that port is for, and three bars of an SMTP exchange cut large with the reply in a second ink. Printed ink: the same in both themes. Home pages, share images and project lists only.",
+          "A stamp lists one tool, in the manner of 1950s and 60s modernist issues: AFLUEM as the issuer, the port it speaks to as the value, the caption for what that port is for, and the mark's brush circle cut large, printed over a second impression in the reply ink. Printed ink: the same in both themes. Home pages, share images and project lists only.",
       },
     },
   },

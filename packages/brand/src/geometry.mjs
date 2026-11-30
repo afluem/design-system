@@ -4,7 +4,7 @@ export const PAPER = { x: 2, y: 2, size: 28, rx: 3.5 };
 export const EDGE = { stroke: 0.6 };
 export const FACE = { x: 5, y: 5, size: 22, rx: 1.8 };
 
-export const ENSO = {
+export const CIRCLE = {
   cx: 16,
   cy: 16,
   r: 7,
@@ -22,11 +22,12 @@ export const ENSO = {
 };
 
 export const AVATAR = { scale: 1.2 };
+export const GLYPH = { x: 7, y: 7, size: 18 };
 
 const n = (v) => Number(v.toFixed(2));
 
 function center(u) {
-  const { cx, cy, r, start, sweep, waver } = ENSO;
+  const { cx, cy, r, start, sweep, waver } = CIRCLE;
   const a = ((start + sweep * u) * Math.PI) / 180;
   const radius = r + waver * Math.sin(9 * u);
   return [cx + radius * Math.cos(a), cy + radius * Math.sin(a)];
@@ -36,11 +37,11 @@ function width(u) {
   const land = Math.sin((Math.min(1, u / 0.22) * Math.PI) / 2) ** 0.8;
   const press = Math.min(1, (1 - u) / 0.5) ** 0.8;
   const dry = Math.max(0, (u - 0.5) / 0.5) ** 1.2;
-  return ENSO.scale * (1.7 + 1.9 * land * press - 1.6 * dry);
+  return CIRCLE.scale * (1.7 + 1.9 * land * press - 1.6 * dry);
 }
 
-function enso() {
-  const { samples, wobble, grain } = ENSO;
+function circle() {
+  const { samples, wobble, grain } = CIRCLE;
   const left = [];
   const right = [];
   for (let i = 0; i <= samples; i++) {
@@ -67,7 +68,7 @@ function enso() {
   return `M${points.map(([px, py]) => `${n(px)} ${n(py)}`).join("L")}Z`;
 }
 
-export const STROKE = enso();
+export const STROKE = circle();
 
 export function rect(r) {
   return `<rect x="${n(r.x)}" y="${n(r.y)}" width="${n(r.width ?? r.size)}" height="${n(r.height ?? r.size)}" rx="${n(r.rx ?? 0)}"/>`;

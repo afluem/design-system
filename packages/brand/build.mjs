@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tokens } from "@afluem/tokens";
-import { AVATAR, BOX, EDGE, FACE, PAPER, rect, STROKE } from "./src/geometry.mjs";
+import { AVATAR, BOX, EDGE, FACE, GLYPH, PAPER, rect, STROKE } from "./src/geometry.mjs";
 
 const ROOT = import.meta.dirname;
 const check = process.argv.includes("--check");
@@ -24,15 +24,45 @@ const avatar = [
   "</g></svg>\n",
 ].join("");
 
-const files = { "assets/mark.svg": mark, "assets/avatar.svg": avatar };
+const box = `${GLYPH.x} ${GLYPH.y} ${GLYPH.size} ${GLYPH.size}`;
+const glyph = [
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">`,
+  `<path fill="${color["stamp-ink"]}" d="${STROKE}"/>`,
+  "</svg>\n",
+].join("");
+
+const files = {
+  "assets/mark.svg": () => mark,
+  "assets/avatar.svg": () => avatar,
+  "assets/glyph.svg": () => glyph,
+  "../ui/src/components.css": (css) =>
+    swap(
+      css,
+      /(data:image\/svg\+xml,%3Csvg xmlns='http:\/\/www\.w3\.org\/2000\/svg' viewBox=')[^']*('%3E%3Cpath d=')[^']*(')/g,
+      `$1${box}$2${STROKE}$3`,
+    ),
+  "../react/src/avatar/avatar.tsx": (tsx) =>
+    swap(
+      swap(tsx, /(const GLYPH_BOX = ")[^"]*(";)/, `$1${box}$2`),
+      /(const GLYPH =\s*")[^"]*(";)/,
+      `$1${STROKE}$2`,
+    ),
+};
+
+function swap(text, pattern, replacement) {
+  if (!pattern.test(text)) throw new Error(`brand: ${pattern} not found`);
+  pattern.lastIndex = 0;
+  return text.replace(pattern, replacement);
+}
 
 const stale = [];
-for (const [path, content] of Object.entries(files)) {
+for (const [path, make] of Object.entries(files)) {
   const target = join(ROOT, path);
+  const current = await readFile(target, "utf8").catch(() => "");
+  const content = make(current);
   if (check) {
-    const current = await readFile(target, "utf8").catch(() => "");
     if (current !== content) stale.push(path);
-  } else {
+  } else if (current !== content) {
     await writeFile(target, content);
   }
 }

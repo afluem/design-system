@@ -1,7 +1,7 @@
 {
   "name": "@afluem/brand",
   "version": "0.4.0",
-  "description": "The Afluem mark: the SVG, PNG marks and lockups, the avatar and the favicons.",
+  "description": "The Afluem mark: the SVG, PNG marks and lockups, the glyph, the avatar and the favicons.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -13,6 +13,7 @@
   "exports": {
     "./mark.svg": "./assets/mark.svg",
     "./avatar.svg": "./assets/avatar.svg",
+    "./glyph.svg": "./assets/glyph.svg",
     "./favicons/*": "./assets/favicons/*",
     "./png/*": "./assets/png/*",
     "./package.json": "./package.json"

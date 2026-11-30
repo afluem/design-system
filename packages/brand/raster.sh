@@ -79,4 +79,12 @@ printf '<!doctype html><body style="margin:0"><img src="file://%s/assets/avatar.
 shoot "${ground#\#}ff" 2 512,512 "$png/avatar-1024.png" "$tmp/avatar.html"
 sips -z 512 512 "$png/avatar-1024.png" --out "$png/avatar-512.png" >/dev/null
 
-echo "raster: favicons in packages/brand/$out, marks, lockups and avatars in packages/brand/$png"
+paper="$(color 'light.color["stamp-paper"]')"
+glyph() {
+  printf '<!doctype html><body style="margin:0"><div style="width:512px;height:512px;background:%s;mask:url(file://%s/assets/glyph.svg) center / contain no-repeat"></div>' "$1" "$PWD" >"$tmp/glyph.html"
+  shoot 00000000 2 512,512 "$2" "$tmp/glyph.html"
+}
+glyph "$ink_light" "$png/glyph-on-light-1024.png"
+glyph "$paper" "$png/glyph-on-dark-1024.png"
+
+echo "raster: favicons in packages/brand/$out, marks, lockups, glyphs and avatars in packages/brand/$png"

@@ -1,7 +1,7 @@
 # @afluem/brand
 
-The Afluem mark as files: one SVG, PNG marks and lockups, the avatar and the
-favicons. No JavaScript.
+The Afluem mark as files: one SVG, PNG marks and lockups, the glyph, the
+avatar and the favicons. No JavaScript.
 
 ```sh
 npm install @afluem/brand
@@ -11,11 +11,13 @@ npm install @afluem/brand
 | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | `mark.svg`                                                                                  | The mark, 32 units square; the source of every other file                   |
 | `avatar.svg`                                                                                | The airmail face filling the square, for services that crop their own shape |
+| `glyph.svg`                                                                                 | The brush circle alone, one color, for uses where the stamp does not fit    |
 | `favicons/favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`                            | Browser tabs                                                                |
 | `favicons/apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png` | Home screens                                                                |
 | `png/mark-{16,32,64,128,256,512,1024}.png`                                                  | The mark on a transparent ground                                            |
 | `png/lockup-on-light.png`, `png/lockup-on-dark.png`                                         | The mark with the wordmark                                                  |
 | `png/avatar-512.png`, `png/avatar-1024.png`                                                 | The avatar, opaque                                                          |
+| `png/glyph-on-light-1024.png`, `png/glyph-on-dark-1024.png`                                 | The glyph in ink and in paper, transparent                                  |
 
 A bundler imports a file by its path, such as `@afluem/brand/mark.svg`. A
 build script copies from `node_modules/@afluem/brand/assets`.
