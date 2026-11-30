@@ -3828,8 +3828,27 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 }
 
 .af-nav {
+  position: relative;
   display: grid;
   gap: 1px;
+}
+
+.af-nav-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--af-radius-md);
+  background: transparent;
+  pointer-events: none;
+  transition:
+    translate var(--af-duration-base) var(--af-easing-out),
+    width var(--af-duration-base) var(--af-easing-out),
+    height var(--af-duration-base) var(--af-easing-out),
+    background-color var(--af-duration-base) var(--af-easing-out);
+}
+
+.af-nav-highlight[data-visible] {
+  background: var(--af-color-surface);
 }
 
 .af-nav small {
@@ -3840,6 +3859,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 }
 
 .af-nav a {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -3874,7 +3894,6 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 }
 
 .af-nav a:hover {
-  background: var(--af-color-surface);
   color: var(--af-color-ink);
 }
 
@@ -3893,6 +3912,264 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 
 .af-nav a .af-count {
   margin-left: auto;
+}
+
+@keyframes af-icon-rise {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+
+@keyframes af-icon-drop {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@keyframes af-icon-join {
+  from {
+    opacity: 0;
+    translate: 6px 0;
+  }
+}
+
+@keyframes af-icon-strike {
+  from {
+    opacity: 0;
+    translate: 2px -4px;
+  }
+}
+
+@keyframes af-icon-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+@keyframes af-icon-draw {
+  from {
+    stroke-dashoffset: var(--af-icon-length);
+  }
+}
+
+@keyframes af-icon-turn {
+  from {
+    rotate: -90deg;
+  }
+}
+
+@keyframes af-icon-speak {
+  25% {
+    rotate: -10deg;
+  }
+  55% {
+    rotate: 6deg;
+  }
+  80% {
+    rotate: -2deg;
+  }
+}
+
+@keyframes af-icon-spin {
+  from {
+    scale: 0.1 1;
+  }
+}
+
+@keyframes af-icon-blink {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  25%,
+  70% {
+    opacity: 1;
+  }
+}
+
+@keyframes af-icon-unlock {
+  from {
+    translate: -3px 3px;
+  }
+  55% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  78% {
+    rotate: -24deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.af-nav a, .af-menu-item) svg > * {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  :is(.af-nav a, .af-menu-item)
+    :is(
+      .lucide-list-checks,
+      .lucide-route,
+      .lucide-mail,
+      .lucide-activity,
+      .lucide-ban,
+      .lucide-circle-check
+    )
+    > * {
+    stroke-dasharray: var(--af-icon-length, none);
+  }
+
+  :is(.af-nav a, .af-menu-item) .lucide-list-checks > :nth-child(-n + 2),
+  :is(.af-nav a, .af-menu-item) .lucide-circle-check > :nth-child(2) {
+    --af-icon-length: 8.5;
+  }
+
+  :is(.af-nav a, .af-menu-item) .lucide-route > :nth-child(2) {
+    --af-icon-length: 50;
+  }
+
+  :is(.af-nav a, .af-menu-item) .lucide-mail > :nth-child(2) {
+    --af-icon-length: 23.4;
+  }
+
+  :is(.af-nav a, .af-menu-item) .lucide-activity > :nth-child(1) {
+    --af-icon-length: 49.2;
+  }
+
+  :is(.af-nav a, .af-menu-item) .lucide-ban > :nth-child(2) {
+    --af-icon-length: 20.1;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-house
+    > :nth-child(1) {
+    animation: af-icon-rise var(--af-duration-icon) var(--af-easing-in-out) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-list-checks
+    > :nth-child(2),
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-mail
+    > :nth-child(2),
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-activity
+    > :nth-child(1),
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-ban
+    > :nth-child(2),
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-circle-check
+    > :nth-child(2) {
+    animation: af-icon-draw var(--af-duration-icon) var(--af-easing-in-out) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-list-checks
+    > :nth-child(1) {
+    animation: af-icon-draw var(--af-duration-icon) var(--af-easing-in-out)
+      var(--af-duration-icon-stagger) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-message-square {
+    transform-origin: 15% 85%;
+    animation: af-icon-speak calc(var(--af-duration-icon) * 1.2) var(--af-easing-in-out);
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-route
+    > :nth-child(1) {
+    animation: af-icon-pop var(--af-duration-icon) var(--af-easing-in-out) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-route
+    > :nth-child(2) {
+    animation: af-icon-draw var(--af-duration-icon) var(--af-easing-in-out)
+      var(--af-duration-icon-stagger) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-route
+    > :nth-child(3) {
+    animation: af-icon-pop var(--af-duration-icon) var(--af-easing-in-out)
+      calc(var(--af-duration-icon-stagger) * 3) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-users
+    > :is(:nth-child(3), :nth-child(4)) {
+    animation: af-icon-join var(--af-duration-icon) var(--af-easing-in-out) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-users
+    > :nth-child(4) {
+    animation-delay: var(--af-duration-icon-stagger);
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-inbox
+    > :nth-child(1) {
+    animation: af-icon-drop var(--af-duration-icon) var(--af-easing-in-out) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted]) .lucide-layers > * {
+    animation: af-icon-drop var(--af-duration-icon) var(--af-easing-in-out) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-layers
+    > :nth-child(3) {
+    animation-delay: var(--af-duration-icon-stagger);
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-layers
+    > :nth-child(1) {
+    animation-delay: calc(var(--af-duration-icon-stagger) * 2);
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-globe
+    > :nth-child(2) {
+    animation: af-icon-spin var(--af-duration-icon) var(--af-easing-in-out) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-server
+    > :is(:nth-child(3), :nth-child(4)) {
+    animation: af-icon-blink var(--af-duration-icon) var(--af-easing-in-out) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted])
+    .lucide-server
+    > :nth-child(4) {
+    animation-delay: var(--af-duration-icon-stagger);
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted]) .lucide-zap {
+    animation: af-icon-strike var(--af-duration-icon) var(--af-easing-in-out) backwards;
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted]) .lucide-settings {
+    animation: af-icon-turn calc(var(--af-duration-icon) * 1.4) var(--af-easing-in-out);
+  }
+
+  :is(.af-nav a:is(:hover, :focus-visible), .af-menu-item[data-highlighted]) .lucide-key {
+    transform-origin: 31% 65%;
+    animation: af-icon-unlock calc(var(--af-duration-icon) * 1.6) var(--af-easing-in-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-nav-highlight {
+    transition: none;
+  }
 }
 
 .af-health {

@@ -101,6 +101,29 @@ describe("AppShell", () => {
   });
 });
 
+describe("nav highlight", () => {
+  it("shows under the link the pointer is on and leaves with the pointer", () => {
+    const { container } = render(shell());
+    const nav = container.querySelector(".af-nav") as HTMLElement;
+    const highlight = nav.querySelector(".af-nav-highlight") as HTMLElement;
+    expect(highlight.getAttribute("aria-hidden")).toBe("true");
+    expect(highlight.dataset.visible).toBeUndefined();
+
+    fireEvent.pointerOver(screen.getByRole("link", { name: /Review/ }));
+    expect(highlight.dataset.visible).toBe("");
+
+    fireEvent.pointerLeave(nav);
+    expect(highlight.dataset.visible).toBeUndefined();
+  });
+
+  it("ignores touch, which has no hover", () => {
+    const { container } = render(shell());
+    const highlight = container.querySelector(".af-nav-highlight") as HTMLElement;
+    fireEvent.pointerOver(screen.getByRole("link", { name: /Review/ }), { pointerType: "touch" });
+    expect(highlight.dataset.visible).toBeUndefined();
+  });
+});
+
 describe("server rendering", () => {
   it("renders the shell without a browser", () => {
     const html = renderToString(shell());

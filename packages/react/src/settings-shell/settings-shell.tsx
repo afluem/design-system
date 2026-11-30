@@ -2,6 +2,7 @@
 
 import type * as React from "react";
 import { Fragment, useState } from "react";
+import { NavHighlight } from "../app-shell/nav-highlight.tsx";
 import { Icon } from "../internal/icon.tsx";
 import { ShellFrame } from "../internal/shell-frame.tsx";
 import { LinkProvider, type RenderLink, useLink } from "../link/link.tsx";
@@ -42,6 +43,7 @@ function Sidebar({
   const link = useLink();
   return (
     <nav className="af-nav" aria-label="Settings">
+      <NavHighlight />
       {link({
         href: backHref,
         children: (

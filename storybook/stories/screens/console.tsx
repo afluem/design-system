@@ -13,9 +13,17 @@ import {
 import { type ReactNode, useMemo, useState } from "react";
 import { PATHS } from "../lib.js";
 
+const LUCIDE: Record<string, string> = {
+  home: "house",
+  review: "list-checks",
+  chat: "message-square",
+  ok: "circle-check",
+};
+
 export function Ico({ name, size = 16 }: { name: string; size?: number }) {
   return (
     <svg
+      className={`lucide lucide-${LUCIDE[name] ?? name}`}
       viewBox="0 0 24 24"
       width={size}
       height={size}

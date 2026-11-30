@@ -8,6 +8,7 @@ import { ShellFrame } from "../internal/shell-frame.tsx";
 import { Kbd } from "../kbd/kbd.tsx";
 import { LinkProvider, type RenderLink, useLink } from "../link/link.tsx";
 import { useShortcut, useShortcuts } from "../shortcuts/shortcuts.tsx";
+import { NavHighlight } from "./nav-highlight.tsx";
 
 export interface ShellPage {
   id: string;
@@ -173,6 +174,7 @@ function Sidebar({
         </Menu.Portal>
       </Menu.Root>
       <nav className="af-nav" aria-label={current.label}>
+        <NavHighlight />
         {current.pages.map((p, index) => {
           if (p === "separator") {
             const before = current.pages[index - 1];

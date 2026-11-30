@@ -66,6 +66,28 @@ test.describe("flows", () => {
     await expect(redeliver).toBeDisabled();
   });
 
+  test("sidebar: the highlight follows the pointer across links and leaves with it", async ({
+    page,
+  }) => {
+    await open(page, "screens-infrastructure--overview");
+    const nav = page.getByRole("navigation", { name: "Infrastructure" });
+    const highlight = nav.locator(".af-nav-highlight");
+    await expect(highlight).not.toHaveAttribute("data-visible");
+    const messages = nav.getByRole("link", { name: "Messages" });
+    await messages.hover();
+    await expect(highlight).toHaveAttribute("data-visible", "");
+    await expect
+      .poll(async () => (await highlight.boundingBox())?.y)
+      .toBe((await messages.boundingBox())?.y);
+    const domains = nav.getByRole("link", { name: "Domains" });
+    await domains.hover();
+    await expect
+      .poll(async () => (await highlight.boundingBox())?.y)
+      .toBe((await domains.boundingBox())?.y);
+    await page.mouse.move(800, 400);
+    await expect(highlight).not.toHaveAttribute("data-visible");
+  });
+
   test("messages screen: Load more adds the next 25 to the count", async ({ page }) => {
     await open(page, "screens-infrastructure--messages");
     const count = page.getByRole("status").filter({ hasText: "of 18,402" });
