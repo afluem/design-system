@@ -14,7 +14,7 @@ describe("Delta", () => {
     expect(span().className).toBe("af-delta af-delta--ok");
     rerender(<Delta value={-1.7} unit="%" />);
     expect(span().className).toBe("af-delta af-delta--flat");
-    expect(span().textContent).toBe("Down 1.7 %");
+    expect(span().textContent).toBe("Down 1.7%");
   });
 
   it("reads a change that rounds to zero as no change", () => {

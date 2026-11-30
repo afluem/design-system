@@ -3232,7 +3232,7 @@ a.af-metric--current:hover {
 
 .af-dns-row {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr) auto;
+  grid-template-columns: 168px minmax(0, 1fr) auto;
   align-items: start;
   gap: var(--af-space-4);
   padding: 14px var(--af-space-4);
@@ -3259,7 +3259,7 @@ a.af-metric--current:hover {
   font-family: var(--af-font-family-mono);
   font-size: var(--af-text-data-s-size);
   line-height: 16px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .af-kv {

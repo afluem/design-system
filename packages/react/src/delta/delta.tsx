@@ -30,7 +30,7 @@ export function Delta({ value, unit, better, digits = 1, className }: DeltaProps
         size={12}
       />
       <span className="af-sr">{word} </span>
-      {size} {unit}
+      {unit === "%" ? `${size}%` : `${size} pt`}
     </span>
   );
 }
