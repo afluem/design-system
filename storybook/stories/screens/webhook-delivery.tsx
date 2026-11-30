@@ -49,7 +49,7 @@ export function WebhookDeliveryScreen() {
   return (
     <Console view="infrastructure" page="webhooks">
       <PageHeader
-        crumbs="hooks.example.com"
+        crumbs="Webhooks"
         title="message.returned"
         mono
         actions={
@@ -67,6 +67,7 @@ export function WebhookDeliveryScreen() {
       <div className="af-split af-split--narrow">
         <div className="af-stack af-stack--loose">
           <Card
+            className="af-paper"
             title="Attempts"
             aside={
               delivered ? (

@@ -4,7 +4,7 @@ import { cx } from "../internal/cx.ts";
 export interface PageHeaderProps extends Omit<React.ComponentProps<"header">, "title"> {
   /** The one title of the page: its h1. */
   title: React.ReactNode;
-  /** Where the page sits: the instance, the area, the list it belongs to. */
+  /** The area the page belongs to, as an eyebrow: "Infrastructure", "Settings". Never a host: the eyebrow is uppercase. */
   crumbs?: React.ReactNode;
   /** How many records the page lists, beside the title. */
   count?: React.ReactNode;
@@ -30,7 +30,7 @@ export function PageHeader({
   return (
     <header {...rest} className={cx("af-page-header", className)}>
       <div>
-        {crumbs ? <div className="af-crumbs">{crumbs}</div> : null}
+        {crumbs ? <div className="af-eyebrow af-crumbs">{crumbs}</div> : null}
         <h1 className={mono ? "af-mono" : undefined}>
           {title}
           {count === undefined ? null : (

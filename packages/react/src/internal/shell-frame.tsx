@@ -35,6 +35,7 @@ export function ShellFrame({
       <a className="af-skip" href={`#${contentId}`}>
         Skip to content
       </a>
+      <div className="af-airmail" aria-hidden="true" />
       {shortcuts}
       <header className="af-topbar">
         <Dialog.Root open={drawer} onOpenChange={onDrawerChange}>

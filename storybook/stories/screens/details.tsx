@@ -118,6 +118,7 @@ export function MessageScreen() {
       <div className="af-split af-split--narrow">
         <div className="af-stack af-stack--loose">
           <Card
+            className="af-paper"
             title="Invoice 2026-1184"
             aside={
               <Status status="warn" icon={<Ico name="clock" size={14} />}>
@@ -434,7 +435,7 @@ export function QueuesScreen() {
   return (
     <Console view="infrastructure" page="queues">
       <PageHeader
-        crumbs="mail.example.com"
+        crumbs="Infrastructure"
         title="Queues"
         actions={
           <>
@@ -557,7 +558,7 @@ export function IpsAndPoolsScreen() {
   return (
     <Console view="infrastructure" page="ips-and-pools">
       <PageHeader
-        crumbs="mail.example.com"
+        crumbs="Infrastructure"
         title="IPs and pools"
         actions={
           <>

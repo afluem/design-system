@@ -4,10 +4,10 @@ import { PageHeader } from "./page-header.tsx";
 
 describe("PageHeader", () => {
   it("makes the title the h1 and reads the count with it", () => {
-    render(<PageHeader title="Suppressions" count="1,204" crumbs="mail.example.com" />);
+    render(<PageHeader title="Suppressions" count="1,204" crumbs="Infrastructure" />);
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading.textContent).toBe("Suppressions 1,204");
-    expect(screen.getByText("mail.example.com").className).toBe("af-crumbs");
+    expect(screen.getByText("Infrastructure").className).toBe("af-eyebrow af-crumbs");
   });
 
   it("renders no empty wrappers without crumbs, description or actions", () => {

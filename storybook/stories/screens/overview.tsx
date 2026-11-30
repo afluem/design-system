@@ -155,7 +155,7 @@ export function OverviewScreen({ test }: { test?: SendTestPhase } = {}) {
   return (
     <Console view="infrastructure" page="overview">
       <PageHeader
-        crumbs="mail.example.com"
+        crumbs="Infrastructure"
         title="Overview"
         description="Last 24 hours, all domains, times in UTC."
         actions={

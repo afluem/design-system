@@ -182,11 +182,7 @@ export function MessagesScreen() {
   const [range, setRange] = useState("24h");
   return (
     <Console view="infrastructure" page="messages">
-      <PageHeader
-        crumbs="mail.example.com"
-        title="Messages"
-        actions={<Button>Export CSV</Button>}
-      />
+      <PageHeader crumbs="Infrastructure" title="Messages" actions={<Button>Export CSV</Button>} />
       <Toolbar
         end={
           <Segmented
@@ -307,7 +303,7 @@ export function SuppressionsScreen() {
   return (
     <Console view="infrastructure" page="suppressions">
       <PageHeader
-        crumbs="mail.example.com"
+        crumbs="Infrastructure"
         title="Suppressions"
         count="1,204"
         actions={

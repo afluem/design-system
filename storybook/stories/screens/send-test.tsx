@@ -78,7 +78,7 @@ export function SendTestDialog({
         if (!next) onPhaseChange("form");
       }}
     >
-      <Dialog.Popup wide initialFocus={phase === "result" ? done : first}>
+      <Dialog.Popup className="af-paper" wide initialFocus={phase === "result" ? done : first}>
         {phase === "result" ? (
           <>
             <Dialog.Body className="af-form">

@@ -200,21 +200,21 @@
     "page-title": {
       "size": {
         "$type": "dimension",
-        "$value": "20px"
+        "$value": "24px"
       },
       "line-height": {
         "$type": "dimension",
-        "$value": "28px"
+        "$value": "30px"
       },
       "weight": {
         "$type": "fontWeight",
-        "$value": 600
+        "$value": 700
       },
       "tracking": {
         "$type": "dimension",
-        "$value": "-0.015em"
+        "$value": "-0.02em"
       },
-      "$description": "Console: the h1 of a page, one per view."
+      "$description": "Console: the h1 of a page, one per view, in Bricolage Grotesque; in mono when the title is a machine value."
     },
     "title": {
       "size": {
