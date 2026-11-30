@@ -36,6 +36,7 @@ export * from "./loader/index.ts";
 export * from "./menu/index.ts";
 export * from "./metric/index.ts";
 export * from "./page-header/index.ts";
+export * from "./page-icon/index.ts";
 export * from "./panel/index.ts";
 export * from "./progress/index.ts";
 export * from "./range-picker/index.ts";

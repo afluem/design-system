@@ -1,7 +1,7 @@
 # @afluem/brand
 
 The Afluem mark as files: one SVG, PNG marks and lockups, the glyph, the
-avatar and the favicons. No JavaScript.
+avatar and the favicons, and the page icons as SVG. No JavaScript.
 
 ```sh
 npm install @afluem/brand
@@ -18,6 +18,8 @@ npm install @afluem/brand
 | `png/lockup-on-light.png`, `png/lockup-on-dark.png`                                         | The mark with the wordmark                                                  |
 | `png/avatar-512.png`, `png/avatar-1024.png`                                                 | The avatar, opaque                                                          |
 | `png/glyph-on-light-1024.png`, `png/glyph-on-dark-1024.png`                                 | The glyph in ink and in paper, transparent                                  |
+| `icons/<name>.svg`                                                                          | A page icon, one brush stroke in `currentColor`, for 16 to 24px             |
+| `icons/display/<name>.svg`                                                                  | The same icon with a thinner lift, from 32px                                |
 
 A bundler imports a file by its path, such as `@afluem/brand/mark.svg`. A
 build script copies from `node_modules/@afluem/brand/assets`.
@@ -26,5 +28,6 @@ The files are generated from the geometry in this repository; they are not
 edited by hand. The mark is the same in light and dark themes.
 
 Rules for the mark: [design.md](https://github.com/afluem/design-system/blob/main/design.md), section Logo.
+The icon names and the page each one stands for are in the section Iconography.
 The code is under Apache-2.0, which grants no right to use the Afluem name
 or mark to identify another project.

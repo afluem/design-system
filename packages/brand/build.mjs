@@ -1,7 +1,8 @@
-import { readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { tokens } from "@afluem/tokens";
 import { AVATAR, BOX, EDGE, FACE, GLYPH, PAPER, rect, STROKE, TRACE } from "./src/geometry.mjs";
+import { BRUSH, ICON_BOX, ICONS } from "./src/icons.mjs";
 
 const ROOT = import.meta.dirname;
 const check = process.argv.includes("--check");
@@ -31,10 +32,49 @@ const glyph = [
   "</svg>\n",
 ].join("");
 
+const kebab = (name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+
+function icon(drawing, outline) {
+  const dot = drawing.dot
+    ? `<circle cx="${drawing.dot[0]}" cy="${drawing.dot[1]}" r="${drawing.dot[2]}"/>`
+    : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${ICON_BOX}" fill="currentColor"><path d="${outline}"/>${dot}</svg>\n`;
+}
+
+const drawings = [
+  `export const BOX = "${ICON_BOX}";`,
+  `export const MASK = ${BRUSH.mask};`,
+  "",
+  "export interface Drawing {",
+  "  d: string;",
+  "  trace: string;",
+  "  dot?: readonly [cx: number, cy: number, r: number];",
+  "}",
+  "",
+  "export const DRAWINGS = {",
+  ...Object.entries(ICONS).flatMap(([name, drawing]) => [
+    `  ${name}: {`,
+    `    d: "${drawing.d}",`,
+    "    trace:",
+    `      "${drawing.trace}",`,
+    ...(drawing.dot ? [`    dot: [${drawing.dot.join(", ")}],`] : []),
+    "  },",
+  ]),
+  "} as const satisfies Record<string, Drawing>;",
+  "",
+].join("\n");
+
 const files = {
   "assets/mark.svg": () => mark,
   "assets/avatar.svg": () => avatar,
   "assets/glyph.svg": () => glyph,
+  ...Object.fromEntries(
+    Object.entries(ICONS).flatMap(([name, drawing]) => [
+      [`assets/icons/${kebab(name)}.svg`, () => icon(drawing, drawing.d)],
+      [`assets/icons/display/${kebab(name)}.svg`, () => icon(drawing, drawing.display)],
+    ]),
+  ),
+  "../react/src/page-icon/drawings.ts": () => drawings,
   "../ui/src/components.css": (css) =>
     swap(
       css,
@@ -70,6 +110,7 @@ for (const [path, make] of Object.entries(files)) {
   if (check) {
     if (current !== content) stale.push(path);
   } else if (current !== content) {
+    await mkdir(dirname(target), { recursive: true });
     await writeFile(target, content);
   }
 }

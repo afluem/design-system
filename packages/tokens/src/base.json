@@ -584,12 +584,7 @@
     "icon": {
       "$type": "duration",
       "$value": "700ms",
-      "$description": "One part of a navigation icon motion: long enough to watch the icon act out its page. With duration-loader and duration-sparkline, the only motions above duration-slow."
-    },
-    "icon-stagger": {
-      "$type": "duration",
-      "$value": "160ms",
-      "$description": "Delay between the parts of a navigation icon motion. Never a duration on its own."
+      "$description": "A page icon drawn again by its brush when its nav link or menu item is hovered: long enough to watch the stroke run. With duration-loader and duration-sparkline, the only motions above duration-slow."
     },
     "sparkline": {
       "$type": "duration",
@@ -617,7 +612,7 @@
     },
     "in-out": {
       "$value": "cubic-bezier(0.65, 0, 0.35, 1)",
-      "$description": "Navigation icon motions only: a part that starts and ends at rest."
+      "$description": "A brush stroke being drawn, in the loader and in a page icon: it starts and ends at rest."
     }
   },
   "z": {

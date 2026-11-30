@@ -4,6 +4,8 @@ import {
   InTransit,
   Kbd,
   Loader,
+  PageIcon,
+  pageIconNames,
   Refreshing,
   SelectionBar,
   Status,
@@ -13,7 +15,7 @@ import { useState } from "react";
 export default {
   title: "React/Basics",
   component: Button,
-  subcomponents: { Status, Avatar, Kbd, SelectionBar, InTransit, Loader, Refreshing },
+  subcomponents: { Status, Avatar, Kbd, SelectionBar, InTransit, Loader, Refreshing, PageIcon },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
@@ -122,6 +124,48 @@ export const Loading = {
       <Loader size="sm" label="Loading" />
       <Loader label="Loading" />
       <Loader size="lg" label="Loading" />
+    </div>
+  ),
+};
+
+export const PageIcons = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The icon of a page: one brush stroke on the brush of the mark, which lands round and full, runs, and lifts thin, with at most one dot of ink. Each is named for what it draws; `design.md` (Iconography) says which page takes which. In a nav link or a menu item the brush draws the icon again on hover or keyboard focus, and it stands still, fully drawn, under reduced motion. The second row is the same set at 20px, the size of home pages.",
+      },
+    },
+  },
+  render: () => (
+    <div className="af-stack">
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 16 }}>
+        {pageIconNames.map((name) => (
+          <div key={name} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <PageIcon name={name} />
+            <span className="af-mono">{name}</span>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+        {pageIconNames.map((name) => (
+          <PageIcon key={name} name={name} size={20} />
+        ))}
+      </div>
+      <nav className="af-nav" aria-label="Sample" style={{ width: 220 }}>
+        <a href="#messages" aria-current="page">
+          <PageIcon name="envelope" />
+          Messages
+        </a>
+        <a href="#domains">
+          <PageIcon name="at" />
+          Domains
+        </a>
+        <a href="#consent">
+          <PageIcon name="signature" />
+          Consent sources
+        </a>
+      </nav>
     </div>
   ),
 };

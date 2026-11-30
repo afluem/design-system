@@ -4,6 +4,8 @@ import {
   CommandMenu,
   IconButton,
   Menu,
+  PageIcon,
+  type PageIconName,
   type SettingsGroup,
   SettingsShell,
   type ShellView,
@@ -13,18 +15,9 @@ import {
 import { type ReactNode, useMemo, useState } from "react";
 import { PATHS } from "../lib.js";
 
-const LUCIDE: Record<string, string> = {
-  home: "house",
-  chart: "chart-column",
-  review: "list-checks",
-  chat: "message-square",
-  ok: "circle-check",
-};
-
 export function Ico({ name, size = 16 }: { name: string; size?: number }) {
   return (
     <svg
-      className={`lucide lucide-${LUCIDE[name] ?? name}`}
       viewBox="0 0 24 24"
       width={size}
       height={size}
@@ -40,12 +33,12 @@ export function Ico({ name, size = 16 }: { name: string; size?: number }) {
   );
 }
 
-const page = (view: string, label: string, icon: string, key: string, count?: number) => ({
+const page = (view: string, label: string, icon: PageIconName, key: string, count?: number) => ({
   id: label.toLowerCase().replace(/\s+/g, "-"),
   label,
   href: `#${view}/${label.toLowerCase().replace(/\s+/g, "-")}`,
   key,
-  icon: <Ico name={icon} />,
+  icon: <PageIcon name={icon} />,
   count,
 });
 
@@ -53,34 +46,34 @@ export const VIEWS: ShellView[] = [
   {
     id: "journeys",
     label: "Journeys",
-    icon: <Ico name="route" />,
+    icon: <PageIcon name="loop" />,
     density: "comfortable",
     pages: [
-      page("journeys", "Home", "home", "h"),
-      page("journeys", "Review", "review", "r", 3),
+      page("journeys", "Home", "house", "h"),
+      page("journeys", "Review", "rubberStamp", "r", 3),
       "separator",
-      page("journeys", "Agent", "chat", "a"),
-      page("journeys", "Journeys", "route", "j"),
-      page("journeys", "Templates", "mail", "t"),
-      page("journeys", "Contacts", "users", "c"),
+      page("journeys", "Agent", "bubble", "a"),
+      page("journeys", "Journeys", "loop", "j"),
+      page("journeys", "Templates", "page", "t"),
+      page("journeys", "Contacts", "people", "c"),
     ],
   },
   {
     id: "infrastructure",
     label: "Infrastructure",
-    icon: <Ico name="layers" />,
+    icon: <PageIcon name="queue" />,
     density: "dense",
     pages: [
-      page("infrastructure", "Overview", "activity", "o"),
-      page("infrastructure", "Messages", "inbox", "m"),
-      page("infrastructure", "Queues", "layers", "q", 214),
+      page("infrastructure", "Overview", "sparkline", "o"),
+      page("infrastructure", "Messages", "envelope", "m"),
+      page("infrastructure", "Queues", "queue", "q", 214),
       "separator",
-      page("infrastructure", "Metrics", "chart", "e"),
+      page("infrastructure", "Metrics", "bars", "e"),
       "separator",
-      page("infrastructure", "Domains", "globe", "d"),
-      page("infrastructure", "IPs and pools", "server", "i"),
+      page("infrastructure", "Domains", "at", "d"),
+      page("infrastructure", "IPs and pools", "pin", "i"),
       page("infrastructure", "Suppressions", "ban", "u"),
-      page("infrastructure", "Webhooks", "zap", "w"),
+      page("infrastructure", "Webhooks", "hook", "w"),
     ],
   },
 ];
@@ -175,29 +168,29 @@ export function Console({
   );
 }
 
-const setting = (label: string, icon: string) => ({
+const setting = (label: string, icon: PageIconName) => ({
   id: label.toLowerCase().replace(/\s+/g, "-"),
   label,
   href: `#settings/${label.toLowerCase().replace(/\s+/g, "-")}`,
-  icon: <Ico name={icon} />,
+  icon: <PageIcon name={icon} />,
 });
 
 export const SETTINGS: SettingsGroup[] = [
   {
     label: "Workspace",
     pages: [
-      setting("General", "settings"),
-      setting("Members", "users"),
-      setting("Consent sources", "ok"),
+      setting("General", "cog"),
+      setting("Members", "people"),
+      setting("Consent sources", "signature"),
     ],
   },
   {
     label: "Infrastructure",
-    pages: [setting("Instance", "server"), setting("Sending limits", "activity")],
+    pages: [setting("Instance", "flag"), setting("Sending limits", "gauge")],
   },
   {
     label: "Developers",
-    pages: [setting("API keys", "key"), setting("SMTP credentials", "mail")],
+    pages: [setting("API keys", "key"), setting("SMTP credentials", "lock")],
   },
 ];
 
