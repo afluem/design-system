@@ -3,6 +3,14 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.10.0](https://github.com/afluem/design-system/compare/v0.9.1...v0.10.0) (2026-12-01)
+
+
+### Added
+
+* **email:** add @afluem/email with the newsletter starters ([e969142](https://github.com/afluem/design-system/commit/e9691422e9e51994b780880ab1a2557c5ae7b79d))
+* **react:** add TemplatePicker and the Messaging view ([2aa0b90](https://github.com/afluem/design-system/commit/2aa0b90ccf68c33915d73b499e5aa88e6b1c0a3f))
+
 ## [0.9.1](https://github.com/afluem/design-system/compare/v0.9.0...v0.9.1) (2026-12-01)
 
 
