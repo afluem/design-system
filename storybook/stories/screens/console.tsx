@@ -6,6 +6,7 @@ import {
   Menu,
   PageIcon,
   type PageIconName,
+  type RangePreset,
   type SettingsGroup,
   SettingsShell,
   type ShellView,
@@ -233,3 +234,23 @@ export function RowMenu({ name, children }: { name: string; children: ReactNode 
     </Menu.Root>
   );
 }
+
+/** The presets of the range picker in the stories, on the screens' day: 2026-11-30, 14:32 UTC. */
+export const RANGE_PRESETS: RangePreset<"1h" | "24h" | "7d" | "14d">[] = [
+  { value: "1h", label: "Last hour", range: { from: "2026-11-30 13:00", to: "2026-11-30 14:32" } },
+  {
+    value: "24h",
+    label: "Last 24 hours",
+    range: { from: "2026-11-29 14:00", to: "2026-11-30 14:32" },
+  },
+  {
+    value: "7d",
+    label: "Last 7 days",
+    range: { from: "2026-11-24 00:00", to: "2026-11-30 14:32" },
+  },
+  {
+    value: "14d",
+    label: "Last 14 days",
+    range: { from: "2026-11-17 00:00", to: "2026-11-30 14:32" },
+  },
+];

@@ -15,7 +15,7 @@ import {
   Tooltip,
 } from "@afluem/react";
 import { useState } from "react";
-import { Ico } from "../screens/console.tsx";
+import { Ico, RANGE_PRESETS } from "../screens/console.tsx";
 
 export default {
   title: "React/Pages",
@@ -196,22 +196,24 @@ export const MenuAndTooltip = {
 };
 
 function RangeStory() {
-  const [value, setValue] = useState<"1h" | "24h" | "7d" | "30d" | "custom">("24h");
+  const [value, setValue] = useState<"1h" | "24h" | "7d" | "14d" | "custom">("7d");
   const [range, setRange] = useState<TimeRange | undefined>();
   return (
-    <RangePicker
-      presets={["1h", "24h", "7d", "30d"].map((v) => ({
-        value: v as "1h" | "24h" | "7d" | "30d",
-        label: v,
-      }))}
-      value={value}
-      onValueChange={setValue}
-      range={range}
-      onRangeChange={(next) => {
-        setRange(next);
-        setValue("custom");
-      }}
-    />
+    <div style={{ minHeight: 380, display: "flex", justifyContent: "flex-end", paddingRight: 32 }}>
+      <RangePicker
+        presets={RANGE_PRESETS}
+        value={value}
+        onValueChange={setValue}
+        range={range}
+        onRangeChange={(next) => {
+          setRange(next);
+          setValue("custom");
+        }}
+        min="2026-11-17"
+        max="2026-11-30"
+        defaultOpen
+      />
+    </div>
   );
 }
 
@@ -220,7 +222,7 @@ export const TimeRangePicker = {
     docs: {
       description: {
         story:
-          "Presets that end now apply at once. Custom opens a form for a fixed range in UTC, checks it, and once applied names the range on its button.",
+          "The button names the range. It opens the presets that end now beside a calendar of UTC days: a preset applies at once, and the first and last day picked apply a range of whole days, named on the button. Days without data cannot be picked.",
       },
     },
   },

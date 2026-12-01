@@ -1,10 +1,18 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { parseUtcMinute, RangePicker } from "./range-picker.tsx";
+import { parseUtcMinute, RangePicker, rangeLabel } from "./range-picker.tsx";
 
 const PRESETS = [
-  { value: "24h", label: "24h" },
-  { value: "7d", label: "7d" },
+  {
+    value: "24h",
+    label: "Last 24 hours",
+    range: { from: "2026-11-29 14:00", to: "2026-11-30 14:00" },
+  },
+  {
+    value: "7d",
+    label: "Last 7 days",
+    range: { from: "2026-11-24 00:00", to: "2026-11-30 14:00" },
+  },
 ];
 
 describe("parseUtcMinute", () => {
@@ -16,56 +24,67 @@ describe("parseUtcMinute", () => {
   });
 });
 
+describe("rangeLabel", () => {
+  it("names whole days by their first and last day", () => {
+    expect(rangeLabel({ from: "2026-11-16 00:00", to: "2026-12-01 00:00" })).toBe(
+      "Nov 16 - Nov 30",
+    );
+    expect(rangeLabel({ from: "2026-11-30 00:00", to: "2026-12-01 00:00" })).toBe("Nov 30");
+  });
+});
+
 describe("RangePicker", () => {
-  it("applies a preset at once", () => {
+  const renderPicker = (
+    props: Partial<React.ComponentProps<typeof RangePicker<"24h" | "7d">>> = {},
+  ) => {
     const onValueChange = vi.fn();
+    const onRangeChange = vi.fn();
     render(
       <RangePicker
-        presets={PRESETS}
+        presets={PRESETS as { value: "24h" | "7d"; label: string }[]}
         value="24h"
         onValueChange={onValueChange}
-        onRangeChange={() => {}}
+        onRangeChange={onRangeChange}
+        min="2026-11-17"
+        max="2026-11-30"
+        {...props}
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "7d" }));
+    return { onValueChange, onRangeChange };
+  };
+
+  it("names the range on its button and applies a preset at once", async () => {
+    const { onValueChange } = renderPicker();
+    fireEvent.click(screen.getByRole("button", { name: "Range: Last 24 hours" }));
+    expect(
+      (await screen.findByRole("button", { name: "Last 24 hours" })).getAttribute("aria-pressed"),
+    ).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Last 7 days" }));
     expect(onValueChange).toHaveBeenCalledWith("7d");
   });
 
-  it("checks the custom range before applying it, then names it on its button", async () => {
-    const onRangeChange = vi.fn();
-    const { rerender } = render(
-      <RangePicker
-        presets={PRESETS}
-        value="24h"
-        onValueChange={() => {}}
-        onRangeChange={onRangeChange}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Custom" }));
-    fireEvent.change(await screen.findByLabelText("From"), {
-      target: { value: "2026-11-30 14:00" },
-    });
-    fireEvent.change(screen.getByLabelText("To"), { target: { value: "2026-11-24 06:00" } });
-    fireEvent.click(screen.getByRole("button", { name: "Apply range" }));
-    expect(screen.getByText("Ends before it starts.")).toBeTruthy();
+  it("applies the days between the first and last picked as whole UTC days, in either order", async () => {
+    const { onRangeChange } = renderPicker();
+    fireEvent.click(screen.getByRole("button", { name: "Range: Last 24 hours" }));
+    fireEvent.click(await screen.findByRole("button", { name: /November 24, 2026/ }));
     expect(onRangeChange).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByLabelText("From"), { target: { value: "2026-11-24 06:00" } });
-    fireEvent.change(screen.getByLabelText("To"), { target: { value: "2026-11-30 14:00" } });
-    fireEvent.click(screen.getByRole("button", { name: "Apply range" }));
+    fireEvent.click(screen.getByRole("button", { name: /November 20, 2026/ }));
     expect(onRangeChange).toHaveBeenCalledWith({
-      from: "2026-11-24 06:00",
-      to: "2026-11-30 14:00",
+      from: "2026-11-20 00:00",
+      to: "2026-11-25 00:00",
     });
-    rerender(
-      <RangePicker
-        presets={PRESETS}
-        value="custom"
-        range={{ from: "2026-11-24 06:00", to: "2026-11-30 14:00" }}
-        onValueChange={() => {}}
-        onRangeChange={onRangeChange}
-      />,
-    );
-    const custom = screen.getByRole("button", { name: "11-24 06:00 to 11-30 14:00" });
-    expect(custom.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("does not let a day without data be picked", async () => {
+    renderPicker();
+    fireEvent.click(screen.getByRole("button", { name: "Range: Last 24 hours" }));
+    expect(
+      (await screen.findByRole("button", { name: /November 10, 2026/ })).hasAttribute("disabled"),
+    ).toBe(true);
+  });
+
+  it("names a picked range on its button", () => {
+    renderPicker({ value: "custom", range: { from: "2026-11-20 00:00", to: "2026-11-25 00:00" } });
+    expect(screen.getByRole("button", { name: "Range: Nov 20 - Nov 24" })).toBeTruthy();
   });
 });

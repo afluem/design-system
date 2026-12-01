@@ -17,11 +17,12 @@ import {
   Segmented,
   ShareBar,
   Sparkline,
+  type TimeRange,
   TimeSeriesChart,
   Toolbar,
 } from "@afluem/react";
 import { type ReactNode, useState } from "react";
-import { Console, Ico } from "./console.tsx";
+import { Console, Ico, RANGE_PRESETS } from "./console.tsx";
 
 type Page = "sent" | "delivered" | "deferred" | "returned";
 
@@ -44,7 +45,8 @@ const DEFERRED_BEFORE = [
 ];
 
 function MetricPage({ page, children }: { page: Page; children: ReactNode }) {
-  const [range, setRange] = useState<"1h" | "24h" | "7d" | "30d" | "custom">("24h");
+  const [range, setRange] = useState<"1h" | "24h" | "7d" | "14d" | "custom">("24h");
+  const [days, setDays] = useState<TimeRange | undefined>();
   const title = {
     sent: "Sent",
     delivered: "Delivered",
@@ -61,13 +63,16 @@ function MetricPage({ page, children }: { page: Page; children: ReactNode }) {
           <>
             <LiveState state="live" at="14:32:05" />
             <RangePicker
-              presets={(["1h", "24h", "7d", "30d"] as const).map((value) => ({
-                value,
-                label: value,
-              }))}
+              presets={RANGE_PRESETS}
               value={range}
               onValueChange={setRange}
-              onRangeChange={() => setRange("custom")}
+              range={days}
+              onRangeChange={(next) => {
+                setDays(next);
+                setRange("custom");
+              }}
+              min="2026-11-17"
+              max="2026-11-30"
             />
             <Button render={<a href="#infrastructure/messages" />}>
               Messages

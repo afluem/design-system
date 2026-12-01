@@ -228,7 +228,7 @@ test.describe("flows", () => {
     });
   }
 
-  test("metric page: the arrow keys read the chart, Custom checks a range before it applies", async ({
+  test("metric page: the arrow keys read the chart, the range picker applies a preset and a range of days", async ({
     page,
   }) => {
     await open(page, "screens-infrastructure--delivered");
@@ -244,10 +244,16 @@ test.describe("flows", () => {
     await page.keyboard.press("Escape");
     await expect(tooltip).toBeHidden();
 
-    await page.getByRole("button", { name: "Custom" }).click();
-    await page.getByRole("textbox", { name: "From" }).fill("2026-11-30 14:00");
-    await page.getByRole("textbox", { name: "To" }).fill("2026-11-24 06:00");
-    await page.getByRole("button", { name: "Apply range" }).click();
-    await expect(page.getByText("Ends before it starts.")).toBeVisible();
+    const picker = page.getByRole("button", { name: /^Range: / });
+    await expect(picker).toHaveAccessibleName("Range: Last 24 hours");
+    await picker.click();
+    await page.getByRole("button", { name: "Last 7 days" }).click();
+    await expect(picker).toHaveAccessibleName("Range: Last 7 days");
+    await picker.click();
+    await page.getByRole("button", { name: /November 20, 2026/ }).click();
+    await page.getByRole("button", { name: /November 24, 2026/ }).click();
+    await expect(picker).toHaveAccessibleName("Range: Nov 20 - Nov 24");
+    await picker.click();
+    await expect(page.getByRole("button", { name: /November 10, 2026/ })).toBeDisabled();
   });
 });

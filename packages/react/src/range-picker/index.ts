@@ -1,2 +1,2 @@
-export type { RangePickerProps, TimeRange } from "./range-picker.tsx";
-export { parseUtcMinute, RangePicker } from "./range-picker.tsx";
+export type { RangePickerProps, RangePreset, TimeRange } from "./range-picker.tsx";
+export { parseUtcMinute, RangePicker, rangeLabel } from "./range-picker.tsx";

@@ -3195,11 +3195,217 @@ a.af-metric--current:hover {
   white-space: nowrap;
 }
 
-.af-range-picker {
-  display: inline-flex;
-  flex-wrap: wrap;
+.af-range-picker svg {
+  color: var(--af-color-ink-muted);
+}
+
+.af-range-picker[data-popup-open] svg {
+  transform: rotate(180deg);
+}
+
+.af-popover.af-range-popover {
+  display: grid;
+  grid-template-columns: 168px auto;
+  gap: var(--af-space-3);
+  width: auto;
+  padding: var(--af-space-3);
+}
+
+.af-range-presets {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.af-range-presets button {
+  display: flex;
   align-items: center;
-  gap: var(--af-space-2);
+  justify-content: space-between;
+  width: 100%;
+  height: 34px;
+  padding: 0 var(--af-space-2);
+  border: 0;
+  border-radius: var(--af-radius-md);
+  background: transparent;
+  color: var(--af-color-ink-muted);
+  font: inherit;
+  font-size: var(--af-text-body-l-size);
+  text-align: start;
+  cursor: pointer;
+}
+
+.af-range-presets button:hover {
+  background: var(--af-color-surface-highlight);
+  color: var(--af-color-ink);
+}
+
+.af-range-presets button[aria-pressed="true"] {
+  background: var(--af-color-surface-sunken);
+  color: var(--af-color-ink);
+  font-weight: 500;
+}
+
+.af-range-presets button:focus-visible,
+.af-calendar-step:focus-visible,
+.af-calendar-day-button:focus-visible {
+  outline: 2px solid var(--af-color-focus);
+  outline-offset: 2px;
+}
+
+.af-calendar {
+  position: relative;
+}
+
+.af-calendar-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+}
+
+.af-calendar-title {
+  font-size: var(--af-text-heading-size);
+  font-weight: 600;
+}
+
+.af-calendar-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  height: 34px;
+  pointer-events: none;
+}
+
+.af-calendar-step {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--af-radius-md);
+  background: transparent;
+  color: var(--af-color-ink-muted);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.af-calendar-step:hover {
+  background: var(--af-color-surface-highlight);
+  color: var(--af-color-ink);
+}
+
+.af-calendar-step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.af-calendar-grid {
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+
+.af-calendar-weekday {
+  width: 36px;
+  height: 28px;
+  color: var(--af-color-ink-muted);
+  font-size: var(--af-text-caption-size);
+  font-weight: 500;
+}
+
+.af-calendar-day {
+  width: 36px;
+  height: 32px;
+  padding: 0;
+  text-align: center;
+}
+
+.af-calendar-day-button {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--af-radius-md);
+  background: transparent;
+  color: var(--af-color-ink);
+  font-family: var(--af-font-family-mono);
+  font-size: var(--af-text-data-s-size);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.af-calendar-day-button:hover {
+  background: var(--af-color-surface-highlight);
+}
+
+.af-calendar-day--middle {
+  background: var(--af-color-airmail-soft);
+}
+
+.af-calendar-day--start {
+  background: linear-gradient(to right, transparent 50%, var(--af-color-airmail-soft) 50%);
+}
+
+.af-calendar-day--end {
+  background: linear-gradient(to left, transparent 50%, var(--af-color-airmail-soft) 50%);
+}
+
+.af-calendar-day--start.af-calendar-day--end {
+  background: none;
+}
+
+.af-calendar-week .af-calendar-day--middle:first-child,
+.af-calendar-week .af-calendar-day--start:first-child {
+  border-radius: var(--af-radius-md) 0 0 var(--af-radius-md);
+}
+
+.af-calendar-week .af-calendar-day--middle:last-child,
+.af-calendar-week .af-calendar-day--end:last-child {
+  border-radius: 0 var(--af-radius-md) var(--af-radius-md) 0;
+}
+
+.af-calendar-day--start .af-calendar-day-button,
+.af-calendar-day--end .af-calendar-day-button {
+  background: var(--af-color-airmail);
+  color: var(--af-color-on-airmail);
+  font-weight: 600;
+}
+
+.af-calendar-day--middle .af-calendar-day-button:hover {
+  background: transparent;
+}
+
+.af-calendar-day--today .af-calendar-day-button {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.af-calendar-day--outside .af-calendar-day-button,
+.af-calendar-day--disabled .af-calendar-day-button {
+  color: var(--af-color-ink-muted);
+  cursor: default;
+}
+
+.af-calendar-day--disabled .af-calendar-day-button {
+  opacity: 0.45;
+}
+
+.af-calendar-day--disabled .af-calendar-day-button:hover {
+  background: transparent;
+}
+
+.af-calendar-day--hidden {
+  visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  .af-popover.af-range-popover {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .af-button--selected {
