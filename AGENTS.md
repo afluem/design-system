@@ -77,6 +77,10 @@ handles the delivery. The repository is
   changed icon goes in `packages/brand/src/icons.mjs`; `just build` writes
   `packages/brand/assets/icons` and
   `packages/react/src/page-icon/drawings.ts`, which are never edited by hand.
+  The alert glyphs (`ALERT_TRACES`) and the alert ring (`RING`) come from the
+  same file: `just build` writes `packages/brand/assets/icons/alert`,
+  `packages/react/src/alert/drawings.ts` and the ring masks of `af-alert-mark`
+  in `packages/ui/src/components.css`, generated as well.
   Control glyphs stay Lucide.
 - Docs sites are built in a separate Hugo template repository that consumes
   `@afluem/tokens` and `@afluem/ui`; nothing Hugo-specific lives here.

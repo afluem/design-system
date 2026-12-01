@@ -88,12 +88,12 @@
     "airmail-soft": {
       "$type": "color",
       "$value": "#162644",
-      "$description": "Selected row, input focus halo, the info ground. airmail-text reads on it."
+      "$description": "Selected row, input focus halo, a button that holds a choice. airmail-text reads on it."
     },
     "airmail-line": {
       "$type": "color",
       "$value": "#28467d",
-      "$description": "Border of an active filter chip or an info alert."
+      "$description": "Border of an active filter chip or a button that holds a choice."
     },
     "ok": {
       "$type": "color",
@@ -103,12 +103,12 @@
     "ok-soft": {
       "$type": "color",
       "$value": "#15291a",
-      "$description": "Alert ground behind ok text."
+      "$description": "Ground behind an ok mark: a timeline mark, a delta, a copied value."
     },
     "ok-line": {
       "$type": "color",
       "$value": "#244d2e",
-      "$description": "Border of an ok alert."
+      "$description": "Edge of an ok mark on ok-soft."
     },
     "ok-solid": {
       "$type": "color",
@@ -123,12 +123,12 @@
     "warn-soft": {
       "$type": "color",
       "$value": "#31240e",
-      "$description": "Alert ground behind warn text."
+      "$description": "Ground behind a warn mark: a timeline mark, the halo of a stale live dot."
     },
     "warn-line": {
       "$type": "color",
       "$value": "#5b4315",
-      "$description": "Border of a warn alert."
+      "$description": "Edge of a warn mark on warn-soft."
     },
     "warn-solid": {
       "$type": "color",
@@ -143,12 +143,12 @@
     "fail-soft": {
       "$type": "color",
       "$value": "#3a1d1a",
-      "$description": "Alert ground behind fail text."
+      "$description": "Ground behind a fail mark: a timeline mark, a delta, an invalid value."
     },
     "fail-line": {
       "$type": "color",
       "$value": "#6c352f",
-      "$description": "Border of a fail alert or an invalid input."
+      "$description": "Edge of a fail mark on fail-soft, or of an invalid input."
     },
     "fail-solid": {
       "$type": "color",

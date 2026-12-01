@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { tokens } from "@afluem/tokens";
 import { AVATAR, BOX, EDGE, FACE, GLYPH, PAPER, rect, STROKE, TRACE } from "./src/geometry.mjs";
-import { BRUSH, ICON_BOX, ICONS } from "./src/icons.mjs";
+import { ALERTS, BRUSH, ICON_BOX, ICONS, RING, RING_STROKE } from "./src/icons.mjs";
 
 const ROOT = import.meta.dirname;
 const check = process.argv.includes("--check");
@@ -64,6 +64,34 @@ const drawings = [
   "",
 ].join("\n");
 
+const alertDrawings = [
+  `export const BOX = "${ICON_BOX}";`,
+  "",
+  "export interface AlertDrawing {",
+  "  d: string;",
+  "  dot?: readonly [cx: number, cy: number, r: number];",
+  "}",
+  "",
+  "export const DRAWINGS = {",
+  ...Object.entries(ALERTS).flatMap(([tone, drawing]) => [
+    `  ${tone}: {`,
+    `    d: "${drawing.d}",`,
+    ...(drawing.dot ? [`    dot: [${drawing.dot.join(", ")}],`] : []),
+    "  },",
+  ]),
+  "} as const satisfies Record<string, AlertDrawing>;",
+  "",
+].join("\n");
+
+const ringSlices = {
+  start: [0, RING.cap],
+  run: [RING.cap, RING.run],
+  end: [RING.cap + RING.run, RING.cap],
+};
+
+const ringMask = ([x, width]) =>
+  `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='${x} 0 ${width} ${RING.height}'%3E%3Cpath d='${RING_STROKE}'/%3E%3C/svg%3E`;
+
 const files = {
   "assets/mark.svg": () => mark,
   "assets/avatar.svg": () => avatar,
@@ -74,13 +102,26 @@ const files = {
       [`assets/icons/display/${kebab(name)}.svg`, () => icon(drawing, drawing.display)],
     ]),
   ),
+  ...Object.fromEntries(
+    Object.entries(ALERTS).map(([tone, drawing]) => [
+      `assets/icons/alert/${tone}.svg`,
+      () => icon(drawing, drawing.d),
+    ]),
+  ),
   "../react/src/page-icon/drawings.ts": () => drawings,
+  "../react/src/alert/drawings.ts": () => alertDrawings,
   "../ui/src/components.css": (css) =>
-    swap(
-      css,
-      /(data:image\/svg\+xml,%3Csvg xmlns='http:\/\/www\.w3\.org\/2000\/svg' viewBox=')[^']*('%3E%3Cpath d=')[^']*(')/g,
-      `$1${box}$2${STROKE}$3`,
-    ),
+    [
+      [
+        /(data:image\/svg\+xml,%3Csvg xmlns='http:\/\/www\.w3\.org\/2000\/svg' viewBox=')[^']*('%3E%3Cpath d=')[^']*(')/g,
+        `$1${box}$2${STROKE}$3`,
+      ],
+      [/(--af-alert-ring-cap: )[^;]*(;)/, `$1${RING.cap}px$2`],
+      ...Object.entries(ringSlices).map(([slice, span]) => [
+        new RegExp(`(--af-alert-ring-${slice}: url\\(")[^"]*("\\);)`),
+        `$1${ringMask(span)}$2`,
+      ]),
+    ].reduce((text, [pattern, replacement]) => swap(text, pattern, replacement), css),
   "../react/src/loader/loader.tsx": (tsx) =>
     [
       [/(const BOX = )[^;]*(;)/, `$1${BOX}$2`],

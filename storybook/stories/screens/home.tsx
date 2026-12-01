@@ -1,5 +1,6 @@
 import {
   Alert,
+  AlertMark,
   Avatar,
   Button,
   Card,
@@ -95,7 +96,14 @@ export function HomeScreen() {
           </>
         }
       />
-      <Alert tone="warn" title="DMARC is not published for mail.example.com.">
+      <Alert
+        tone="warn"
+        title={
+          <>
+            DMARC is <AlertMark>not published</AlertMark> for mail.example.com.
+          </>
+        }
+      >
         Large receivers apply their own policy to journey mail until it is.{" "}
         <a href="#infrastructure/domains">Open in Infrastructure</a>
       </Alert>

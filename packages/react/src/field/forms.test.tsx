@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { Alert } from "../alert/alert.tsx";
+import { Alert, AlertMark } from "../alert/alert.tsx";
 import { Checkbox, RadioGroup, Switch } from "../choice/choice.tsx";
 import { FileDrop } from "../file-drop/file-drop.tsx";
 import { ItemList } from "../item-list/item-list.tsx";
@@ -128,6 +128,33 @@ describe("Alert, ItemList and Metric", () => {
     expect(screen.getByRole("status").className).toBe("af-alert af-alert--warn");
     rerender(<Alert tone="fail" title="The queue is paused." />);
     expect(screen.getByRole("alert").className).toBe("af-alert af-alert--fail");
+  });
+
+  it("draws the glyph of its tone as decoration", () => {
+    const { rerender } = render(<Alert title="Verification runs every 10 minutes." />);
+    const glyph = () => screen.getByRole("status").querySelector("svg");
+    expect(glyph()?.getAttribute("aria-hidden")).toBe("true");
+    expect(glyph()?.querySelector("circle")).toBeTruthy();
+    const info = glyph()?.querySelector("path")?.getAttribute("d");
+    rerender(<Alert tone="warn" title="DMARC is not published." />);
+    expect(glyph()?.querySelector("path")?.getAttribute("d")).not.toBe(info);
+  });
+
+  it("keeps the circled words in the sentence", () => {
+    render(
+      <Alert
+        tone="fail"
+        title={
+          <>
+            The disk is <AlertMark>96% full.</AlertMark>
+          </>
+        }
+      />,
+    );
+    expect(screen.getByRole("alert").textContent).toBe("The disk is 96% full.");
+    const mark = screen.getByText("96% full.");
+    expect(mark.tagName).toBe("MARK");
+    expect(mark.className).toBe("af-alert-mark");
   });
 
   it("keeps each item's action with it", () => {

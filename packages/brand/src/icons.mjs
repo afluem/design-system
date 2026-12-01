@@ -3,6 +3,22 @@ export const ICON_BOX = "1 1 22 22";
 export const INTERFACE = { start: 1.8, swell: 0.85, dry: 1.15, from: 0.4 };
 export const DISPLAY = { start: 1.75, swell: 0.95, dry: 1.6, from: 0.35 };
 export const BRUSH = { step: 0.2, soften: 3, land: 0.14, wobble: 0.04, mask: 3.6 };
+export const ALERT = { start: 1.9, swell: 0.95, dry: 1.35, from: 0.38, seed: 30 };
+export const RING = {
+  height: 34,
+  cap: 30,
+  run: 40,
+  inset: 3,
+  from: -160,
+  to: 185,
+  drift: 2.2,
+  bow: 0.4,
+  waver: 0.03,
+  seed: 5,
+  soften: 2,
+  tolerance: 0.1,
+  profile: { start: 1.5, swell: 1.3, dry: 2.2, from: 0.45 },
+};
 
 const RAD = Math.PI / 180;
 const n = (v) => Number(v.toFixed(2));
@@ -316,7 +332,7 @@ function center(trace) {
   return soften(resample(trace.line, BRUSH.step), trace.soften ?? BRUSH.soften);
 }
 
-function outline(points, seed, profile) {
+function outline(points, seed, profile, tolerance = 0.025) {
   const run = [0];
   for (let i = 1; i < points.length; i++) {
     run.push(
@@ -346,9 +362,9 @@ function outline(points, seed, profile) {
       ];
     });
   return `M${d([
-    ...thin(left, 0.025),
+    ...thin(left, tolerance),
     ...cap(frames.at(-1), 1),
-    ...thin(right, 0.025).reverse(),
+    ...thin(right, tolerance).reverse(),
     ...cap(frames[0], -1),
   ])}Z`;
 }
@@ -366,4 +382,58 @@ export const ICONS = Object.fromEntries(
       },
     ];
   }),
+);
+
+export const ALERT_TRACES = {
+  info: {
+    line: line(arc(12, 12, 8.3, -115, 207)),
+    dot: [12, 12, 2],
+  },
+  warn: {
+    line: line([12.3, 3.8], [20.7, 19], [3.3, 19], [10.9, 5.9]),
+    dot: [12, 14.6, 1.7],
+  },
+  fail: {
+    line: line(arc(12, 12, 8.3, -135, 222), [17.4, 17.4]),
+  },
+};
+
+export const ALERTS = Object.fromEntries(
+  Object.entries(ALERT_TRACES).map(([tone, trace], index) => [
+    tone,
+    { d: outline(center(trace), ALERT.seed + index, ALERT), dot: trace.dot },
+  ]),
+);
+
+function ring() {
+  const { height, cap, run, inset, from, to, drift, bow, waver, seed } = RING;
+  const cy = height / 2;
+  const rx = cap - inset;
+  const ry = cy - inset;
+  const sway = (a) => 1 + waver * Math.sin(a * RAD * 2.3 + seed);
+  const end = (cx, a0, a1) =>
+    Array.from({ length: Math.floor((a1 - a0) / 3) + 1 }, (_, i) => {
+      const a = a0 + i * 3;
+      return [cx + rx * sway(a) * Math.cos(a * RAD), cy + ry * sway(a) * Math.sin(a * RAD)];
+    });
+  const side = (x0, x1, y, out) =>
+    Array.from({ length: 15 }, (_, i) => {
+      const t = (i + 1) / 16;
+      return [x0 + (x1 - x0) * t, y + (out * bow * (1 - Math.cos(2 * Math.PI * t))) / 2];
+    });
+  const points = [
+    ...end(cap, from, -90),
+    ...side(cap, cap + run, cy - ry * sway(-90), -1),
+    ...end(cap + run, -90, 90),
+    ...side(cap + run, cap, cy + ry * sway(90), 1),
+    ...end(cap, 90, to),
+  ];
+  return points.map(([x, y], i) => [x, y + (drift * i) / (points.length - 1)]);
+}
+
+export const RING_STROKE = outline(
+  center({ line: ring(), soften: RING.soften }),
+  RING.seed,
+  RING.profile,
+  RING.tolerance,
 );

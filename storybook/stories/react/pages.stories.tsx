@@ -1,5 +1,6 @@
 import {
   Alert,
+  AlertMark,
   Button,
   Card,
   EmptyState,
@@ -27,6 +28,7 @@ export default {
     Tabs,
     Card,
     Alert,
+    AlertMark,
     EmptyState,
     IconButton,
     Tooltip,
@@ -138,19 +140,40 @@ export const Alerts = {
   parameters: {
     docs: {
       description: {
-        story: "Only a failure interrupts a screen reader; a warning and a note wait their turn.",
+        story:
+          "The tone is in the brush: the glyph and the circle around the words that carry the fact, on raised paper. Only a failure interrupts a screen reader; a warning and a note wait their turn.",
       },
     },
   },
   render: () => (
     <div className="af-stack">
-      <Alert title="Verification runs every 10 minutes.">
+      <Alert
+        title={
+          <>
+            Verification runs <AlertMark>every 10 minutes.</AlertMark>
+          </>
+        }
+      >
         DNS changes can take up to 48 hours to reach every resolver.
       </Alert>
-      <Alert tone="warn" title="DMARC is not published for mail.example.com.">
+      <Alert
+        tone="warn"
+        title={
+          <>
+            DMARC is <AlertMark>not published</AlertMark> for mail.example.com.
+          </>
+        }
+      >
         Large receivers apply their own policy until it is. <a href="#domains">Open the domain</a>
       </Alert>
-      <Alert tone="fail" title="The queue is paused: the disk is 96% full.">
+      <Alert
+        tone="fail"
+        title={
+          <>
+            The queue is paused: the disk is <AlertMark>96% full.</AlertMark>
+          </>
+        }
+      >
         Nothing was dropped. Free space on /var/spool, then resume the queue.
       </Alert>
     </div>

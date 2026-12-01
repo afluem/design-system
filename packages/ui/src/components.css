@@ -3677,14 +3677,12 @@ a.af-metric--current:hover {
 
 .af-alert {
   --af-al: var(--af-color-airmail-text);
-  --af-al-soft: var(--af-color-airmail-soft);
-  --af-al-line: var(--af-color-airmail-line);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px;
-  padding: var(--af-space-3) 14px;
-  background: var(--af-al-soft);
-  box-shadow: inset 0 0 0 1px var(--af-al-line);
+  gap: 14px;
+  padding: var(--af-space-4) 18px;
+  background: var(--af-color-surface-raised);
+  box-shadow: var(--af-shadow-sm);
   border-radius: var(--af-radius-md);
   color: var(--af-color-ink);
   font-size: var(--af-text-body-size);
@@ -3692,19 +3690,25 @@ a.af-metric--current:hover {
 }
 
 .af-alert > svg {
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
+  width: 30px;
+  height: 30px;
   color: var(--af-al);
+  fill: currentColor;
 }
 
 .af-alert p {
-  margin: 0;
+  margin: var(--af-space-1) 0 0;
+  font-size: var(--af-text-heading-size);
+  line-height: var(--af-text-heading-line-height);
+}
+
+.af-alert b {
+  font-weight: var(--af-text-heading-weight);
 }
 
 .af-alert small {
   display: block;
-  margin-top: 2px;
+  margin-top: var(--af-space-2);
   color: var(--af-color-ink-muted);
   font-size: var(--af-text-caption-size);
   line-height: var(--af-text-caption-line-height);
@@ -3719,14 +3723,37 @@ a.af-metric--current:hover {
 
 .af-alert--warn {
   --af-al: var(--af-color-warn);
-  --af-al-soft: var(--af-color-warn-soft);
-  --af-al-line: var(--af-color-warn-line);
 }
 
 .af-alert--fail {
   --af-al: var(--af-color-fail);
-  --af-al-soft: var(--af-color-fail-soft);
-  --af-al-line: var(--af-color-fail-line);
+}
+
+.af-alert-mark {
+  --af-alert-ring-cap: 30px;
+  --af-alert-ring-start: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 30 34'%3E%3Cpath d='M5.96 12.79L7.4 11.25L9 9.92L10.92 8.68L13.14 7.54L15.64 6.55L18.22 5.76L21.06 5.13L23.93 4.7L28.18 4.4L48.33 4.07L71.27 4.61L74.37 4.81L79.34 5.59L83.59 6.82L87.41 8.54L90.65 10.75L91.99 12.01L93.03 13.26L93.87 14.61L94.48 16.04L94.79 17.37L94.86 18.72L94.68 20.06L94.19 21.51L93.23 23.18L91.95 24.69L90.28 26.13L88.24 27.48L85.87 28.68L83.37 29.66L80.59 30.47L77.54 31.1L72.7 31.61L52.15 32.36L28.59 32.34L23.88 31.94L19.23 31.05L14.9 29.69L11.16 27.95L8.05 25.89L5.68 23.58L4.16 21.13L3.73 19.86L3.51 18.45L3.48 18.33L3.41 18.24L3.3 18.19L3.19 18.17L3.08 18.21L2.98 18.28L2.93 18.38L2.92 18.5L3.21 20.4L3.88 22.14L4.98 23.88L6.47 25.57L8.33 27.17L10.53 28.64L13.04 29.97L15.67 31.06L20.71 32.56L26.11 33.46L29.34 33.68L45.35 34.14L52.78 34.22L73.01 33.88L77.5 33.47L81.94 32.61L84.72 31.8L87.44 30.75L89.88 29.51L92.01 28.11L93.81 26.56L95.25 24.91L96.43 23.02L97.18 21.11L97.49 19.54L97.56 17.92L97.37 16.33L96.86 14.57L96.1 12.94L95.12 11.46L93.84 9.96L92.41 8.65L88.89 6.27L84.51 4.29L79.54 2.84L74.24 1.99L71.16 1.79L49.73 1.23L28.9 1.52L23.77 1.96L20.52 2.56L17.53 3.37L14.81 4.34L12.17 5.57L9.84 6.95L7.84 8.46L6.18 10.08L4.8 11.92L4.68 12.17L4.66 12.46L4.76 12.72L4.95 12.93L5.2 13.06L5.48 13.07L5.75 12.98Z'/%3E%3C/svg%3E");
+  --af-alert-ring-run: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='30 0 40 34'%3E%3Cpath d='M5.96 12.79L7.4 11.25L9 9.92L10.92 8.68L13.14 7.54L15.64 6.55L18.22 5.76L21.06 5.13L23.93 4.7L28.18 4.4L48.33 4.07L71.27 4.61L74.37 4.81L79.34 5.59L83.59 6.82L87.41 8.54L90.65 10.75L91.99 12.01L93.03 13.26L93.87 14.61L94.48 16.04L94.79 17.37L94.86 18.72L94.68 20.06L94.19 21.51L93.23 23.18L91.95 24.69L90.28 26.13L88.24 27.48L85.87 28.68L83.37 29.66L80.59 30.47L77.54 31.1L72.7 31.61L52.15 32.36L28.59 32.34L23.88 31.94L19.23 31.05L14.9 29.69L11.16 27.95L8.05 25.89L5.68 23.58L4.16 21.13L3.73 19.86L3.51 18.45L3.48 18.33L3.41 18.24L3.3 18.19L3.19 18.17L3.08 18.21L2.98 18.28L2.93 18.38L2.92 18.5L3.21 20.4L3.88 22.14L4.98 23.88L6.47 25.57L8.33 27.17L10.53 28.64L13.04 29.97L15.67 31.06L20.71 32.56L26.11 33.46L29.34 33.68L45.35 34.14L52.78 34.22L73.01 33.88L77.5 33.47L81.94 32.61L84.72 31.8L87.44 30.75L89.88 29.51L92.01 28.11L93.81 26.56L95.25 24.91L96.43 23.02L97.18 21.11L97.49 19.54L97.56 17.92L97.37 16.33L96.86 14.57L96.1 12.94L95.12 11.46L93.84 9.96L92.41 8.65L88.89 6.27L84.51 4.29L79.54 2.84L74.24 1.99L71.16 1.79L49.73 1.23L28.9 1.52L23.77 1.96L20.52 2.56L17.53 3.37L14.81 4.34L12.17 5.57L9.84 6.95L7.84 8.46L6.18 10.08L4.8 11.92L4.68 12.17L4.66 12.46L4.76 12.72L4.95 12.93L5.2 13.06L5.48 13.07L5.75 12.98Z'/%3E%3C/svg%3E");
+  --af-alert-ring-end: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='70 0 30 34'%3E%3Cpath d='M5.96 12.79L7.4 11.25L9 9.92L10.92 8.68L13.14 7.54L15.64 6.55L18.22 5.76L21.06 5.13L23.93 4.7L28.18 4.4L48.33 4.07L71.27 4.61L74.37 4.81L79.34 5.59L83.59 6.82L87.41 8.54L90.65 10.75L91.99 12.01L93.03 13.26L93.87 14.61L94.48 16.04L94.79 17.37L94.86 18.72L94.68 20.06L94.19 21.51L93.23 23.18L91.95 24.69L90.28 26.13L88.24 27.48L85.87 28.68L83.37 29.66L80.59 30.47L77.54 31.1L72.7 31.61L52.15 32.36L28.59 32.34L23.88 31.94L19.23 31.05L14.9 29.69L11.16 27.95L8.05 25.89L5.68 23.58L4.16 21.13L3.73 19.86L3.51 18.45L3.48 18.33L3.41 18.24L3.3 18.19L3.19 18.17L3.08 18.21L2.98 18.28L2.93 18.38L2.92 18.5L3.21 20.4L3.88 22.14L4.98 23.88L6.47 25.57L8.33 27.17L10.53 28.64L13.04 29.97L15.67 31.06L20.71 32.56L26.11 33.46L29.34 33.68L45.35 34.14L52.78 34.22L73.01 33.88L77.5 33.47L81.94 32.61L84.72 31.8L87.44 30.75L89.88 29.51L92.01 28.11L93.81 26.56L95.25 24.91L96.43 23.02L97.18 21.11L97.49 19.54L97.56 17.92L97.37 16.33L96.86 14.57L96.1 12.94L95.12 11.46L93.84 9.96L92.41 8.65L88.89 6.27L84.51 4.29L79.54 2.84L74.24 1.99L71.16 1.79L49.73 1.23L28.9 1.52L23.77 1.96L20.52 2.56L17.53 3.37L14.81 4.34L12.17 5.57L9.84 6.95L7.84 8.46L6.18 10.08L4.8 11.92L4.68 12.17L4.66 12.46L4.76 12.72L4.95 12.93L5.2 13.06L5.48 13.07L5.75 12.98Z'/%3E%3C/svg%3E");
+  position: relative;
+  display: inline-block;
+  min-width: 52px;
+  margin-inline: 9px;
+  background: none;
+  color: inherit;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.af-alert-mark::after {
+  content: "";
+  position: absolute;
+  inset: -7px -10px;
+  background: var(--af-al);
+  mask:
+    var(--af-alert-ring-start) left / var(--af-alert-ring-cap) 100% no-repeat,
+    var(--af-alert-ring-end) right / var(--af-alert-ring-cap) 100% no-repeat,
+    var(--af-alert-ring-run) center / calc(100% - 2 * var(--af-alert-ring-cap) + 1px) 100% no-repeat;
+  pointer-events: none;
 }
 
 .af-toast {
@@ -5077,6 +5104,7 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   :is(
     .af-button,
     .af-input,
+    .af-alert,
     .af-card,
     .af-panel,
     .af-dialog,
@@ -5125,6 +5153,8 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
 
   .af-dot::before,
   .af-status svg,
+  .af-alert > svg,
+  .af-alert-mark::after,
   .af-rubber {
     forced-color-adjust: none;
   }
