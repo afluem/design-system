@@ -361,6 +361,7 @@ type Person = {
   topics: string[];
   left: Record<string, string>;
   added: string;
+  zone?: string;
   source: string;
   activity: string;
   activityWord: string;
@@ -374,6 +375,7 @@ const RAFAEL: Person = {
   topics: ["Product updates", "Offers"],
   left: { Tips: "2026-10-27" },
   added: "2026-06-03",
+  zone: "America/Sao_Paulo",
   source: "Import, customers-2026-06.csv",
   activity: "2026-11-24",
   activityWord: "Delivered",
@@ -430,6 +432,7 @@ const JOAO: Person = {
   topics: ["Product updates"],
   left: {},
   added: "2026-06-03",
+  zone: "Europe/Lisbon",
   source: "Import, customers-2026-06.csv",
   activity: "2026-10-06",
   activityWord: "Returned",
@@ -518,6 +521,7 @@ export function ContactScreen({ suppressed = false }: { suppressed?: boolean } =
           <PanelSection title="Contact">
             <PanelRow label="Email">{p.email}</PanelRow>
             <PanelRow label="Name">{p.name}</PanelRow>
+            <PanelRow label="Time zone">{p.zone ? mono(p.zone) : dash}</PanelRow>
             <PanelRow label="Added" note={p.source}>
               {mono(p.added)}
             </PanelRow>

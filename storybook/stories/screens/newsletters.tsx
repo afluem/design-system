@@ -6,6 +6,7 @@ import {
   type BarSeries,
   Button,
   Card,
+  Checkbox,
   type CheckGroup,
   Checklist,
   type Column,
@@ -16,8 +17,10 @@ import {
   EditorRow,
   EmailMeta,
   Field,
+  FilterChip,
   Input,
   Legend,
+  Menu,
   Metric,
   Metrics,
   PageHeader,
@@ -34,10 +37,12 @@ import {
   TemplateEditor,
   type TemplateOption,
   TemplatePicker,
+  Toolbar,
   useShortcut,
 } from "@afluem/react";
 import { type CSSProperties, type ReactNode, useState } from "react";
 import { Console, Ico } from "./console.tsx";
+import { footer, Search } from "./lists.tsx";
 
 const HELVETICA = "Helvetica, Arial, sans-serif";
 const dash = <span className="af-muted">-</span>;
@@ -67,6 +72,7 @@ type Newsletter = {
   topic: string;
   people: string;
   when?: string;
+  until?: string;
   delivered?: string;
   opened?: string;
   clicked?: string;
@@ -80,7 +86,7 @@ const NEWSLETTERS: Newsletter[] = [
     status: "info",
     word: "In review",
     topic: "Product updates",
-    people: "12,203",
+    people: "12,140",
   },
   {
     id: "annual-offer",
@@ -89,8 +95,9 @@ const NEWSLETTERS: Newsletter[] = [
     status: "info",
     word: "Scheduled",
     topic: "Offers",
-    people: "12,880",
-    when: "12-02 09:00",
+    people: "10,029",
+    when: "12-01 22:00",
+    until: "to 12-02 17:00",
   },
   {
     id: "december-roadmap",
@@ -99,7 +106,7 @@ const NEWSLETTERS: Newsletter[] = [
     status: "unknown",
     word: "Draft",
     topic: "Product updates",
-    people: "12,203",
+    people: "12,140",
   },
   {
     id: "october-product-update",
@@ -108,11 +115,11 @@ const NEWSLETTERS: Newsletter[] = [
     status: "ok",
     word: "Sent",
     topic: "Product updates",
-    people: "15,448",
+    people: "12,411",
     when: "11-03 09:00",
     delivered: "99.7%",
-    opened: "49.1%",
-    clicked: "7.2%",
+    opened: "48.3%",
+    clicked: "7.0%",
   },
   {
     id: "first-week",
@@ -121,11 +128,11 @@ const NEWSLETTERS: Newsletter[] = [
     status: "ok",
     word: "Sent",
     topic: "Tips",
-    people: "9,212",
+    people: "7,664",
     when: "10-27 14:00",
-    delivered: "99.5%",
-    opened: "44.0%",
-    clicked: "5.8%",
+    delivered: "99.6%",
+    opened: "41.6%",
+    clicked: "5.7%",
   },
   {
     id: "q3-changelog",
@@ -134,11 +141,11 @@ const NEWSLETTERS: Newsletter[] = [
     status: "ok",
     word: "Sent",
     topic: "Product updates",
-    people: "15,120",
+    people: "12,503",
     when: "10-06 09:00",
-    delivered: "99.8%",
-    opened: "47.3%",
-    clicked: "8.1%",
+    delivered: "99.7%",
+    opened: "46.8%",
+    clicked: "7.9%",
   },
 ];
 
@@ -165,10 +172,11 @@ const NEWSLETTER_COLUMNS: Column<Newsletter>[] = [
   {
     id: "when",
     header: "When, UTC",
-    width: 120,
+    width: 140,
     align: "end",
     mono: true,
     cell: (n) => n.when ?? dash,
+    detail: (n) => n.until,
   },
   {
     id: "delivered",
@@ -282,10 +290,10 @@ export function NewslettersScreen({ creating = false }: { creating?: boolean } =
         }
       />
       <Metrics>
-        <Metric label="Sent, 30 days" value="61,240" detail="4 newsletters, 129 unsubscribed" />
-        <Metric label="Delivered" value="99.6" unit="%" detail="+0.1 pt" />
-        <Metric label="Opened" value="48.6" unit="%" detail="+4.2 pt vs last 10" tone="ok" />
-        <Metric label="Clicked" value="6.9" unit="%" detail="-0.3 pt vs last 10" />
+        <Metric label="Sent, 30 days" value="33,509" detail="4 newsletters, 550 unsubscribed" />
+        <Metric label="Delivered" value="99.7" unit="%" detail="+0.1 pt" />
+        <Metric label="Opened" value="43.2" unit="%" detail="-1.6 pt" />
+        <Metric label="Clicked" value="6.7" unit="%" detail="-0.4 pt" />
       </Metrics>
       <Tabs
         label="Newsletters"
@@ -414,12 +422,12 @@ function Frame({
   actions,
   children,
 }: {
-  current: "content" | "checks" | "report";
+  current: "content" | "checks" | "report" | "recipients";
   description: ReactNode;
   actions: ReactNode;
   children: ReactNode;
 }) {
-  const sent = current === "report";
+  const sent = current === "report" || current === "recipients";
   const id = sent ? "october-product-update" : "november-product-update";
   const base = `#messaging/newsletters/${id}`;
   return (
@@ -558,11 +566,19 @@ export function NewsletterContentScreen() {
         </TemplateEditor>
         <Panel label="Newsletter">
           <PanelSection title="To">
-            <PanelRow label="Topic">Product updates</PanelRow>
-            <PanelRow label="Segment">Active in 90 days</PanelRow>
-            <PanelRow label="Suppressed, left out">{mono("214")}</PanelRow>
+            <PanelRow label="Subscribed" note="Product updates">
+              <a href="#messaging/contacts?topic=Product+updates">{mono("15,541")}</a>
+            </PanelRow>
+            <PanelRow label="Suppressed, left out">
+              <a href="#messaging/contacts?topic=Product+updates&status=suppressed">
+                {mono("214")}
+              </a>
+            </PanelRow>
+            <PanelRow label="Outside the segment" note="Active in 90 days">
+              {mono("3,187")}
+            </PanelRow>
             <PanelRow label={<b className="af-strong">Gets it</b>}>
-              <b className="af-mono">12,203</b>
+              <b className="af-mono">12,140</b>
             </PanelRow>
           </PanelSection>
           <PanelSection title="From">
@@ -622,9 +638,9 @@ export const NEWSLETTER_CHECKS: CheckGroup[] = [
       {
         id: "fallback",
         status: "warn",
-        title: "{first_name} is empty for 1,912 people",
+        title: "{first_name} is empty for 947 people",
         detail: 'They would read "Hi , three things shipped". Set a fallback such as "there".',
-        value: "1,912",
+        value: "947",
         action: <Button size="sm">Set fallback</Button>,
       },
     ],
@@ -700,24 +716,59 @@ export const NEWSLETTER_CHECKS: CheckGroup[] = [
   },
 ];
 
-export function NewsletterChecksScreen() {
+const LOCAL = {
+  first: "12-01 22:00",
+  firstZone: "Australia/Sydney",
+  last: "12-02 17:00",
+  lastZone: "America/Los_Angeles",
+  zoneless: "1,367",
+};
+
+function LocalSends() {
+  return (
+    <>
+      <PanelRow label="First send" note={LOCAL.firstZone}>
+        {mono(`${LOCAL.first} UTC`)}
+      </PanelRow>
+      <PanelRow label="Last send" note={LOCAL.lastZone}>
+        {mono(`${LOCAL.last} UTC`)}
+      </PanelRow>
+      <PanelRow label="No time zone" note="At 09:00 UTC">
+        {mono(LOCAL.zoneless)}
+      </PanelRow>
+    </>
+  );
+}
+
+export function NewsletterChecksScreen({ scheduled = false }: { scheduled?: boolean } = {}) {
   const [when, setWhen] = useState("schedule");
+  const [local, setLocal] = useState(false);
+  const zoned = when === "schedule" && local;
   return (
     <Frame
       current="checks"
       description={
-        <>
-          12,203 people, Product updates. <Status status="info">In review</Status>
-        </>
+        scheduled ? (
+          <>
+            12-02 09:00 in each person's time zone, 12,140 people.{" "}
+            <Status status="info">Scheduled</Status>
+          </>
+        ) : (
+          <>
+            12,140 people, Product updates. <Status status="info">In review</Status>
+          </>
+        )
       }
       actions={
-        <>
-          <Button>Request changes</Button>
-          <Button variant="primary">
-            <Ico name="check" />
-            {when === "now" ? "Approve and send" : "Approve and schedule"}
-          </Button>
-        </>
+        scheduled ? null : (
+          <>
+            <Button>Request changes</Button>
+            <Button variant="primary">
+              <Ico name="check" />
+              {when === "now" ? "Approve and send" : "Approve and schedule"}
+            </Button>
+          </>
+        )
       }
     >
       <div className="af-split">
@@ -735,7 +786,11 @@ export function NewsletterChecksScreen() {
         <Panel label="Approval and sending">
           <PanelSection title="Approval">
             <PanelRow label={person("Tiago Ferraz", "reviewer")}>
-              <Status status="info">Waiting</Status>
+              {scheduled ? (
+                <Status status="ok">Approved</Status>
+              ) : (
+                <Status status="info">Waiting</Status>
+              )}
             </PanelRow>
             <PanelRow label={person("Ana Souza", "requested, 14:44")} />
             <PanelRow
@@ -748,27 +803,42 @@ export function NewsletterChecksScreen() {
             />
           </PanelSection>
           <PanelSection title="When">
-            <div className="af-form">
-              <Segmented
-                label="When"
-                value={when}
-                onValueChange={setWhen}
-                options={[
-                  { value: "now", label: "Send now" },
-                  { value: "schedule", label: "Schedule" },
-                ]}
-              />
-              {when === "schedule" ? (
-                <Field label="Date and time, UTC">
-                  <Input mono defaultValue="2026-12-02 09:00" />
-                </Field>
-              ) : null}
-            </div>
+            {scheduled ? (
+              <>
+                <PanelRow label="Each person's time zone">{mono("12-02 09:00")}</PanelRow>
+                <LocalSends />
+              </>
+            ) : (
+              <div className="af-form">
+                <Segmented
+                  label="When"
+                  value={when}
+                  onValueChange={setWhen}
+                  options={[
+                    { value: "now", label: "Send now" },
+                    { value: "schedule", label: "Schedule" },
+                  ]}
+                />
+                {when === "schedule" ? (
+                  <>
+                    <Field label={local ? "Date and time, local" : "Date and time, UTC"}>
+                      <Input mono defaultValue="2026-12-02 09:00" />
+                    </Field>
+                    <Checkbox
+                      label="In each person's time zone"
+                      checked={local}
+                      onChange={(event) => setLocal(event.currentTarget.checked)}
+                    />
+                  </>
+                ) : null}
+              </div>
+            )}
           </PanelSection>
           <PanelSection title="Summary">
             <PanelRow label="Gets it">
-              <b className="af-mono">12,203</b>
+              <b className="af-mono">12,140</b>
             </PanelRow>
+            {zoned ? <LocalSends /> : null}
             <PanelRow label="Topic">Product updates</PanelRow>
             <PanelRow label="From">{mono("news@example.net")}</PanelRow>
             <PanelRow label="IP pool">{mono("bulk")}</PanelRow>
@@ -780,13 +850,35 @@ export function NewsletterChecksScreen() {
 }
 
 const OPEN_SERIES: BarSeries[] = [
-  { id: "opened", label: "Opened", tone: "airmail" },
-  { id: "clicked", label: "Clicked", tone: "ok" },
+  { id: "opened", label: "Opened, no click", tone: "neutral" },
+  { id: "clicked", label: "Opened and clicked", tone: "airmail" },
 ];
 
-const OPENS = [
-  2400, 2084, 1360, 960, 720, 640, 680, 760, 600, 480, 400, 320, 280, 240, 200, 180, 200, 280, 360,
-  400, 320, 240, 180, 140,
+const OPENS: [number, number][] = [
+  [719, 88],
+  [750, 112],
+  [522, 86],
+  [338, 52],
+  [253, 46],
+  [243, 39],
+  [231, 32],
+  [259, 43],
+  [214, 34],
+  [171, 20],
+  [145, 18],
+  [102, 16],
+  [104, 16],
+  [89, 15],
+  [74, 5],
+  [58, 13],
+  [78, 8],
+  [91, 13],
+  [123, 17],
+  [139, 17],
+  [99, 14],
+  [91, 14],
+  [75, 13],
+  [49, 8],
 ];
 
 type Inbox = {
@@ -801,34 +893,50 @@ type Inbox = {
 const INBOXES: Inbox[] = [
   {
     provider: "Gmail",
-    sent: "6,920",
-    delivered: "99.9%",
-    opened: "52.0%",
-    clicked: "7.9%",
-    spam: "0.01%",
+    sent: "5,628",
+    delivered: "99.8%",
+    opened: "51.9%",
+    clicked: "8.0%",
+    spam: "0.00%",
   },
   {
     provider: "Outlook.com",
-    sent: "2,110",
-    delivered: "99.4%",
-    opened: "41.3%",
-    clicked: "5.6%",
-    spam: "0.05%",
+    sent: "1,687",
+    delivered: "99.7%",
+    opened: "42.6%",
+    clicked: "5.0%",
+    spam: "0.00%",
+  },
+  {
+    provider: "Yahoo",
+    sent: "1,550",
+    delivered: "99.6%",
+    opened: "43.8%",
+    clicked: "6.4%",
+    spam: "0.00%",
   },
   {
     provider: "Microsoft 365",
-    sent: "1,840",
-    delivered: "99.2%",
-    opened: "44.8%",
-    clicked: "8.4%",
+    sent: "1,397",
+    delivered: "99.6%",
+    opened: "44.7%",
+    clicked: "8.2%",
+    spam: "0.00%",
+  },
+  {
+    provider: "Other",
+    sent: "1,143",
+    delivered: "99.4%",
+    opened: "39.9%",
+    clicked: "5.6%",
     spam: "0.00%",
   },
   {
     provider: "Apple iCloud",
-    sent: "1,220",
-    delivered: "100.0%",
-    opened: "61.2%",
-    clicked: "6.1%",
+    sent: "1,006",
+    delivered: "99.7%",
+    opened: "59.7%",
+    clicked: "6.2%",
     spam: "0.00%",
   },
 ];
@@ -854,10 +962,10 @@ const INBOX_COLUMNS: Column<Inbox>[] = [
 type Link = { url: string; clicks: string };
 
 const LINKS: Link[] = [
-  { url: "example.net/changelog", clicks: "612" },
-  { url: "example.net/import", clicks: "301" },
-  { url: "example.net/pricing", clicks: "148" },
-  { url: "example.net/docs/topics", clicks: "51" },
+  { url: "example.net/changelog", clicks: "479" },
+  { url: "example.net/import", clicks: "235" },
+  { url: "example.net/pricing", clicks: "116" },
+  { url: "example.net/docs/topics", clicks: "40" },
 ];
 
 export function NewsletterReportScreen() {
@@ -866,13 +974,13 @@ export function NewsletterReportScreen() {
       current="report"
       description={
         <>
-          Sent 11-03 09:00 UTC to 15,448 people, Product updates. <Status status="ok">Sent</Status>
+          Sent 11-03 09:00 UTC to 12,411 people, Product updates. <Status status="ok">Sent</Status>
         </>
       }
       actions={
         <>
           <Button>Duplicate</Button>
-          <Button render={<a href="#infrastructure/messages" />}>
+          <Button render={<a href="#infrastructure/messages?newsletter=october-product-update" />}>
             Messages
             <Ico name="arrow" />
           </Button>
@@ -880,22 +988,22 @@ export function NewsletterReportScreen() {
       }
     >
       <Metrics>
-        <Metric label="Delivered" value="99.7" unit="%" detail="15,402 of 15,448, 46 bounced" />
-        <Metric label="Opened" value="49.1" unit="%" detail="+4.2 pt vs last 10" tone="ok" />
-        <Metric label="Clicked" value="7.2" unit="%" detail="+0.6 pt vs last 10" tone="ok" />
-        <Metric label="Unsubscribed" value="0.18" unit="%" detail="28, from this topic" />
+        <Metric label="Delivered" value="99.7" unit="%" detail="12,372 of 12,411, 39 bounced" />
+        <Metric label="Opened" value="48.3" unit="%" detail="+3.5 pt vs last 10" tone="ok" />
+        <Metric label="Clicked" value="7.0" unit="%" detail="-0.1 pt vs last 10" />
+        <Metric label="Unsubscribed" value="0.91" unit="%" detail="113, from this topic" />
       </Metrics>
       <div className="af-columns af-columns--lead">
         <Card title="Opens by hour, first 24 hours" aside={<Legend series={OPEN_SERIES} />}>
           <BarChart
-            label="Opens and clicks by hour in the first 24 hours after the send"
+            label="People who opened in the first 24 hours, by the hour of their first open, split by whether they clicked"
             series={OPEN_SERIES}
-            data={OPENS.map((opens, i) => {
+            data={OPENS.map(([opened, clicked], i) => {
               const hour = `${String((9 + i) % 24).padStart(2, "0")}:00`;
               return {
                 label: hour,
                 title: `Nov ${i < 15 ? 3 : 4}, ${hour}`,
-                values: [opens - Math.round(opens * 0.15), Math.round(opens * 0.15)],
+                values: [opened - clicked, clicked],
               };
             })}
             every={6}
@@ -930,6 +1038,169 @@ export function NewsletterReportScreen() {
           rowKey={(row) => row.provider}
         />
       </Card>
+    </Frame>
+  );
+}
+
+type Outcome = "delivered" | "opened" | "clicked" | "returned" | "complained" | "unsubscribed";
+
+const OUTCOMES: { id: Outcome; word: string; status: StatusKind; count: string }[] = [
+  { id: "delivered", word: "Delivered", status: "ok", count: "12,372" },
+  { id: "opened", word: "Opened", status: "ok", count: "5,981" },
+  { id: "clicked", word: "Clicked", status: "ok", count: "870" },
+  { id: "returned", word: "Returned", status: "fail", count: "39" },
+  { id: "complained", word: "Marked as spam", status: "warn", count: "0" },
+  { id: "unsubscribed", word: "Unsubscribed", status: "unknown", count: "113" },
+];
+
+type Recipient = {
+  id: string;
+  name?: string;
+  email: string;
+  inbox: string;
+  outcome: Outcome;
+  at: string;
+};
+
+const RECIPIENTS: Recipient[] = [
+  {
+    id: "con_014220",
+    name: "Selin Vasquez",
+    email: "selin.vasquez@example.org",
+    inbox: "Gmail",
+    outcome: "clicked",
+    at: "11-04 18:12",
+  },
+  {
+    id: "con_000005",
+    name: "Marta Silveira",
+    email: "marta@example.net",
+    inbox: "Outlook.com",
+    outcome: "unsubscribed",
+    at: "11-03 10:15",
+  },
+  {
+    id: "con_000007",
+    name: "Tomas Becker",
+    email: "tomas@example.org",
+    inbox: "Gmail",
+    outcome: "opened",
+    at: "11-03 09:48",
+  },
+  {
+    id: "con_000001",
+    name: "Lena Hartmann",
+    email: "lena@example.org",
+    inbox: "Apple iCloud",
+    outcome: "clicked",
+    at: "11-03 09:31",
+  },
+  {
+    id: "con_012870",
+    name: "Yara Rossi",
+    email: "yara.rossi2@example.com",
+    inbox: "Gmail",
+    outcome: "opened",
+    at: "11-03 09:22",
+  },
+  {
+    id: "con_009311",
+    email: "noor.okafor@example.net",
+    inbox: "Other",
+    outcome: "returned",
+    at: "11-03 09:14",
+  },
+  {
+    id: "con_000002",
+    name: "Rafael Costa",
+    email: "rafael@example.net",
+    inbox: "Microsoft 365",
+    outcome: "delivered",
+    at: "11-03 09:14",
+  },
+];
+
+const outcomeOf = (id: Outcome) => OUTCOMES.find((o) => o.id === id) ?? OUTCOMES[0];
+
+const RECIPIENT_COLUMNS: Column<Recipient>[] = [
+  { id: "person", header: "Person", cell: (r) => r.name ?? r.email },
+  { id: "email", header: "Email", width: 250, cell: (r) => r.email },
+  { id: "inbox", header: "Inbox", width: 150, cell: (r) => r.inbox },
+  {
+    id: "outcome",
+    header: "Outcome",
+    width: 160,
+    cell: (r) => {
+      const o = outcomeOf(r.outcome);
+      return (
+        <Status
+          status={o?.status ?? "ok"}
+          icon={r.outcome === "unsubscribed" ? <Ico name="ban" size={14} /> : undefined}
+        >
+          {o?.word}
+        </Status>
+      );
+    },
+  },
+  { id: "at", header: "When, UTC", width: 120, align: "end", mono: true, cell: (r) => r.at },
+];
+
+export function NewsletterRecipientsScreen() {
+  const [outcome, setOutcome] = useState<Outcome>();
+  const picked = outcome ? outcomeOf(outcome) : undefined;
+  const rows = outcome
+    ? RECIPIENTS.filter(
+        (r) =>
+          r.outcome === outcome ||
+          (outcome === "opened" && r.outcome === "clicked") ||
+          (outcome === "delivered" && r.outcome !== "returned"),
+      )
+    : RECIPIENTS;
+  return (
+    <Frame
+      current="recipients"
+      description={
+        <>
+          Sent 11-03 09:00 UTC to 12,411 people, Product updates. <Status status="ok">Sent</Status>
+        </>
+      }
+      actions={
+        <>
+          <Button>Duplicate</Button>
+          <Button render={<a href="#infrastructure/messages?newsletter=october-product-update" />}>
+            Messages
+            <Ico name="arrow" />
+          </Button>
+        </>
+      }
+    >
+      <Toolbar>
+        <Search label="Search name or email" />
+        {picked ? (
+          <FilterChip label="Outcome" value={picked.word} onRemove={() => setOutcome(undefined)} />
+        ) : (
+          <Menu.Root>
+            <Menu.Trigger render={<FilterChip label="Outcome" />} />
+            <Menu.Popup align="start">
+              {OUTCOMES.map((o) => (
+                <Menu.Item key={o.id} onClick={() => setOutcome(o.id)}>
+                  {o.word}
+                  <span className="af-mono">{o.count}</span>
+                </Menu.Item>
+              ))}
+            </Menu.Popup>
+          </Menu.Root>
+        )}
+      </Toolbar>
+      <DataTable
+        label="Recipients"
+        columns={RECIPIENT_COLUMNS}
+        rows={rows}
+        rowKey={(r) => r.id}
+        rowHref={(r) => `#messaging/contacts/${r.id}`}
+        rowNavigation
+        footer={footer(Number((picked?.count ?? "12,411").replace(/,/g, "")), true)}
+      />
     </Frame>
   );
 }

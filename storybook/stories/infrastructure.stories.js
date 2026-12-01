@@ -60,6 +60,18 @@ export const Messages = {
   render: () => createElement(MessagesScreen),
 };
 
+export const MessagesOfANewsletter = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Messages from a newsletter's report: the Newsletter chip holds the whole send, so the range gives way until the chip is removed. Each message's source is the newsletter (kind Newsletter), and its page says Accepted from Newsletter with a link to the report.",
+      },
+    },
+  },
+  render: () => createElement(MessagesScreen, { newsletter: true }),
+};
+
 export const Message = {
   parameters: {
     docs: {

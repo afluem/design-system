@@ -11,6 +11,7 @@ import { JourneyListScreen, ReviewScreen, TemplatesScreen } from "./screens/list
 import {
   NewsletterChecksScreen,
   NewsletterContentScreen,
+  NewsletterRecipientsScreen,
   NewsletterReportScreen,
   NewslettersScreen,
   TemplatePickScreen,
@@ -33,7 +34,7 @@ export const Newsletters = {
     docs: {
       description: {
         story:
-          "Every send with tabs by state over the totals of 30 days. Each row names its authors, the topic and how many people get it, and its results once sent.",
+          "Every send with tabs by state over the totals of 30 days. Each row names its authors, the topic and how many people get it (the panel's Gets it before the send, the people sent it after), and its results once sent. A send in each person's time zone shows its first and last send in UTC.",
       },
     },
   },
@@ -69,7 +70,7 @@ export const NewsletterContent = {
     docs: {
       description: {
         story:
-          "The email block by block with each block's author; / in a block offers the blocks and Ask the agent. The panel says who gets it and from which address.",
+          "The email block by block with each block's author; / in a block offers the blocks and Ask the agent. The panel says who gets it: the topic's subscribers, less the suppressed and those outside the segment, the same counts Contacts shows; then from which address.",
       },
     },
   },
@@ -81,11 +82,23 @@ export const NewsletterChecks = {
     docs: {
       description: {
         story:
-          "What to improve first, each warning with the action that fixes it, then what passed by group. Approval, When and the summary sit beside it; the primary button names the act.",
+          "What to improve first, each warning with the action that fixes it, then what passed by group. Approval, When and the summary sit beside it; the primary button names the act. In each person's time zone sends at that clock time where each person is, at UTC for people without a time zone, and the summary gives the first and last send.",
       },
     },
   },
   render: () => createElement(NewsletterChecksScreen),
+};
+
+export const NewsletterScheduled = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Approved and scheduled in each person's time zone: the panel keeps the local time, the first and last send in UTC with the zone of each, and the people without a time zone.",
+      },
+    },
+  },
+  render: () => createElement(NewsletterChecksScreen, { scheduled: true }),
 };
 
 export const NewsletterReport = {
@@ -93,11 +106,23 @@ export const NewsletterReport = {
     docs: {
       description: {
         story:
-          "A sent newsletter: four results against the last ten sends of the topic, opens by hour, links by clicks, and how each receiving provider treated it.",
+          "A sent newsletter: four results against the last ten sends of the topic; the people who opened in the first 24 hours by the hour of their first open, split by whether they clicked; links by clicks; and how each receiving provider treated it. Messages opens the Infrastructure list filtered to this send.",
       },
     },
   },
   render: () => createElement(NewsletterReportScreen),
+};
+
+export const NewsletterRecipients = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Who got a sent newsletter and how far it went for each: Delivered, Opened, Clicked, Returned, Marked as spam or Unsubscribed. The Outcome filter counts what the report counts (Opened holds the people who clicked too), and a row opens the contact.",
+      },
+    },
+  },
+  render: () => createElement(NewsletterRecipientsScreen),
 };
 
 export const Topics = {

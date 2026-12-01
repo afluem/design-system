@@ -19,7 +19,7 @@ import { Console, Ico } from "./console.tsx";
 
 const dash = <span className="af-muted">-</span>;
 
-type Source = { kind: "journey" | "key"; name: string };
+type Source = { kind: "journey" | "newsletter" | "key"; name: string };
 
 const source = ({ kind, name }: Source) => (
   <span className={kind === "key" ? "af-mono af-muted" : "af-muted"}>{name}</span>
@@ -178,34 +178,70 @@ const MESSAGE_COLUMNS: Column<Message>[] = [
   { id: "tries", header: "Tries", width: 80, align: "end", mono: true, cell: (m) => m.tries },
 ];
 
-export function MessagesScreen() {
+const october = (to: string, name: string, time: string, returned = false): Message => ({
+  to,
+  subject: `What changed in October, ${name}`,
+  source: { kind: "newsletter", name: "October product update" },
+  status: returned ? "fail" : "ok",
+  word: returned ? "Returned" : "Delivered",
+  reply: returned ? "550 5.1.1" : "250 2.0.0",
+  time,
+  tries: 1,
+});
+
+const NEWSLETTER_MESSAGES: Message[] = [
+  october("selin.vasquez@example.org", "Selin", "11-03 09:14"),
+  october("rafael@example.net", "Rafael", "11-03 09:14"),
+  october("lena@example.org", "Lena", "11-03 09:13"),
+  october("noor.okafor@example.net", "Noor", "11-03 09:13", true),
+  october("tomas@example.org", "Tomas", "11-03 09:12"),
+  october("marta@example.net", "Marta", "11-03 09:12"),
+  october("yara.rossi2@example.com", "Yara", "11-03 09:11"),
+];
+
+export function MessagesScreen({ newsletter = false }: { newsletter?: boolean } = {}) {
   const [range, setRange] = useState("24h");
+  const [sent, setSent] = useState(newsletter);
+  const rows = sent ? NEWSLETTER_MESSAGES : MESSAGES;
   return (
     <Console view="infrastructure" page="messages">
       <PageHeader crumbs="Infrastructure" title="Messages" actions={<Button>Export CSV</Button>} />
       <Toolbar
         end={
-          <Segmented
-            label="Range"
-            value={range}
-            onValueChange={setRange}
-            options={["1h", "24h", "7d"].map((value) => ({ value, label: value }))}
-          />
+          sent ? undefined : (
+            <Segmented
+              label="Range"
+              value={range}
+              onValueChange={setRange}
+              options={["1h", "24h", "7d"].map((value) => ({ value, label: value }))}
+            />
+          )
         }
       >
         <Search label="Search recipient, subject or message id" />
+        {sent ? (
+          <FilterChip
+            label="Newsletter"
+            value="October product update"
+            onRemove={() => setSent(false)}
+          />
+        ) : null}
         <FilterChip label="Source" />
         <FilterChip label="Domain" />
         <FilterChip label="IP pool" />
       </Toolbar>
       <DataTable
         label="Messages"
-        columns={MESSAGE_COLUMNS}
-        rows={MESSAGES}
+        columns={
+          sent
+            ? MESSAGE_COLUMNS.map((c) => (c.id === "time" ? { ...c, width: 120 } : c))
+            : MESSAGE_COLUMNS
+        }
+        rows={rows}
         rowKey={(m) => m.to}
         rowHref={(m) => `#infrastructure/messages/${m.to}`}
         rowNavigation
-        footer={footer(18402, true)}
+        footer={footer(sent ? 12411 : 18402, true)}
       />
     </Console>
   );

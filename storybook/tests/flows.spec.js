@@ -319,4 +319,37 @@ test.describe("flows", () => {
     await expect(panel).toContainText("Product updates");
     await expect(panel).toContainText("Leave out");
   });
+  test("newsletter checks: each person's time zone shows the first and last send", async ({
+    page,
+  }) => {
+    await open(page, "screens-messaging--newsletter-checks");
+    const panel = page.getByRole("complementary", { name: "Approval and sending" });
+    await expect(panel.getByText("First send")).toHaveCount(0);
+    await panel.getByRole("checkbox", { name: "In each person's time zone" }).check();
+    await expect(panel.getByRole("textbox", { name: "Date and time, local" })).toBeVisible();
+    await expect(panel.getByText("12-01 22:00 UTC")).toBeVisible();
+    await expect(panel.getByText("12-02 17:00 UTC")).toBeVisible();
+    await panel.getByRole("button", { name: "Send now" }).click();
+    await expect(panel.getByText("First send")).toHaveCount(0);
+  });
+
+  test("newsletter recipients: the Outcome chip filters and is removed", async ({ page }) => {
+    await open(page, "screens-messaging--newsletter-recipients");
+    const table = page.getByRole("table", { name: "Recipients" });
+    await expect(table.locator("tbody tr")).toHaveCount(7);
+    await page.getByRole("button", { name: "Outcome" }).click();
+    await page.getByRole("menuitem", { name: /Opened/ }).click();
+    await expect(table.locator("tbody tr")).toHaveCount(4);
+    await expect(page.getByText("25 of 5,981")).toBeVisible();
+    await page.getByRole("button", { name: /Remove/ }).click();
+    await expect(table.locator("tbody tr")).toHaveCount(7);
+  });
+
+  test("messages of a newsletter: removing the chip brings the range back", async ({ page }) => {
+    await open(page, "screens-infrastructure--messages-of-a-newsletter");
+    const range = page.getByRole("group", { name: "Range" });
+    await expect(range).toHaveCount(0);
+    await page.getByRole("button", { name: /Remove/ }).click();
+    await expect(range).toBeVisible();
+  });
 });
