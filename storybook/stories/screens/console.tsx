@@ -83,7 +83,7 @@ export const VIEWS: ShellView[] = [
   },
 ];
 
-function Health() {
+function Health({ fresh = false }: { fresh?: boolean }) {
   return (
     <div className="af-health af-health--foot">
       <header>
@@ -99,8 +99,8 @@ function Health() {
           <span>listening</span>
         </li>
         <li>
-          <span className="af-dot af-dot--warn">Queue</span>
-          <span>214 / 3m</span>
+          <span className={fresh ? "af-dot af-dot--ok" : "af-dot af-dot--warn"}>Queue</span>
+          <span>{fresh ? "0" : "214 / 3m"}</span>
         </li>
         <li>
           <span className="af-dot af-dot--ok">Disk</span>
@@ -115,14 +115,22 @@ function Health() {
   );
 }
 
+const FRESH: ShellView[] = VIEWS.map((v) => ({
+  ...v,
+  pages: v.pages.map((p) => (p === "separator" || "group" in p ? p : { ...p, count: undefined })),
+}));
+
 /** The real shell around one screen: both views, the G keys, the command menu and toasts. */
 export function Console({
   view,
   page: current,
+  fresh = false,
   children,
 }: {
   view: "messaging" | "infrastructure";
   page: string;
+  /** A new instance: no counts in the sidebar and an empty queue. */
+  fresh?: boolean;
   children: ReactNode;
 }) {
   const [commandOpen, setCommandOpen] = useState(false);
@@ -154,7 +162,7 @@ export function Console({
         <AppShell
           workspace={{ name: "Acme", initials: "AC" }}
           user={{ name: "Ana Souza", email: "ana@acme.example" }}
-          views={VIEWS}
+          views={fresh ? FRESH : VIEWS}
           view={view}
           page={current}
           settingsHref="#settings/members"
@@ -163,7 +171,7 @@ export function Console({
           }}
           onOpenCommandMenu={() => setCommandOpen(true)}
           onLogOut={() => {}}
-          sidebarFooter={view === "infrastructure" ? <Health /> : undefined}
+          sidebarFooter={view === "infrastructure" ? <Health fresh={fresh} /> : undefined}
         >
           {children}
         </AppShell>
@@ -192,7 +200,11 @@ export const SETTINGS: SettingsGroup[] = [
   },
   {
     label: "Infrastructure",
-    pages: [setting("Instance", "flag"), setting("Sending limits", "gauge")],
+    pages: [
+      setting("Instance", "flag"),
+      setting("Sending limits", "gauge"),
+      setting("Providers", "hook"),
+    ],
   },
   {
     label: "Developers",

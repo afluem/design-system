@@ -439,4 +439,62 @@ test.describe("flows", () => {
     await expect(dialog).toHaveCount(0);
     await expect(page.getByText("Revoked Claude Code, Ana Souza")).toBeVisible();
   });
+  test("first run: the empty Overview leads to Connect a provider", async ({ page }) => {
+    await open(page, "screens-infrastructure--first-run");
+    await expect(page.getByRole("heading", { name: "No provider connected yet." })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Connect a provider" })).toHaveAttribute(
+      "href",
+      "#settings/providers/connect",
+    );
+  });
+
+  test("connect a provider: each access tab shows its way, then the checks name what is denied", async ({
+    page,
+  }) => {
+    await open(page, "screens-settings--connect-provider");
+    await expect(page.getByRole("figure", { name: "afluem.tf" })).toContainText("sts:ExternalId");
+    await page.getByRole("radio", { name: /This instance's role/ }).check();
+    await expect(page.getByRole("figure", { name: "afluem.tf" })).not.toContainText(
+      "sts:ExternalId",
+    );
+    await page.getByRole("radio", { name: /Assume a role/ }).check();
+    await page.getByRole("link", { name: "CloudFormation" }).click();
+    await expect(page.getByRole("link", { name: "Open in CloudFormation" })).toHaveAttribute(
+      "href",
+      /param_ExternalId=afl-ext-4c1d9e7a2b6f/,
+    );
+    await page.getByRole("link", { name: "Manual" }).click();
+    await expect(page.getByRole("figure", { name: "trust-policy.json" })).toBeVisible();
+    await page.getByRole("button", { name: "Verify access" }).click();
+    const checks = page.getByRole("region", { name: "Access check" });
+    await expect(checks).toContainText("1 failed");
+    await checks.getByRole("button", { name: "Verify again" }).click();
+    await expect(checks).toContainText("0 failed");
+    await checks.getByRole("button", { name: "Continue to discovery" }).click();
+    await expect(page.getByRole("heading", { name: "Configuration sets" })).toBeVisible();
+    await page.getByRole("button", { name: "Continue to the event stream" }).click();
+    await page.getByRole("radio", { name: /EventBridge/ }).check();
+    await expect(page.getByRole("figure", { name: "afluem-events.tf" })).toContainText(
+      "event_bridge_destination",
+    );
+    await page.getByRole("button", { name: "Connect the event stream" }).click();
+    await expect(
+      page.getByRole("figure", { name: "Send one through the mailbox simulator" }),
+    ).toBeVisible();
+  });
+
+  test("provider: Disconnect waits for the account ID", async ({ page }) => {
+    await open(page, "screens-settings--provider");
+    await page.getByRole("button", { name: "Disconnect" }).click();
+    const dialog = page.getByRole("dialog", { name: "Disconnect Amazon SES, 123456789012?" });
+    await expect(dialog).toContainText("Nothing changes in AWS");
+    const confirm = dialog.getByRole("button", { name: "Disconnect" });
+    await expect(confirm).toBeDisabled();
+    await dialog
+      .getByRole("textbox", { name: "Type 123456789012 to confirm" })
+      .fill("123456789012");
+    await confirm.click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByText("Disconnected Amazon SES, 123456789012")).toBeVisible();
+  });
 });

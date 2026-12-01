@@ -25,6 +25,7 @@ import {
 } from "@afluem/react";
 import { useEffect, useState } from "react";
 import { Console, Ico } from "./console.tsx";
+import { ACCOUNT, REGION_HEALTH, REGIONS } from "./providers.tsx";
 import { SendTestButton, SendTestDialog, type SendTestPhase } from "./send-test.tsx";
 
 const SERIES: BarSeries[] = [
@@ -238,6 +239,16 @@ export function OverviewScreen({
             spark={<Sparkline values={TREND.returned} tone="fail" />}
           />
         </Metrics>
+        <Card title={`Amazon SES, ${ACCOUNT}`} aside={<p>Observe</p>}>
+          <DataTable
+            bare
+            label="Amazon SES account health by region"
+            columns={REGION_HEALTH}
+            rows={REGIONS}
+            rowKey={(r) => r.region}
+            rowHref={() => `#settings/providers/aws-${ACCOUNT}`}
+          />
+        </Card>
         <Card title="Volume by hour" aside={<Legend series={SERIES} />}>
           <BarChart
             label="Messages per hour over 24 hours, stacked by status"
@@ -256,7 +267,7 @@ export function OverviewScreen({
           />
         </Card>
         <div className="af-columns">
-          <Card title="Needs attention" aside={<span className="af-count">3</span>}>
+          <Card title="Needs attention" aside={<span className="af-count">4</span>}>
             <Attention
               items={[
                 {
@@ -266,6 +277,18 @@ export function OverviewScreen({
                   detail:
                     "bounce.example.com points to bounce.example.net. Bounces will not reach this instance.",
                   action: <Button size="sm">Fix</Button>,
+                },
+                {
+                  id: "sandbox",
+                  tone: "warn",
+                  title: "Amazon SES eu-west-1 is in the sandbox",
+                  detail:
+                    "Mail from this region reaches verified addresses only, at most 200 in 24 hours.",
+                  action: (
+                    <Button size="sm" render={<a href={`#settings/providers/aws-${ACCOUNT}`} />}>
+                      Details
+                    </Button>
+                  ),
                 },
                 {
                   id: "ptr",

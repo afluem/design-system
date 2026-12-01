@@ -1,5 +1,6 @@
 import { createElement } from "react";
 import { AgentConnectionScreen, AgentsScreen, ConnectAgentScreen } from "./screens/agents.tsx";
+import { ConnectProviderScreen, ProviderScreen, ProvidersScreen } from "./screens/providers.tsx";
 import {
   ApiKeysScreen,
   BrandScreen,
@@ -137,4 +138,112 @@ export const AgentConnection = {
     },
   },
   render: () => createElement(AgentConnectionScreen),
+};
+
+export const Providers = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Every provider connection, one row per region: the mode, the SES account status (production or sandbox), whether the role is assumable and the permissions pass, the queue lag and the last event. Account health puts the 24-hour quota and the bounce and complaint rates against the SES review rates. C connects a provider.",
+      },
+    },
+  },
+  render: () => createElement(ProvidersScreen),
+};
+
+export const ConnectProvider = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Amazon SES in Observe: the role Afluem assumes with its external ID (or this instance's own role), created from Terraform first, a CloudFormation quick-create link or the two policies by hand. Every action the role gets is listed with its capability and resource; nothing sends or changes SES. Generic SMTP is the send-only fallback; Send through Afluem waits for Observe.",
+      },
+    },
+  },
+  render: () => createElement(ConnectProviderScreen),
+};
+
+export const ConnectProviderVerify = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Afluem assumes the role with the external ID, checks that it is refused without it, then calls each action once. A denied action fails with its consequence and the statement that fixes it; Verify again runs every check.",
+      },
+    },
+  },
+  render: () => createElement(ConnectProviderScreen, { step: "verify" }),
+};
+
+export const ConnectProviderDiscovery = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "What the role can read: each region's account (production or sandbox, the 24-hour quota, the max send rate, the rates), the identities with their default configuration set, and the configuration sets with their event destinations. An identity with no configuration set sends events nowhere, so it is a warning.",
+      },
+    },
+  },
+  render: () => createElement(ConnectProviderScreen, { step: "discovery" }),
+};
+
+export const ConnectProviderEventStream = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The event destination on the chosen configuration sets, to an SQS queue Afluem polls: through SNS (raw delivery) or the EventBridge default bus. The operator applies the Terraform; Afluem never creates it in Observe. The queue read statement is the only new grant.",
+      },
+    },
+  },
+  render: () => createElement(ConnectProviderScreen, { step: "stream" }),
+};
+
+export const ConnectProviderWaiting = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The stream is connected and polled. Until an event arrives, the page offers one send through the SES mailbox simulator on a streamed configuration set.",
+      },
+    },
+  },
+  render: () => createElement(ConnectProviderScreen, { step: "waiting" }),
+};
+
+export const ConnectProviderFirstEvents = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The first events, newest first, with their SES event type, the status word Afluem gives them and the configuration set they came through. Open Overview is the next step.",
+      },
+    },
+  },
+  render: () => createElement(ConnectProviderScreen, { step: "arriving" }),
+};
+
+export const Provider = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "One connection: each region's account health, the event stream, the history of permission checks, and the capabilities the provider offers with what this connection has. Send through Afluem is the next step: what it grants, what it needs and what changes. Disconnect asks for the account ID.",
+      },
+    },
+  },
+  render: () => createElement(ProviderScreen),
+};
+
+export const ProviderDisconnect = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Disconnect stops reading at once and changes nothing in AWS; the button waits for the account ID.",
+      },
+    },
+  },
+  render: () => createElement(ProviderScreen, { disconnecting: true }),
 };

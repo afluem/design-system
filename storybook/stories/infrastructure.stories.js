@@ -5,9 +5,11 @@ import {
   MessageScreen,
   QueuesScreen,
 } from "./screens/details.tsx";
+import { DomainsScreen, ProviderDomainScreen } from "./screens/domains.tsx";
 import { MessagesScreen, SuppressionsScreen } from "./screens/lists.tsx";
 import { DeferredScreen, DeliveredScreen } from "./screens/metrics.tsx";
 import { OverviewScreen, WebhookScreen } from "./screens/overview.tsx";
+import { FirstRunScreen } from "./screens/providers.tsx";
 import { WebhookDeliveryScreen } from "./screens/webhook-delivery.tsx";
 
 export default {
@@ -16,7 +18,27 @@ export default {
   parameters: { stage: "flush" },
 };
 
+export const FirstRun = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Infrastructure before any provider is connected: an empty Overview with one action, Connect a provider, the shortest path to the first events. The sidebar has no counts and the queue is empty.",
+      },
+    },
+  },
+  render: () => createElement(FirstRunScreen),
+};
+
 export const Overview = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "With Amazon SES connected in Observe, a strip under the metrics holds each region's account health: the 24-hour quota used, and the bounce and complaint rates on a track that ends at the SES pause rate with a mark at its review rate. A region in the sandbox is a warning under Needs attention.",
+      },
+    },
+  },
   render: () => createElement(OverviewScreen),
 };
 
@@ -98,6 +120,30 @@ export const Domain = {
     },
   },
   render: () => createElement(DomainScreen),
+};
+
+export const Domains = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The instance's own domains and the identities a provider brought in, one row per domain and region, since SES verifies an identity per region. Route 53 zone shows the hosted zone Afluem found for the domain, when it was allowed to look.",
+      },
+    },
+  },
+  render: () => createElement(DomainsScreen),
+};
+
+export const DomainFromProvider = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A domain identity from Amazon SES, still pending: the three Easy DKIM CNAMEs (token and SigningHostedZone from GetEmailIdentity), the custom MAIL FROM MX and SPF, and DMARC. Route 53 setup shows only because a hosted zone for the domain was found; it needs its own grant, shown as Terraform, scoped to that zone.",
+      },
+    },
+  },
+  render: () => createElement(ProviderDomainScreen),
 };
 
 export const IpsAndPools = {
