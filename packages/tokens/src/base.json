@@ -729,6 +729,11 @@
           "$type": "dimension",
           "$value": "32px",
           "$description": "A heading block."
+        },
+        "weight": {
+          "$type": "fontWeight",
+          "$value": 700,
+          "$description": "A heading block, set inline because some clients reset the bold of h1 and h2."
         }
       },
       "body": {

@@ -67,6 +67,7 @@ export function Block({ block, brand, level = 2 }: BlockProps) {
             color: COLOR.ink,
             fontSize: TEXT.heading.size,
             lineHeight: TEXT.heading["line-height"],
+            fontWeight: Number(TEXT.heading.weight),
           }}
         >
           {block.text}

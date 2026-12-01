@@ -55,8 +55,8 @@ test("the first heading is the h1 and the rest are h2", async () => {
       { kind: "heading", text: "Two" },
     ]),
   );
-  expect(html).toMatch(/<h1[^>]*>One<\/h1>/);
-  expect(html).toMatch(/<h2[^>]*>Two<\/h2>/);
+  expect(html).toMatch(/<h1[^>]*font-weight:700[^>]*>One<\/h1>/);
+  expect(html).toMatch(/<h2[^>]*font-weight:700[^>]*>Two<\/h2>/);
 });
 
 test("two columns in a row share one line", async () => {
