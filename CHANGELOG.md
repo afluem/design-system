@@ -3,6 +3,20 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.11.0](https://github.com/afluem/design-system/compare/v0.10.0...v0.11.0) (2026-12-01)
+
+
+### Added
+
+* **react:** add named agent authors and agent screens ([49bafd9](https://github.com/afluem/design-system/commit/49bafd920e4434502918ad4e5541fff159895e19))
+* **react:** show a capped total in LoadMore ([145a310](https://github.com/afluem/design-system/commit/145a3105653a84628a37b9695807b9fb81acf414))
+
+
+### Fixed
+
+* **email:** set the heading weight inline ([69de651](https://github.com/afluem/design-system/commit/69de65130bb19808616f8b94c617006ff80c9d1d))
+* **react:** mark filter-chip as a client component ([3ded27e](https://github.com/afluem/design-system/commit/3ded27e1b703828afa0c02ea1add325244be0c1e))
+
 ## [0.10.0](https://github.com/afluem/design-system/compare/v0.9.1...v0.10.0) (2026-12-01)
 
 
