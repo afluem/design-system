@@ -25,6 +25,7 @@ import {
 } from "@afluem/react";
 import { useEffect, useState } from "react";
 import { Console, Ico } from "./console.tsx";
+import { hour, numeric } from "./parts.tsx";
 import { ACCOUNT, REGION_HEALTH, REGIONS } from "./providers.tsx";
 import { SendTestButton, SendTestDialog, type SendTestPhase } from "./send-test.tsx";
 
@@ -59,9 +60,9 @@ const HOURS = [
   [422, 7, 4],
   [305, 8, 4],
   [231, 4, 4],
-].map((values, hour) => ({
-  label: `${String(hour).padStart(2, "0")}:00`,
-  title: `Nov 30, ${String(hour).padStart(2, "0")}:00`,
+].map((values, h) => ({
+  label: hour(h),
+  title: `Nov 30, ${hour(h)}`,
   values,
 }));
 
@@ -106,23 +107,9 @@ const SOURCE_COLUMNS: Column<Source>[] = [
     mono: true,
     cell: (s) => <span className="af-muted">{s.kind}</span>,
   },
-  { id: "sent", header: "Sent", width: 84, align: "end", mono: true, cell: (s) => s.sent },
-  {
-    id: "delivered",
-    header: "Delivered",
-    width: 84,
-    align: "end",
-    mono: true,
-    cell: (s) => s.delivered,
-  },
-  {
-    id: "returned",
-    header: "Returned",
-    width: 84,
-    align: "end",
-    mono: true,
-    cell: (s) => s.returned,
-  },
+  numeric("sent", "Sent", 84, (s) => s.sent),
+  numeric("delivered", "Delivered", 84, (s) => s.delivered),
+  numeric("returned", "Returned", 84, (s) => s.returned),
 ];
 
 type Reply = { code: string; meaning: string; count: string };
@@ -144,14 +131,7 @@ const REPLY_COLUMNS: Column<Reply>[] = [
     cell: (r) => r.code,
   },
   { id: "meaning", header: "Meaning", cell: (r) => r.meaning },
-  {
-    id: "count",
-    header: "Count",
-    width: 90,
-    align: "end",
-    mono: true,
-    cell: (r) => <span className="af-muted">{r.count}</span>,
-  },
+  numeric("count", "Count", 90, (r) => <span className="af-muted">{r.count}</span>),
 ];
 
 export function OverviewScreen({
@@ -409,23 +389,9 @@ const DELIVERY_COLUMNS: Column<Delivery>[] = [
     mono: true,
     cell: (d) => d.code,
   },
-  {
-    id: "attempt",
-    header: "Attempt",
-    width: 70,
-    align: "end",
-    mono: true,
-    cell: (d) => d.attempt,
-  },
-  {
-    id: "duration",
-    header: "Duration",
-    width: 110,
-    align: "end",
-    mono: true,
-    cell: (d) => d.duration,
-  },
-  { id: "time", header: "Time, UTC", width: 110, align: "end", mono: true, cell: (d) => d.time },
+  numeric("attempt", "Attempt", 70, (d) => d.attempt),
+  numeric("duration", "Duration", 110, (d) => d.duration),
+  numeric("time", "Time, UTC", 110, (d) => d.time),
 ];
 
 function DeliveryMore() {

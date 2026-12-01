@@ -22,10 +22,9 @@ import {
   Timeline,
 } from "@afluem/react";
 import { type CSSProperties, type ReactNode, useState } from "react";
-import { CLAUDE } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
+import { ACME_LOGO, CLAUDE, emailFooter, HELVETICA, mono, passed, person } from "./parts.tsx";
 
-const HELVETICA = "Helvetica, Arial, sans-serif";
 const INTRO =
   "Your trial is ready. Most teams send their first campaign on day one: import a list, pick a template, and press send.";
 const FOOTER = (
@@ -83,13 +82,6 @@ function Frame({ current, children }: { current: "content" | "validation"; child
 
 const body: CSSProperties = { margin: 0, fontSize: 16, lineHeight: "25px" };
 
-const person = (name: string, note: ReactNode) => (
-  <span className="af-author">
-    <Avatar kind="person" name={name} />
-    <b>{name}</b> {note}
-  </span>
-);
-
 export function TemplateReviewScreen() {
   return (
     <Frame current="content">
@@ -103,9 +95,7 @@ export function TemplateReviewScreen() {
             />
           </EditorRow>
           <EditorRow by={CLAUDE}>
-            <EditorBlock style={{ paddingTop: 28 }}>
-              <div style={{ font: `700 20px/1 ${HELVETICA}`, letterSpacing: "-0.02em" }}>acme</div>
-            </EditorBlock>
+            <EditorBlock style={{ paddingTop: 28 }}>{ACME_LOGO}</EditorBlock>
           </EditorRow>
           <EditorRow by={CLAUDE}>
             <EditorBlock>
@@ -159,18 +149,7 @@ export function TemplateReviewScreen() {
           </EditorRow>
           <EditorRow by={CLAUDE}>
             <EditorBlock style={{ paddingTop: 24, paddingBottom: 28 }}>
-              <p
-                style={{
-                  margin: 0,
-                  paddingTop: 16,
-                  borderTop: "1px solid #e5e7eb",
-                  fontSize: 12,
-                  lineHeight: "18px",
-                  color: "#6b7280",
-                }}
-              >
-                {FOOTER}
-              </p>
+              <p style={emailFooter(16)}>{FOOTER}</p>
             </EditorBlock>
           </EditorRow>
         </TemplateEditor>
@@ -244,27 +223,13 @@ export function TemplateReviewScreen() {
   );
 }
 
-const code = (text: string) => <span className="af-mono">{text}</span>;
-
 const CHECKS: CheckGroup[] = [
   {
     id: "content",
     title: "Content",
     checks: [
-      {
-        id: "subject",
-        status: "ok",
-        title: "Subject fits the inbox",
-        detail: "Shown whole on mobile at 29 characters.",
-        value: "29",
-      },
-      {
-        id: "plain",
-        status: "ok",
-        title: "Plain-text version",
-        detail: "Generated from the HTML.",
-        value: "412 chars",
-      },
+      passed("subject", "Subject fits the inbox", "29", "Shown whole on mobile at 29 characters."),
+      passed("plain", "Plain-text version", "412 chars", "Generated from the HTML."),
       {
         id: "fallback",
         status: "warn",
@@ -279,37 +244,24 @@ const CHECKS: CheckGroup[] = [
     id: "links",
     title: "Links and images",
     checks: [
-      {
-        id: "resolve",
-        status: "ok",
-        title: "3 links resolve",
-        detail: "Each returned 200 in under 400 ms.",
-        value: "200",
-      },
-      {
-        id: "unsubscribe",
-        status: "ok",
-        title: "One-click unsubscribe",
-        detail: <>Footer link and {code("List-Unsubscribe-Post")} header.</>,
-        value: "RFC 8058",
-      },
-      { id: "alt", status: "ok", title: "Images have alt text", value: "1 of 1" },
-      { id: "own", status: "ok", title: "Images served from your domain", value: "1 of 1" },
+      passed("resolve", "3 links resolve", "200", "Each returned 200 in under 400 ms."),
+      passed(
+        "unsubscribe",
+        "One-click unsubscribe",
+        "RFC 8058",
+        <>Footer link and {mono("List-Unsubscribe-Post")} header.</>,
+      ),
+      passed("alt", "Images have alt text", "1 of 1"),
+      passed("own", "Images served from your domain", "1 of 1"),
     ],
   },
   {
     id: "deliverability",
     title: "Deliverability",
     checks: [
-      {
-        id: "dkim",
-        status: "ok",
-        title: "From domain aligns with DKIM",
-        detail: code("d=mail.example.com"),
-        value: "aligned",
-      },
-      { id: "spf", status: "ok", title: "SPF and DMARC pass", value: "p=quarantine" },
-      { id: "shorteners", status: "ok", title: "No link shorteners", value: "0" },
+      passed("dkim", "From domain aligns with DKIM", "aligned", mono("d=mail.example.com")),
+      passed("spf", "SPF and DMARC pass", "p=quarantine"),
+      passed("shorteners", "No link shorteners", "0"),
       {
         id: "size",
         status: "warn",
@@ -323,14 +275,9 @@ const CHECKS: CheckGroup[] = [
     id: "rendering",
     title: "Rendering",
     checks: [
-      { id: "dark", status: "ok", title: "Dark mode keeps the button readable", value: "8.2:1" },
-      { id: "scroll", status: "ok", title: "No horizontal scroll at 320 px", value: "320 px" },
-      {
-        id: "outlook",
-        status: "ok",
-        title: "Button is a table cell for Outlook",
-        value: "bulletproof",
-      },
+      passed("dark", "Dark mode keeps the button readable", "8.2:1"),
+      passed("scroll", "No horizontal scroll at 320 px", "320 px"),
+      passed("outlook", "Button is a table cell for Outlook", "bulletproof"),
     ],
   },
 ];

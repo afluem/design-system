@@ -1,7 +1,6 @@
 import {
   Alert,
   AlertMark,
-  type Author,
   Button,
   Card,
   Checkbox,
@@ -24,20 +23,14 @@ import {
   useShortcut,
   useToast,
 } from "@afluem/react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Ico, RowMenu, Settings } from "./console.tsx";
+import { actionsHeader, mono, muted, numeric, useHashParam } from "./parts.tsx";
 
-export const CLAUDE: Author = { agent: "Claude Code, Ana Souza" };
-export const CURSOR: Author = { agent: "Cursor, Tiago Ferraz" };
-
-export const MCP_URL = "https://mail.example.com/mcp";
+const MCP_URL = "https://mail.example.com/mcp";
 const OPENAPI_URL = "https://mail.example.com/api/openapi.yaml";
 
-const mono = (text: string) => <span className="af-mono">{text}</span>;
-const muted = (text: ReactNode) => <span className="af-muted">{text}</span>;
-const actions = <span className="af-sr">Actions</span>;
-
-export type Scope =
+type Scope =
   | "contacts:read"
   | "contacts:read:pii"
   | "contacts:write"
@@ -45,7 +38,7 @@ export type Scope =
   | "tests:send"
   | "reports:read";
 
-export const SCOPES: { id: Scope; text: string }[] = [
+const SCOPES: { id: Scope; text: string }[] = [
   { id: "contacts:read", text: "Read contacts, with addresses masked" },
   { id: "contacts:read:pii", text: "Read full addresses and names" },
   { id: "contacts:write", text: "Add and change contacts; an import waits for a person" },
@@ -136,17 +129,10 @@ const CONNECTION_COLUMNS: Column<Connection>[] = [
     cell: (c) => <span className="af-truncate">{c.last}</span>,
     detail: (c) => c.lastTime,
   },
-  {
-    id: "calls",
-    header: "Calls, 7 days",
-    width: 110,
-    align: "end",
-    mono: true,
-    cell: (c) => c.calls,
-  },
+  numeric("calls", "Calls, 7 days", 110, (c) => c.calls),
   {
     id: "actions",
-    header: actions,
+    header: actionsHeader,
     width: 52,
     cell: (c) => (
       <RowMenu name={name(c)}>
@@ -459,7 +445,7 @@ function RevokeDialog({
 
 export function AgentConnectionScreen() {
   const [revoking, setRevoking] = useState(false);
-  const connection = CONNECTIONS[0] as Connection;
+  const connection = CONNECTIONS[0];
   return (
     <Settings page="agents">
       <PageHeader
@@ -515,6 +501,8 @@ const CLIENTS: { id: Client; label: string }[] = [
   { id: "cursor", label: "Cursor" },
   { id: "other", label: "Other, through the API" },
 ];
+
+const CLIENT_IDS = CLIENTS.map((c) => c.id);
 
 const CURSOR_CONFIG = `{
   "mcpServers": {
@@ -576,15 +564,7 @@ const SCOPE_COLUMNS: Column<{ id: string; text: string }>[] = [
 ];
 
 export function ConnectAgentScreen({ connected = false }: { connected?: boolean } = {}) {
-  const [client, setClient] = useState<Client>("claude-code");
-  useEffect(() => {
-    const read = () => {
-      const id = new URLSearchParams(window.location.hash.split("?")[1] ?? "").get("client");
-      if (CLIENTS.some((c) => c.id === id)) setClient(id as Client);
-    };
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
-  }, []);
+  const client = useHashParam("client", CLIENT_IDS, "claude-code");
   const label = CLIENTS.find((c) => c.id === client)?.label ?? "";
   return (
     <Settings page="agents">

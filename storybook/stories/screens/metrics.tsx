@@ -23,10 +23,11 @@ import {
 } from "@afluem/react";
 import { type ReactNode, useState } from "react";
 import { Console, Ico, RANGE_PRESETS } from "./console.tsx";
+import { hour, numeric } from "./parts.tsx";
 
 type Page = "sent" | "delivered" | "deferred" | "returned";
 
-const HOURS = Array.from({ length: 24 }, (_, i) => `${String((15 + i) % 24).padStart(2, "0")}:00`);
+const HOURS = Array.from({ length: 24 }, (_, i) => hour(15 + i));
 const SENT = [
   701, 690, 612, 398, 288, 270, 190, 205, 250, 200, 365, 300, 450, 610, 655, 820, 860, 970, 825,
   830, 960, 985, 965, 682,
@@ -193,14 +194,14 @@ const PROVIDERS: Provider[] = [
 
 const PROVIDER_COLUMNS: Column<Provider>[] = [
   { id: "name", header: "Provider", cell: (p) => p.name },
-  { id: "sent", header: "Sent", width: 90, align: "end", mono: true, cell: (p) => p.sent },
+  numeric("sent", "Sent", 90, (p) => p.sent),
   {
     id: "share",
     header: "Share",
     width: 200,
     cell: (p) => <ShareBar value={p.share}>{(p.share * 100).toFixed(1)}%</ShareBar>,
   },
-  { id: "rate", header: "Delivered", width: 100, align: "end", mono: true, cell: (p) => p.rate },
+  numeric("rate", "Delivered", 100, (p) => p.rate),
   {
     id: "delta",
     header: "Change",
@@ -208,7 +209,7 @@ const PROVIDER_COLUMNS: Column<Provider>[] = [
     align: "end",
     cell: (p) => <Delta value={p.delta} unit="pt" better="up" />,
   },
-  { id: "p95", header: "p95", width: 90, align: "end", mono: true, cell: (p) => p.p95 },
+  numeric("p95", "p95", 90, (p) => p.p95),
   {
     id: "trend",
     header: "Trend",

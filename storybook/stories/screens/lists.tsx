@@ -1,13 +1,10 @@
 import {
-  AuthorAvatar,
   type Author as AuthorName,
   Button,
   type Column,
   DataTable,
   FilterChip,
   IconButton,
-  ListSearch,
-  LoadMore,
   PageHeader,
   Segmented,
   Status,
@@ -15,53 +12,13 @@ import {
   Toolbar,
 } from "@afluem/react";
 import { useState } from "react";
-import { CLAUDE } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
-
-const dash = <span className="af-muted">-</span>;
+import { actionsHeader, authorWhen, CLAUDE, dash, More, numeric, Search } from "./parts.tsx";
 
 type Source = { kind: "journey" | "newsletter" | "key"; name: string };
 
 const source = ({ kind, name }: Source) => (
   <span className={kind === "key" ? "af-mono af-muted" : "af-muted"}>{name}</span>
-);
-
-export function Author({ by, when }: { by: AuthorName; when: string }) {
-  return (
-    <span className="af-author">
-      <AuthorAvatar by={by} />
-      <span className="af-mono">{when}</span>
-    </span>
-  );
-}
-
-export function Search({ label }: { label: string }) {
-  const [q, setQ] = useState("");
-  return <ListSearch value={q} onSearch={setQ} label={label} />;
-}
-
-function More({ total, keysHint }: { total: number; keysHint: boolean }) {
-  const [shown, setShown] = useState(25);
-  const [loading, setLoading] = useState(false);
-  return (
-    <LoadMore
-      shown={shown}
-      total={total}
-      loading={loading}
-      keysHint={keysHint}
-      onLoadMore={() => {
-        setLoading(true);
-        window.setTimeout(() => {
-          setShown((n) => n + 25);
-          setLoading(false);
-        }, 400);
-      }}
-    />
-  );
-}
-
-export const footer = (total: number, keysHint = false) => (
-  <More total={total} keysHint={keysHint} />
 );
 
 type Message = {
@@ -175,8 +132,8 @@ const MESSAGE_COLUMNS: Column<Message>[] = [
     mono: true,
     cell: (m) => m.reply,
   },
-  { id: "time", header: "Time, UTC", width: 100, align: "end", mono: true, cell: (m) => m.time },
-  { id: "tries", header: "Tries", width: 80, align: "end", mono: true, cell: (m) => m.tries },
+  numeric("time", "Time, UTC", 100, (m) => m.time),
+  numeric("tries", "Tries", 80, (m) => m.tries),
 ];
 
 const october = (to: string, name: string, time: string, returned = false): Message => ({
@@ -242,7 +199,7 @@ export function MessagesScreen({ newsletter = false }: { newsletter?: boolean } 
         rowKey={(m) => m.to}
         rowHref={(m) => `#infrastructure/messages/${m.to}`}
         rowNavigation
-        footer={footer(sent ? 12411 : 18402, true)}
+        footer={<More total={sent ? 12411 : 18402} keysHint />}
       />
     </Console>
   );
@@ -323,10 +280,10 @@ const SUPPRESSION_COLUMNS: Column<Suppression>[] = [
     cell: (s) => <span className="af-muted">{s.evidence}</span>,
   },
   { id: "source", header: "Source", cell: (s) => (s.source ? source(s.source) : dash) },
-  { id: "added", header: "Added", width: 100, align: "end", mono: true, cell: (s) => s.added },
+  numeric("added", "Added", 100, (s) => s.added),
   {
     id: "actions",
-    header: <span className="af-sr">Actions</span>,
+    header: actionsHeader,
     width: 52,
     cell: (s) => (
       <IconButton label={`More actions for ${s.address}`}>
@@ -365,7 +322,7 @@ export function SuppressionsScreen() {
         rowKey={(s) => s.address}
         rowHref={(s) => `#infrastructure/suppressions/${s.address}`}
         rowNavigation
-        footer={footer(1204)}
+        footer={<More total={1204} />}
       />
     </Console>
   );
@@ -526,11 +483,11 @@ const TEMPLATES: Template[] = [
   },
 ];
 
-const checks = (list: Check[], suffix = false) => (
+const checks = (list: Check[]) => (
   <span className="af-status-group">
     {list.map(([kind, count]) => (
       <Status key={kind} status={kind}>
-        {suffix ? `${count} ${kind}` : count}
+        {count}
       </Status>
     ))}
   </span>
@@ -556,7 +513,7 @@ const TEMPLATE_COLUMNS: Column<Template>[] = [
     id: "change",
     header: "Last change",
     width: 140,
-    cell: (t) => <Author by={t.by} when={t.when} />,
+    cell: (t) => authorWhen(t.by, t.when),
   },
 ];
 
@@ -586,7 +543,7 @@ export function TemplatesScreen() {
         rowKey={(t) => t.name}
         rowHref={(t) => `#messaging/templates/${t.name}`}
         rowNavigation
-        footer={footer(6)}
+        footer={<More total={6} />}
       />
     </Console>
   );

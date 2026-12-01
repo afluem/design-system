@@ -1,8 +1,6 @@
 import { STARTERS as EMAIL_STARTERS, type StarterId as Starter } from "@afluem/email";
 import {
-  AuthorAvatar,
   AuthorShare,
-  Avatar,
   BarChart,
   type BarSeries,
   Button,
@@ -39,21 +37,25 @@ import {
   Toolbar,
   useShortcut,
 } from "@afluem/react";
-import { type CSSProperties, type ReactNode, useState } from "react";
-import { CLAUDE } from "./agents.tsx";
+import { type ReactNode, useState } from "react";
 import { Console, Ico } from "./console.tsx";
-import { footer, Search } from "./lists.tsx";
-
-const HELVETICA = "Helvetica, Arial, sans-serif";
-const dash = <span className="af-muted">-</span>;
-const mono = (text: string) => <span className="af-mono">{text}</span>;
-
-const person = (name: string, note: ReactNode) => (
-  <span className="af-author">
-    <Avatar kind="person" name={name} />
-    <b>{name}</b> {note}
-  </span>
-);
+import {
+  ACME_LOGO,
+  AuthorLine,
+  CLAUDE,
+  dash,
+  EMAIL_TEXT,
+  emailFooter,
+  HELVETICA,
+  hour,
+  More,
+  mono,
+  numeric,
+  passed,
+  person,
+  Search,
+  slug,
+} from "./parts.tsx";
 
 /** The templates every workspace starts with, in the order New shows them. */
 export const STARTERS: TemplateOption<Starter>[] = EMAIL_STARTERS.map((starter) => ({
@@ -167,41 +169,12 @@ const NEWSLETTER_COLUMNS: Column<Newsletter>[] = [
     header: "To",
     width: 170,
     cell: (n) => n.topic,
-    detail: (n) => <span className="af-mono">{n.people} people</span>,
+    detail: (n) => mono(`${n.people} people`),
   },
-  {
-    id: "when",
-    header: "When, UTC",
-    width: 140,
-    align: "end",
-    mono: true,
-    cell: (n) => n.when ?? dash,
-    detail: (n) => n.until,
-  },
-  {
-    id: "delivered",
-    header: "Delivered",
-    width: 96,
-    align: "end",
-    mono: true,
-    cell: (n) => n.delivered ?? dash,
-  },
-  {
-    id: "opened",
-    header: "Opened",
-    width: 84,
-    align: "end",
-    mono: true,
-    cell: (n) => n.opened ?? dash,
-  },
-  {
-    id: "clicked",
-    header: "Clicked",
-    width: 80,
-    align: "end",
-    mono: true,
-    cell: (n) => n.clicked ?? dash,
-  },
+  { ...numeric("when", "When, UTC", 140, (n) => n.when ?? dash), detail: (n) => n.until },
+  numeric("delivered", "Delivered", 96, (n) => n.delivered ?? dash),
+  numeric("opened", "Opened", 84, (n) => n.opened ?? dash),
+  numeric("clicked", "Clicked", 80, (n) => n.clicked ?? dash),
 ];
 
 const rowHref = (n: Newsletter) =>
@@ -356,7 +329,7 @@ export function TemplatePickScreen() {
               variant="primary"
               render={<a href="#messaging/newsletters/november-product-update/content" />}
             >
-              Use {starter?.label}
+              Use {starter.label}
             </Button>
           </>
         }
@@ -376,7 +349,7 @@ export function TemplatePickScreen() {
           onValueChange={setChosen}
           options={STARTERS}
         />
-        <Panel label={String(starter?.label)}>
+        <Panel label={String(starter.label)}>
           <PanelSection title="Blocks">
             {BLOCKS[chosen].map((block) => (
               <PanelRow key={block} label={block} />
@@ -399,7 +372,7 @@ export function TemplatePickScreen() {
           <PanelSection title="Fill it with your agent">
             <CodeBlock
               title="Prompt"
-              code={`In Afluem, draft the December\nproduct update on the template\n${starter?.label}, from the changelog\nsince Dec 1. Run its checks, fix\nwhat fails, then ask for review.`}
+              code={`In Afluem, draft the December\nproduct update on the template\n${starter.label}, from the changelog\nsince Dec 1. Run its checks, fix\nwhat fails, then ask for review.`}
             />
           </PanelSection>
         </Panel>
@@ -455,13 +428,11 @@ function Frame({
   );
 }
 
-const body: CSSProperties = { margin: 0, fontSize: 15, lineHeight: "23px" };
-
 function Change({ title, text }: { title: string; text: string }) {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "120px 1fr", gap: 16 }}>
       <div style={{ height: 72, borderRadius: 6, background: "#eef1f6" }} />
-      <p style={body}>
+      <p style={EMAIL_TEXT}>
         <b>{title}</b> {text}
       </p>
     </div>
@@ -499,16 +470,14 @@ export function NewsletterContentScreen() {
             />
           </EditorRow>
           <EditorRow by={CLAUDE}>
-            <EditorBlock style={{ paddingTop: 24 }}>
-              <div style={{ font: `700 20px/1 ${HELVETICA}`, letterSpacing: "-0.02em" }}>acme</div>
-            </EditorBlock>
+            <EditorBlock style={{ paddingTop: 24 }}>{ACME_LOGO}</EditorBlock>
           </EditorRow>
           <EditorRow by={CLAUDE}>
             <EditorBlock>
               <h2 style={{ margin: "4px 0 6px", font: `700 24px/30px ${HELVETICA}` }}>
                 What changed in November
               </h2>
-              <p style={body}>
+              <p style={EMAIL_TEXT}>
                 Hi {"{first_name}"}, three things shipped this month. Each is live on your account
                 now.
               </p>
@@ -540,16 +509,7 @@ export function NewsletterContentScreen() {
           </EditorRow>
           <EditorRow by={CLAUDE}>
             <EditorBlock style={{ paddingTop: 20, paddingBottom: 24 }}>
-              <p
-                style={{
-                  margin: 0,
-                  paddingTop: 14,
-                  borderTop: "1px solid #e5e7eb",
-                  fontSize: 12,
-                  lineHeight: "18px",
-                  color: "#6b7280",
-                }}
-              >
+              <p style={emailFooter(14)}>
                 Acme, 100 Example Street. You get this because you chose Product updates.{" "}
                 <u>Unsubscribe</u> or <u>choose topics</u>.
               </p>
@@ -599,16 +559,7 @@ export function NewsletterContentScreen() {
   );
 }
 
-const ok = (id: string, title: string, value: string, detail?: ReactNode) => ({
-  id,
-  status: "ok" as const,
-  title,
-  value,
-  detail,
-});
-
-/** The checks of a newsletter: what to improve first, then what passed, by group. */
-export const NEWSLETTER_CHECKS: CheckGroup[] = [
+const NEWSLETTER_CHECKS: CheckGroup[] = [
   {
     id: "improve",
     title: "To improve",
@@ -641,34 +592,34 @@ export const NEWSLETTER_CHECKS: CheckGroup[] = [
     id: "content",
     title: "Content",
     checks: [
-      ok("subject", "Subject fits the inbox", "38", "Shown whole on phones."),
-      ok("preview", "Preview text set", "47"),
-      ok("plain", "Plain-text version included", "1,204 chars", "Generated from the HTML."),
-      ok(
+      passed("subject", "Subject fits the inbox", "38", "Shown whole on phones."),
+      passed("preview", "Preview text set", "47"),
+      passed("plain", "Plain-text version included", "1,204 chars", "Generated from the HTML."),
+      passed(
         "reply",
         "Replies reach a person",
         "no-reply: 0",
         <>From and Reply-To are {mono("news@example.net")}, not a no-reply address.</>,
       ),
-      ok("test", "Test sent", "1", "To ana@example.com, 14:42."),
+      passed("test", "Test sent", "1", "To ana@example.com, 14:42."),
     ],
   },
   {
     id: "links",
     title: "Links and images",
     checks: [
-      ok("resolve", "4 links resolve", "200", "Each returned 200 in under 400 ms."),
-      ok("match", "Links match the sending domain", "4 of 4"),
-      ok(
+      passed("resolve", "4 links resolve", "200", "Each returned 200 in under 400 ms."),
+      passed("match", "Links match the sending domain", "4 of 4"),
+      passed(
         "click",
         "Click tracking on your subdomain",
         "CNAME",
         <>{mono("click.example.net")}, not a shared tracking domain.</>,
       ),
-      ok("open", "Open tracking on your subdomain", "CNAME", mono("click.example.net")),
-      ok("images", "Images hosted on the sending domain", "1 of 1"),
-      ok("svg", "No SVG images", "0", "Gmail and Outlook do not show them."),
-      ok(
+      passed("open", "Open tracking on your subdomain", "CNAME", mono("click.example.net")),
+      passed("images", "Images hosted on the sending domain", "1 of 1"),
+      passed("svg", "No SVG images", "0", "Gmail and Outlook do not show them."),
+      passed(
         "youtube",
         "Full YouTube URLs",
         "0",
@@ -680,25 +631,25 @@ export const NEWSLETTER_CHECKS: CheckGroup[] = [
     id: "law",
     title: "Law",
     checks: [
-      ok(
+      passed(
         "unsubscribe",
         "One-click unsubscribe",
         "RFC 8058",
         <>Footer link and {mono("List-Unsubscribe-Post")}, for Product updates only.</>,
       ),
-      ok("address", "Postal address in the footer", "1"),
+      passed("address", "Postal address in the footer", "1"),
     ],
   },
   {
     id: "deliverability",
     title: "Deliverability",
     checks: [
-      ok("dkim", "From domain aligns with DKIM", "aligned", mono("d=example.net")),
-      ok("spf", "SPF includes the instance", "pass", mono("include:_spf.mail.example.com")),
-      ok("dmarc", "DMARC record is valid", "p=quarantine", mono("_dmarc.example.net")),
-      ok("size", "Body is small", "41 KB", "Gmail clips messages over 102 KB."),
-      ok("suppressed", "Suppressed addresses left out", "214"),
-      ok(
+      passed("dkim", "From domain aligns with DKIM", "aligned", mono("d=example.net")),
+      passed("spf", "SPF includes the instance", "pass", mono("include:_spf.mail.example.com")),
+      passed("dmarc", "DMARC record is valid", "p=quarantine", mono("_dmarc.example.net")),
+      passed("size", "Body is small", "41 KB", "Gmail clips messages over 102 KB."),
+      passed("suppressed", "Suppressed addresses left out", "214"),
+      passed(
         "steps",
         "New contacts go out in steps",
         "2 steps",
@@ -786,12 +737,7 @@ export function NewsletterChecksScreen({ scheduled = false }: { scheduled?: bool
             </PanelRow>
             <PanelRow label={person("Ana Souza", "requested, 14:44")} />
             <PanelRow
-              label={
-                <span className="af-author">
-                  <AuthorAvatar by={CLAUDE} />
-                  Claude Code, Ana Souza drafted it
-                </span>
-              }
+              label={<AuthorLine by={CLAUDE}>Claude Code, Ana Souza drafted it</AuthorLine>}
             />
           </PanelSection>
           <PanelSection title="When">
@@ -933,23 +879,30 @@ const INBOXES: Inbox[] = [
   },
 ];
 
-const num = (id: keyof Inbox, header: string, width: number): Column<Inbox> => ({
-  id,
-  header,
-  width,
-  align: "end",
-  mono: true,
-  cell: (row) => row[id],
-});
-
 const INBOX_COLUMNS: Column<Inbox>[] = [
   { id: "provider", header: "Provider", cell: (row) => row.provider },
-  num("sent", "Sent", 96),
-  num("delivered", "Delivered", 104),
-  num("opened", "Opened", 96),
-  num("clicked", "Clicked", 90),
-  num("spam", "Marked spam", 120),
+  numeric("sent", "Sent", 96, (row) => row.sent),
+  numeric("delivered", "Delivered", 104, (row) => row.delivered),
+  numeric("opened", "Opened", 96, (row) => row.opened),
+  numeric("clicked", "Clicked", 90, (row) => row.clicked),
+  numeric("spam", "Marked spam", 120, (row) => row.spam),
 ];
+
+const SENT_LINE = (
+  <>
+    Sent 11-03 09:00 UTC to 12,411 people, Product updates. <Status status="ok">Sent</Status>
+  </>
+);
+
+const SENT_ACTIONS = (
+  <>
+    <Button>Duplicate</Button>
+    <Button render={<a href="#infrastructure/messages?newsletter=october-product-update" />}>
+      Messages
+      <Ico name="arrow" />
+    </Button>
+  </>
+);
 
 type Link = { url: string; clicks: string };
 
@@ -962,23 +915,7 @@ const LINKS: Link[] = [
 
 export function NewsletterReportScreen() {
   return (
-    <Frame
-      current="report"
-      description={
-        <>
-          Sent 11-03 09:00 UTC to 12,411 people, Product updates. <Status status="ok">Sent</Status>
-        </>
-      }
-      actions={
-        <>
-          <Button>Duplicate</Button>
-          <Button render={<a href="#infrastructure/messages?newsletter=october-product-update" />}>
-            Messages
-            <Ico name="arrow" />
-          </Button>
-        </>
-      }
-    >
+    <Frame current="report" description={SENT_LINE} actions={SENT_ACTIONS}>
       <Metrics>
         <Metric label="Delivered" value="99.7" unit="%" detail="12,372 of 12,411, 39 bounced" />
         <Metric label="Opened" value="48.3" unit="%" detail="+3.5 pt vs last 10" tone="ok" />
@@ -991,10 +928,10 @@ export function NewsletterReportScreen() {
             label="People who opened in the first 24 hours, by the hour of their first open, split by whether they clicked"
             series={OPEN_SERIES}
             data={OPENS.map(([opened, clicked], i) => {
-              const hour = `${String((9 + i) % 24).padStart(2, "0")}:00`;
+              const label = hour(9 + i);
               return {
-                label: hour,
-                title: `Nov ${i < 15 ? 3 : 4}, ${hour}`,
+                label,
+                title: `Nov ${i < 15 ? 3 : 4}, ${label}`,
                 values: [opened - clicked, clicked],
               };
             })}
@@ -1007,14 +944,7 @@ export function NewsletterReportScreen() {
             label="Links"
             columns={[
               { id: "url", header: "Link", mono: true, cell: (l) => l.url },
-              {
-                id: "clicks",
-                header: "Clicks",
-                width: 72,
-                align: "end",
-                mono: true,
-                cell: (l) => l.clicks,
-              },
+              numeric("clicks", "Clicks", 72, (l: Link) => l.clicks),
             ]}
             rows={LINKS}
             rowKey={(l) => l.url}
@@ -1126,15 +1056,15 @@ const RECIPIENT_COLUMNS: Column<Recipient>[] = [
       const o = outcomeOf(r.outcome);
       return (
         <Status
-          status={o?.status ?? "ok"}
+          status={o.status}
           icon={r.outcome === "unsubscribed" ? <Ico name="ban" size={14} /> : undefined}
         >
-          {o?.word}
+          {o.word}
         </Status>
       );
     },
   },
-  { id: "at", header: "When, UTC", width: 120, align: "end", mono: true, cell: (r) => r.at },
+  numeric("at", "When, UTC", 120, (r) => r.at),
 ];
 
 export function NewsletterRecipientsScreen() {
@@ -1149,23 +1079,7 @@ export function NewsletterRecipientsScreen() {
       )
     : RECIPIENTS;
   return (
-    <Frame
-      current="recipients"
-      description={
-        <>
-          Sent 11-03 09:00 UTC to 12,411 people, Product updates. <Status status="ok">Sent</Status>
-        </>
-      }
-      actions={
-        <>
-          <Button>Duplicate</Button>
-          <Button render={<a href="#infrastructure/messages?newsletter=october-product-update" />}>
-            Messages
-            <Ico name="arrow" />
-          </Button>
-        </>
-      }
-    >
+    <Frame current="recipients" description={SENT_LINE} actions={SENT_ACTIONS}>
       <Toolbar>
         <Search label="Search name or email" />
         {picked ? (
@@ -1191,7 +1105,7 @@ export function NewsletterRecipientsScreen() {
         rowKey={(r) => r.id}
         rowHref={(r) => `#messaging/contacts/${r.id}`}
         rowNavigation
-        footer={footer(Number((picked?.count ?? "12,411").replace(/,/g, "")), true)}
+        footer={<More total={Number((picked?.count ?? "12,411").replace(/,/g, ""))} keysHint />}
       />
     </Frame>
   );
@@ -1224,34 +1138,13 @@ export function TopicsScreen() {
         label="Topics"
         columns={[
           { id: "name", header: "Topic", cell: (t) => t.name },
-          {
-            id: "people",
-            header: "People",
-            width: 120,
-            align: "end",
-            mono: true,
-            cell: (t) => t.people,
-          },
-          {
-            id: "sent",
-            header: "Newsletters sent",
-            width: 150,
-            align: "end",
-            mono: true,
-            cell: (t) => t.sent,
-          },
-          {
-            id: "last",
-            header: "Last sent",
-            width: 120,
-            align: "end",
-            mono: true,
-            cell: (t) => t.last,
-          },
+          numeric("people", "People", 120, (t: Topic) => t.people),
+          numeric("sent", "Newsletters sent", 150, (t: Topic) => t.sent),
+          numeric("last", "Last sent", 120, (t: Topic) => t.last),
         ]}
         rows={TOPICS}
         rowKey={(t) => t.name}
-        rowHref={(t) => `#messaging/topics/${t.name.toLowerCase().replace(/\s+/g, "-")}`}
+        rowHref={(t) => `#messaging/topics/${slug(t.name)}`}
         rowNavigation
       />
     </Console>

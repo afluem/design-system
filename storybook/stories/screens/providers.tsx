@@ -33,11 +33,9 @@ import {
   useShortcut,
   useToast,
 } from "@afluem/react";
-import { type ReactNode, useEffect, useState } from "react";
+import { useState } from "react";
 import { Console, Ico, Settings } from "./console.tsx";
-
-const mono = (text: ReactNode) => <span className="af-mono">{text}</span>;
-const muted = (text: ReactNode) => <span className="af-muted">{text}</span>;
+import { mono, muted, numeric, useHashParam } from "./parts.tsx";
 
 export const ACCOUNT = "123456789012";
 const ROLE_ARN = "arn:aws:iam::123456789012:role/afluem-observe";
@@ -392,18 +390,7 @@ const ACCESS_TABS: { id: Access; label: string }[] = [
   { id: "manual", label: "Manual" },
 ];
 
-function useAccessTab(): Access {
-  const [tab, setTab] = useState<Access>("terraform");
-  useEffect(() => {
-    const read = () => {
-      const id = new URLSearchParams(window.location.hash.split("?")[1] ?? "").get("access");
-      if (ACCESS_TABS.some((t) => t.id === id)) setTab(id as Access);
-    };
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
-  }, []);
-  return tab;
-}
+const ACCESS_IDS = ACCESS_TABS.map((t) => t.id);
 
 function AccessSteps({ tab, credentials }: { tab: Access; credentials: Credentials }) {
   if (tab === "terraform") {
@@ -715,14 +702,7 @@ const SETS: ConfigSet[] = [
 const SET_COLUMNS: Column<ConfigSet>[] = [
   { id: "name", header: "Configuration set", mono: true, cell: (s) => s.name },
   { id: "region", header: "Region", width: 100, mono: true, cell: (s) => s.region },
-  {
-    id: "identities",
-    header: "Default for",
-    width: 110,
-    align: "end",
-    mono: true,
-    cell: (s) => s.identities,
-  },
+  numeric("identities", "Default for", 110, (s) => s.identities),
   { id: "destinations", header: "Event destinations", width: 200, cell: (s) => s.destinations },
 ];
 
@@ -845,7 +825,7 @@ function ProviderAndMode() {
 }
 
 function AccessStep({ onVerify }: { onVerify: () => void }) {
-  const tab = useAccessTab();
+  const tab = useHashParam("access", ACCESS_IDS, "terraform");
   const [credentials, setCredentials] = useState<Credentials>("role");
   const label = ACCESS_TABS.find((t) => t.id === tab)?.label ?? "";
   return (
@@ -1183,15 +1163,8 @@ const CONNECTION_COLUMNS: Column<Connection>[] = [
   { id: "mode", header: "Mode", width: 100, cell: (c) => c.mode },
   { id: "access", header: "Account", width: 120, cell: access },
   { id: "health", header: "Health", width: 100, cell: () => <Status status="ok">Ok</Status> },
-  { id: "lag", header: "Queue lag", width: 100, align: "end", mono: true, cell: (c) => c.lag },
-  {
-    id: "last",
-    header: "Last event, UTC",
-    width: 140,
-    align: "end",
-    mono: true,
-    cell: (c) => c.last,
-  },
+  numeric("lag", "Queue lag", 100, (c) => c.lag),
+  numeric("last", "Last event, UTC", 140, (c) => c.last),
 ];
 
 function Providers() {

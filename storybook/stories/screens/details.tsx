@@ -25,10 +25,7 @@ import {
 } from "@afluem/react";
 import { useState } from "react";
 import { Console, Ico, RowMenu } from "./console.tsx";
-
-const dash = <span className="af-muted">-</span>;
-const actions = <span className="af-sr">Actions</span>;
-const mono = (text: string) => <span className="af-mono">{text}</span>;
+import { actionsHeader, dash, mono, numeric } from "./parts.tsx";
 
 const greeting: ReceiptLine[] = [
   { from: "C", text: "connect 203.0.113.26 -> mx1.example.net:25", ms: 31.2 },
@@ -400,7 +397,7 @@ const QUEUES: Queue[] = [
 
 const QUEUE_COLUMNS: Column<Queue>[] = [
   { id: "destination", header: "Destination", width: 200, mono: true, cell: (q) => q.destination },
-  { id: "queued", header: "Queued", width: 90, align: "end", mono: true, cell: (q) => q.queued },
+  numeric("queued", "Queued", 90, (q) => q.queued),
   {
     id: "reply",
     header: "Last reply",
@@ -409,25 +406,11 @@ const QUEUE_COLUMNS: Column<Queue>[] = [
     cell: (q) => q.reply ?? dash,
   },
   { id: "reason", header: "Reason", cell: (q) => q.reason ?? dash },
-  {
-    id: "oldest",
-    header: "Oldest",
-    width: 90,
-    align: "end",
-    mono: true,
-    cell: (q) => q.oldest ?? dash,
-  },
-  {
-    id: "next",
-    header: "Next try",
-    width: 100,
-    align: "end",
-    mono: true,
-    cell: (q) => q.next ?? dash,
-  },
+  numeric("oldest", "Oldest", 90, (q) => q.oldest ?? dash),
+  numeric("next", "Next try", 100, (q) => q.next ?? dash),
   {
     id: "actions",
-    header: actions,
+    header: actionsHeader,
     width: 52,
     cell: (q) => (
       <RowMenu name={q.destination}>
@@ -459,8 +442,8 @@ const LIMIT_COLUMNS: Column<Limit>[] = [
       </ShareBar>
     ),
   },
-  { id: "now", header: "Per minute", width: 110, align: "end", mono: true, cell: (l) => l.rate },
-  { id: "limit", header: "Limit", width: 90, align: "end", mono: true, cell: (l) => l.limit },
+  numeric("now", "Per minute", 110, (l) => l.rate),
+  numeric("limit", "Limit", 90, (l) => l.limit),
 ];
 
 export function QueuesScreen() {
@@ -584,18 +567,11 @@ const IP_COLUMNS: Column<Ip>[] = [
   { id: "pool", header: "Pool", width: 120, mono: true, cell: (ip) => ip.pool },
   { id: "ptr", header: "PTR", width: 220, mono: true, cell: (ip) => ip.ptr ?? dash },
   { id: "status", header: "Status", cell: (ip) => <Status status={ip.status}>{ip.word}</Status> },
-  { id: "sent", header: "Sent, 24h", width: 110, align: "end", mono: true, cell: (ip) => ip.sent },
-  {
-    id: "deferred",
-    header: "Deferred",
-    width: 120,
-    align: "end",
-    mono: true,
-    cell: (ip) => ip.deferred,
-  },
+  numeric("sent", "Sent, 24h", 110, (ip) => ip.sent),
+  numeric("deferred", "Deferred", 120, (ip) => ip.deferred),
   {
     id: "actions",
-    header: actions,
+    header: actionsHeader,
     width: 52,
     cell: (ip) => (
       <RowMenu name={ip.address}>

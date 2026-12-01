@@ -94,8 +94,7 @@ handles the delivery. The repository is
   `@afluem/tokens` and `@afluem/ui`; nothing Hugo-specific lives here.
 - A change to a rule updates `design.md` and, when the Storybook shows it, the
   matching story or MDX page under `storybook/stories` in the same change.
-- A change to a rule updates `design.md` in the same change. `README.md` and
-  `templates/README.md` follow the README rules in `design.md`.
+  `README.md` and `templates/README.md` follow the README rules in `design.md`.
 - Node.js 26, the active LTS, runs everything: `.nvmrc`, `engines` in
   `package.json` and `node-version` in every workflow move together, and
   pnpm stops on another major (`engineStrict` in `pnpm-workspace.yaml`,

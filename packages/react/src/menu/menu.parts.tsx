@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { cx } from "../internal/cx.ts";
+import { cx, resolveClassName } from "../internal/cx.ts";
 
 export const Root = BaseMenu.Root;
 export const Trigger = BaseMenu.Trigger;
@@ -20,9 +20,7 @@ export function Popup({ className, align = "end", sideOffset = 4, ...rest }: Pop
       <BaseMenu.Positioner align={align} sideOffset={sideOffset} className="af-menu-positioner">
         <BaseMenu.Popup
           {...rest}
-          className={(state) =>
-            cx("af-menu", typeof className === "function" ? className(state) : className)
-          }
+          className={(state) => cx("af-menu", resolveClassName(className, state))}
         />
       </BaseMenu.Positioner>
     </BaseMenu.Portal>
@@ -42,7 +40,7 @@ export function Item({ className, variant, ...rest }: ItemProps) {
         cx(
           "af-menu-item",
           variant === "danger" && "af-menu-item--danger",
-          typeof className === "function" ? className(state) : className,
+          resolveClassName(className, state),
         )
       }
     />

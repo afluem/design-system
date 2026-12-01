@@ -10,6 +10,7 @@ import {
 } from "@afluem/react";
 import type { ReactNode } from "react";
 import { Console, Ico } from "./console.tsx";
+import { numeric } from "./parts.tsx";
 
 const Messages = ({ children }: { children: ReactNode }) => (
   <Console view="infrastructure" page="messages">
@@ -112,7 +113,7 @@ const COLUMNS: Column<Message>[] = [
     ),
   },
   { id: "reply", header: "Reply", width: 100, mono: true, cell: (m) => m.reply },
-  { id: "time", header: "Time", width: 90, align: "end", mono: true, cell: (m) => m.time },
+  numeric("time", "Time", 90, (m) => m.time),
 ];
 
 export function PendingScreen() {

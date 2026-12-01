@@ -19,10 +19,9 @@ import {
 } from "@afluem/react";
 import { useRef, useState } from "react";
 import { Ico, RowMenu, Settings } from "./console.tsx";
+import { actionsHeader } from "./parts.tsx";
 
 const none = <span className="af-muted">No access</span>;
-
-const actions = <span className="af-sr">Actions</span>;
 
 type Member = {
   name: string;
@@ -97,7 +96,7 @@ const MEMBER_COLUMNS: Column<Member>[] = [
   },
   {
     id: "actions",
-    header: actions,
+    header: actionsHeader,
     width: 52,
     cell: (m) => (
       <RowMenu name={m.name}>
@@ -311,7 +310,7 @@ const KEY_COLUMNS: Column<ApiKey>[] = [
   },
   {
     id: "actions",
-    header: actions,
+    header: actionsHeader,
     width: 52,
     cell: (k) => (
       <RowMenu name={k.name}>
@@ -413,7 +412,7 @@ const CREDENTIAL_COLUMNS: Column<SmtpCredential>[] = [
   },
   {
     id: "actions",
-    header: actions,
+    header: actionsHeader,
     width: 52,
     cell: (c) => (
       <RowMenu name={c.username}>

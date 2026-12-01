@@ -3,6 +3,7 @@
 import type * as React from "react";
 import { useId, useRef, useState } from "react";
 import { cx } from "../internal/cx.ts";
+import { niceStep } from "../internal/nice-step.ts";
 import { type ChartTone, TONE } from "./sparkline.tsx";
 
 export interface TimeSeries {
@@ -60,13 +61,6 @@ const BASE = 168;
 const STRIP_TOP = 182;
 const STRIP_BASE = 210;
 
-function niceStep(max: number): number {
-  const raw = max / 3 || 1;
-  const power = 10 ** Math.floor(Math.log10(raw));
-  const unit = [1, 2, 2.5, 4, 5, 10].find((n) => n * power >= raw) ?? 10;
-  return unit * power;
-}
-
 const plain = (value: number) => {
   const text = value.toFixed(value !== 0 && Math.abs(value) < 10 ? 1 : 0);
   return text.endsWith(".0") ? text.slice(0, -2) : text;
@@ -105,7 +99,7 @@ export function TimeSeriesChart({
     ...series.flatMap((s) => s.values.filter((v): v is number => v !== null)),
     ...references.map((r) => r.value),
   ];
-  const step = niceStep(Math.max(...all, 0));
+  const step = niceStep(Math.max(...all, 0), [1, 2, 2.5, 4, 5, 10]);
   const [min, max] = domain ?? [0, step * 3];
   const y = (value: number) => BASE - ((value - min) / (max - min || 1)) * (BASE - TOP);
   const ticks = [0, 1, 2, 3].map((k) => min + ((max - min) * k) / 3);

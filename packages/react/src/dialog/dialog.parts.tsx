@@ -2,7 +2,7 @@
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type * as React from "react";
-import { cx } from "../internal/cx.ts";
+import { cx, resolveClassName } from "../internal/cx.ts";
 
 export const Root = BaseDialog.Root;
 export const Trigger = BaseDialog.Trigger;
@@ -18,9 +18,7 @@ export function Backdrop({ className, ...rest }: BaseDialog.Backdrop.Props) {
   return (
     <BaseDialog.Backdrop
       {...rest}
-      className={(state) =>
-        cx("af-backdrop", typeof className === "function" ? className(state) : className)
-      }
+      className={(state) => cx("af-backdrop", resolveClassName(className, state))}
     />
   );
 }
@@ -38,12 +36,7 @@ export function Popup({ className, wide = false, children, ...rest }: PopupProps
       <BaseDialog.Popup
         {...rest}
         className={(state) =>
-          cx(
-            "af-dialog",
-            "af-layer",
-            wide && "af-dialog--wide",
-            typeof className === "function" ? className(state) : className,
-          )
+          cx("af-dialog", "af-layer", wide && "af-dialog--wide", resolveClassName(className, state))
         }
       >
         {children}

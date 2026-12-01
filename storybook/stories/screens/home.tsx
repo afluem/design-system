@@ -13,11 +13,9 @@ import {
   Status,
   Toolbar,
 } from "@afluem/react";
-import { CLAUDE, CURSOR } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
-import { Author, JOURNEYS, type Journey } from "./lists.tsx";
-
-const dash = <span className="af-muted">-</span>;
+import { JOURNEYS, type Journey } from "./lists.tsx";
+import { authorWhen, CLAUDE, CURSOR, dash, numeric } from "./parts.tsx";
 
 const HOME_COLUMNS: Column<Journey>[] = [
   { id: "name", header: "Journey", cell: (j) => j.name },
@@ -31,36 +29,10 @@ const HOME_COLUMNS: Column<Journey>[] = [
       </Status>
     ),
   },
-  {
-    id: "inside",
-    header: "In it now",
-    width: 140,
-    align: "end",
-    mono: true,
-    cell: (j) => j.inside ?? dash,
-  },
-  {
-    id: "sent",
-    header: "Sent, 7 days",
-    width: 120,
-    align: "end",
-    mono: true,
-    cell: (j) => j.sent ?? dash,
-  },
-  {
-    id: "delivered",
-    header: "Delivered",
-    width: 110,
-    align: "end",
-    mono: true,
-    cell: (j) => j.delivered ?? dash,
-  },
-  {
-    id: "change",
-    header: "Last change",
-    width: 140,
-    cell: (j) => <Author by={j.by} when={j.when} />,
-  },
+  numeric("inside", "In it now", 140, (j) => j.inside ?? dash),
+  numeric("sent", "Sent, 7 days", 120, (j) => j.sent ?? dash),
+  numeric("delivered", "Delivered", 110, (j) => j.delivered ?? dash),
+  { id: "change", header: "Last change", width: 140, cell: (j) => authorWhen(j.by, j.when) },
 ];
 
 const review = (id: string) => (

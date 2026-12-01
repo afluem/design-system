@@ -2,7 +2,6 @@ import {
   type Author,
   AuthorAvatar,
   AuthorShare,
-  Avatar,
   authorName,
   BarChart,
   type BarSeries,
@@ -27,7 +26,6 @@ import {
   JourneyPath,
   KeyValue,
   Legend,
-  ListSearch,
   Metric,
   Metrics,
   PageHeader,
@@ -42,13 +40,25 @@ import {
   Toolbar,
   Tooltip,
 } from "@afluem/react";
-import { type CSSProperties, type ReactNode, useState } from "react";
-import { CLAUDE, CURSOR } from "./agents.tsx";
+import { type ReactNode, useState } from "react";
 import { Console, Ico } from "./console.tsx";
+import {
+  ACME_LOGO,
+  AuthorLine,
+  CLAUDE,
+  CURSOR,
+  dash,
+  EMAIL_TEXT,
+  emailFooter,
+  HELVETICA,
+  mono,
+  numeric,
+  passed,
+  person,
+  Search,
+  slug,
+} from "./parts.tsx";
 
-const HELVETICA = "Helvetica, Arial, sans-serif";
-const dash = <span className="af-muted">-</span>;
-const mono = (text: string) => <span className="af-mono">{text}</span>;
 const by = (name: Author) => <AuthorAvatar by={name} />;
 
 type Status4 = "draft" | "review" | "live" | "paused";
@@ -143,31 +153,9 @@ const ROW_COLUMNS: Column<Row>[] = [
       ) : undefined,
   },
   { id: "trigger", header: "Trigger", width: 230, cell: (r) => r.trigger, detail: (r) => r.topic },
-  {
-    id: "inside",
-    header: "In it now",
-    width: 100,
-    align: "end",
-    mono: true,
-    cell: (r) => r.inside ?? dash,
-  },
-  {
-    id: "sent",
-    header: "Emails sent",
-    width: 110,
-    align: "end",
-    mono: true,
-    cell: (r) => r.sent ?? dash,
-  },
-  {
-    id: "result",
-    header: "Result",
-    width: 120,
-    align: "end",
-    mono: true,
-    cell: (r) => r.result ?? dash,
-    detail: (r) => r.resultWord,
-  },
+  numeric("inside", "In it now", 100, (r) => r.inside ?? dash),
+  numeric("sent", "Emails sent", 110, (r) => r.sent ?? dash),
+  { ...numeric("result", "Result", 120, (r) => r.result ?? dash), detail: (r) => r.resultWord },
 ];
 
 const openHref = (r: Row) =>
@@ -177,15 +165,7 @@ const openHref = (r: Row) =>
       ? `#messaging/journeys/${r.id}`
       : `#messaging/journeys/${r.id}/report`;
 
-const count = (word: string, n: number) => (
-  <>
-    {word}
-    <span className="af-count">{n}</span>
-  </>
-);
-
 export function JourneysScreen() {
-  const [q, setQ] = useState("");
   return (
     <Console view="messaging" page="journeys">
       <PageHeader
@@ -203,19 +183,20 @@ export function JourneysScreen() {
         label="Journeys"
         current="all"
         tabs={[
-          { id: "all", label: count("All", 4), href: "#messaging/journeys" },
-          { id: "draft", label: count("Drafts", 1), href: "#messaging/journeys?status=draft" },
+          { id: "all", label: "All", href: "#messaging/journeys", count: 4 },
+          { id: "draft", label: "Drafts", href: "#messaging/journeys?status=draft", count: 1 },
           {
             id: "review",
-            label: count("In review", 1),
+            label: "In review",
             href: "#messaging/journeys?status=in_review",
+            count: 1,
           },
-          { id: "live", label: count("Live", 1), href: "#messaging/journeys?status=live" },
-          { id: "paused", label: count("Paused", 1), href: "#messaging/journeys?status=paused" },
+          { id: "live", label: "Live", href: "#messaging/journeys?status=live", count: 1 },
+          { id: "paused", label: "Paused", href: "#messaging/journeys?status=paused", count: 1 },
         ]}
       />
       <Toolbar>
-        <ListSearch value={q} onSearch={setQ} label="Search journeys" />
+        <Search label="Search journeys" />
       </Toolbar>
       <DataTable
         label="Journeys"
@@ -248,7 +229,7 @@ function Frame({
   actions: ReactNode;
   children: ReactNode;
 }) {
-  const base = `#messaging/journeys/${name.toLowerCase().replace(/\s+/g, "-")}`;
+  const base = `#messaging/journeys/${slug(name)}`;
   const started = status === "live" || status === "paused";
   return (
     <Console view="messaging" page="journeys">
@@ -435,10 +416,7 @@ function StepPanel({ id }: { id: string }) {
       <Panel label="Step">
         <PanelSection title="Wait 1">
           <PanelRow label="Last changed by" note="11-12 14:40 UTC">
-            <span className="af-author">
-              {by("Ana Souza")}
-              Ana Souza
-            </span>
+            <AuthorLine by="Ana Souza">Ana Souza</AuthorLine>
           </PanelRow>
         </PanelSection>
         <PanelSection title="Settings">
@@ -467,7 +445,7 @@ function StepPanel({ id }: { id: string }) {
     );
   }
   const step = TRIAL[id] ?? TRIAL.welcome;
-  if (id === "trigger" || !step) {
+  if (id === "trigger") {
     return (
       <Panel label="Journey">
         <PanelSection title="Trigger">
@@ -490,10 +468,7 @@ function StepPanel({ id }: { id: string }) {
     <Panel label="Step">
       <PanelSection title={step.kind === "Email" ? "Email" : step.kind}>
         <PanelRow label="Last changed by" note="10-03 11:20 UTC">
-          <span className="af-author">
-            {by(step.by)}
-            {authorName(step.by)}
-          </span>
+          <AuthorLine by={step.by}>{authorName(step.by)}</AuthorLine>
         </PanelRow>
         {step.kind === "Email" ? (
           <>
@@ -534,23 +509,23 @@ export function JourneyScreen({ step = "wait1" }: { step?: string } = {}) {
     >
       <div className="af-split">
         <Journey label="Trial onboarding">
-          <Node step={TRIAL.trigger as Step} selected={selected} onSelect={pick} />
+          <Node step={TRIAL.trigger} selected={selected} onSelect={pick} />
           <JourneyEdge />
-          <Node step={TRIAL.welcome as Step} selected={selected} onSelect={pick} />
+          <Node step={TRIAL.welcome} selected={selected} onSelect={pick} />
           <JourneyEdge />
-          <Node step={TRIAL.wait1 as Step} selected={selected} onSelect={pick} />
+          <Node step={TRIAL.wait1} selected={selected} onSelect={pick} />
           <JourneyEdge />
-          <Node step={TRIAL.campaign as Step} selected={selected} onSelect={pick} />
+          <Node step={TRIAL.campaign} selected={selected} onSelect={pick} />
           <JourneyBranch>
             <JourneyPath label="Yes, 66">
               <JourneyExit label="Sent a campaign" count="66" />
             </JourneyPath>
             <JourneyPath label="No, 432">
-              <Node step={TRIAL.guide as Step} selected={selected} onSelect={pick} />
+              <Node step={TRIAL.guide} selected={selected} onSelect={pick} />
               <JourneyEdge />
-              <Node step={TRIAL.wait2 as Step} selected={selected} onSelect={pick} />
+              <Node step={TRIAL.wait2} selected={selected} onSelect={pick} />
               <JourneyEdge />
-              <Node step={TRIAL.week as Step} selected={selected} onSelect={pick} />
+              <Node step={TRIAL.week} selected={selected} onSelect={pick} />
               <JourneyEdge />
               <JourneyExit label="Finished the series" count="400" />
             </JourneyPath>
@@ -561,8 +536,6 @@ export function JourneyScreen({ step = "wait1" }: { step?: string } = {}) {
     </Frame>
   );
 }
-
-const body: CSSProperties = { margin: 0, fontSize: 15, lineHeight: "23px" };
 
 export function JourneyEmailScreen() {
   return (
@@ -584,9 +557,7 @@ export function JourneyEmailScreen() {
             />
           </EditorRow>
           <EditorRow by={CLAUDE}>
-            <EditorBlock style={{ paddingTop: 24 }}>
-              <div style={{ font: `700 20px/1 ${HELVETICA}`, letterSpacing: "-0.02em" }}>acme</div>
-            </EditorBlock>
+            <EditorBlock style={{ paddingTop: 24 }}>{ACME_LOGO}</EditorBlock>
           </EditorRow>
           <EditorRow by={CLAUDE}>
             <EditorBlock>
@@ -597,7 +568,7 @@ export function JourneyEmailScreen() {
           </EditorRow>
           <EditorRow by="Ana Souza">
             <EditorBlock selected>
-              <p style={body}>
+              <p style={EMAIL_TEXT}>
                 Hi {"{first_name}"}, your trial is ready. Import a list and send your first campaign
                 today.
               </p>
@@ -621,16 +592,7 @@ export function JourneyEmailScreen() {
           </EditorRow>
           <EditorRow by={CLAUDE}>
             <EditorBlock style={{ paddingTop: 20, paddingBottom: 24 }}>
-              <p
-                style={{
-                  margin: 0,
-                  paddingTop: 14,
-                  borderTop: "1px solid #e5e7eb",
-                  fontSize: 12,
-                  lineHeight: "18px",
-                  color: "#6b7280",
-                }}
-              >
+              <p style={emailFooter(14)}>
                 Acme, 100 Example Street. You get this because you subscribed to Tips.{" "}
                 <u>Unsubscribe</u> or <u>choose topics</u>.
               </p>
@@ -665,53 +627,48 @@ export function JourneyEmailScreen() {
   );
 }
 
-const ok = (id: string, title: string, value: string, detail?: ReactNode) => ({
-  id,
-  status: "ok" as const,
-  title,
-  value,
-  detail,
-});
-
 const passedChecks: CheckGroup[] = [
   {
     id: "trigger",
     title: "Trigger",
     checks: [
-      ok("topic", "Emails belong to Offers", "1"),
-      ok("contacts", "Contacts match the trigger", "11 a week"),
+      passed("topic", "Emails belong to Offers", "1"),
+      passed("contacts", "Contacts match the trigger", "11 a week"),
     ],
   },
   {
     id: "paths",
     title: "Paths",
-    checks: [ok("loop", "No loop", "0"), ok("spacing", "A wait between every two emails", "1")],
+    checks: [
+      passed("loop", "No loop", "0"),
+      passed("spacing", "A wait between every two emails", "1"),
+    ],
   },
   {
     id: "content",
     title: "Content",
-    checks: [ok("subjects", "Every email has a subject that fits", "2 of 2")],
+    checks: [passed("subjects", "Every email has a subject that fits", "2 of 2")],
   },
   {
     id: "law",
     title: "Law",
     checks: [
-      ok(
+      passed(
         "unsubscribe",
         "Unsubscribe link in every email",
         "2 of 2",
         <>Footer link and {mono("List-Unsubscribe-Post")}, for Offers only.</>,
       ),
-      ok("address", "Postal address in every footer", "2 of 2"),
+      passed("address", "Postal address in every footer", "2 of 2"),
     ],
   },
   {
     id: "deliverability",
     title: "Deliverability",
     checks: [
-      ok("from", "example.net is verified", "verified", mono("hello@example.net")),
-      ok("suppressed", "Suppressed contacts never enter", "178"),
-      ok("spf", "SPF includes the instance", "pass", mono("include:_spf.mail.example.com")),
+      passed("from", "example.net is verified", "verified", mono("hello@example.net")),
+      passed("suppressed", "Suppressed contacts never enter", "178"),
+      passed("spf", "SPF includes the instance", "pass", mono("include:_spf.mail.example.com")),
     ],
   },
 ];
@@ -741,7 +698,7 @@ function winBackChecks(fixed: boolean, onFix: () => void): CheckGroup[] {
     { id: "improve", title: "To improve", checks: fixed ? [fallback] : [exit, fallback] },
     ...passedChecks.map((g) =>
       g.id === "paths" && fixed
-        ? { ...g, checks: [ok("exits", "Every path ends in an exit", "0"), ...g.checks] }
+        ? { ...g, checks: [passed("exits", "Every path ends in an exit", "0"), ...g.checks] }
         : g,
     ),
   ];
@@ -795,32 +752,11 @@ export function JourneyChecksScreen({ fixed = false }: { fixed?: boolean } = {})
         />
         <Panel label="Review and turn on">
           <PanelSection title="Review">
-            <PanelRow
-              label={
-                <span className="af-author">
-                  <Avatar kind="person" name="Tiago Ferraz" />
-                  <b>Tiago Ferraz</b> reviewer
-                </span>
-              }
-            >
+            <PanelRow label={person("Tiago Ferraz", "reviewer")}>
               <Status status="info">Waiting</Status>
             </PanelRow>
-            <PanelRow
-              label={
-                <span className="af-author">
-                  <Avatar kind="person" name="Ana Souza" />
-                  <b>Ana Souza</b> asked, 14:02
-                </span>
-              }
-            />
-            <PanelRow
-              label={
-                <span className="af-author">
-                  <AuthorAvatar by={CURSOR} />
-                  Built by Cursor, Tiago Ferraz
-                </span>
-              }
-            />
+            <PanelRow label={person("Ana Souza", "asked, 14:02")} />
+            <PanelRow label={<AuthorLine by={CURSOR}>Built by Cursor, Tiago Ferraz</AuthorLine>} />
           </PanelSection>
           <PanelSection title="Who enters">
             <PanelRow label="When it turns on">
@@ -934,15 +870,6 @@ const STEP_ROWS: StepRow[] = [
   },
 ];
 
-const num = (id: keyof StepRow, header: string, width: number): Column<StepRow> => ({
-  id,
-  header,
-  width,
-  align: "end",
-  mono: true,
-  cell: (r) => r[id] ?? "-",
-});
-
 type Where = { id: string; where: string; why: string; count: string };
 
 const WHERE: Where[] = [
@@ -987,14 +914,7 @@ export function JourneyReportScreen() {
             label="Where they are"
             columns={[
               { id: "where", header: "Step", cell: (w) => w.where, detail: (w) => w.why },
-              {
-                id: "count",
-                header: "Contacts",
-                width: 96,
-                align: "end",
-                mono: true,
-                cell: (w) => w.count,
-              },
+              numeric("count", "Contacts", 96, (w: Where) => w.count),
             ]}
             rows={WHERE}
             rowKey={(w) => w.id}
@@ -1007,11 +927,11 @@ export function JourneyReportScreen() {
           label="Steps"
           columns={[
             { id: "title", header: "Step", cell: (r) => r.title, detail: (r) => r.label },
-            num("reached", "Reached", 96),
-            num("here", "Here now", 96),
-            num("opened", "Opened", 90),
-            num("clicked", "Clicked", 90),
-            num("left", "Left here", 96),
+            numeric("reached", "Reached", 96, (r: StepRow) => r.reached),
+            numeric("here", "Here now", 96, (r: StepRow) => r.here),
+            numeric("opened", "Opened", 90, (r: StepRow) => r.opened ?? "-"),
+            numeric("clicked", "Clicked", 90, (r: StepRow) => r.clicked ?? "-"),
+            numeric("left", "Left here", 96, (r: StepRow) => r.left),
           ]}
           rows={STEP_ROWS}
           rowKey={(r) => r.id}

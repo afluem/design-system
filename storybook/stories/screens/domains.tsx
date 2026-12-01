@@ -12,8 +12,7 @@ import {
   Tabs,
 } from "@afluem/react";
 import { Console, Ico } from "./console.tsx";
-
-const dash = <span className="af-muted">-</span>;
+import { dash, numeric } from "./parts.tsx";
 
 type Domain = {
   id: string;
@@ -89,7 +88,7 @@ const DOMAIN_COLUMNS: Column<Domain>[] = [
     width: 120,
     cell: (d) => <Status status={d.status}>{d.word}</Status>,
   },
-  { id: "records", header: "Records", width: 90, align: "end", mono: true, cell: (d) => d.records },
+  numeric("records", "Records", 90, (d) => d.records),
   {
     id: "zone",
     header: "Route 53 zone",

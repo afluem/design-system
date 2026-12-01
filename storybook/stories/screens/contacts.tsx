@@ -1,8 +1,6 @@
 import {
   Alert,
   AlertMark,
-  AuthorAvatar,
-  Avatar,
   Button,
   Card,
   Checkbox,
@@ -32,14 +30,10 @@ import {
   useToast,
 } from "@afluem/react";
 import { type ReactNode, useRef, useState } from "react";
-import { CLAUDE } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
-import { footer, Search } from "./lists.tsx";
+import { AuthorLine, CLAUDE, dash, More, mono, numeric, Search } from "./parts.tsx";
 
-const dash = <span className="af-muted">-</span>;
-const mono = (text: string) => <span className="af-mono">{text}</span>;
-
-export const TOPIC_NAMES = ["Product updates", "Offers", "Tips", "Events"];
+const TOPIC_NAMES = ["Product updates", "Offers", "Tips", "Events"];
 
 type State = { status: StatusKind; word: string; ban?: boolean };
 
@@ -174,7 +168,7 @@ const CONTACT_COLUMNS: Column<Contact>[] = [
     cell: (c) => (c.topics.length > 0 ? c.topics.join(", ") : dash),
   },
   { id: "status", header: "Status", width: 140, cell: (c) => state(c.state) },
-  { id: "added", header: "Added, UTC", width: 120, align: "end", mono: true, cell: (c) => c.added },
+  numeric("added", "Added, UTC", 120, (c) => c.added),
   {
     id: "activity",
     header: "Last activity",
@@ -337,7 +331,7 @@ export function ContactsScreen() {
         rowKey={(c) => c.id}
         rowHref={(c) => `#messaging/contacts/${c.id}`}
         rowNavigation
-        footer={footer(21996, true)}
+        footer={<More total={21996} keysHint />}
       />
     </Console>
   );
@@ -348,7 +342,7 @@ type Received = { id: string; name: string; topic: string; sent: string; outcome
 const RECEIVED_COLUMNS: Column<Received>[] = [
   { id: "name", header: "Newsletter", cell: (r) => r.name },
   { id: "topic", header: "Topic", width: 170, cell: (r) => r.topic },
-  { id: "sent", header: "Sent, UTC", width: 130, align: "end", mono: true, cell: (r) => r.sent },
+  numeric("sent", "Sent, UTC", 130, (r) => r.sent),
   { id: "outcome", header: "Outcome", width: 160, cell: (r) => state(r.outcome) },
 ];
 
@@ -537,7 +531,7 @@ export function ContactScreen({ suppressed = false }: { suppressed?: boolean } =
   );
 }
 
-type Column_ = { name: string; samples: string; field: string };
+type FileColumn = { name: string; samples: string; field: string };
 
 const FIELDS = [
   ["email", "Email"],
@@ -548,7 +542,7 @@ const FIELDS = [
   ["ignore", "Leave out"],
 ] as const;
 
-const FILE_COLUMNS: Column_[] = [
+const FILE_COLUMNS: FileColumn[] = [
   { name: "email", samples: "noa.brenner@example.com, ilse.iversen@example.net", field: "email" },
   { name: "first_name", samples: "Noa, Ilse, Tobias", field: "first_name" },
   { name: "last_name", samples: "Brenner, Iversen, Prieto", field: "last_name" },
@@ -605,7 +599,7 @@ const SKIPPED: Skip[] = [
 ];
 
 const SKIP_COLUMNS: Column<Skip>[] = [
-  { id: "row", header: "Row", width: 80, align: "end", mono: true, cell: (s) => String(s.row) },
+  numeric("row", "Row", 80, (s) => String(s.row)),
   {
     id: "value",
     header: "Address",
@@ -615,12 +609,7 @@ const SKIP_COLUMNS: Column<Skip>[] = [
   { id: "reason", header: "Reason", width: 200, cell: (s) => s.reason },
 ];
 
-const byAgent = (
-  <span className="af-author">
-    <AuthorAvatar by={CLAUDE} />
-    Mapped by Claude Code, Ana Souza
-  </span>
-);
+const byAgent = <AuthorLine by={CLAUDE}>Mapped by Claude Code, Ana Souza</AuthorLine>;
 
 function ImportResult({ topics, fields }: { topics: string[]; fields: string[] }) {
   return (
@@ -664,14 +653,7 @@ function ImportResult({ topics, fields }: { topics: string[]; fields: string[] }
           </PanelSection>
           <PanelSection title="Who">
             <PanelRow label={byAgent}>{mono("14:38")}</PanelRow>
-            <PanelRow
-              label={
-                <span className="af-author">
-                  <Avatar kind="person" name="Ana Souza" />
-                  Confirmed by Ana Souza
-                </span>
-              }
-            >
+            <PanelRow label={<AuthorLine by="Ana Souza">Confirmed by Ana Souza</AuthorLine>}>
               {mono("14:41")}
             </PanelRow>
           </PanelSection>
@@ -692,7 +674,7 @@ export function ContactImportScreen({ done = false }: { done?: boolean } = {}) {
   const [topics, setTopics] = useState<string[]>(done ? ["Product updates", "Tips"] : []);
   const [imported, setImported] = useState(done);
   const emails = fields.filter((f) => f === "email").length;
-  const mapping: Column<Column_>[] = [
+  const mapping: Column<FileColumn>[] = [
     { id: "name", header: "Column", width: 180, mono: true, cell: (c) => c.name },
     {
       id: "samples",

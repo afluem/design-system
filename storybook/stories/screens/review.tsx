@@ -15,8 +15,8 @@ import {
   useToast,
 } from "@afluem/react";
 import { type ReactNode, useState } from "react";
-import { CLAUDE, CURSOR } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
+import { CLAUDE, CURSOR } from "./parts.tsx";
 
 type Kind = "Newsletter" | "Journey" | "Contact import";
 

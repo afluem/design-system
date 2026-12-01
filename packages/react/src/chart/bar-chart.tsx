@@ -3,6 +3,7 @@
 import type * as React from "react";
 import { useRef, useState } from "react";
 import { cx } from "../internal/cx.ts";
+import { niceStep } from "../internal/nice-step.ts";
 import { type ChartTone, TONE } from "./sparkline.tsx";
 
 export interface BarSeries {
@@ -35,13 +36,6 @@ const W = 720;
 const LEFT = 34;
 const BASE = 160;
 const TOP = 6;
-
-function niceStep(max: number): number {
-  const raw = max / 3 || 1;
-  const power = 10 ** Math.floor(Math.log10(raw));
-  const unit = [1, 2, 4, 5, 10].find((n) => n * power >= raw) ?? 10;
-  return unit * power;
-}
 
 /** The colors of a chart, named. A chart's legend is text, never color alone. */
 export function Legend({
@@ -76,7 +70,7 @@ export function BarChart({
   const svg = useRef<SVGSVGElement>(null);
   const [active, setActive] = useState<number | null>(null);
   const totals = data.map((bucket) => bucket.values.reduce((sum, value) => sum + value, 0));
-  const step = niceStep(Math.max(...totals, 1));
+  const step = niceStep(Math.max(...totals, 1), [1, 2, 4, 5, 10]);
   const max = step * 3;
   const scale = (BASE - TOP) / max;
   const n = Math.max(data.length, 1);

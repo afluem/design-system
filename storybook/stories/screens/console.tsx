@@ -15,6 +15,7 @@ import {
 } from "@afluem/react";
 import { type ReactNode, useMemo, useState } from "react";
 import { PATHS } from "../lib.js";
+import { slug } from "./parts.tsx";
 
 export function Ico({ name, size = 16 }: { name: string; size?: number }) {
   return (
@@ -35,9 +36,9 @@ export function Ico({ name, size = 16 }: { name: string; size?: number }) {
 }
 
 const page = (view: string, label: string, icon: PageIconName, key: string, count?: number) => ({
-  id: label.toLowerCase().replace(/\s+/g, "-"),
+  id: slug(label),
   label,
-  href: `#${view}/${label.toLowerCase().replace(/\s+/g, "-")}`,
+  href: `#${view}/${slug(label)}`,
   key,
   icon: <PageIcon name={icon} />,
   count,
@@ -182,13 +183,13 @@ export function Console({
 }
 
 const setting = (label: string, icon: PageIconName) => ({
-  id: label.toLowerCase().replace(/\s+/g, "-"),
+  id: slug(label),
   label,
-  href: `#settings/${label.toLowerCase().replace(/\s+/g, "-")}`,
+  href: `#settings/${slug(label)}`,
   icon: <PageIcon name={icon} />,
 });
 
-export const SETTINGS: SettingsGroup[] = [
+const SETTINGS: SettingsGroup[] = [
   {
     label: "Workspace",
     pages: [
