@@ -30,7 +30,7 @@ export interface RangePickerProps<Preset extends string> {
   /** The preset on screen, or "custom" when a range picked on the calendar is. */
   value: Preset | "custom";
   onValueChange: (value: Preset) => void;
-  /** The range picked on the calendar, drawn on it and named on the button. */
+  /** The range picked on the calendar, drawn on it and named on the button; the calendar opens on its first month. */
   range?: TimeRange;
   /** Called with whole UTC days, from 00:00 of the first to 00:00 after the last. */
   onRangeChange: (range: TimeRange) => void;
@@ -205,7 +205,7 @@ export function RangePicker<Preset extends string>({
               onSelect={pick}
               resetOnSelect
               weekStartsOn={0}
-              defaultMonth={shown?.to ?? (last !== undefined ? toDate(last) : undefined)}
+              defaultMonth={shown?.from ?? (last !== undefined ? toDate(last) : undefined)}
               startMonth={first !== undefined ? toDate(first) : undefined}
               endMonth={last !== undefined ? toDate(last) : undefined}
               disabled={[

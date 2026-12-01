@@ -87,4 +87,28 @@ describe("RangePicker", () => {
     renderPicker({ value: "custom", range: { from: "2026-11-20 00:00", to: "2026-11-25 00:00" } });
     expect(screen.getByRole("button", { name: "Range: Nov 20 - Nov 24" })).toBeTruthy();
   });
+
+  it("opens on the month the range starts, so a range across months shows its days", async () => {
+    render(
+      <RangePicker
+        presets={[
+          {
+            value: "24h",
+            label: "Last 24 hours",
+            range: { from: "2026-11-30 01:00", to: "2026-12-01 01:00" },
+          },
+        ]}
+        value="24h"
+        onValueChange={() => {}}
+        onRangeChange={() => {}}
+        min="2026-11-25"
+        max="2026-12-01"
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Range: Last 24 hours" }));
+    expect(await screen.findByText("November 2026")).toBeTruthy();
+    expect(screen.getByRole("button", { name: /November 27, 2026/ }).hasAttribute("disabled")).toBe(
+      false,
+    );
+  });
 });
