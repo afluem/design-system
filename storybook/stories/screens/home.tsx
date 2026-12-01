@@ -6,23 +6,15 @@ import {
   Card,
   type Column,
   DataTable,
-  Dialog,
-  Field,
-  FileDrop,
-  FilterChip,
-  Input,
   ItemList,
   Metric,
   Metrics,
   PageHeader,
-  RadioGroup,
   Status,
-  type StatusKind,
   Toolbar,
 } from "@afluem/react";
-import { useRef, useState } from "react";
 import { Console, Ico } from "./console.tsx";
-import { Author, footer, JOURNEYS, type Journey, Search } from "./lists.tsx";
+import { Author, JOURNEYS, type Journey } from "./lists.tsx";
 
 const dash = <span className="af-muted">-</span>;
 
@@ -85,7 +77,7 @@ export function HomeScreen() {
         title="Home"
         actions={
           <>
-            <Button>
+            <Button render={<a href="#messaging/contacts/import" />}>
               <Ico name="upload" />
               Import contacts
             </Button>
@@ -120,7 +112,7 @@ export function HomeScreen() {
           icon={<Ico name="users" />}
           label="In a journey now"
           value="1,251"
-          detail="of 6,480 contacts"
+          detail="of 21,996 contacts"
         />
         <Metric
           href="#infrastructure/messages"
@@ -205,174 +197,6 @@ export function HomeScreen() {
           rowHref={(j) => `#messaging/journeys/${j.name}`}
         />
       </div>
-    </Console>
-  );
-}
-
-type Contact = {
-  email: string;
-  name: string;
-  company: string;
-  list: string;
-  status: StatusKind;
-  word: string;
-  journey: string | null;
-};
-
-const CONTACTS: Contact[] = [
-  {
-    email: "lena@example.org",
-    name: "Lena",
-    company: "Northfield",
-    list: "Trial sign-ups, November",
-    status: "ok",
-    word: "Subscribed",
-    journey: "Welcome series",
-  },
-  {
-    email: "rafael@example.net",
-    name: "Rafael",
-    company: "Casa Lume",
-    list: "Trial sign-ups, November",
-    status: "ok",
-    word: "Subscribed",
-    journey: "Welcome series",
-  },
-  {
-    email: "kim@example.com",
-    name: "Kim",
-    company: "Orbit Labs",
-    list: "Customers",
-    status: "ok",
-    word: "Subscribed",
-    journey: "Renewal reminders",
-  },
-  {
-    email: "noor@example.org",
-    name: "Noor",
-    company: "Fernhill",
-    list: "Customers",
-    status: "unknown",
-    word: "Unsubscribed",
-    journey: null,
-  },
-  {
-    email: "ola@example.net",
-    name: "Ola",
-    company: "Brightside",
-    list: "Customers",
-    status: "fail",
-    word: "Suppressed",
-    journey: null,
-  },
-];
-
-const CONTACT_COLUMNS: Column<Contact>[] = [
-  { id: "email", header: "Email", cell: (c) => c.email },
-  { id: "name", header: "First name", width: 120, cell: (c) => c.name },
-  {
-    id: "company",
-    header: "Company",
-    width: 140,
-    cell: (c) => <span className="af-muted">{c.company}</span>,
-  },
-  { id: "list", header: "List", width: 220, cell: (c) => c.list },
-  {
-    id: "status",
-    header: "Status",
-    width: 140,
-    cell: (c) => (
-      <Status
-        status={c.status}
-        icon={c.status === "unknown" ? <Ico name="ban" size={14} /> : undefined}
-      >
-        {c.word}
-      </Status>
-    ),
-  },
-  { id: "journey", header: "In journey", width: 170, cell: (c) => c.journey ?? dash },
-];
-
-export function ContactsImportScreen() {
-  const [open, setOpen] = useState(true);
-  const [file, setFile] = useState<{ name: string; detail: string } | undefined>({
-    name: "trial-signups-nov.csv",
-    detail: "1,240 rows, 6 columns",
-  });
-  const [consent, setConsent] = useState("account");
-  const list = useRef<HTMLInputElement>(null);
-  return (
-    <Console view="messaging" page="contacts">
-      <PageHeader
-        title="Contacts"
-        count="6,480"
-        actions={
-          <>
-            <Button>Export CSV</Button>
-            <Button variant="primary" onClick={() => setOpen(true)}>
-              <Ico name="upload" />
-              Import contacts
-            </Button>
-          </>
-        }
-      />
-      <Toolbar>
-        <Search label="Search email or name" />
-        <FilterChip label="List" />
-        <FilterChip label="Status" />
-        <FilterChip label="In journey" />
-      </Toolbar>
-      <DataTable
-        label="Contacts"
-        columns={CONTACT_COLUMNS}
-        rows={CONTACTS}
-        rowKey={(c) => c.email}
-        rowHref={(c) => `#messaging/contacts/${c.email}`}
-        rowNavigation
-        footer={footer(6480)}
-      />
-      <Dialog.Root open={open} onOpenChange={setOpen}>
-        <Dialog.Popup wide initialFocus={list}>
-          <Dialog.Body className="af-form">
-            <Dialog.Title>Import contacts</Dialog.Title>
-            <FileDrop
-              label="Drop a CSV file here"
-              accept=".csv,text/csv"
-              file={file}
-              onFiles={([picked]) =>
-                picked && setFile({ name: picked.name, detail: `${picked.size} bytes` })
-              }
-              onRemove={() => setFile(undefined)}
-            />
-            <Field label="Add to list">
-              <Input ref={list} defaultValue="Trial sign-ups, November" />
-            </Field>
-            <RadioGroup
-              label="Consent"
-              value={consent}
-              onValueChange={setConsent}
-              options={[
-                { value: "account", label: "Onboarding and account mail only" },
-                {
-                  value: "marketing",
-                  label: (
-                    <>
-                      Marketing, from the column <span className="af-mono">opted_in</span>
-                    </>
-                  ),
-                },
-              ]}
-            />
-            <p>Adds 1,225 contacts. 12 duplicates and 3 invalid addresses are skipped.</p>
-          </Dialog.Body>
-          <Dialog.Footer>
-            <Dialog.Close render={<Button>Cancel</Button>} />
-            <Button variant="primary" disabled={!file}>
-              Import 1,225 contacts
-            </Button>
-          </Dialog.Footer>
-        </Dialog.Popup>
-      </Dialog.Root>
     </Console>
   );
 }

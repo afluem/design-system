@@ -1,6 +1,12 @@
 import { createElement } from "react";
 import { AgentChatScreen, JourneyScreen } from "./screens/agent.tsx";
-import { ContactsImportScreen, HomeScreen } from "./screens/home.tsx";
+import {
+  ContactImportScreen,
+  ContactImportStartScreen,
+  ContactScreen,
+  ContactsScreen,
+} from "./screens/contacts.tsx";
+import { HomeScreen } from "./screens/home.tsx";
 import { JourneyListScreen, ReviewScreen, TemplatesScreen } from "./screens/lists.tsx";
 import {
   NewsletterChecksScreen,
@@ -134,14 +140,73 @@ export const Templates = {
   render: () => createElement(TemplatesScreen),
 };
 
-export const ContactsImport = {
+export const Contacts = {
   parameters: {
     docs: {
       description: {
         story:
-          "Import contacts: the chosen file is one row with its facts, Replace and Remove; the sentence above the buttons says what the import will do, and the primary button counts it.",
+          "Every contact, newest first, with a tab per status that counts under the search and the topic. Suppressed contacts keep their topics; the status names why: Bounced, Complained, or Suppressed by hand. Import is the primary action; Add contact takes one address.",
       },
     },
   },
-  render: () => createElement(ContactsImportScreen),
+  render: () => createElement(ContactsScreen),
+};
+
+export const Contact = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "One contact: its topics with Save topics, and what it received with the outcome. A topic the contact left stays unchecked and disabled, because only the contact can subscribe again.",
+      },
+    },
+  },
+  render: () => createElement(ContactScreen),
+};
+
+export const ContactSuppressed = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A suppressed contact opens on the record that stops its mail: what happened, when, on which newsletter and the evidence, with Open in Infrastructure. The record is the one Suppressions lists.",
+      },
+    },
+  },
+  render: () => createElement(ContactScreen, { suppressed: true }),
+};
+
+export const ContactImportStart = {
+  parameters: {
+    docs: {
+      description: {
+        story: "Import starts with one CSV file; the agent reads it before anything changes.",
+      },
+    },
+  },
+  render: () => createElement(ContactImportStartScreen),
+};
+
+export const ContactImport = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The agent's proposal in its own words: the file and its first rows, then what it found (new contacts, existing ones, duplicates, invalid and suppressed addresses, the mapping). The person can change each column's field and picks the topics; the primary button counts what it imports.",
+      },
+    },
+  },
+  render: () => createElement(ContactImportScreen),
+};
+
+export const ContactImportResult = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "After the person confirms: added, updated and skipped, each skipped row with its reason, and who mapped and who confirmed.",
+      },
+    },
+  },
+  render: () => createElement(ContactImportScreen, { done: true }),
 };

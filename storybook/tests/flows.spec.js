@@ -275,4 +275,48 @@ test.describe("flows", () => {
     await picker.click();
     await expect(page.getByRole("button", { name: /November 10, 2026/ })).toBeDisabled();
   });
+
+  test("contacts: Add contact opens on Email, and adding one confirms it", async ({ page }) => {
+    await open(page, "screens-messaging--contacts");
+    await page.getByRole("button", { name: "Add contact" }).click();
+    const dialog = page.getByRole("dialog", { name: "Add contact" });
+    const email = dialog.getByRole("textbox", { name: "Email" });
+    await expect(email).toBeFocused();
+    await email.fill("noa@example.com");
+    await dialog.getByRole("checkbox", { name: "Tips" }).check();
+    await dialog.getByRole("button", { name: "Add contact" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByText("Added noa@example.com")).toBeVisible();
+  });
+
+  test("contact: a left topic stays off, and Save topics waits for a change", async ({ page }) => {
+    await open(page, "screens-messaging--contact");
+    await expect(page.getByRole("checkbox", { name: /Tips/ })).toBeDisabled();
+    const save = page.getByRole("button", { name: "Save topics" });
+    await expect(save).toBeDisabled();
+    await page.getByRole("checkbox", { name: "Events" }).check();
+    await expect(save).toBeEnabled();
+    await save.click();
+    await expect(page.getByText("Saved the topics of Rafael Costa")).toBeVisible();
+  });
+
+  test("contact import: a person changes the mapping and the topics, then confirms", async ({
+    page,
+  }) => {
+    await open(page, "screens-messaging--contact-import");
+    const confirm = page.getByRole("button", { name: "Import 245 contacts" });
+    await page.getByRole("combobox", { name: "Field for plan" }).selectOption("email");
+    await expect(page.getByText("Exactly one column maps to Email.")).toBeVisible();
+    await expect(confirm).toBeDisabled();
+    await page.getByRole("combobox", { name: "Field for plan" }).selectOption("ignore");
+    await expect(confirm).toBeEnabled();
+    await page.getByRole("checkbox", { name: "Product updates" }).check();
+    await confirm.click();
+    await expect(page.getByText("Imported by Ana Souza, 11-30 14:41 UTC")).toBeVisible();
+    const skipped = page.getByRole("table", { name: "Skipped rows" });
+    await expect(skipped.locator("tbody tr")).toHaveCount(6);
+    const panel = page.getByRole("complementary", { name: "Import" });
+    await expect(panel).toContainText("Product updates");
+    await expect(panel).toContainText("Leave out");
+  });
 });
