@@ -2685,23 +2685,28 @@ a.af-metric:hover {
   border-radius: 2px;
 }
 
-.af-legend i[data-tone="neutral"] {
+.af-legend i[data-tone="neutral"],
+.af-chart-tooltip i[data-mark="bar"][data-tone="neutral"] {
   background: var(--af-color-control-border);
 }
 
-.af-legend i[data-tone="airmail"] {
+.af-legend i[data-tone="airmail"],
+.af-chart-tooltip i[data-mark="bar"][data-tone="airmail"] {
   background: var(--af-color-airmail-text);
 }
 
-.af-legend i[data-tone="ok"] {
+.af-legend i[data-tone="ok"],
+.af-chart-tooltip i[data-mark="bar"][data-tone="ok"] {
   background: var(--af-color-ok-solid);
 }
 
-.af-legend i[data-tone="warn"] {
+.af-legend i[data-tone="warn"],
+.af-chart-tooltip i[data-mark="bar"][data-tone="warn"] {
   background: var(--af-color-warn-solid);
 }
 
-.af-legend i[data-tone="fail"] {
+.af-legend i[data-tone="fail"],
+.af-chart-tooltip i[data-mark="bar"][data-tone="fail"] {
   background: var(--af-color-fail-solid);
 }
 
@@ -2823,6 +2828,14 @@ a.af-metric:hover {
 .af-timeseries-crosshair circle[data-variant="ghost"] {
   stroke: var(--af-color-control-border);
   stroke-width: 1.5;
+}
+
+.af-bar-highlight {
+  fill: var(--af-color-surface-highlight);
+}
+
+.af-chart g[data-dim] rect {
+  opacity: 0.45;
 }
 
 .af-chart-tooltip {

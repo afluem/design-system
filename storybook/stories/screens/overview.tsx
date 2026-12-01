@@ -58,7 +58,11 @@ const HOURS = [
   [422, 7, 4],
   [305, 8, 4],
   [231, 4, 4],
-].map((values, hour) => ({ label: `${String(hour).padStart(2, "0")}:00`, values }));
+].map((values, hour) => ({
+  label: `${String(hour).padStart(2, "0")}:00`,
+  title: `Nov 30, ${String(hour).padStart(2, "0")}:00`,
+  values,
+}));
 
 const TREND = {
   sent: [5.7, 13.5, 16, 13, 20, 18.1, 12.4, 12, 4.3, 5.4, 5, 0, 2.9, 8.4, 8.6, 14.4],

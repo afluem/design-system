@@ -36,6 +36,25 @@ test.describe("flows", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
+  test("overview: the pointer over an hour of the volume chart gives each count and the total", async ({
+    page,
+  }) => {
+    await open(page, "screens-infrastructure--overview");
+    const chart = page.getByRole("figure", { name: /per hour/i });
+    const box = await chart.boundingBox();
+    await page.mouse.move(
+      (box?.x ?? 0) + (box?.width ?? 0) * 0.6,
+      (box?.y ?? 0) + (box?.height ?? 0) * 0.5,
+    );
+    const tip = chart.getByRole("status");
+    await expect(tip).toBeVisible();
+    await expect(tip).toContainText("Nov 30,");
+    await expect(tip).toContainText("Delivered");
+    await expect(tip).toContainText("Total");
+    await page.mouse.move(0, 0);
+    await expect(tip).toBeHidden();
+  });
+
   test("overview: Refresh dims the page under the loader until the numbers return", async ({
     page,
   }) => {

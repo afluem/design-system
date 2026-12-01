@@ -36,14 +36,35 @@ describe("BarChart", () => {
     { label: "01:00", values: [925, 34] },
   ];
 
-  it("is one image with a name, on round gridlines that hold the tallest bar", () => {
+  it("is one figure with a name, on round gridlines that hold the tallest bar", () => {
     const { container } = render(
       <BarChart label="Messages per hour, by status" series={SERIES} data={data} />,
     );
-    expect(screen.getByRole("img", { name: "Messages per hour, by status" })).toBeTruthy();
+    expect(screen.getByRole("figure", { name: "Messages per hour, by status" })).toBeTruthy();
     const ticks = [...container.querySelectorAll("text")].map((node) => node.textContent);
     expect(ticks).toEqual(["0", "400", "800", "1200", "00:00"]);
     expect(container.querySelectorAll("rect")).toHaveLength(4);
+  });
+
+  it("gives the count of each series and the total of the bucket under the pointer or the keys", () => {
+    const titled = [
+      { label: "00:00", title: "Nov 30, 00:00", values: [165, 4] },
+      { label: "01:00", title: "Nov 30, 01:00", values: [925, 34] },
+    ];
+    render(<BarChart label="Messages per hour" series={SERIES} data={titled} />);
+    const figure = screen.getByRole("figure", { name: "Messages per hour" });
+    const tooltip = screen.getByRole("status", { hidden: true });
+    expect(tooltip.hidden).toBe(true);
+    fireEvent.keyDown(figure, { key: "End" });
+    expect(tooltip.hidden).toBe(false);
+    expect(tooltip.textContent).toBe(
+      `Nov 30, 01:00${SERIES[0]?.label}925${SERIES[1]?.label}34Total959`,
+    );
+    fireEvent.keyDown(figure, { key: "ArrowLeft" });
+    expect(tooltip.textContent).toContain("Nov 30, 00:00");
+    expect(tooltip.textContent).toContain("Total169");
+    fireEvent.keyDown(figure, { key: "Escape" });
+    expect(tooltip.hidden).toBe(true);
   });
 
   it("stacks a bucket from the baseline up in series order", () => {

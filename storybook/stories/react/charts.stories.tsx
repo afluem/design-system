@@ -20,6 +20,7 @@ const SERIES: BarSeries[] = [
 
 const HOURS = [165, 176, 273, 200, 335, 315, 375, 571, 629, 710, 774, 925].map((ok, hour) => ({
   label: `${String(hour * 2).padStart(2, "0")}:00`,
+  title: `Nov 30, ${String(hour * 2).padStart(2, "0")}:00`,
   values: [ok, Math.round(ok / 40), Math.round(ok / 110)],
 }));
 
