@@ -1,3 +1,5 @@
+"use client";
+
 import type * as React from "react";
 import { cx } from "../internal/cx.ts";
 import { Icon } from "../internal/icon.tsx";
