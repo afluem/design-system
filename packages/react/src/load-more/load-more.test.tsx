@@ -22,6 +22,16 @@ describe("LoadMore", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("reads a capped total as a lower bound and keeps adding rows past it", () => {
+    const { rerender } = render(
+      <LoadMore shown={25} total={10000} totalCapped onLoadMore={() => {}} />,
+    );
+    expect(screen.getByRole("status").textContent).toBe("25 of 10,000+");
+    rerender(<LoadMore shown={10025} total={10000} totalCapped onLoadMore={() => {}} />);
+    expect(screen.getByRole("status").textContent).toBe("10,025 of 10,000+");
+    expect(screen.getByRole("button", { name: "Load 25 more" })).toBeTruthy();
+  });
+
   it("calls onLoadMore when there is no URL", () => {
     const onLoadMore = vi.fn();
     render(<LoadMore shown={25} total={100} onLoadMore={onLoadMore} />);

@@ -8,6 +8,8 @@ export interface LoadMoreProps {
   shown: number;
   /** Rows the list holds with its search and filters. */
   total: number;
+  /** The list holds more rows than `total`, which the server counted up to a limit: the count reads "10,000+" and Load more stays. */
+  totalCapped?: boolean;
   /** Rows the next press adds. */
   step?: number;
   /** A real link to the longer list, so the URL keeps what is on screen. */
@@ -26,6 +28,7 @@ const count = (n: number) => n.toLocaleString("en-US");
 export function LoadMore({
   shown,
   total,
+  totalCapped = false,
   step = 25,
   href,
   onLoadMore,
@@ -33,13 +36,14 @@ export function LoadMore({
   keysHint = false,
 }: LoadMoreProps) {
   const link = useLink();
-  const visible = Math.min(shown, total);
-  const next = Math.min(step, total - visible);
+  const visible = totalCapped ? shown : Math.min(shown, total);
+  const next = totalCapped ? step : Math.min(step, total - visible);
   const label = `Load ${count(next)} more`;
   return (
     <>
       <span className="af-mono" role="status">
         {count(visible)} of {count(total)}
+        {totalCapped ? "+" : null}
       </span>
       <span className="af-load-more">
         {keysHint ? (
