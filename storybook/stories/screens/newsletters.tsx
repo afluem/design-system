@@ -1,5 +1,6 @@
 import { STARTERS as EMAIL_STARTERS, type StarterId as Starter } from "@afluem/email";
 import {
+  AuthorAvatar,
   AuthorShare,
   Avatar,
   BarChart,
@@ -9,8 +10,8 @@ import {
   Checkbox,
   type CheckGroup,
   Checklist,
+  CodeBlock,
   type Column,
-  Composer,
   DataTable,
   Dialog,
   EditorBlock,
@@ -31,9 +32,7 @@ import {
   Segmented,
   Status,
   type StatusKind,
-  Switch,
   Tabs,
-  Tag,
   TemplateEditor,
   type TemplateOption,
   TemplatePicker,
@@ -41,6 +40,7 @@ import {
   useShortcut,
 } from "@afluem/react";
 import { type CSSProperties, type ReactNode, useState } from "react";
+import { CLAUDE } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
 import { footer, Search } from "./lists.tsx";
 
@@ -82,7 +82,7 @@ const NEWSLETTERS: Newsletter[] = [
   {
     id: "november-product-update",
     subject: "November product update",
-    by: "Drafted by the agent, edited by Ana Souza",
+    by: "Claude Code, Ana Souza; Ana Souza edited",
     status: "info",
     word: "In review",
     topic: "Product updates",
@@ -111,7 +111,7 @@ const NEWSLETTERS: Newsletter[] = [
   {
     id: "october-product-update",
     subject: "October product update",
-    by: "Drafted by the agent, approved by Tiago Ferraz",
+    by: "Claude Code, Ana Souza; Tiago Ferraz approved",
     status: "ok",
     word: "Sent",
     topic: "Product updates",
@@ -137,7 +137,7 @@ const NEWSLETTERS: Newsletter[] = [
   {
     id: "q3-changelog",
     subject: "Q3 changelog",
-    by: "Drafted by the agent, approved by Ana Souza",
+    by: "Claude Code, Ana Souza; Ana Souza approved",
     status: "ok",
     word: "Sent",
     topic: "Product updates",
@@ -213,9 +213,17 @@ const rowHref = (n: Newsletter) =>
 
 type Kind = "newsletter" | "journey" | "template";
 
+const PROMPTS: Record<Kind, string> = {
+  newsletter:
+    "In Afluem, draft the December\nproduct update to Product updates\nfrom the changelog since Dec 1.\nRun its checks, fix what fails,\nthen ask for review.",
+  journey:
+    "In Afluem, build a journey for\ntrial.started on Tips: a welcome\nemail, then a tip two days later\nfor those who have not sent a\ncampaign. Run its checks, then ask\nfor review.",
+  template:
+    "In Afluem, make a template from\nour last three product updates:\nlogo, heading, three changes,\nfooter. Run its checks, then ask\nfor review.",
+};
+
 function NewDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const [kind, setKind] = useState<Kind>("newsletter");
-  const [ask, setAsk] = useState("");
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Popup wide>
@@ -243,14 +251,7 @@ function NewDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: bo
               },
             ]}
           />
-          <Composer
-            label="Ask the agent to draft it"
-            placeholder="Write the November product update from the changelog since Nov 3"
-            value={ask}
-            onValueChange={setAsk}
-            onSend={() => onOpenChange(false)}
-            tools={<Tag>Changelog, Nov 3 to 30</Tag>}
-          />
+          <CodeBlock title="Prompt for your agent" code={PROMPTS[kind]} />
         </Dialog.Body>
         <Dialog.Footer>
           <Dialog.Close render={<Button>Cancel</Button>} />
@@ -277,16 +278,10 @@ export function NewslettersScreen({ creating = false }: { creating?: boolean } =
         title="Newsletters"
         count={14}
         actions={
-          <>
-            <Button render={<a href="#messaging/newsletters/ask" />}>
-              <Ico name="chat" />
-              Ask the agent
-            </Button>
-            <Button variant="primary" onClick={() => setOpen(true)}>
-              <Ico name="plus" />
-              New
-            </Button>
-          </>
+          <Button variant="primary" onClick={() => setOpen(true)}>
+            <Ico name="plus" />
+            New
+          </Button>
         }
       />
       <Metrics>
@@ -348,7 +343,6 @@ const BLOCKS: Record<Starter, string[]> = {
 
 export function TemplatePickScreen() {
   const [chosen, setChosen] = useState<Starter>("product-update");
-  const [agent, setAgent] = useState(true);
   const starter = STARTERS.find((s) => s.value === chosen) ?? STARTERS[0];
   return (
     <Console view="messaging" page="newsletters">
@@ -402,12 +396,10 @@ export function TemplatePickScreen() {
               <span className="af-ok">8 of 22</span>
             </PanelRow>
           </PanelSection>
-          <PanelSection title="Fill it">
-            <Switch
-              label="Draft with the agent"
-              hint="From the changelog, Nov 3 to 30"
-              checked={agent}
-              onCheckedChange={setAgent}
+          <PanelSection title="Fill it with your agent">
+            <CodeBlock
+              title="Prompt"
+              code={`In Afluem, draft the December\nproduct update on the template\n${starter?.label}, from the changelog\nsince Dec 1. Run its checks, fix\nwhat fails, then ask for review.`}
             />
           </PanelSection>
         </Panel>
@@ -506,12 +498,12 @@ export function NewsletterContentScreen() {
               from="Acme <news@example.net>"
             />
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock style={{ paddingTop: 24 }}>
               <div style={{ font: `700 20px/1 ${HELVETICA}`, letterSpacing: "-0.02em" }}>acme</div>
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock>
               <h2 style={{ margin: "4px 0 6px", font: `700 24px/30px ${HELVETICA}` }}>
                 What changed in November
@@ -530,7 +522,7 @@ export function NewsletterContentScreen() {
               />
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock>
               <Change
                 title="Topics people choose."
@@ -538,7 +530,7 @@ export function NewsletterContentScreen() {
               />
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock>
               <Change
                 title="Reports by inbox."
@@ -546,7 +538,7 @@ export function NewsletterContentScreen() {
               />
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock style={{ paddingTop: 20, paddingBottom: 24 }}>
               <p
                 style={{
@@ -596,7 +588,7 @@ export function NewsletterContentScreen() {
           <PanelSection title="Who wrote it">
             <AuthorShare
               parts={[
-                { by: "agent", blocks: 5 },
+                { by: CLAUDE, blocks: 5 },
                 { by: "Ana Souza", blocks: 2 },
               ]}
             />
@@ -796,8 +788,8 @@ export function NewsletterChecksScreen({ scheduled = false }: { scheduled?: bool
             <PanelRow
               label={
                 <span className="af-author">
-                  <Avatar kind="agent" />
-                  Drafted from the changelog
+                  <AuthorAvatar by={CLAUDE} />
+                  Claude Code, Ana Souza drafted it
                 </span>
               }
             />

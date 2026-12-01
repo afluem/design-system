@@ -1,5 +1,4 @@
 import { createElement } from "react";
-import { AgentChatScreen } from "./screens/agent.tsx";
 import {
   ContactImportScreen,
   ContactImportStartScreen,
@@ -14,7 +13,7 @@ import {
   JourneyScreen,
   JourneysScreen,
 } from "./screens/journeys.tsx";
-import { ReviewScreen, TemplatesScreen } from "./screens/lists.tsx";
+import { TemplatesScreen } from "./screens/lists.tsx";
 import {
   NewsletterChecksScreen,
   NewsletterContentScreen,
@@ -24,6 +23,7 @@ import {
   TemplatePickScreen,
   TopicsScreen,
 } from "./screens/newsletters.tsx";
+import { ReviewScreen } from "./screens/review.tsx";
 import { TemplateReviewScreen, ValidationScreen } from "./screens/template.tsx";
 
 export default {
@@ -53,7 +53,7 @@ export const New = {
     docs: {
       description: {
         story:
-          "C or New: what to make, a newsletter, a journey or a template, or Ask the agent with what it will read attached. A newsletter goes on to its template.",
+          "C or New: what to make, a newsletter, a journey or a template, and a prompt to copy into the agent the person connected. A newsletter goes on to its template.",
       },
     },
   },
@@ -65,7 +65,7 @@ export const StartFromATemplate = {
     docs: {
       description: {
         story:
-          "The ready templates and the workspace's own, each a thumbnail of its blocks. The panel says what the chosen one holds, the brand it takes, the checks it passes as is, and whether the agent fills it.",
+          "The ready templates and the workspace's own, each a thumbnail of its blocks. The panel says what the chosen one holds, the brand it takes, the checks it passes as is, and a prompt for the person's connected agent to fill it.",
       },
     },
   },
@@ -77,7 +77,7 @@ export const NewsletterContent = {
     docs: {
       description: {
         story:
-          "The email block by block with each block's author; / in a block offers the blocks and Ask the agent. The panel says who gets it: the topic's subscribers, less the suppressed and those outside the segment, the same counts Contacts shows; then from which address.",
+          "The email block by block with each block's author, an agent named by its connection (Claude Code, Ana Souza); / in a block offers the blocks. The panel says who gets it: the topic's subscribers, less the suppressed and those outside the segment, the same counts Contacts shows; then from which address.",
       },
     },
   },
@@ -134,18 +134,6 @@ export const NewsletterRecipients = {
 
 export const Topics = {
   render: () => createElement(TopicsScreen),
-};
-
-export const AgentChat = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "The agent builds a journey from a request: it reads what the journey would start from (the event, the topic, the suppressed contacts) and says what it left open, then proposes the steps as a draft. The person opens the journey, reviews it and turns it on; the agent cannot.",
-      },
-    },
-  },
-  render: () => createElement(AgentChatScreen),
 };
 
 export const TemplateReview = {
@@ -233,11 +221,23 @@ export const Review = {
     docs: {
       description: {
         story:
-          "The approval queue. The selection bar is always present; Y approves the selection when nothing in it has a failed check.",
+          "What outside agents proposed and a person decides: newsletters, journeys and contact imports, each with the connection that proposed it, its checks, the agent's note and how long it has waited. Approve (or Import, for a contact import) appears when the act is the person's and nothing fails; a failed check disables Turn on with its reason. Request changes sends a comment back to the agent.",
       },
     },
   },
   render: () => createElement(ReviewScreen),
+};
+
+export const ReviewWaitingOnAgent = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Changes requested, waiting for the agent: the person's comment under the agent's note. The agent reads the comment through the API, changes the draft and asks for review again.",
+      },
+    },
+  },
+  render: () => createElement(ReviewScreen, { show: "agents" }),
 };
 
 export const Templates = {
@@ -284,7 +284,7 @@ export const ContactImportStart = {
   parameters: {
     docs: {
       description: {
-        story: "Import starts with one CSV file; the agent reads it before anything changes.",
+        story: "Import starts with one CSV file; nothing changes until a person confirms.",
       },
     },
   },
@@ -296,7 +296,7 @@ export const ContactImport = {
     docs: {
       description: {
         story:
-          "The agent's proposal in its own words: the file and its first rows, then what it found (new contacts, existing ones, duplicates, invalid and suppressed addresses, the mapping). The person can change each column's field and picks the topics; the primary button counts what it imports.",
+          "The proposal of an agent connection (Claude Code, Ana Souza) in its own words: the file and its first rows, then what it found (new contacts, existing ones, duplicates, invalid and suppressed addresses, the mapping). The person can change each column's field and picks the topics; the primary button counts what it imports.",
       },
     },
   },

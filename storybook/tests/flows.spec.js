@@ -386,4 +386,57 @@ test.describe("flows", () => {
     await page.getByRole("button", { name: /Remove/ }).click();
     await expect(range).toBeVisible();
   });
+
+  test("review: Request changes sends the comment to the agent, which then holds the proposal", async ({
+    page,
+  }) => {
+    await open(page, "screens-messaging--review");
+    const card = page.getByRole("region", { name: "November product update" });
+    await card.getByRole("button", { name: "Request changes" }).click();
+    const dialog = page.getByRole("dialog", { name: "Request changes to November product update" });
+    const send = dialog.getByRole("button", { name: "Send to Claude Code" });
+    await expect(send).toBeDisabled();
+    await dialog
+      .getByRole("textbox", { name: "Comment for Claude Code, Ana Souza" })
+      .fill("Move the import change to the top.");
+    await send.click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByText("Sent to Claude Code, Ana Souza")).toBeVisible();
+    await expect(card).toHaveCount(0);
+    await page.getByRole("button", { name: "Waiting on an agent, 2" }).click();
+    const waiting = page.getByRole("region", { name: "November product update" });
+    await expect(waiting).toContainText("Changes requested, waiting for Claude Code");
+    await expect(waiting).toContainText("Move the import change to the top.");
+  });
+
+  test("agent consent: the person picks the scopes and allows the connection", async ({ page }) => {
+    await open(page, "screens-settings--agent-consent");
+    const dialog = page.getByRole("dialog", { name: "Connect Claude Code to Acme" });
+    await expect(dialog).toContainText("cannot approve");
+    await expect(dialog.getByRole("checkbox", { name: /contacts:read:pii/ })).not.toBeChecked();
+    await dialog.getByRole("checkbox", { name: /tests:send/ }).uncheck();
+    await dialog.getByRole("button", { name: "Allow Claude Code" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByText("Claude Code, Ana Souza connected")).toBeVisible();
+    await expect(page.getByText("4 scopes. Return to Claude Code.")).toBeVisible();
+  });
+
+  test("connect an agent: each client tab shows how to add the MCP server", async ({ page }) => {
+    await open(page, "screens-settings--connect-agent");
+    await expect(page.getByRole("figure", { name: "Terminal" })).toContainText("claude mcp add");
+    await page.getByRole("link", { name: "Cursor" }).click();
+    await expect(page.getByRole("figure", { name: ".cursor/mcp.json" })).toBeVisible();
+    await page.getByRole("link", { name: "Other, through the API" }).click();
+    await expect(page.getByRole("figure", { name: "OpenAPI" })).toBeVisible();
+  });
+
+  test("agent connection: Revoke asks once with the consequence", async ({ page }) => {
+    await open(page, "screens-settings--agent-connection");
+    await page.getByRole("button", { name: "Revoke connection" }).click();
+    const dialog = page.getByRole("dialog", { name: "Revoke Claude Code, Ana Souza?" });
+    await expect(dialog).toContainText("Its calls stop working at once.");
+    await dialog.getByRole("button", { name: "Revoke connection" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByText("Revoked Claude Code, Ana Souza")).toBeVisible();
+  });
 });

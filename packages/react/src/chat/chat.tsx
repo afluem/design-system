@@ -1,5 +1,5 @@
 import type * as React from "react";
-import { Avatar } from "../avatar/avatar.tsx";
+import { type Author, AuthorAvatar, authorName } from "../avatar/author.tsx";
 import { cx } from "../internal/cx.ts";
 import { Icon } from "../internal/icon.tsx";
 
@@ -9,23 +9,22 @@ export function Thread({ className, ...rest }: React.ComponentProps<"div">) {
 }
 
 export interface MessageProps extends Omit<React.ComponentProps<"article">, "children"> {
-  /** "agent", or the person's name. The avatar's shape says which: square or circle. */
-  from: "agent" | (string & {});
+  /** An agent connection (`{ agent: "Claude Code, Ana Souza" }`), or the person's name. The avatar's shape says which: square or circle. */
+  from: Author;
   time: string;
   /** Paragraphs, and what the message carries: a file, a readout, a proposal. */
   children: React.ReactNode;
 }
 
 export function Message({ from, time, className, children, ...rest }: MessageProps) {
-  const agent = from === "agent";
   return (
     <article {...rest} className={cx("af-msg", className)}>
       <span aria-hidden="true">
-        {agent ? <Avatar kind="agent" size="lg" /> : <Avatar kind="person" name={from} size="lg" />}
+        <AuthorAvatar by={from} size="lg" />
       </span>
       <div>
         <div className="af-msg-head">
-          <b>{agent ? "Agent" : from}</b>
+          <b>{authorName(from)}</b>
           <time>{time}</time>
         </div>
         <div className="af-msg-body">{children}</div>

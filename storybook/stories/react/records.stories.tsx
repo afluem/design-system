@@ -287,7 +287,7 @@ export const ListsInCards = {
           ]}
         />
       </Card>
-      <Card title="Members">
+      <Card title="People and agents">
         <ItemList
           items={[
             {
@@ -299,6 +299,17 @@ export const ListsInCards = {
               id: "2",
               title: <Identity name="Carla Mendes" detail="carla@acme.example" />,
               end: <span className="af-muted">Member</span>,
+            },
+            {
+              id: "3",
+              title: (
+                <Identity
+                  kind="agent"
+                  name="Claude Code, Ana Souza"
+                  detail="MCP, connected 2026-11-12"
+                />
+              ),
+              end: <span className="af-muted">Agent</span>,
             },
           ]}
         />

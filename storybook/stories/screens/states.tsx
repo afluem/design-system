@@ -26,9 +26,8 @@ export function NothingYetScreen() {
         icon={<Ico name="route" />}
         title="No journeys yet."
         action={
-          <Button variant="primary" size="sm">
-            <Ico name="chat" />
-            Ask the agent
+          <Button variant="primary" size="sm" render={<a href="#settings/agents/connect" />}>
+            Connect an agent
           </Button>
         }
       />

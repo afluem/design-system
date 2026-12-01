@@ -1,6 +1,7 @@
 import {
   Alert,
   AlertMark,
+  AuthorAvatar,
   Avatar,
   Button,
   Card,
@@ -31,6 +32,7 @@ import {
   useToast,
 } from "@afluem/react";
 import { type ReactNode, useRef, useState } from "react";
+import { CLAUDE } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
 import { footer, Search } from "./lists.tsx";
 
@@ -615,8 +617,8 @@ const SKIP_COLUMNS: Column<Skip>[] = [
 
 const byAgent = (
   <span className="af-author">
-    <Avatar kind="agent" />
-    Mapped by the agent
+    <AuthorAvatar by={CLAUDE} />
+    Mapped by Claude Code, Ana Souza
   </span>
 );
 
@@ -748,7 +750,7 @@ export function ContactImportScreen({ done = false }: { done?: boolean } = {}) {
       <div className="af-split">
         <div className="af-stack af-stack--loose">
           <Thread>
-            <Message from="agent" time="14:38">
+            <Message from={CLAUDE} time="14:38">
               <p>I read the file. Nothing is imported until you confirm.</p>
               <FileAttachment name="trial-signups-nov.csv" detail="251 rows, 6 columns, 17 KB">
                 <DataTable

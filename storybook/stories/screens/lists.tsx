@@ -1,5 +1,6 @@
 import {
-  Avatar,
+  AuthorAvatar,
+  type Author as AuthorName,
   Button,
   type Column,
   DataTable,
@@ -9,12 +10,12 @@ import {
   LoadMore,
   PageHeader,
   Segmented,
-  SelectionBar,
   Status,
   type StatusKind,
   Toolbar,
 } from "@afluem/react";
 import { useState } from "react";
+import { CLAUDE } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
 
 const dash = <span className="af-muted">-</span>;
@@ -25,10 +26,10 @@ const source = ({ kind, name }: Source) => (
   <span className={kind === "key" ? "af-mono af-muted" : "af-muted"}>{name}</span>
 );
 
-export function Author({ by, when }: { by: "agent" | string; when: string }) {
+export function Author({ by, when }: { by: AuthorName; when: string }) {
   return (
     <span className="af-author">
-      {by === "agent" ? <Avatar kind="agent" /> : <Avatar kind="person" name={by} />}
+      <AuthorAvatar by={by} />
       <span className="af-mono">{when}</span>
     </span>
   );
@@ -379,7 +380,7 @@ export type Journey = {
   inside: string | null;
   sent: string | null;
   delivered: string | null;
-  by: string;
+  by: AuthorName;
   when: string;
 };
 
@@ -392,7 +393,7 @@ export const JOURNEYS: Journey[] = [
     inside: "1,037",
     sent: "1,650",
     delivered: "97.9%",
-    by: "agent",
+    by: CLAUDE,
     when: "14:26",
   },
   {
@@ -452,7 +453,7 @@ type Template = {
   word: string;
   version: string;
   checks: Check[];
-  by: string;
+  by: AuthorName;
   when: string;
 };
 
@@ -467,7 +468,7 @@ const TEMPLATES: Template[] = [
       ["ok", 12],
       ["warn", 2],
     ],
-    by: "agent",
+    by: CLAUDE,
     when: "14:26",
   },
   {
@@ -477,7 +478,7 @@ const TEMPLATES: Template[] = [
     word: "In review",
     version: "v1",
     checks: [["ok", 14]],
-    by: "agent",
+    by: CLAUDE,
     when: "14:04",
   },
   {
@@ -490,7 +491,7 @@ const TEMPLATES: Template[] = [
       ["ok", 13],
       ["warn", 1],
     ],
-    by: "agent",
+    by: CLAUDE,
     when: "14:05",
   },
   {
@@ -587,101 +588,6 @@ export function TemplatesScreen() {
         rowNavigation
         footer={footer(6)}
       />
-    </Console>
-  );
-}
-
-const WAITING = TEMPLATES.slice(0, 3).map((template, index) => ({ ...template, email: index + 1 }));
-
-const REVIEW_COLUMNS: Column<(typeof WAITING)[number]>[] = [
-  {
-    id: "email",
-    header: "Email",
-    cell: (t) => t.name,
-    detail: (t) => `${t.journey}. Email ${t.email}, version ${t.version.slice(1)}`,
-  },
-  {
-    id: "by",
-    header: "By",
-    width: 70,
-    cell: () => (
-      <span className="af-author">
-        <Avatar kind="agent" />
-      </span>
-    ),
-  },
-  { id: "checks", header: "Checks", width: 170, cell: (t) => checks(t.checks, true) },
-  {
-    id: "requested",
-    header: "Requested",
-    width: 150,
-    cell: () => (
-      <>
-        Ana Souza
-        <br />
-        <span className="af-mono af-muted">14:30</span>
-      </>
-    ),
-  },
-  {
-    id: "open",
-    header: <span className="af-sr">Open</span>,
-    width: 100,
-    cell: (t) => (
-      <Button size="sm" render={<a href={`#messaging/review/${t.name}`} />}>
-        Review
-      </Button>
-    ),
-  },
-];
-
-export function ReviewScreen() {
-  const [show, setShow] = useState("mine");
-  const [selected, setSelected] = useState(
-    () => new Set(WAITING.slice(0, 2).map((template) => template.name)),
-  );
-  return (
-    <Console view="messaging" page="review">
-      <PageHeader
-        title="Review"
-        count={3}
-        actions={
-          <Segmented
-            label="Show"
-            value={show}
-            onValueChange={setShow}
-            options={[
-              { value: "mine", label: "Waiting on me" },
-              { value: "all", label: "All" },
-            ]}
-          />
-        }
-      />
-      <Toolbar>
-        <Search label="Search templates" />
-        <FilterChip label="Journey" />
-        <FilterChip label="Author" />
-        <FilterChip label="Checks" />
-      </Toolbar>
-      <DataTable
-        label="Templates waiting for review"
-        columns={REVIEW_COLUMNS}
-        rows={WAITING}
-        rowKey={(t) => t.name}
-        rowHref={(t) => `#messaging/review/${t.name}`}
-        selection={{ selected, onChange: setSelected, label: (t) => `Select ${t.name}` }}
-        rowNavigation
-        footer={<span className="af-mono">3 waiting</span>}
-      />
-      <SelectionBar count={selected.size} fact="No failed checks">
-        <Button size="sm" onClick={() => setSelected(new Set())}>
-          Clear
-        </Button>
-        <Button variant="primary" size="sm" disabled={selected.size === 0}>
-          <Ico name="check" />
-          Approve {selected.size}
-        </Button>
-      </SelectionBar>
     </Console>
   );
 }

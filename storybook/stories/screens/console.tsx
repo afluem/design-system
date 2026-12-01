@@ -196,7 +196,11 @@ export const SETTINGS: SettingsGroup[] = [
   },
   {
     label: "Developers",
-    pages: [setting("API keys", "key"), setting("SMTP credentials", "lock")],
+    pages: [
+      setting("Agents", "bubble"),
+      setting("API keys", "key"),
+      setting("SMTP credentials", "lock"),
+    ],
   },
 ];
 

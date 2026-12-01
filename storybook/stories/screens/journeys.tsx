@@ -1,6 +1,9 @@
 import {
+  type Author,
+  AuthorAvatar,
   AuthorShare,
   Avatar,
+  authorName,
   BarChart,
   type BarSeries,
   Button,
@@ -40,13 +43,13 @@ import {
   Tooltip,
 } from "@afluem/react";
 import { type CSSProperties, type ReactNode, useState } from "react";
+import { CLAUDE, CURSOR } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
 
 const HELVETICA = "Helvetica, Arial, sans-serif";
 const dash = <span className="af-muted">-</span>;
 const mono = (text: string) => <span className="af-mono">{text}</span>;
-const by = (name: string) =>
-  name === "agent" ? <Avatar kind="agent" /> : <Avatar kind="person" name={name} />;
+const by = (name: Author) => <AuthorAvatar by={name} />;
 
 type Status4 = "draft" | "review" | "live" | "paused";
 
@@ -86,7 +89,7 @@ const ROWS: Row[] = [
   {
     id: "trial-onboarding",
     name: "Trial onboarding",
-    by: "Built by the agent, turned on by Tiago Ferraz",
+    by: "Claude Code, Ana Souza; Tiago Ferraz turned it on",
     status: "live",
     trigger: "Event trial.started",
     topic: "Tips",
@@ -110,7 +113,7 @@ const ROWS: Row[] = [
   {
     id: "win-back",
     name: "Win back",
-    by: "Built by the agent",
+    by: "Cursor, Tiago Ferraz",
     status: "review",
     failed: 1,
     trigger: "Event subscription.canceled",
@@ -296,7 +299,7 @@ const LIVE_LINE = "Version 3 live since 11-12 15:10 UTC, 44 in it now";
 type Step = {
   id: string;
   kind: string;
-  by: string;
+  by: Author;
   title: string;
   detail?: string;
   facts?: JourneyFact[];
@@ -306,7 +309,7 @@ const TRIAL: Record<string, Step> = {
   trigger: {
     id: "trigger",
     kind: "Trigger",
-    by: "agent",
+    by: CLAUDE,
     title: "Event trial.started",
     detail: "Topic Tips",
     facts: [{ value: "512", label: "entered" }],
@@ -314,7 +317,7 @@ const TRIAL: Record<string, Step> = {
   welcome: {
     id: "welcome",
     kind: "Email",
-    by: "agent",
+    by: CLAUDE,
     title: "Welcome to Acme, {first_name}",
     detail: "hello@example.net",
     facts: [
@@ -333,7 +336,7 @@ const TRIAL: Record<string, Step> = {
   campaign: {
     id: "campaign",
     kind: "Condition",
-    by: "agent",
+    by: CLAUDE,
     title: "Sent campaign.sent?",
     detail: "Since it entered",
     facts: [{ value: "498", label: "checked" }],
@@ -341,7 +344,7 @@ const TRIAL: Record<string, Step> = {
   guide: {
     id: "guide",
     kind: "Email",
-    by: "agent",
+    by: CLAUDE,
     title: "Your first campaign in five minutes",
     detail: "hello@example.net",
     facts: [
@@ -353,7 +356,7 @@ const TRIAL: Record<string, Step> = {
   wait2: {
     id: "wait2",
     kind: "Wait",
-    by: "agent",
+    by: CLAUDE,
     title: "4 days",
     facts: [{ value: "30", label: "here now", here: true }],
   },
@@ -415,9 +418,9 @@ function History() {
         { id: "on1", lead: by("Tiago Ferraz"), title: "Turned it on", time: "10-05 10:00" },
         {
           id: "built",
-          lead: by("agent"),
+          lead: by(CLAUDE),
           title: "Built the journey",
-          detail: "From the chat, 8 steps",
+          detail: "Claude Code, Ana Souza, 8 steps",
           time: "10-03 11:20",
         },
       ]}
@@ -489,7 +492,7 @@ function StepPanel({ id }: { id: string }) {
         <PanelRow label="Last changed by" note="10-03 11:20 UTC">
           <span className="af-author">
             {by(step.by)}
-            {step.by === "agent" ? "Agent" : step.by}
+            {authorName(step.by)}
           </span>
         </PanelRow>
         {step.kind === "Email" ? (
@@ -573,19 +576,19 @@ export function JourneyEmailScreen() {
     >
       <div className="af-split">
         <TemplateEditor surface="#ffffff" ink="#1f2328">
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EmailMeta
               subject="Welcome to Acme, {first_name}"
               preview="Your trial is ready. Here is where to start."
               from="Acme <hello@example.net>"
             />
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock style={{ paddingTop: 24 }}>
               <div style={{ font: `700 20px/1 ${HELVETICA}`, letterSpacing: "-0.02em" }}>acme</div>
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock>
               <h2 style={{ margin: "4px 0 6px", font: `400 26px/32px ${HELVETICA}` }}>
                 Welcome to Acme
@@ -600,7 +603,7 @@ export function JourneyEmailScreen() {
               </p>
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock style={{ paddingBottom: 8 }}>
               <span
                 style={{
@@ -616,7 +619,7 @@ export function JourneyEmailScreen() {
               </span>
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock style={{ paddingTop: 20, paddingBottom: 24 }}>
               <p
                 style={{
@@ -651,7 +654,7 @@ export function JourneyEmailScreen() {
           <PanelSection title="Who wrote it">
             <AuthorShare
               parts={[
-                { by: "agent", blocks: 4 },
+                { by: CLAUDE, blocks: 4 },
                 { by: "Ana Souza", blocks: 1 },
               ]}
             />
@@ -813,8 +816,8 @@ export function JourneyChecksScreen({ fixed = false }: { fixed?: boolean } = {})
             <PanelRow
               label={
                 <span className="af-author">
-                  <Avatar kind="agent" />
-                  Agent built it from your request in the chat
+                  <AuthorAvatar by={CURSOR} />
+                  Built by Cursor, Tiago Ferraz
                 </span>
               }
             />
@@ -833,7 +836,7 @@ export function JourneyChecksScreen({ fixed = false }: { fixed?: boolean } = {})
             <PanelRow label="Emails">{mono("2")}</PanelRow>
           </PanelSection>
           <PanelSection title="Who wrote them">
-            <AuthorShare parts={[{ by: "agent", blocks: 8 }]} />
+            <AuthorShare parts={[{ by: CURSOR, blocks: 8 }]} />
           </PanelSection>
         </Panel>
       </div>

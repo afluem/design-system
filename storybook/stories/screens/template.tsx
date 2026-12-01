@@ -1,4 +1,5 @@
 import {
+  AuthorAvatar,
   AuthorShare,
   Avatar,
   Button,
@@ -21,6 +22,7 @@ import {
   Timeline,
 } from "@afluem/react";
 import { type CSSProperties, type ReactNode, useState } from "react";
+import { CLAUDE } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
 
 const HELVETICA = "Helvetica, Arial, sans-serif";
@@ -100,19 +102,19 @@ export function TemplateReviewScreen() {
               from="Acme <hello@mail.example.com>"
             />
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock style={{ paddingTop: 28 }}>
               <div style={{ font: `700 20px/1 ${HELVETICA}`, letterSpacing: "-0.02em" }}>acme</div>
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock>
               <h2 style={{ margin: "8px 0 0", font: `700 26px/32px ${HELVETICA}` }}>
                 Welcome, Lena.
               </h2>
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock>
               <p style={body}>{INTRO}</p>
             </EditorBlock>
@@ -133,7 +135,7 @@ export function TemplateReviewScreen() {
               </span>
               <ChangeNote
                 by="Ana Souza"
-                summary="edited the agent's draft, 14:21"
+                summary="edited the draft, 14:21"
                 before="Get started"
                 after="Send your first campaign"
                 actions={
@@ -147,7 +149,7 @@ export function TemplateReviewScreen() {
               />
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock>
               <p style={body}>
                 Three things help the first send land in the inbox: a verified domain, a list of
@@ -155,7 +157,7 @@ export function TemplateReviewScreen() {
               </p>
             </EditorBlock>
           </EditorRow>
-          <EditorRow by="agent">
+          <EditorRow by={CLAUDE}>
             <EditorBlock style={{ paddingTop: 24, paddingBottom: 28 }}>
               <p
                 style={{
@@ -182,7 +184,7 @@ export function TemplateReviewScreen() {
           <PanelSection title="Who wrote this version">
             <AuthorShare
               parts={[
-                { by: "agent", blocks: 5 },
+                { by: CLAUDE, blocks: 5 },
                 { by: "Ana Souza", blocks: 2 },
               ]}
             />
@@ -200,9 +202,9 @@ export function TemplateReviewScreen() {
                 },
                 {
                   id: "shortened",
-                  lead: <Avatar kind="agent" />,
+                  lead: <AuthorAvatar by={CLAUDE} />,
                   title: "Shortened the intro",
-                  detail: 'Version 3. Ana asked: "fewer words before the button"',
+                  detail: "Claude Code, Ana Souza; version 3",
                   time: "14:26",
                 },
                 {
@@ -214,14 +216,9 @@ export function TemplateReviewScreen() {
                 },
                 {
                   id: "drafted",
-                  lead: <Avatar kind="agent" />,
-                  title: "Drafted from the chat",
-                  detail: (
-                    <>
-                      Version 1, from{" "}
-                      <a href="#messaging/agent">Welcome series for November trials</a>
-                    </>
-                  ),
+                  lead: <AuthorAvatar by={CLAUDE} />,
+                  title: "Drafted it",
+                  detail: "Claude Code, Ana Souza; version 1",
                   time: "14:03",
                 },
               ]}

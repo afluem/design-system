@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { AgentConnectionScreen, AgentsScreen, ConnectAgentScreen } from "./screens/agents.tsx";
 import {
   ApiKeysScreen,
   BrandScreen,
@@ -76,4 +77,64 @@ export const SmtpCredentials = {
     },
   },
   render: () => createElement(SmtpCredentialsScreen),
+};
+
+export const Agents = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Every outside agent connected to the workspace, each a named principal: the client and the person who connected it. Its scopes, its last activity and its calls in 7 days; a row opens its activity. The rules: whether an agent's contact import applies without a person (off by default), and who may grant contacts:read:pii. C connects an agent.",
+      },
+    },
+  },
+  render: () => createElement(AgentsScreen),
+};
+
+export const ConnectAgent = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The MCP server URL, then how to add it to each client: Claude Code, Claude desktop and web, ChatGPT, Cursor, or any harness through the API with a key and the OpenAPI URL. The scopes an agent may ask for at consent; none approves, sends or turns on. The panel waits for the first call.",
+      },
+    },
+  },
+  render: () => createElement(ConnectAgentScreen),
+};
+
+export const AgentConnected = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "After the person allowed it: the connection by name, its first call and its scopes, a prompt to try, and its activity.",
+      },
+    },
+  },
+  render: () => createElement(ConnectAgentScreen, { connected: true }),
+};
+
+export const AgentConsent = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "What the person sees in the browser when an agent connects through OAuth: the client, the workspace, who signs in, where it returns, and a checkbox per scope with what it lets the agent do. contacts:read:pii is off unless the person checks it. The agent cannot approve, send or turn on; that line stays.",
+      },
+    },
+  },
+  render: () => createElement(AgentsScreen, { consent: true }),
+};
+
+export const AgentConnection = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "One connection: what it created, changed, tested and asked review for, with links, each call's tool and result, a refused call included. The panel holds its owner, scopes and counts. Revoke stops its calls at once; what it drafted keeps its name.",
+      },
+    },
+  },
+  render: () => createElement(AgentConnectionScreen),
 };

@@ -1,4 +1,5 @@
 import {
+  AuthorAvatar,
   Avatar,
   Button,
   InTransit,
@@ -15,7 +16,17 @@ import { useState } from "react";
 export default {
   title: "React/Basics",
   component: Button,
-  subcomponents: { Status, Avatar, Kbd, SelectionBar, InTransit, Loader, Refreshing, PageIcon },
+  subcomponents: {
+    Status,
+    Avatar,
+    AuthorAvatar,
+    Kbd,
+    SelectionBar,
+    InTransit,
+    Loader,
+    Refreshing,
+    PageIcon,
+  },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
@@ -59,6 +70,8 @@ export const StatusAndAvatars = {
         <Avatar kind="agent" size="lg" />
         <Avatar kind="person" name="Ana Souza" />
         <Avatar kind="person" name="Tiago Ferraz" size="lg" />
+        <AuthorAvatar by={{ agent: "Claude Code, Ana Souza" }} />
+        <AuthorAvatar by="Ana Souza" />
       </div>
       <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
         <Kbd keys={["G", "H"]} />

@@ -1,11 +1,8 @@
 import type * as React from "react";
-import { Avatar } from "../avatar/avatar.tsx";
+import { type Author, AuthorAvatar, authorName } from "../avatar/author.tsx";
 import { cx } from "../internal/cx.ts";
 
-type Author = "agent" | (string & {});
-
-const avatar = (by: Author) =>
-  by === "agent" ? <Avatar kind="agent" /> : <Avatar kind="person" name={by} />;
+const avatar = (by: Author) => <AuthorAvatar by={by} />;
 
 export interface TemplateEditorProps extends React.ComponentProps<"div"> {
   /** The email's own ground and text colors. */
@@ -27,7 +24,7 @@ export function TemplateEditor({ surface, ink, className, style, ...rest }: Temp
 }
 
 export interface EditorRowProps extends React.ComponentProps<"div"> {
-  /** Who last wrote this part: "agent", or a person's name. */
+  /** Who last wrote this part: an agent connection (`{ agent: "Claude Code, Ana Souza" }`), or a person's name. */
   by: Author;
 }
 
@@ -81,6 +78,7 @@ export function EmailMeta({ subject, preview, from, className, ...rest }: EmailM
 }
 
 export interface ChangeNoteProps extends Omit<React.ComponentProps<"div">, "children"> {
+  /** Who made the change: an agent connection, or a person's name. */
   by: Author;
   /** What they did and when: "edited the agent's draft, 14:21". */
   summary: React.ReactNode;
@@ -104,7 +102,7 @@ export function ChangeNote({
     <div {...rest} className={cx("af-change", className)} role="note">
       <span className="af-author">
         <span aria-hidden="true">{avatar(by)}</span>
-        <b>{by === "agent" ? "Agent" : by}</b> {summary}
+        <b>{authorName(by)}</b> {summary}
       </span>
       <div className="af-diff">
         <del>
@@ -133,15 +131,17 @@ export function AuthorShare({ parts, className, ...rest }: AuthorShareProps) {
     <div {...rest} className={cx("af-share", className)}>
       <div className="af-share-bar" aria-hidden="true">
         {parts.map((part) => (
-          <span key={part.by} style={{ width: `${Math.round((part.blocks / total) * 100)}%` }} />
+          <span
+            key={authorName(part.by)}
+            style={{ width: `${Math.round((part.blocks / total) * 100)}%` }}
+          />
         ))}
       </div>
       <div className="af-share-legend">
         {parts.map((part) => (
-          <span key={part.by} className="af-author">
+          <span key={authorName(part.by)} className="af-author">
             <span aria-hidden="true">{avatar(part.by)}</span>
-            {part.by === "agent" ? "Agent" : part.by}, {part.blocks}{" "}
-            {part.blocks === 1 ? "block" : "blocks"}
+            {authorName(part.by)}, {part.blocks} {part.blocks === 1 ? "block" : "blocks"}
           </span>
         ))}
       </div>

@@ -1,7 +1,7 @@
 import {
   Alert,
   AlertMark,
-  Avatar,
+  AuthorAvatar,
   Button,
   Card,
   type Column,
@@ -13,6 +13,7 @@ import {
   Status,
   Toolbar,
 } from "@afluem/react";
+import { CLAUDE, CURSOR } from "./agents.tsx";
 import { Console, Ico } from "./console.tsx";
 import { Author, JOURNEYS, type Journey } from "./lists.tsx";
 
@@ -76,16 +77,10 @@ export function HomeScreen() {
       <PageHeader
         title="Home"
         actions={
-          <>
-            <Button render={<a href="#messaging/contacts/import" />}>
-              <Ico name="upload" />
-              Import contacts
-            </Button>
-            <Button variant="primary">
-              <Ico name="chat" />
-              Ask the agent
-            </Button>
-          </>
+          <Button render={<a href="#messaging/contacts/import" />}>
+            <Ico name="upload" />
+            Import contacts
+          </Button>
         }
       />
       <Alert
@@ -140,18 +135,18 @@ export function HomeScreen() {
               "What teams send in their first week",
             ].map((title, index) => ({
               id: String(index + 1),
-              lead: <Avatar kind="agent" />,
+              lead: <AuthorAvatar by={CLAUDE} />,
               title,
-              detail: "Welcome series. Requested by Ana Souza, 14:30",
+              detail: "Welcome series. Claude Code, Ana Souza asked, 14:30",
               end: review(String(index + 1)),
             }))}
           />
         </Card>
         <Card
-          title="Agent"
+          title="Agents"
           aside={
-            <Button variant="ghost" size="sm" render={<a href="#messaging/agent" />}>
-              All chats
+            <Button variant="ghost" size="sm" render={<a href="#settings/agents" />}>
+              All agents
             </Button>
           }
         >
@@ -159,21 +154,24 @@ export function HomeScreen() {
             items={[
               {
                 id: "1",
-                lead: <Avatar kind="person" name="Ana Souza" />,
-                title: "Welcome series for November trials",
-                end: when("14:02"),
+                lead: <AuthorAvatar by={CLAUDE} />,
+                title: "Asked for review of November product update",
+                detail: "Claude Code, Ana Souza",
+                end: when("14:44"),
               },
               {
                 id: "2",
-                lead: <Avatar kind="person" name="Tiago Ferraz" />,
-                title: "Win back quiet trials",
-                end: when("Yesterday"),
+                lead: <AuthorAvatar by={CLAUDE} />,
+                title: "Proposed the import of trial-signups-nov.csv",
+                detail: "Claude Code, Ana Souza",
+                end: when("14:38"),
               },
               {
                 id: "3",
-                lead: <Avatar kind="person" name="Carla Mendes" />,
-                title: "Black Friday reminder",
-                end: when("27 Nov"),
+                lead: <AuthorAvatar by={CURSOR} />,
+                title: "Changed Win back to version 3",
+                detail: "Cursor, Tiago Ferraz",
+                end: when("13:58"),
               },
             ]}
           />

@@ -1,7 +1,7 @@
 "use client";
 
 import type * as React from "react";
-import { Avatar } from "../avatar/avatar.tsx";
+import { type Author, AuthorAvatar } from "../avatar/author.tsx";
 import { cx } from "../internal/cx.ts";
 import { Icon } from "../internal/icon.tsx";
 
@@ -31,8 +31,8 @@ export interface JourneyFact {
 export interface JourneyNodeProps extends Omit<React.ComponentProps<"div">, "title"> {
   /** "Trigger", "Send", "Wait", "Branch". */
   kind: string;
-  /** Who last shaped the step: "agent", or a person's name. */
-  by: "agent" | (string & {});
+  /** Who last shaped the step: an agent connection (`{ agent: "Claude Code, Ana Souza" }`), or a person's name. */
+  by: Author;
   title: React.ReactNode;
   detail?: React.ReactNode;
   facts?: JourneyFact[];
@@ -56,7 +56,7 @@ export function JourneyNode({
     <div {...rest} className={cx("af-node", selected && "af-node--selected", className)}>
       <div className="af-node-head">
         {kind}
-        {by === "agent" ? <Avatar kind="agent" /> : <Avatar kind="person" name={by} />}
+        <AuthorAvatar by={by} />
       </div>
       <div className="af-node-body">
         <b>
