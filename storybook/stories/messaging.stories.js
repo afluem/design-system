@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { AgentChatScreen, JourneyScreen } from "./screens/agent.tsx";
+import { AgentChatScreen } from "./screens/agent.tsx";
 import {
   ContactImportScreen,
   ContactImportStartScreen,
@@ -7,7 +7,14 @@ import {
   ContactsScreen,
 } from "./screens/contacts.tsx";
 import { HomeScreen } from "./screens/home.tsx";
-import { JourneyListScreen, ReviewScreen, TemplatesScreen } from "./screens/lists.tsx";
+import {
+  JourneyChecksScreen,
+  JourneyEmailScreen,
+  JourneyReportScreen,
+  JourneyScreen,
+  JourneysScreen,
+} from "./screens/journeys.tsx";
+import { ReviewScreen, TemplatesScreen } from "./screens/lists.tsx";
 import {
   NewsletterChecksScreen,
   NewsletterContentScreen,
@@ -130,6 +137,14 @@ export const Topics = {
 };
 
 export const AgentChat = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The agent builds a journey from a request: it reads what the journey would start from (the event, the topic, the suppressed contacts) and says what it left open, then proposes the steps as a draft. The person opens the journey, reviews it and turns it on; the agent cannot.",
+      },
+    },
+  },
   render: () => createElement(AgentChatScreen),
 };
 
@@ -141,8 +156,76 @@ export const Validation = {
   render: () => createElement(ValidationScreen),
 };
 
+export const Journeys = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Every journey with a tab per status (Draft, In review, Live, Paused): who built it and who turned it on, the trigger and its topic, the contacts in it now, the emails sent and its result, the conversion to its goal or, without a goal, the click rate. A draft or a journey in review names its failed checks.",
+      },
+    },
+  },
+  render: () => createElement(JourneysScreen),
+};
+
 export const Journey = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A live journey: the trigger, then each step with its kind, its last author and its counts; the airmail dot marks contacts waiting now, and the counts of a branch add up. Selecting a node shows its settings in the panel; a saved change drafts the next version while contacts inside stay on theirs.",
+      },
+    },
+  },
   render: () => createElement(JourneyScreen),
+};
+
+export const JourneyEmail = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "An email step opens in the template editor of newsletters, with the author of each block, the inbox line, the topic its unsubscribe link removes and what the email did since the journey was turned on.",
+      },
+    },
+  },
+  render: () => createElement(JourneyEmailScreen),
+};
+
+export const JourneyChecks = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Checks of a journey in review, what to improve first: a path without an exit fails and blocks Turn on, whose reason the disabled button carries; a missing fallback warns. The panel says who reviews, who built it and how many contacts enter now and each week.",
+      },
+    },
+  },
+  render: () => createElement(JourneyChecksScreen),
+};
+
+export const JourneyTurnOn = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Once nothing fails, a person turns it on after one dialog with who enters now, who enters each week from then on and how many emails it sends.",
+      },
+    },
+  },
+  render: () => createElement(JourneyChecksScreen, { fixed: true }),
+};
+
+export const JourneyReport = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A live journey's report: entered, in progress, completed and left early; the contacts that entered each day; where contacts are now, completed or left; and each step with how many reached it, wait there, opened, clicked and left there.",
+      },
+    },
+  },
+  render: () => createElement(JourneyReportScreen),
 };
 
 export const Review = {
@@ -155,10 +238,6 @@ export const Review = {
     },
   },
   render: () => createElement(ReviewScreen),
-};
-
-export const JourneyList = {
-  render: () => createElement(JourneyListScreen),
 };
 
 export const Templates = {

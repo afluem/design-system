@@ -345,6 +345,40 @@ test.describe("flows", () => {
     await expect(table.locator("tbody tr")).toHaveCount(7);
   });
 
+  test("journey: selecting a node shows its settings, and selecting it again the journey's", async ({
+    page,
+  }) => {
+    await open(page, "screens-messaging--journey");
+    const canvas = page.getByRole("region", { name: "Trial onboarding" });
+    const wait = canvas.getByRole("button", { name: "2 days" });
+    await expect(wait).toHaveAttribute("aria-pressed", "true");
+    const panel = page.getByRole("complementary", { name: "Step" });
+    await expect(panel.getByRole("textbox", { name: "Wait" })).toHaveValue("48");
+    await canvas.getByRole("button", { name: "Your first campaign in five minutes" }).click();
+    await expect(wait).toHaveAttribute("aria-pressed", "false");
+    await expect(panel.getByRole("link", { name: "Open email" })).toBeVisible();
+    await canvas.getByRole("button", { name: "Your first campaign in five minutes" }).click();
+    await expect(page.getByRole("complementary", { name: "Journey" })).toBeVisible();
+  });
+
+  test("journey checks: a failed check blocks Turn on until the path ends, then a person turns it on", async ({
+    page,
+  }) => {
+    await open(page, "screens-messaging--journey-checks");
+    const turnOn = page.getByRole("button", { name: "Turn on" });
+    await expect(turnOn).toHaveAttribute("aria-disabled", "true");
+    await expect(turnOn).toHaveAccessibleDescription("A failed check blocks turning it on.");
+    await page.getByRole("button", { name: "Add an exit" }).click();
+    await expect(page.getByText("Every path ends in an exit")).toBeVisible();
+    await expect(turnOn).not.toHaveAttribute("aria-disabled", "true");
+    await turnOn.click();
+    const dialog = page.getByRole("dialog", { name: "Turn on Win back?" });
+    await expect(dialog).toContainText("Enter now");
+    await expect(dialog).toContainText("Then, a week");
+    await dialog.getByRole("button", { name: "Turn on" }).click();
+    await expect(dialog).toHaveCount(0);
+  });
+
   test("messages of a newsletter: removing the chip brings the range back", async ({ page }) => {
     await open(page, "screens-infrastructure--messages-of-a-newsletter");
     const range = page.getByRole("group", { name: "Range" });
