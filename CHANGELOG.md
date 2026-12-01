@@ -3,6 +3,20 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.9.0](https://github.com/afluem/design-system/compare/v0.8.0...v0.9.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ui:** draw the alert tone in brush ink and circle its key words
+
+### Added
+
+* **react:** add an email input that suggests domains after @ ([788eeb6](https://github.com/afluem/design-system/commit/788eeb671619452938909f742e631ef9053c1a92))
+* **react:** pick a range of days on a calendar in RangePicker ([2fea859](https://github.com/afluem/design-system/commit/2fea859318dae9e50562242e0f254b8d3958711c))
+* **react:** show the counts of a bucket under the pointer in BarChart ([e4bea22](https://github.com/afluem/design-system/commit/e4bea2238bb0efd89e50556d2e90249540c7be38))
+* **ui:** draw the alert tone in brush ink and circle its key words ([a0f705d](https://github.com/afluem/design-system/commit/a0f705d3e6c796f1ae2c8f74ec288b439944a27a))
+
 ## [0.8.0](https://github.com/afluem/design-system/compare/v0.7.0...v0.8.0) (2026-11-30)
 
 
