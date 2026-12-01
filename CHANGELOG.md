@@ -3,6 +3,13 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.9.1](https://github.com/afluem/design-system/compare/v0.9.0...v0.9.1) (2026-12-01)
+
+
+### Fixed
+
+* **react:** open the RangePicker calendar on the month its range starts ([a0bd380](https://github.com/afluem/design-system/commit/a0bd38054ed5a634ac0435a7201d4d360e20ddf8))
+
 ## [0.9.0](https://github.com/afluem/design-system/compare/v0.8.0...v0.9.0) (2026-12-01)
 
 
