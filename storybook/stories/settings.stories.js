@@ -1,10 +1,27 @@
 import { createElement } from "react";
-import { ApiKeysScreen, MembersScreen, SmtpCredentialsScreen } from "./screens/settings.tsx";
+import {
+  ApiKeysScreen,
+  BrandScreen,
+  MembersScreen,
+  SmtpCredentialsScreen,
+} from "./screens/settings.tsx";
 
 export default {
   title: "Screens/Settings",
   globals: { layer: "console" },
   parameters: { stage: "flush" },
+};
+
+export const Brand = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The logo, color, font and postal address every template takes, so a newsletter starts on brand. One Save for the form.",
+      },
+    },
+  },
+  render: () => createElement(BrandScreen),
 };
 
 export const Members = {

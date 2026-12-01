@@ -14,46 +14,46 @@ import { useMemo, useRef, useState } from "react";
 
 const VIEWS: ShellView[] = [
   {
-    id: "journeys",
-    label: "Journeys",
-    icon: <PageIcon name="loop" />,
+    id: "messaging",
+    label: "Messaging",
+    icon: <PageIcon name="envelope" />,
     density: "comfortable",
     pages: [
       { group: "Now" },
       {
         id: "home",
         label: "Home",
-        href: "#journeys/home",
+        href: "#messaging/home",
         key: "h",
         icon: <PageIcon name="house" />,
       },
       {
         id: "review",
         label: "Review",
-        href: "#journeys/review",
+        href: "#messaging/review",
         key: "r",
         icon: <PageIcon name="rubberStamp" />,
         count: 3,
       },
-      { group: "Build" },
+      { group: "Send" },
       {
-        id: "agent",
-        label: "Agent",
-        href: "#journeys/agent",
-        key: "a",
-        icon: <PageIcon name="bubble" />,
+        id: "newsletters",
+        label: "Newsletters",
+        href: "#messaging/newsletters",
+        key: "n",
+        icon: <PageIcon name="envelope" />,
       },
       {
         id: "journeys",
         label: "Journeys",
-        href: "#journeys/journeys",
+        href: "#messaging/journeys",
         key: "j",
         icon: <PageIcon name="loop" />,
       },
       {
         id: "templates",
         label: "Templates",
-        href: "#journeys/templates",
+        href: "#messaging/templates",
         key: "t",
         icon: <PageIcon name="page" />,
       },
@@ -61,9 +61,16 @@ const VIEWS: ShellView[] = [
       {
         id: "contacts",
         label: "Contacts",
-        href: "#journeys/contacts",
+        href: "#messaging/contacts",
         key: "c",
         icon: <PageIcon name="people" />,
+      },
+      {
+        id: "topics",
+        label: "Topics",
+        href: "#messaging/topics",
+        key: "p",
+        icon: <PageIcon name="signature" />,
       },
     ],
   },
@@ -158,7 +165,7 @@ function Content({ title }: { title: string }) {
 }
 
 function Console() {
-  const [where, setWhere] = useState("#journeys/home");
+  const [where, setWhere] = useState("#messaging/home");
   const [commandOpen, setCommandOpen] = useState(false);
   const [viewId, pageId] = where.slice(1).split("/") as [string, string];
   const allPages = VIEWS.flatMap((v) =>

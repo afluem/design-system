@@ -5,6 +5,7 @@ import {
   DataTable,
   Dialog,
   Field,
+  FileDrop,
   Identity,
   Input,
   KeyValue,
@@ -27,7 +28,7 @@ type Member = {
   name: string;
   email: string;
   role: "Admin" | "Member";
-  journeys: string | null;
+  messaging: string | null;
   infrastructure: string | null;
   active: string;
   invited?: boolean;
@@ -38,7 +39,7 @@ const MEMBERS: Member[] = [
     name: "Ana Souza",
     email: "ana@acme.example",
     role: "Admin",
-    journeys: "Edit and approve",
+    messaging: "Edit and approve",
     infrastructure: "Operate",
     active: "Now",
   },
@@ -46,7 +47,7 @@ const MEMBERS: Member[] = [
     name: "Tiago Ferraz",
     email: "tiago@acme.example",
     role: "Member",
-    journeys: "Edit and approve",
+    messaging: "Edit and approve",
     infrastructure: null,
     active: "2 hours ago",
   },
@@ -54,7 +55,7 @@ const MEMBERS: Member[] = [
     name: "Carla Mendes",
     email: "carla@acme.example",
     role: "Member",
-    journeys: "Edit",
+    messaging: "Edit",
     infrastructure: null,
     active: "Yesterday",
   },
@@ -62,7 +63,7 @@ const MEMBERS: Member[] = [
     name: "Diego Rocha",
     email: "diego@acme.example",
     role: "Member",
-    journeys: null,
+    messaging: null,
     infrastructure: "Operate",
     active: "Now",
   },
@@ -80,7 +81,7 @@ const MEMBER_COLUMNS: Column<Member>[] = [
       ),
   },
   { id: "role", header: "Role", width: 110, cell: (m) => m.role },
-  { id: "journeys", header: "Journeys", width: 170, cell: (m) => m.journeys ?? none },
+  { id: "messaging", header: "Messaging", width: 170, cell: (m) => m.messaging ?? none },
   {
     id: "infrastructure",
     header: "Infrastructure",
@@ -145,7 +146,7 @@ function InviteDialog({
               name: "",
               email: String(data.get("email")),
               role,
-              journeys: access("journeys"),
+              messaging: access("messaging"),
               infrastructure: access("infrastructure"),
               active: "-",
               invited: true,
@@ -166,8 +167,8 @@ function InviteDialog({
                 { value: "Admin", label: "Admin" },
               ]}
             />
-            <Field label="Journeys">
-              <Select name="journeys" defaultValue="Edit">
+            <Field label="Messaging">
+              <Select name="messaging" defaultValue="Edit">
                 <option value="none">No access</option>
                 <option>Edit</option>
                 <option>Edit and approve</option>
@@ -549,6 +550,54 @@ export function SmtpCredentialsScreen() {
   return (
     <Settings page="smtp-credentials">
       <Credentials />
+    </Settings>
+  );
+}
+
+export function BrandScreen() {
+  const [logo, setLogo] = useState<{ name: string; detail: string } | undefined>({
+    name: "acme-logo.png",
+    detail: "480 x 120, 18 KB",
+  });
+  return (
+    <Settings page="brand">
+      <PageHeader crumbs="Settings" title="Brand" />
+      <form className="af-narrow af-form" onSubmit={(event) => event.preventDefault()}>
+        <Field label="Logo" help="PNG or JPG, shown 160 px wide at the top of every template.">
+          <FileDrop
+            label="Drop a PNG or JPG here, or choose one"
+            accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+            file={logo}
+            onFiles={([file]) =>
+              setLogo(
+                file
+                  ? { name: file.name, detail: `${Math.round(file.size / 1024)} KB` }
+                  : undefined,
+              )
+            }
+            onRemove={() => setLogo(undefined)}
+          />
+        </Field>
+        <Field label="Button and link color" help="Used for buttons and links.">
+          <Input mono prefix="#" defaultValue="1f2328" />
+        </Field>
+        <Field label="Font">
+          <Select defaultValue="Helvetica">
+            <option>Helvetica</option>
+            <option>Georgia</option>
+            <option>Arial</option>
+            <option>Verdana</option>
+          </Select>
+        </Field>
+        <Field label="Postal address" help="Shown in the footer of every newsletter.">
+          <Input defaultValue="Acme, 100 Example Street" />
+        </Field>
+        <div>
+          <Button variant="primary" type="submit">
+            Save brand
+          </Button>
+        </div>
+      </form>
     </Settings>
   );
 }

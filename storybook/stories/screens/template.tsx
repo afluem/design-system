@@ -35,7 +35,7 @@ const FOOTER = (
 
 function Frame({ current, children }: { current: "content" | "validation"; children: ReactNode }) {
   return (
-    <Console view="journeys" page="templates">
+    <Console view="messaging" page="templates">
       <PageHeader
         crumbs="Templates / Welcome series"
         title="Welcome to Acme, {first_name}"
@@ -58,20 +58,20 @@ function Frame({ current, children }: { current: "content" | "validation"; child
         label="Template"
         current={current}
         tabs={[
-          { id: "content", label: "Content", href: "#journeys/templates/welcome/content" },
+          { id: "content", label: "Content", href: "#messaging/templates/welcome/content" },
           {
             id: "validation",
             label: "Validation",
-            href: "#journeys/templates/welcome/validation",
+            href: "#messaging/templates/welcome/validation",
             count: 2,
           },
           {
             id: "versions",
             label: "Versions",
-            href: "#journeys/templates/welcome/versions",
+            href: "#messaging/templates/welcome/versions",
             count: 3,
           },
-          { id: "plain", label: "Plain text", href: "#journeys/templates/welcome/plain" },
+          { id: "plain", label: "Plain text", href: "#messaging/templates/welcome/plain" },
         ]}
       />
       {children}
@@ -219,7 +219,7 @@ export function TemplateReviewScreen() {
                   detail: (
                     <>
                       Version 1, from{" "}
-                      <a href="#journeys/agent">Welcome series for November trials</a>
+                      <a href="#messaging/agent">Welcome series for November trials</a>
                     </>
                   ),
                   time: "14:03",
@@ -236,7 +236,7 @@ export function TemplateReviewScreen() {
                 </>
               }
             >
-              <Button size="sm" render={<a href="#journeys/templates/welcome/validation" />}>
+              <Button size="sm" render={<a href="#messaging/templates/welcome/validation" />}>
                 Open
               </Button>
             </PanelRow>

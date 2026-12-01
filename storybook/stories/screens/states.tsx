@@ -20,7 +20,7 @@ const Messages = ({ children }: { children: ReactNode }) => (
 
 export function NothingYetScreen() {
   return (
-    <Console view="journeys" page="journeys">
+    <Console view="messaging" page="journeys">
       <PageHeader crumbs="Journeys" title="Journeys" />
       <EmptyState
         icon={<Ico name="route" />}
@@ -72,7 +72,7 @@ export function LoadErrorScreen() {
 
 export function NoAccessScreen() {
   return (
-    <Console view="journeys" page="">
+    <Console view="messaging" page="">
       <EmptyState
         icon={<Ico name="lock" />}
         title="Infrastructure is not part of your access."
@@ -133,7 +133,7 @@ export function PendingScreen() {
 
 export function DisabledWithReasonScreen() {
   return (
-    <Console view="journeys" page="review">
+    <Console view="messaging" page="review">
       <PageHeader
         crumbs="Review"
         title="Welcome series, version 3"

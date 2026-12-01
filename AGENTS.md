@@ -31,7 +31,7 @@ handles the delivery. The repository is
   `fail` (5xx) and `unknown`, each with an icon and a word.
 - Agents and people (`design.md`): a square avatar is an agent, a circle is a
   person; only a person approves; a failed check blocks approval.
-- The console has two views (`design.md`, Views): Journeys (comfortable
+- The console has two views (`design.md`, Views): Messaging (comfortable
   density) and Infrastructure (dense). A new console page belongs to one view,
   takes a free `G` letter across both, and goes into `VIEWS` in
   `storybook/stories/screens/console.tsx`. The console does not explain itself: rules go

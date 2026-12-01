@@ -8,7 +8,10 @@ import {
   EmailMeta,
   EmailPreview,
   TemplateEditor,
+  TemplatePicker,
 } from "@afluem/react";
+import { useState } from "react";
+import { STARTERS } from "../screens/newsletters.tsx";
 
 const HELVETICA = "Helvetica, Arial, sans-serif";
 
@@ -23,6 +26,7 @@ export default {
     AuthorShare,
     EmailPreview,
     Device,
+    TemplatePicker,
   },
   tags: ["autodocs"],
   globals: { layer: "console" },
@@ -137,4 +141,23 @@ export const Preview = {
       </Device>
     </EmailPreview>
   ),
+};
+
+function Picker() {
+  const [value, setValue] = useState<(typeof STARTERS)[number]["value"]>("product-update");
+  return (
+    <TemplatePicker label="Template" value={value} onValueChange={setValue} options={STARTERS} />
+  );
+}
+
+export const Starters = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The templates a newsletter starts from: one radio group of cards, each a thumbnail of its blocks, its name and what it is for. The arrow keys move between them.",
+      },
+    },
+  },
+  render: () => <Picker />,
 };

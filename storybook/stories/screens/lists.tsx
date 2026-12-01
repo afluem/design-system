@@ -460,7 +460,7 @@ const JOURNEY_COLUMNS: Column<Journey>[] = [
 export function JourneyListScreen() {
   const [archive, setArchive] = useState("active");
   return (
-    <Console view="journeys" page="journeys">
+    <Console view="messaging" page="journeys">
       <PageHeader
         title="Journeys"
         count={5}
@@ -500,7 +500,7 @@ export function JourneyListScreen() {
         columns={JOURNEY_COLUMNS}
         rows={JOURNEYS}
         rowKey={(j) => j.name}
-        rowHref={(j) => `#journeys/journeys/${j.name}`}
+        rowHref={(j) => `#messaging/journeys/${j.name}`}
         rowNavigation
         footer={footer(5)}
       />
@@ -626,7 +626,7 @@ const TEMPLATE_COLUMNS: Column<Template>[] = [
 
 export function TemplatesScreen() {
   return (
-    <Console view="journeys" page="templates">
+    <Console view="messaging" page="templates">
       <PageHeader
         title="Templates"
         count={6}
@@ -648,7 +648,7 @@ export function TemplatesScreen() {
         columns={TEMPLATE_COLUMNS}
         rows={TEMPLATES}
         rowKey={(t) => t.name}
-        rowHref={(t) => `#journeys/templates/${t.name}`}
+        rowHref={(t) => `#messaging/templates/${t.name}`}
         rowNavigation
         footer={footer(6)}
       />
@@ -693,7 +693,7 @@ const REVIEW_COLUMNS: Column<(typeof WAITING)[number]>[] = [
     header: <span className="af-sr">Open</span>,
     width: 100,
     cell: (t) => (
-      <Button size="sm" render={<a href={`#journeys/review/${t.name}`} />}>
+      <Button size="sm" render={<a href={`#messaging/review/${t.name}`} />}>
         Review
       </Button>
     ),
@@ -706,7 +706,7 @@ export function ReviewScreen() {
     () => new Set(WAITING.slice(0, 2).map((template) => template.name)),
   );
   return (
-    <Console view="journeys" page="review">
+    <Console view="messaging" page="review">
       <PageHeader
         title="Review"
         count={3}
@@ -733,7 +733,7 @@ export function ReviewScreen() {
         columns={REVIEW_COLUMNS}
         rows={WAITING}
         rowKey={(t) => t.name}
-        rowHref={(t) => `#journeys/review/${t.name}`}
+        rowHref={(t) => `#messaging/review/${t.name}`}
         selection={{ selected, onChange: setSelected, label: (t) => `Select ${t.name}` }}
         rowNavigation
         footer={<span className="af-mono">3 waiting</span>}

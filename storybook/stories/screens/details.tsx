@@ -309,7 +309,7 @@ export function DomainScreen() {
         <DnsRecord
           name="SPF"
           host="TXT @"
-          expected="v=spf1 ip4:203.0.113.24/30 -all"
+          expected="v=spf1 include:_spf.mail.example.com -all"
           status="ok"
           word="Verified"
         />
@@ -340,6 +340,13 @@ export function DomainScreen() {
           name="MX"
           host="MX @"
           expected="10 mail.example.com"
+          status="ok"
+          word="Verified"
+        />
+        <DnsRecord
+          name="Tracking"
+          host="CNAME click"
+          expected="track.mail.example.com"
           status="ok"
           word="Verified"
         />

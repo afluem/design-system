@@ -91,15 +91,15 @@ const SIGNUP_COLUMNS: Column<Signup>[] = [
 export function AgentChatScreen() {
   const [text, setText] = useState("");
   return (
-    <Console view="journeys" page="agent">
+    <Console view="messaging" page="journeys">
       <PageHeader
-        crumbs="Agent"
+        crumbs="Journeys / Ask the agent"
         title="Welcome series for November trials"
         description="Started by Ana Souza, 29 Nov 2026, 14:02 UTC"
         actions={
           <>
             <Button>Share</Button>
-            <Button variant="primary" render={<a href="#journeys/journeys/welcome-series" />}>
+            <Button variant="primary" render={<a href="#messaging/journeys/welcome-series" />}>
               Open journey
             </Button>
           </>
@@ -221,11 +221,11 @@ export function AgentChatScreen() {
                     <Button
                       variant="primary"
                       size="sm"
-                      render={<a href="#journeys/journeys/welcome-series" />}
+                      render={<a href="#messaging/journeys/welcome-series" />}
                     >
                       Open the journey
                     </Button>
-                    <Button size="sm" render={<a href="#journeys/review" />}>
+                    <Button size="sm" render={<a href="#messaging/review" />}>
                       Review emails
                     </Button>
                   </>
@@ -268,7 +268,7 @@ export function AgentChatScreen() {
           </PanelSection>
           <PanelSection title="Waiting on a person">
             <PanelRow label="Approve 3 emails">
-              <Button size="sm" render={<a href="#journeys/review" />}>
+              <Button size="sm" render={<a href="#messaging/review" />}>
                 Review
               </Button>
             </PanelRow>
@@ -305,7 +305,7 @@ export function JourneyScreen() {
   const [question, setQuestion] = useState("");
   const pick = (id: string) => ({ selected, onSelect: setSelected, id });
   return (
-    <Console view="journeys" page="journeys">
+    <Console view="messaging" page="journeys">
       <PageHeader
         crumbs="Journeys"
         title="Welcome series"
@@ -432,7 +432,7 @@ export function JourneyScreen() {
           <PanelSection title="Selected step">
             <div className="af-stack af-stack--tight">
               <b className="af-text-heading">Send: Welcome to Acme, {"{first_name}"}</b>
-              <a className="af-link af-text-label" href="#journeys/templates/welcome">
+              <a className="af-link af-text-label" href="#messaging/templates/welcome">
                 Open template, version 3
               </a>
             </div>
@@ -507,7 +507,7 @@ export function JourneyScreen() {
                   title: "Drafted the journey",
                   detail: (
                     <>
-                      From <a href="#journeys/agent">the chat</a>, 7 steps
+                      From <a href="#messaging/agent">the chat</a>, 7 steps
                     </>
                   ),
                   time: "14:03",

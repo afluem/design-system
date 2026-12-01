@@ -56,6 +56,7 @@ export * from "./status/index.ts";
 export * from "./tabs/index.ts";
 export * from "./tag/index.ts";
 export * from "./template-editor/index.ts";
+export * from "./template-picker/index.ts";
 export * from "./timeline/index.ts";
 export * from "./toast/index.ts";
 export * from "./toolbar/index.ts";

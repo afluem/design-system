@@ -45,20 +45,21 @@ const page = (view: string, label: string, icon: PageIconName, key: string, coun
 
 export const VIEWS: ShellView[] = [
   {
-    id: "journeys",
-    label: "Journeys",
-    icon: <PageIcon name="loop" />,
+    id: "messaging",
+    label: "Messaging",
+    icon: <PageIcon name="envelope" />,
     density: "comfortable",
     pages: [
       { group: "Now" },
-      page("journeys", "Home", "house", "h"),
-      page("journeys", "Review", "rubberStamp", "r", 3),
-      { group: "Build" },
-      page("journeys", "Agent", "bubble", "a"),
-      page("journeys", "Journeys", "loop", "j"),
-      page("journeys", "Templates", "page", "t"),
+      page("messaging", "Home", "house", "h"),
+      page("messaging", "Review", "rubberStamp", "r", 3),
+      { group: "Send" },
+      page("messaging", "Newsletters", "envelope", "n"),
+      page("messaging", "Journeys", "loop", "j"),
+      page("messaging", "Templates", "page", "t"),
       { group: "Audience" },
-      page("journeys", "Contacts", "people", "c"),
+      page("messaging", "Contacts", "people", "c"),
+      page("messaging", "Topics", "signature", "p"),
     ],
   },
   {
@@ -120,7 +121,7 @@ export function Console({
   page: current,
   children,
 }: {
-  view: "journeys" | "infrastructure";
+  view: "messaging" | "infrastructure";
   page: string;
   children: ReactNode;
 }) {
@@ -184,6 +185,7 @@ export const SETTINGS: SettingsGroup[] = [
     label: "Workspace",
     pages: [
       setting("General", "cog"),
+      setting("Brand", "page"),
       setting("Members", "people"),
       setting("Consent sources", "signature"),
     ],
@@ -207,7 +209,7 @@ export function Settings({ page: current, children }: { page: string; children: 
           workspace={{ name: "Acme" }}
           groups={SETTINGS}
           page={current}
-          backHref="#journeys/home"
+          backHref="#messaging/home"
           onNavigate={(href) => {
             window.location.hash = href;
           }}

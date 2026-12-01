@@ -71,7 +71,7 @@ const HOME_COLUMNS: Column<Journey>[] = [
 ];
 
 const review = (id: string) => (
-  <Button size="sm" render={<a href={`#journeys/review/${id}`} />}>
+  <Button size="sm" render={<a href={`#messaging/review/${id}`} />}>
     Review
   </Button>
 );
@@ -80,7 +80,7 @@ const when = (text: string) => <span className="af-mono af-muted">{text}</span>;
 
 export function HomeScreen() {
   return (
-    <Console view="journeys" page="home">
+    <Console view="messaging" page="home">
       <PageHeader
         title="Home"
         actions={
@@ -109,14 +109,14 @@ export function HomeScreen() {
       </Alert>
       <Metrics>
         <Metric
-          href="#journeys/journeys"
+          href="#messaging/journeys"
           icon={<Ico name="route" />}
           label="Live journeys"
           value="2"
           detail="1 paused, 1 draft"
         />
         <Metric
-          href="#journeys/contacts"
+          href="#messaging/contacts"
           icon={<Ico name="users" />}
           label="In a journey now"
           value="1,251"
@@ -158,7 +158,7 @@ export function HomeScreen() {
         <Card
           title="Agent"
           aside={
-            <Button variant="ghost" size="sm" render={<a href="#journeys/agent" />}>
+            <Button variant="ghost" size="sm" render={<a href="#messaging/agent" />}>
               All chats
             </Button>
           }
@@ -190,7 +190,7 @@ export function HomeScreen() {
       <div className="af-stack">
         <Toolbar
           end={
-            <Button variant="ghost" size="sm" render={<a href="#journeys/journeys" />}>
+            <Button variant="ghost" size="sm" render={<a href="#messaging/journeys" />}>
               All journeys
             </Button>
           }
@@ -202,7 +202,7 @@ export function HomeScreen() {
           columns={HOME_COLUMNS}
           rows={JOURNEYS.slice(0, 4)}
           rowKey={(j) => j.name}
-          rowHref={(j) => `#journeys/journeys/${j.name}`}
+          rowHref={(j) => `#messaging/journeys/${j.name}`}
         />
       </div>
     </Console>
@@ -302,7 +302,7 @@ export function ContactsImportScreen() {
   const [consent, setConsent] = useState("account");
   const list = useRef<HTMLInputElement>(null);
   return (
-    <Console view="journeys" page="contacts">
+    <Console view="messaging" page="contacts">
       <PageHeader
         title="Contacts"
         count="6,480"
@@ -327,7 +327,7 @@ export function ContactsImportScreen() {
         columns={CONTACT_COLUMNS}
         rows={CONTACTS}
         rowKey={(c) => c.email}
-        rowHref={(c) => `#journeys/contacts/${c.email}`}
+        rowHref={(c) => `#messaging/contacts/${c.email}`}
         rowNavigation
         footer={footer(6480)}
       />
