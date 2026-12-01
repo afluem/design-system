@@ -1,5 +1,5 @@
 {
-  "$description": "Pairs the build checks in every layer and theme: [foreground, ground, minimum WCAG 2 ratio, optional minimum APCA Lc].",
+  "$description": "Pairs the build checks: `pairs` in every layer and theme, `email` on the email tokens of @afluem/email. Each is [foreground, ground, minimum WCAG 2 ratio, optional minimum APCA Lc].",
   "pairs": [
     ["ink", "surface", 4.5, 75],
     ["ink-muted", "surface", 4.5, 58],
@@ -73,5 +73,11 @@
     ["focus", "surface-sunken", 3],
     ["focus", "surface-overlay", 3],
     ["focus", "airmail-soft", 3]
+  ],
+  "email": [
+    ["ink", "paper", 4.5, 75],
+    ["ink", "placeholder", 4.5, 75],
+    ["muted", "paper", 4.5, 58],
+    ["muted", "canvas", 4.5, 58]
   ]
 }

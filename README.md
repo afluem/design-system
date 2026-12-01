@@ -10,15 +10,16 @@ public pages, docs sites and self-hosted console.
 
 ## Use
 
-Four packages on npm, released together under one version
+Five packages on npm, released together under one version
 ([changelog](CHANGELOG.md)):
 
-| Package          | What                                                          |
-| ---------------- | ------------------------------------------------------------- |
-| `@afluem/tokens` | `tokens.css`, a Tailwind CSS 4 theme and resolved values      |
-| `@afluem/brand`  | The mark as SVG and PNG, the avatar, favicons and page icons  |
-| `@afluem/ui`     | `components.css`: every component as plain CSS, and fonts     |
-| `@afluem/react`  | The console components in React, on Base UI and those classes |
+| Package          | What                                                             |
+| ---------------- | ---------------------------------------------------------------- |
+| `@afluem/tokens` | `tokens.css`, a Tailwind CSS 4 theme and resolved values         |
+| `@afluem/brand`  | The mark as SVG and PNG, the avatar, favicons and page icons     |
+| `@afluem/ui`     | `components.css`: every component as plain CSS, and fonts        |
+| `@afluem/react`  | The console components in React, on Base UI and those classes    |
+| `@afluem/email`  | The emails, in React Email: the newsletter, its blocks, starters |
 
 ```
 npm install @afluem/react @afluem/ui @afluem/tokens

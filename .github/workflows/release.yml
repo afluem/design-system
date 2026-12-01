@@ -81,7 +81,7 @@ jobs:
             echo "npm $npm_version is older than 11.5.1, which trusted publishing needs"
             exit 1
           fi
-          for package in tokens brand ui react; do
+          for package in tokens brand ui react email; do
             tarball="$(ls ./dist-packages/afluem-"$package"-*.tgz)"
             spec="$(tar -xzOf "$tarball" package/package.json | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>{const p=JSON.parse(s);console.log(p.name+"@"+p.version)})')"
             if [ "${spec##*@}" = "0.0.0" ]; then

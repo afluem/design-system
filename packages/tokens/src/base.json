@@ -666,5 +666,95 @@
       "$value": 70,
       "$description": "The skip link, above everything while focused."
     }
+  },
+  "email": {
+    "$description": "The neutrals and sizes of an email that @afluem/email renders. An email is one light page in every theme, so these are base tokens; the brand color comes from the workspace.",
+    "color": {
+      "paper": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "The page of the email. Ground for ink, muted and the button text."
+      },
+      "canvas": {
+        "$type": "color",
+        "$value": "#f4f4f5",
+        "$description": "Around the page, in clients that show it. Ground for muted."
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#1f2328",
+        "$description": "Body text and headings on paper. Pairs: paper, placeholder."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#59606a",
+        "$description": "The footer, dates and captions on paper and canvas."
+      },
+      "line": {
+        "$type": "color",
+        "$value": "#e4e6ea",
+        "$description": "The rule above the footer and between items."
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "#eef0f3",
+        "$description": "An image that has no file yet. Ground for ink."
+      }
+    },
+    "size": {
+      "width": {
+        "$type": "dimension",
+        "$value": "600px",
+        "$description": "The page width; under it the page fills the screen."
+      },
+      "logo": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "The logo height."
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "The padding inside the page."
+      }
+    },
+    "text": {
+      "heading": {
+        "size": {
+          "$type": "dimension",
+          "$value": "24px",
+          "$description": "A heading block."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "32px",
+          "$description": "A heading block."
+        }
+      },
+      "body": {
+        "size": {
+          "$type": "dimension",
+          "$value": "16px",
+          "$description": "Text, items and buttons."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "26px",
+          "$description": "Text, items and buttons."
+        }
+      },
+      "small": {
+        "size": {
+          "$type": "dimension",
+          "$value": "13px",
+          "$description": "The footer and dates."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "20px",
+          "$description": "The footer and dates."
+        }
+      }
+    }
   }
 }

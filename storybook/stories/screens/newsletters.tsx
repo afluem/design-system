@@ -1,3 +1,4 @@
+import { STARTERS as EMAIL_STARTERS, type StarterId as Starter } from "@afluem/email";
 import {
   AuthorShare,
   Avatar,
@@ -49,74 +50,13 @@ const person = (name: string, note: ReactNode) => (
   </span>
 );
 
-type Starter =
-  | "product-update"
-  | "announcement"
-  | "digest"
-  | "offer"
-  | "event-invite"
-  | "letter"
-  | "welcome"
-  | "changelog"
-  | "blank";
-
 /** The templates every workspace starts with, in the order New shows them. */
-export const STARTERS: TemplateOption<Starter>[] = [
-  {
-    value: "product-update",
-    label: "Product update",
-    hint: "What shipped, one block per change",
-    blocks: ["logo", "heading", "text", "item", "item", "item"],
-  },
-  {
-    value: "announcement",
-    label: "Announcement",
-    hint: "One big piece of news and one button",
-    blocks: ["bar", "image", "heading", "text", "text", "button"],
-  },
-  {
-    value: "digest",
-    label: "Digest",
-    hint: "A roundup of links or posts in two columns",
-    blocks: ["logo", "heading", "columns", "columns", "columns", "columns"],
-  },
-  {
-    value: "offer",
-    label: "Offer",
-    hint: "A discount with an end date and a code",
-    blocks: ["logo", "heading", "text", "image", "button", "text"],
-  },
-  {
-    value: "event-invite",
-    label: "Event invite",
-    hint: "Date, place or link, and a calendar file",
-    blocks: ["logo", "date", "heading", "text", "image", "button"],
-  },
-  {
-    value: "letter",
-    label: "Letter",
-    hint: "Plain text from a person, reads like a reply",
-    blocks: ["text", "text", "text", "text", "text", "text", "text", "text"],
-  },
-  {
-    value: "welcome",
-    label: "Welcome",
-    hint: "For new contacts on a topic, sent once",
-    blocks: ["logo", "heading", "text", "text", "image", "button"],
-  },
-  {
-    value: "changelog",
-    label: "Changelog",
-    hint: "Dated entries, written from your release notes",
-    blocks: ["logo", "heading", "text", "text", "heading", "text", "text"],
-  },
-  {
-    value: "blank",
-    label: "Blank",
-    hint: "Your logo and footer, nothing else",
-    blocks: [],
-  },
-];
+export const STARTERS: TemplateOption<Starter>[] = EMAIL_STARTERS.map((starter) => ({
+  value: starter.id,
+  label: starter.label,
+  hint: starter.hint,
+  blocks: starter.blocks.map((block) => block.kind),
+}));
 
 type Newsletter = {
   id: string;
@@ -385,8 +325,7 @@ const BLOCKS: Record<Starter, string[]> = {
   "product-update": [
     "Logo",
     'Heading and intro, {first_name} falls back to "there"',
-    "A change, three times: image, title, text, link",
-    "Button to the full changelog",
+    "A change, three times: a linked title, then its text",
     "Footer: address, unsubscribe, choose topics",
   ],
   announcement: ["Logo bar", "Image", "Heading and text", "Button", "Footer"],

@@ -92,19 +92,26 @@ const ratio = (a, b) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
-const { pairs } = JSON.parse(await readFile(src("contrast.json"), "utf8"));
+const { pairs, email = [] } = JSON.parse(await readFile(src("contrast.json"), "utf8"));
+const emailHex = (name) => {
+  const t = base.find((x) => x.name === `email-color-${name}`);
+  if (!t) fail(`contrast.json names email.color.${name}, which base.json does not define`);
+  if (!/^#[0-9a-f]{6}$/i.test(t.value)) fail(`email.color.${name} is not #rrggbb`);
+  return t.value;
+};
 const report = [];
 const failures = [];
-for (const theme of THEMES) {
-  for (const [fg, bg, min, lc = 0] of pairs) {
-    const [f, b] = [hex(theme, fg), hex(theme, bg)];
-    const r = ratio(f, b);
-    const a = apca(f, b);
-    report.push({ theme, fg, bg, min, ratio: Number(r.toFixed(2)), lc, apca: Math.round(a) });
-    if (r < min) failures.push(`${theme}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
-    if (a < lc)
-      failures.push(`${theme}: ${fg} on ${bg} is APCA Lc ${a.toFixed(0)}, needs Lc ${lc}`);
-  }
+const checks = [
+  ...THEMES.flatMap((theme) => pairs.map((pair) => [theme, pair, (name) => hex(theme, name)])),
+  ...email.map((pair) => ["email", pair, emailHex]),
+];
+for (const [theme, [fg, bg, min, lc = 0], color] of checks) {
+  const [f, b] = [color(fg), color(bg)];
+  const r = ratio(f, b);
+  const a = apca(f, b);
+  report.push({ theme, fg, bg, min, ratio: Number(r.toFixed(2)), lc, apca: Math.round(a) });
+  if (r < min) failures.push(`${theme}: ${fg} on ${bg} is ${r.toFixed(2)}:1, needs ${min}:1`);
+  if (a < lc) failures.push(`${theme}: ${fg} on ${bg} is APCA Lc ${a.toFixed(0)}, needs Lc ${lc}`);
 }
 if (failures.length > 0) fail(`contrast below the floor\n  ${failures.join("\n  ")}`);
 

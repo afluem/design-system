@@ -25,7 +25,7 @@ raster: build
 fmt:
     pnpm exec biome check --write .
 
-[doc("Lint, token build with the contrast gate, mark up to date, the type scale gate, React typecheck and tests, the packed packages, and the Storybook build")]
+[doc("Lint, token build with the contrast gate, mark up to date, the type scale gate, React and email typecheck and tests, the packed packages, and the Storybook build")]
 check:
     pnpm exec biome ci .
     pnpm --filter @afluem/tokens build
@@ -33,6 +33,8 @@ check:
     pnpm --filter @afluem/ui check
     pnpm --filter @afluem/react typecheck
     pnpm --filter @afluem/react test
+    pnpm --filter @afluem/email typecheck
+    pnpm --filter @afluem/email test
     pnpm --filter @afluem/storybook typecheck
     just package-check
     just storybook-build
@@ -56,15 +58,17 @@ visual-update: (visual "--update-snapshots")
 [doc("Everything CI runs: check, then the story screenshots and axe")]
 check-ci: check visual
 
-[doc("Build the four published packages and pack them into dist-packages/, as the release does")]
+[doc("Build the five published packages and pack them into dist-packages/, as the release does")]
 pack: build
     pnpm --filter @afluem/react build
+    pnpm --filter @afluem/email build
     rm -rf dist-packages && mkdir dist-packages
-    for p in tokens brand ui react; do (cd packages/$p && pnpm pack --pack-destination ../../dist-packages >/dev/null); done
+    for p in tokens brand ui react email; do (cd packages/$p && pnpm pack --pack-destination ../../dist-packages >/dev/null); done
     ls dist-packages
 
-[doc("Lint the packed packages: publint on each, Are the Types Wrong on the two with types")]
+[doc("Lint the packed packages: publint on each, Are the Types Wrong on the three with types")]
 package-check: pack
     for t in dist-packages/*.tgz; do pnpm exec publint run "$t" --strict; done
     pnpm exec attw dist-packages/afluem-tokens-*.tgz --profile esm-only --no-definitely-typed --exclude-entrypoints tokens.css tailwind.css
     pnpm exec attw dist-packages/afluem-react-*.tgz --profile esm-only --no-definitely-typed --include-entrypoints $(cd packages/react/src && ls -d */ | tr -d / | grep -v '^internal$' | tr '\n' ' ')
+    pnpm exec attw dist-packages/afluem-email-*.tgz --profile esm-only --no-definitely-typed

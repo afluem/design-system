@@ -10,6 +10,7 @@
     "test:stories": "playwright test"
   },
   "dependencies": {
+    "@afluem/email": "workspace:*",
     "@afluem/react": "workspace:*",
     "@afluem/tokens": "workspace:*",
     "@afluem/ui": "workspace:*"
