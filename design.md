@@ -1,12 +1,12 @@
 # Afluem design system
 
-Afluem is the open email platform built for a world where people and AI agents work together.
+Afluem is the open-source email infrastructure platform for companies and teams that send millions of emails a month and cannot pay per-message prices for it.
 
-From the first idea to the final delivery, Afluem brings email creation, automation, validation, and infrastructure into one connected experience.
+It delivers straight to the receiving mail servers from IP addresses the operator owns, and runs what decides whether that mail reaches the inbox: domain authentication, IP pools and warm-up, reputation, bounces, suppressions and DMARC monitoring.
 
-Agents can build journeys, draft messages, and prepare campaigns. People decide what goes out. Your infrastructure handles the delivery.
+Developers reach all of it through the same API the console uses, with API keys, an OpenAPI contract and an MCP server for coding agents.
 
-Every message is accountable. Every decision is visible. Every part of the journey remains under your control.
+Every delivery attempt keeps its evidence: the SMTP conversation, the reply code and the reason.
 
 Because email is an open protocol, and the tools we use to send it should reflect that.
 
