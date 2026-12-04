@@ -353,3 +353,28 @@ export const LiveStates = {
     </div>
   ),
 };
+
+function LiveDemo() {
+  const [paused, setPaused] = useState(false);
+  const [updatedAt] = useState(() => Date.now() - 12_000);
+  return (
+    <LiveState
+      state={paused ? "paused" : "live"}
+      at="21:44:59"
+      updatedAt={updatedAt}
+      onToggle={() => setPaused((p) => !p)}
+    />
+  );
+}
+
+export const LiveUpdates = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "With `updatedAt`, the state counts the seconds since the last update; with `onToggle`, it is the button that pauses and resumes them.",
+      },
+    },
+  },
+  render: () => <LiveDemo />,
+};

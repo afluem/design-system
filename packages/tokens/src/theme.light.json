@@ -2,62 +2,62 @@
   "color": {
     "surface": {
       "$type": "color",
-      "$value": "#f6efe1",
+      "$value": "#f6f6f3",
       "$description": "Page ground. Envelope paper in day shift, warm charcoal in night shift, same hue (85) in both."
     },
     "surface-raised": {
       "$type": "color",
-      "$value": "#fdfaf3",
+      "$value": "#ffffff",
       "$description": "Cards, envelopes, receipts, inputs, secondary buttons: one sheet above the page."
     },
     "surface-sunken": {
       "$type": "color",
-      "$value": "#efe7d8",
+      "$value": "#efeeea",
       "$description": "The tray under the paper: code blocks, keycaps, the docs sidebar, the console window ground."
     },
     "surface-overlay": {
       "$type": "color",
-      "$value": "#fefbf7",
+      "$value": "#ffffff",
       "$description": "Floating layers: menus, popovers, dialogs, toasts, the command menu."
     },
     "surface-hover": {
       "$type": "color",
-      "$value": "#f0e9db",
+      "$value": "#f2f1ed",
       "$description": "Hover fill for rows, nav items and ghost buttons."
     },
     "surface-active": {
       "$type": "color",
-      "$value": "#eae2d3",
+      "$value": "#e9e8e2",
       "$description": "Pressed and selected fills; the eyebrow chip."
     },
     "surface-highlight": {
       "$type": "color",
-      "$value": "#f1eadd",
+      "$value": "#f0efea",
       "$description": "The highlighted item on surface-overlay: the menu item under the pointer or the arrow keys, the selected command. Reads with ink, ink-muted and airmail-text."
     },
     "line": {
       "$type": "color",
-      "$value": "#dfd8cb",
+      "$value": "#e4e3dd",
       "$description": "Hairlines: dividers, table rules, card borders. Decorative only."
     },
     "line-strong": {
       "$type": "color",
-      "$value": "#c7c0b1",
+      "$value": "#cfcec6",
       "$description": "Grouping dividers, the receipt tear line, secondary button and stamp edges."
     },
     "control-border": {
       "$type": "color",
-      "$value": "#868073",
+      "$value": "#83827b",
       "$description": "Borders of inputs, checkboxes and radios. 3:1 or more on surface, surface-raised and surface-sunken."
     },
     "ink": {
       "$type": "color",
-      "$value": "#1d1a14",
+      "$value": "#19191c",
       "$description": "Letterpress ink: primary text and icons; the hard stamp shadow in day shift."
     },
     "ink-muted": {
       "$type": "color",
-      "$value": "#5f5a51",
+      "$value": "#55555c",
       "$description": "Secondary text, metadata, timings, column headers, placeholders. The lightest text allowed."
     },
     "airmail": {
@@ -87,12 +87,12 @@
     },
     "airmail-soft": {
       "$type": "color",
-      "$value": "#e0ecff",
+      "$value": "#e9effd",
       "$description": "Selected row, input focus halo, a button that holds a choice. airmail-text reads on it."
     },
     "airmail-line": {
       "$type": "color",
-      "$value": "#acc5f2",
+      "$value": "#b9cbf5",
       "$description": "Border of an active filter chip or a button that holds a choice."
     },
     "ok": {

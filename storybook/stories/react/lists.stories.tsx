@@ -5,10 +5,13 @@ import {
   Delta,
   EmptyState,
   FilterChip,
+  Highlight,
+  KeyValue,
   LinkList,
   ListSearch,
   LoadMore,
   listSearch,
+  Peek,
   parseListParams,
   Section,
   SelectionBar,
@@ -252,6 +255,8 @@ export default {
     Tabs,
     LinkList,
     Section,
+    Peek,
+    Highlight,
   },
   tags: ["autodocs"],
   globals: { layer: "console" },
@@ -668,4 +673,93 @@ export const LinksToRecords = {
       </Section>
     </div>
   ),
+};
+
+const PEEK_ROWS = [
+  {
+    id: "msg_7K2D9Q6AA",
+    to: "ole@example.com",
+    subject: "Disk usage above 80% on app-5961",
+    status: "deferred",
+    reply: "421 4.7.28",
+  },
+  {
+    id: "msg_7K2D9Q4MB",
+    to: "marta@example.org",
+    subject: "Your receipt from Acme",
+    status: "deferred",
+    reply: "421 4.7.28",
+  },
+  {
+    id: "msg_7K2D9Q1RX",
+    to: "lucas.prado@example.net",
+    subject: "Invoice 2026-4133",
+    status: "returned",
+    reply: "550 5.1.1",
+  },
+] as const;
+
+function PeekDemo() {
+  const [peeked, setPeeked] = useState<string | undefined>("msg_7K2D9Q4MB");
+  const row = PEEK_ROWS.find((r) => r.id === peeked);
+  return (
+    <ShortcutsProvider defaultEnabled>
+      <LinkList
+        label="Messages"
+        navigation
+        peeked={peeked}
+        onPeek={(id) => setPeeked(id === peeked ? undefined : id)}
+        rows={PEEK_ROWS.map((r) => ({
+          id: r.id,
+          href: `#${r.id}`,
+          title: <Highlight text={r.to} query="example.org" />,
+          detail: (
+            <>
+              <Highlight text={r.subject} query="receipt" />{" "}
+              <span className="af-mono">{r.reply}</span>
+            </>
+          ),
+          end: (
+            <Status status={r.status === "returned" ? "fail" : "warn"}>
+              {r.status === "returned" ? "Returned" : "Deferred"}
+            </Status>
+          ),
+        }))}
+      />
+      <Peek
+        open={Boolean(row)}
+        title={row?.to}
+        description={row?.subject}
+        onClose={() => setPeeked(undefined)}
+        footer={
+          <>
+            <span>J and K move, Esc closes</span>
+            <Button size="sm" variant="primary" render={<a href={`#${row?.id}`} />}>
+              Open
+            </Button>
+          </>
+        }
+      >
+        <KeyValue
+          wide
+          items={[
+            { label: "Id", value: row?.id ?? "", mono: true, copy: true },
+            { label: "Last reply", value: row?.reply ?? "", mono: true },
+          ]}
+        />
+      </Peek>
+    </ShortcutsProvider>
+  );
+}
+
+export const PeekFromAList = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "J and K move through the rows of the one list a page is about; Space opens the focused row's preview beside the list, J and K carry it along, Escape closes it and Enter opens the record. A search marks where it matched with `Highlight`.",
+      },
+    },
+  },
+  render: () => <PeekDemo />,
 };

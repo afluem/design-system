@@ -534,10 +534,20 @@
       "$value": "48px",
       "$description": "Infrastructure rows (data-density=\"dense\"): tall enough for the 15px text of the Infrastructure scale."
     },
+    "content": {
+      "$type": "dimension",
+      "$value": "1180px",
+      "$description": "The widest the console content grows; wider screens center it."
+    },
     "sidebar-app": {
       "$type": "dimension",
       "$value": "240px",
       "$description": "The console sidebar: the view menu and one view's pages."
+    },
+    "sidebar-rail": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "The console sidebar collapsed to its page icons."
     },
     "sidebar": {
       "$type": "dimension",

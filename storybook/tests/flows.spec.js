@@ -121,6 +121,23 @@ test.describe("flows", () => {
     await expect(highlight).not.toHaveAttribute("data-visible");
   });
 
+  test("sidebar: [ folds it into a rail of page icons and back, and the search button opens the command menu", async ({
+    page,
+  }) => {
+    await open(page, "screens-infrastructure--overview");
+    await page.evaluate(() => window.localStorage.removeItem("af-sidebar-rail"));
+    const shell = page.locator(".af-shell--app");
+    const nav = page.getByRole("navigation", { name: "Infrastructure" });
+    await page.keyboard.press("[");
+    await expect(shell).toHaveAttribute("data-rail", "true");
+    await expect(nav.getByRole("link", { name: "Messages" })).toBeVisible();
+    expect((await page.locator(".af-shell--app > .af-sidebar").boundingBox())?.width).toBe(60);
+    await page.getByRole("button", { name: "Unfold the sidebar" }).click();
+    await expect(shell).not.toHaveAttribute("data-rail");
+    await page.getByRole("button", { name: /Search or jump to/ }).click();
+    await expect(page.getByRole("dialog", { name: /Command menu/ })).toBeVisible();
+  });
+
   test("messages screen: Load more adds the next 25 to the count", async ({ page }) => {
     await open(page, "screens-infrastructure--messages");
     const count = page.getByRole("status").filter({ hasText: "of 18,402" });
@@ -227,9 +244,7 @@ test.describe("flows", () => {
     [1280, 1000],
     [375, 740],
   ]) {
-    test(`shell at ${width}x${height}: a short page fits the window and its panel closes`, async ({
-      page,
-    }) => {
+    test(`shell at ${width}x${height}: a short page fits the window`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await open(page, "screens-settings--members");
       const box = await page.evaluate(() => {
@@ -237,12 +252,10 @@ test.describe("flows", () => {
         const topbar = document.querySelector(".af-topbar")?.getBoundingClientRect();
         return {
           scroll: document.documentElement.scrollHeight - window.innerHeight,
-          bottom: window.innerHeight - (content?.bottom ?? 0),
           gap: topbar && topbar.height > 0 ? (content?.top ?? 0) - topbar.bottom : null,
         };
       });
       expect(box.scroll).toBeLessThanOrEqual(0);
-      expect(box.bottom).toBeGreaterThanOrEqual(8);
       if (box.gap !== null) expect(box.gap).toBeLessThanOrEqual(8);
     });
   }

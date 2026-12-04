@@ -1,6 +1,7 @@
 import {
   Button,
   Dialog,
+  RequestSheet,
   SecretDialog,
   ShortcutsProvider,
   ToastProvider,
@@ -18,6 +19,7 @@ export default {
     "Dialog.Footer": Dialog.Footer,
     ToastProvider,
     ShortcutsProvider,
+    RequestSheet,
   },
   tags: ["autodocs"],
   globals: { layer: "console" },
@@ -154,4 +156,34 @@ export const ShortcutsDialog = {
       <HelpButton />
     </ShortcutsProvider>
   ),
+};
+
+function RequestDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>API request</Button>
+      <RequestSheet
+        open={open}
+        onOpenChange={setOpen}
+        origin="https://mail.example.com"
+        requests={[
+          { method: "GET", path: "/v1/stats/queue?provider=microsoft_365" },
+          { method: "POST", path: "/v1/queues/microsoft_365/retry" },
+        ]}
+      />
+    </>
+  );
+}
+
+export const ApiRequest = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The requests behind the view, filters applied, as `curl` with the key in a variable: what a person sees once, an agent or a script can repeat.",
+      },
+    },
+  },
+  render: () => <RequestDemo />,
 };

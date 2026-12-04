@@ -6,6 +6,7 @@ import {
   Checklist,
   CodeBlock,
   CopyButton,
+  CopyValue,
   Delta,
   DisclosureList,
   DnsRecord,
@@ -27,6 +28,7 @@ import {
   Status,
   Timeline,
   TimeSeriesChart,
+  Timestamp,
 } from "@afluem/react";
 import { useState } from "react";
 import { Ico } from "../screens/console.tsx";
@@ -55,6 +57,8 @@ export default {
     Attention,
     Checklist,
     Identity,
+    CopyValue,
+    Timestamp,
   },
   tags: ["autodocs"],
   globals: { layer: "console" },
@@ -586,5 +590,38 @@ export const Disclosures = {
         },
       ]}
     />
+  ),
+};
+
+export const CopyAndTime = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A value a person pastes elsewhere copies itself on click: `copy` on a `KeyValue` item, or `CopyValue` alone. A time prints in UTC and tells, on hover and focus, the full UTC date, the reader's local time and how long ago it was.",
+      },
+    },
+  },
+  render: () => (
+    <Card title="Message" padded>
+      <KeyValue
+        wide
+        items={[
+          { label: "Id", value: "msg_7K2D9Q4MB", mono: true, copy: true },
+          { label: "MX", value: "mx1.example.org:25", mono: true, copy: true },
+          {
+            label: "Accepted",
+            value: (
+              <Timestamp value="2026-12-04T21:16:47Z" now={Date.parse("2026-12-04T22:00:00Z")} />
+            ),
+            mono: true,
+          },
+          { label: "Size", value: "42 KB", mono: true },
+        ]}
+      />
+      <p>
+        Return-Path: <CopyValue mono>rp.mail.example.com</CopyValue>
+      </p>
+    </Card>
   ),
 };

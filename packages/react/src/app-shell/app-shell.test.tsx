@@ -63,7 +63,7 @@ describe("AppShell", () => {
     const { container } = render(shell(vi.fn(), <p>content</p>, "infrastructure", "overview"));
     const nav = container.querySelector(".af-nav") as HTMLElement;
     const order = [...nav.querySelectorAll("small, a")].map(
-      (el) => `${el.tagName}:${el.textContent}`,
+      (el) => `${el.tagName}:${(el.querySelector(".af-nav-label") ?? el).textContent}`,
     );
     expect(order).toEqual(["SMALL:Now", "A:Overview", "SMALL:Setup", "A:Domains"]);
   });

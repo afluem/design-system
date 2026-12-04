@@ -67,15 +67,16 @@ so the same drawing holds from a 16 pixel favicon to a slide.
 ## One ink, day and night
 
 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 16, margin: "24px 0" }}>
-  <Chip color={tokens.light.color.surface} label="Envelope paper" note="The day shift ground." />
-  <Chip color={tokens.dark.color.surface} label="Warm charcoal" note="The night shift ground, the same hue as the paper." />
+  <Chip color={tokens.light.color.surface} label="Day ground" note="A quiet neutral, so status color carries the meaning." />
+  <Chip color={tokens.dark.color.surface} label="Night ground" note="Near black, the same neutral with the lights off." />
   <Chip color={tokens.light.color["stamp-airmail"]} label="Airmail blue" note="The only brand color in the interface." />
   <Chip color={tokens.light.color["stamp-reply"]} label="Coral" note="The accepted reply, in the tool stamps." />
   <Chip color={tokens.light.color["ok-solid"]} label="2xx, 4xx, 5xx" note="Status follows the SMTP reply class, never the brand." />
 </div>
 
-Paper and charcoal share one warm hue, so night is the same ink with the lights
-off, never navy. Airmail blue marks what you can act on. Green, amber and red
+The grounds stay quiet, so night is the same neutral with the lights off,
+never navy, and the brand speaks through its marks: the airmail band, the
+stamps, the brush icons and the inked buttons. Airmail blue marks what you can act on. Green, amber and red
 mean what the server said: delivered, deferred, returned.
 
 ## Three voices in type
@@ -123,7 +124,9 @@ dates, with dry humor on the counter and none in the logbook.
    buttons and receipts of the public pages, at a denser scale.
 3. **One ink.** The first night theme was navy under cream ink. It was
    replaced by warm charcoal on the same hue as the paper, with every color
-   pair checked against WCAG and APCA in both themes.
+   pair checked against WCAG and APCA in both themes. The paper later gave way
+   to a quiet neutral, so the operator reads state before decoration; the
+   marks kept the identity.
 4. **Searching, then keeping.** Three new marks and nine palettes were drawn
    and compared. The stamp and airmail blue stayed: they already said what
    the product is.

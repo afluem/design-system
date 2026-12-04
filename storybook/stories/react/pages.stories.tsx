@@ -15,6 +15,7 @@ import {
   RangePicker,
   Segmented,
   Status,
+  StatusLine,
   Tabs,
   type TimeRange,
   Toolbar,
@@ -40,6 +41,7 @@ export default {
     DefinitionBar,
     DefinitionItem,
     OptionPicker,
+    StatusLine,
   },
   tags: ["autodocs"],
   globals: { layer: "console" },
@@ -427,4 +429,63 @@ export const TimeRangePicker = {
     },
   },
   render: () => <RangeStory />,
+};
+
+export const StatusAtTheTop = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The sentence that answers whether things work, before any number: the state's icon, the answer, and what backs it, muted.",
+      },
+    },
+  },
+  render: () => (
+    <div className="af-stack">
+      <StatusLine
+        status="warn"
+        title="Mail is leaving, except to Microsoft 365."
+        detail="24 messages wait, the oldest for 4h 17m."
+      />
+      <StatusLine
+        status="ok"
+        title="Mail is leaving."
+        detail="3 messages wait, the oldest for 6m."
+      />
+      <StatusLine
+        status="fail"
+        title="No mail has left for 14 minutes."
+        detail="Every attempt from 203.0.113.26 fails to connect."
+      />
+    </div>
+  ),
+};
+
+export const StickyHeader = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "With `sticky`, a thin bar keeps the title, the status and the primary action once the header scrolls away. Scroll the canvas.",
+      },
+    },
+  },
+  render: () => (
+    <div className="af-stack af-stack--loose">
+      <PageHeader
+        sticky
+        back={{ label: "Queues", href: "#queues" }}
+        title="Microsoft 365"
+        status={<Status status="warn">Deferring</Status>}
+        description="Its part of the queue, read live."
+        actions={<Button variant="primary">Retry now</Button>}
+        stickyAction={
+          <Button size="sm" variant="primary">
+            Retry now
+          </Button>
+        }
+      />
+      <div style={{ height: 900 }} />
+    </div>
+  ),
 };

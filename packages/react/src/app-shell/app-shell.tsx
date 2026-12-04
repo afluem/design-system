@@ -4,7 +4,7 @@ import { Menu } from "@base-ui/react/menu";
 import type * as React from "react";
 import { Fragment, useState } from "react";
 import { Icon } from "../internal/icon.tsx";
-import { ShellFrame } from "../internal/shell-frame.tsx";
+import { ShellFrame, useRail } from "../internal/shell-frame.tsx";
 import { Kbd } from "../kbd/kbd.tsx";
 import { LinkProvider, type RenderLink, useLink } from "../link/link.tsx";
 import { useShortcut, useShortcuts } from "../shortcuts/shortcuts.tsx";
@@ -111,76 +111,101 @@ function Sidebar({
 }: SidebarProps) {
   const { openHelp } = useShortcuts();
   const link = useLink();
+  const rail = useRail();
   return (
     <>
-      <Menu.Root>
-        <Menu.Trigger className="af-view-switch">
-          <span className="af-initials" aria-hidden="true">
-            {workspace.initials}
-          </span>
-          <span>
-            <b>{workspace.name}</b>
-            <small>{current.label}</small>
-          </span>
-          <Icon name="updown" />
-        </Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Positioner sideOffset={4} align="start" className="af-menu-positioner">
-            <Menu.Popup className="af-menu">
-              <div className="af-menu-user">
-                <b>{user.name}</b>
-                <span>{user.email}</span>
-              </div>
-              <Menu.Separator render={<hr />} />
-              <Menu.Group>
-                <Menu.GroupLabel render={<small />}>View</Menu.GroupLabel>
-                <Menu.RadioGroup
-                  value={current.id}
-                  onValueChange={(id) => {
-                    const target = views.find((v) => v.id === id);
-                    const first = target ? pagesOf(target)[0] : undefined;
-                    if (first) navigate(first.href);
-                  }}
-                >
-                  {views.map((v) => {
-                    const first = pagesOf(v)[0];
-                    return (
-                      <Menu.RadioItem key={v.id} value={v.id} className="af-menu-item" closeOnClick>
-                        {v.icon}
-                        {v.label}
-                        <span>{first ? <Kbd shortcut={`g ${first.key}`} /> : null}</span>
-                      </Menu.RadioItem>
-                    );
-                  })}
-                </Menu.RadioGroup>
-              </Menu.Group>
-              <Menu.Separator render={<hr />} />
-              <Menu.Item className="af-menu-item" onClick={() => navigate(settingsHref)}>
-                Settings
-                <span>
-                  <Kbd shortcut="g s" />
-                </span>
-              </Menu.Item>
-              <Menu.Item className="af-menu-item" onClick={onOpenCommandMenu}>
-                Command menu
-                <span>
-                  <Kbd shortcut="mod+k" />
-                </span>
-              </Menu.Item>
-              <Menu.Item className="af-menu-item" onClick={openHelp}>
-                Keyboard shortcuts
-                <span>
-                  <Kbd keys="?" />
-                </span>
-              </Menu.Item>
-              <Menu.Separator render={<hr />} />
-              <Menu.Item className="af-menu-item" onClick={onLogOut}>
-                Log out
-              </Menu.Item>
-            </Menu.Popup>
-          </Menu.Positioner>
-        </Menu.Portal>
-      </Menu.Root>
+      <div className="af-sidebar-head">
+        <Menu.Root>
+          <Menu.Trigger className="af-view-switch">
+            <span className="af-initials" aria-hidden="true">
+              {workspace.initials}
+            </span>
+            <span>
+              <b>{workspace.name}</b>
+              <small>{current.label}</small>
+            </span>
+            <Icon name="updown" />
+          </Menu.Trigger>
+          <Menu.Portal>
+            <Menu.Positioner sideOffset={4} align="start" className="af-menu-positioner">
+              <Menu.Popup className="af-menu">
+                <div className="af-menu-user">
+                  <b>{user.name}</b>
+                  <span>{user.email}</span>
+                </div>
+                <Menu.Separator render={<hr />} />
+                <Menu.Group>
+                  <Menu.GroupLabel render={<small />}>View</Menu.GroupLabel>
+                  <Menu.RadioGroup
+                    value={current.id}
+                    onValueChange={(id) => {
+                      const target = views.find((v) => v.id === id);
+                      const first = target ? pagesOf(target)[0] : undefined;
+                      if (first) navigate(first.href);
+                    }}
+                  >
+                    {views.map((v) => {
+                      const first = pagesOf(v)[0];
+                      return (
+                        <Menu.RadioItem
+                          key={v.id}
+                          value={v.id}
+                          className="af-menu-item"
+                          closeOnClick
+                        >
+                          {v.icon}
+                          {v.label}
+                          <span>{first ? <Kbd shortcut={`g ${first.key}`} /> : null}</span>
+                        </Menu.RadioItem>
+                      );
+                    })}
+                  </Menu.RadioGroup>
+                </Menu.Group>
+                <Menu.Separator render={<hr />} />
+                <Menu.Item className="af-menu-item" onClick={() => navigate(settingsHref)}>
+                  Settings
+                  <span>
+                    <Kbd shortcut="g s" />
+                  </span>
+                </Menu.Item>
+                <Menu.Item className="af-menu-item" onClick={onOpenCommandMenu}>
+                  Command menu
+                  <span>
+                    <Kbd shortcut="mod+k" />
+                  </span>
+                </Menu.Item>
+                <Menu.Item className="af-menu-item" onClick={openHelp}>
+                  Keyboard shortcuts
+                  <span>
+                    <Kbd keys="?" />
+                  </span>
+                </Menu.Item>
+                <Menu.Separator render={<hr />} />
+                <Menu.Item className="af-menu-item" onClick={onLogOut}>
+                  Log out
+                </Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu.Root>
+        {rail ? (
+          <button
+            type="button"
+            className="af-rail-toggle"
+            aria-label={rail.rail ? "Unfold the sidebar" : "Fold the sidebar"}
+            aria-pressed={rail.rail}
+            title={rail.rail ? "Unfold the sidebar  [" : "Fold the sidebar  ["}
+            onClick={rail.toggle}
+          >
+            <Icon name="sidebar" />
+          </button>
+        ) : null}
+      </div>
+      <button type="button" className="af-jump" onClick={onOpenCommandMenu}>
+        <Icon name="search" />
+        <span>Search or jump to…</span>
+        <Kbd shortcut="mod+k" />
+      </button>
       <nav className="af-nav" aria-label={current.label}>
         <NavHighlight />
         {current.pages.map((p, index) => {
@@ -194,11 +219,16 @@ function Sidebar({
               {link({
                 href: p.href,
                 "aria-current": p.id === page ? "page" : undefined,
+                "aria-label": rail?.rail ? p.label : undefined,
+                title: rail?.rail ? p.label : undefined,
                 children: (
                   <>
                     {p.icon}
-                    {p.label}
+                    <span className="af-nav-label">{p.label}</span>
                     {p.count ? <span className="af-count">{p.count}</span> : null}
+                    <span className="af-nav-key">
+                      <Kbd shortcut={`g ${p.key}`} />
+                    </span>
                   </>
                 ),
               })}

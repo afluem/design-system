@@ -1,5 +1,6 @@
 import type * as React from "react";
 import { Fragment } from "react";
+import { CopyValue } from "../copy-value/copy-value.tsx";
 import { cx } from "../internal/cx.ts";
 
 export interface KeyValueItem {
@@ -7,6 +8,8 @@ export interface KeyValueItem {
   value: React.ReactNode;
   /** Sets the value in mono: ids, hosts, addresses, dates, counts. */
   mono?: boolean;
+  /** Copies the value on click: true copies it as shown (a string), a string copies that instead. */
+  copy?: boolean | string;
 }
 
 export interface KeyValueProps extends Omit<React.ComponentProps<"dl">, "children"> {
@@ -22,7 +25,18 @@ export function KeyValue({ items, wide = false, className, ...rest }: KeyValuePr
       {items.map((item) => (
         <Fragment key={item.label}>
           <dt>{item.label}</dt>
-          <dd className={item.mono ? "af-mono" : undefined}>{item.value}</dd>
+          <dd className={item.mono ? "af-mono" : undefined}>
+            {item.copy ? (
+              <CopyValue
+                mono={item.mono}
+                value={typeof item.copy === "string" ? item.copy : undefined}
+              >
+                {item.value}
+              </CopyValue>
+            ) : (
+              item.value
+            )}
+          </dd>
         </Fragment>
       ))}
     </dl>

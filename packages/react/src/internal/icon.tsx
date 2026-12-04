@@ -30,6 +30,18 @@ const PATHS = {
     </>
   ),
   chevronLeft: <path d="m15 18-6-6 6-6" />,
+  code: (
+    <>
+      <path d="m16 18 6-6-6-6" />
+      <path d="m8 6-6 6 6 6" />
+    </>
+  ),
+  sidebar: (
+    <>
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M9 3v18" />
+    </>
+  ),
   minus: <path d="M5 12h14" />,
   chevronRight: <path d="m9 18 6-6-6-6" />,
   copy: (
