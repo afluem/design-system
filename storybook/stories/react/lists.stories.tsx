@@ -10,8 +10,10 @@ import {
   listSearch,
   parseListParams,
   SelectionBar,
+  ShareBar,
   ShortcutsProvider,
   Status,
+  Tabs,
   ToastProvider,
   useToast,
 } from "@afluem/react";
@@ -239,7 +241,7 @@ function Messages() {
 export default {
   title: "React/Lists",
   component: DataTable,
-  subcomponents: { ListSearch, FilterChip, LoadMore, SelectionBar, EmptyState },
+  subcomponents: { ListSearch, FilterChip, LoadMore, SelectionBar, EmptyState, Tabs },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
@@ -402,4 +404,188 @@ export const Totals = {
     },
   },
   render: () => <ReportTable />,
+};
+
+type Source = {
+  id: string;
+  name: string;
+  kind: string;
+  domain: string;
+  messages: number;
+  spf: number;
+  dkim: number;
+  ips: { ip: string; ptr: string; messages: number; spf: string; dkim: string }[];
+  fix?: string;
+};
+
+const FAILING: Source[] = [
+  {
+    id: "sendgrid",
+    name: "SendGrid",
+    kind: "Known sender sendgrid.net",
+    domain: "news.example.com",
+    messages: 11190,
+    spf: 0,
+    dkim: 0.62,
+    ips: [
+      {
+        ip: "192.0.2.60",
+        ptr: "o1.ptr4021.sendgrid.net",
+        messages: 6714,
+        spf: "pass, not aligned",
+        dkim: "pass 62%",
+      },
+      {
+        ip: "192.0.2.61",
+        ptr: "o2.ptr4021.sendgrid.net",
+        messages: 4476,
+        spf: "pass, not aligned",
+        dkim: "pass 62%",
+      },
+    ],
+    fix: "Authenticate news.example.com in SendGrid so every message carries DKIM d=news.example.com.",
+  },
+  {
+    id: "mailchimp",
+    name: "Mailchimp",
+    kind: "Known sender mcsv.net",
+    domain: "news.example.com",
+    messages: 10947,
+    spf: 0,
+    dkim: 0,
+    ips: [
+      {
+        ip: "192.0.2.80",
+        ptr: "mail131.atl221.mcsv.net",
+        messages: 10947,
+        spf: "pass, not aligned",
+        dkim: "fail, not aligned",
+      },
+    ],
+    fix: "Publish the two CNAME records Mailchimp shows under Domains, then verify news.example.com there.",
+  },
+  {
+    id: "zendesk",
+    name: "Zendesk",
+    kind: "Known sender zendesk.com",
+    domain: "example.com",
+    messages: 126,
+    spf: 0.12,
+    dkim: 0.97,
+    ips: [
+      {
+        ip: "192.0.2.90",
+        ptr: "out3.smtp.zendesk.com",
+        messages: 126,
+        spf: "fail",
+        dkim: "pass 97%",
+      },
+    ],
+  },
+];
+
+const passTone = (v: number) => (v >= 0.95 ? "neutral" : v >= 0.5 ? "warn" : "fail");
+const percent = (v: number) => `${(v * 100).toFixed(v === 0 || v === 1 ? 0 : 1)}%`;
+
+function Sources() {
+  const [open, setOpen] = useState<Set<string>>(new Set(["sendgrid"]));
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      <Tabs
+        label="DMARC result"
+        current="noncompliant"
+        tabs={[
+          { id: "compliant", label: "Compliant", href: "#compliant", count: 7 },
+          {
+            id: "noncompliant",
+            label: "Non-compliant",
+            href: "#noncompliant",
+            count: 3,
+            tone: "warn",
+          },
+          { id: "threat", label: "Threat", href: "#threat", count: 3, tone: "fail" },
+          { id: "forwarded", label: "Forwarded", href: "#forwarded", count: 2 },
+        ]}
+      />
+      <DataTable
+        label="Non-compliant sources"
+        columns={[
+          { id: "source", header: "Source", cell: (r) => r.name, detail: (r) => r.kind },
+          { id: "domain", header: "Domain", width: 190, mono: true, cell: (r) => r.domain },
+          {
+            id: "messages",
+            header: "Messages",
+            width: 110,
+            align: "end",
+            mono: true,
+            cell: (r) => r.messages.toLocaleString("en-US"),
+          },
+          {
+            id: "spf",
+            header: "SPF aligned",
+            width: 170,
+            cell: (r) => (
+              <ShareBar value={r.spf} tone={passTone(r.spf)}>
+                {percent(r.spf)}
+              </ShareBar>
+            ),
+          },
+          {
+            id: "dkim",
+            header: "DKIM aligned",
+            width: 170,
+            cell: (r) => (
+              <ShareBar value={r.dkim} tone={passTone(r.dkim)}>
+                {percent(r.dkim)}
+              </ShareBar>
+            ),
+          },
+        ]}
+        rows={FAILING}
+        rowKey={(r) => r.id}
+        expansion={{
+          open,
+          onOpenChange: setOpen,
+          label: (r) => `Addresses of ${r.name}`,
+          rows: (r) =>
+            r.ips.map((ip) => ({
+              key: ip.ip,
+              cells: {
+                source: (
+                  <>
+                    <span className="af-mono">{ip.ip}</span>
+                    <br />
+                    <span className="af-muted af-mono">{ip.ptr}</span>
+                  </>
+                ),
+                domain: <Status status="warn">Delivered</Status>,
+                messages: ip.messages.toLocaleString("en-US"),
+                spf: <span className="af-mono af-fail">{ip.spf}</span>,
+                dkim: <span className="af-mono af-warn">{ip.dkim}</span>,
+              },
+            })),
+          note: (r) =>
+            r.fix ? (
+              <>
+                <b>To fix</b>
+                <span>{r.fix}</span>
+              </>
+            ) : null,
+        }}
+        footer={<span>3 sources, 22,263 messages</span>}
+      />
+    </div>
+  );
+}
+
+export const ExpandableRows = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A row opens to show the rows under it in the same columns, here the addresses of a sending source with their PTR, and a note across the columns with what to fix. Tab counts take the tone of what they count when it needs attention.",
+      },
+    },
+  },
+  render: () => <Sources />,
 };

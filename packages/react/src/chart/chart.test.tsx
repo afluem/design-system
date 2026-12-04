@@ -36,13 +36,13 @@ describe("BarChart", () => {
     { label: "01:00", values: [925, 34] },
   ];
 
-  it("is one figure with a name, on round gridlines that hold the tallest bar", () => {
+  it("is one figure with a name, on round gridlines in its format that hold the tallest bar", () => {
     const { container } = render(
       <BarChart label="Messages per hour, by status" series={SERIES} data={data} />,
     );
     expect(screen.getByRole("figure", { name: "Messages per hour, by status" })).toBeTruthy();
     const ticks = [...container.querySelectorAll("text")].map((node) => node.textContent);
-    expect(ticks).toEqual(["0", "400", "800", "1200", "00:00"]);
+    expect(ticks).toEqual(["0", "400", "800", "1,200", "00:00"]);
     expect(container.querySelectorAll("rect")).toHaveLength(4);
   });
 

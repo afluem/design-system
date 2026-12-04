@@ -1,2 +1,8 @@
-export type { Column, DataTableProps, DataTableSelection } from "./data-table.tsx";
+export type {
+  Column,
+  DataTableExpansion,
+  DataTableProps,
+  DataTableSelection,
+  DataTableSubRow,
+} from "./data-table.tsx";
 export { DataTable } from "./data-table.tsx";

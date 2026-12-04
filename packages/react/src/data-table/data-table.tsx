@@ -1,7 +1,7 @@
 "use client";
 
 import type * as React from "react";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useId, useRef } from "react";
 import { cx } from "../internal/cx.ts";
 import { Icon } from "../internal/icon.tsx";
 import { useLink } from "../link/link.tsx";
@@ -32,6 +32,24 @@ export interface DataTableSelection<Row> {
   label: (row: Row) => string;
 }
 
+export interface DataTableSubRow {
+  key: string;
+  /** The cells of the row under its parent, keyed by column id, in that column's alignment. */
+  cells: Partial<Record<string, React.ReactNode>>;
+}
+
+export interface DataTableExpansion<Row> {
+  /** The keys of the rows open now. */
+  open: ReadonlySet<string>;
+  onOpenChange: (next: Set<string>) => void;
+  /** Names what opens, for the toggle: "Addresses of SendGrid". */
+  label: (row: Row) => string;
+  /** The rows under an open row, in the table's columns: one address of a source. */
+  rows?: (row: Row) => DataTableSubRow[];
+  /** One block under them across the columns: what to fix, an action. */
+  note?: (row: Row) => React.ReactNode;
+}
+
 export interface DataTableProps<Row> {
   /** Names the table for assistive technology. */
   label: string;
@@ -47,6 +65,8 @@ export interface DataTableProps<Row> {
   /** Sort headers as buttons, when there is no URL. */
   onSortChange?: (sort: string) => void;
   selection?: DataTableSelection<Row>;
+  /** Rows that open to show the rows under them, with a toggle in a first column. */
+  expansion?: DataTableExpansion<Row>;
   /** Rows on screen stay at 60% with aria-busy while new rows load. */
   pending?: boolean;
   /** Shown in place of the rows when there are none; the header stays. */
@@ -122,6 +142,7 @@ export function DataTable<Row>({
   getSortHref,
   onSortChange,
   selection,
+  expansion,
   pending = false,
   empty,
   footer,
@@ -134,11 +155,16 @@ export function DataTable<Row>({
   const link = useLink();
   const minWidth =
     columns.reduce((sum, column) => sum + (column.width ?? FLEXIBLE_COLUMN), 0) +
-    (selection ? 44 : 0);
+    (selection ? 44 : 0) +
+    (expansion ? 44 : 0);
   const focusable = Boolean(rowHref || selection || columns.some((column) => column.sortable));
   const box = useRef<HTMLDivElement>(null);
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const linkId = linkColumn ?? columns[0]?.id;
-  const span = columns.length + (selection ? 1 : 0);
+  const span = columns.length + (selection ? 1 : 0) + (expansion ? 1 : 0);
+  const lead = (selection ? 1 : 0) + (expansion ? 1 : 0);
+  const cellClass = (column: Column<Row>) =>
+    cx(column.align === "end" && "af-num", column.mono && "af-mono");
 
   const header = (column: Column<Row>) => {
     if (!column.sortable) return column.header;
@@ -190,6 +216,7 @@ export function DataTable<Row>({
         >
           <colgroup>
             {selection ? <col className="af-col-select" /> : null}
+            {expansion ? <col className="af-col-select" /> : null}
             {columns.map((column) => (
               <col key={column.id} style={column.width ? { width: column.width } : undefined} />
             ))}
@@ -199,6 +226,11 @@ export function DataTable<Row>({
               {selection ? (
                 <th>
                   <SelectAll rows={rows} rowKey={rowKey} selection={selection} />
+                </th>
+              ) : null}
+              {expansion ? (
+                <th>
+                  <span className="af-sr">Open</span>
                 </th>
               ) : null}
               {columns.map((column) => (
@@ -225,53 +257,103 @@ export function DataTable<Row>({
             {rows.map((row) => {
               const key = rowKey(row);
               const selected = selection?.selected.has(key) ?? false;
+              const open = expansion?.open.has(key) ?? false;
+              const subId = `${id}-${key.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+              const subRows = open ? (expansion?.rows?.(row) ?? []) : [];
+              const note = open ? expansion?.note?.(row) : null;
               return (
-                <tr key={key} aria-selected={selection ? selected : undefined}>
-                  {selection ? (
-                    <td>
-                      <label className="af-check af-check--cell">
-                        <input
-                          type="checkbox"
-                          aria-label={selection.label(row)}
-                          checked={selected}
-                          onChange={() => {
-                            const next = new Set(selection.selected);
-                            if (selected) next.delete(key);
-                            else next.add(key);
-                            selection.onChange(next);
-                          }}
-                        />
-                        <span />
-                      </label>
-                    </td>
-                  ) : null}
-                  {columns.map((column) => {
-                    const content = column.cell(row);
-                    return (
-                      <td
-                        key={column.id}
-                        className={cx(column.align === "end" && "af-num", column.mono && "af-mono")}
-                      >
-                        {rowHref && column.id === linkId
-                          ? link({ className: "af-rowlink", href: rowHref(row), children: content })
-                          : content}
-                        {column.detail ? (
-                          <>
-                            <br />
-                            <span className="af-muted af-text-caption">{column.detail(row)}</span>
-                          </>
-                        ) : null}
+                <Fragment key={key}>
+                  <tr
+                    aria-selected={selection ? selected : undefined}
+                    data-open={expansion ? open : undefined}
+                  >
+                    {selection ? (
+                      <td>
+                        <label className="af-check af-check--cell">
+                          <input
+                            type="checkbox"
+                            aria-label={selection.label(row)}
+                            checked={selected}
+                            onChange={() => {
+                              const next = new Set(selection.selected);
+                              if (selected) next.delete(key);
+                              else next.add(key);
+                              selection.onChange(next);
+                            }}
+                          />
+                          <span />
+                        </label>
                       </td>
-                    );
-                  })}
-                </tr>
+                    ) : null}
+                    {expansion ? (
+                      <td className="af-table-toggle">
+                        <button
+                          type="button"
+                          className="af-icon-button"
+                          aria-expanded={open}
+                          aria-controls={open ? subId : undefined}
+                          aria-label={`${open ? "Hide" : "Show"} ${expansion.label(row).toLowerCase()}`}
+                          onClick={() => {
+                            const next = new Set(expansion.open);
+                            if (open) next.delete(key);
+                            else next.add(key);
+                            expansion.onOpenChange(next);
+                          }}
+                        >
+                          <Icon name={open ? "chevronDown" : "chevronRight"} size={16} />
+                        </button>
+                      </td>
+                    ) : null}
+                    {columns.map((column) => {
+                      const content = column.cell(row);
+                      return (
+                        <td key={column.id} className={cellClass(column)}>
+                          {rowHref && column.id === linkId
+                            ? link({
+                                className: "af-rowlink",
+                                href: rowHref(row),
+                                children: content,
+                              })
+                            : content}
+                          {column.detail ? (
+                            <>
+                              <br />
+                              <span className="af-muted af-text-caption">{column.detail(row)}</span>
+                            </>
+                          ) : null}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                  {subRows.map((sub, index) => (
+                    <tr key={sub.key} id={index === 0 ? subId : undefined} className="af-table-sub">
+                      {lead ? <td colSpan={lead} /> : null}
+                      {columns.map((column) => (
+                        <td key={column.id} className={cellClass(column)}>
+                          {sub.cells[column.id]}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                  {note ? (
+                    <tr
+                      className="af-table-sub af-table-sub--note"
+                      id={subRows.length ? undefined : subId}
+                    >
+                      {lead ? <td colSpan={lead} /> : null}
+                      <td colSpan={columns.length}>
+                        <div className="af-table-note">{note}</div>
+                      </td>
+                    </tr>
+                  ) : null}
+                </Fragment>
               );
             })}
           </tbody>
           {totals && rows.length > 0 ? (
             <tfoot>
               <tr>
-                {selection ? <td /> : null}
+                {lead ? <td colSpan={lead} /> : null}
                 {columns.map((column) => (
                   <td
                     key={column.id}

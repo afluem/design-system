@@ -11,6 +11,8 @@ export interface Tab {
   href: string;
   /** Shown beside the label; hidden at 0. */
   count?: number;
+  /** Colors the count when what it counts needs attention: failing senders, threats. */
+  tone?: "warn" | "fail";
 }
 
 export interface TabsProps extends Omit<React.ComponentProps<"nav">, "children"> {
@@ -34,7 +36,11 @@ export function Tabs({ label, tabs, current, className, ...rest }: TabsProps) {
             children: (
               <>
                 {tab.label}
-                {tab.count ? <span className="af-count">{tab.count}</span> : null}
+                {tab.count ? (
+                  <span className="af-count" data-tone={tab.tone}>
+                    {tab.count}
+                  </span>
+                ) : null}
               </>
             ),
           })}

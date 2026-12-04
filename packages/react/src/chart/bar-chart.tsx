@@ -1,7 +1,7 @@
 "use client";
 
 import type * as React from "react";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.ts";
 import { niceStep } from "../internal/nice-step.ts";
 import { type ChartTone, TONE } from "./sparkline.tsx";
@@ -27,13 +27,13 @@ export interface BarChartProps {
   data: { label: string; title?: string; values: number[] }[];
   /** Writes a count in the tooltip; thousands separated by default. */
   format?: (value: number) => string;
-  /** Label every nth bar on the axis. */
+  /** Label every nth bar on the axis, or a multiple of it when labels would sit closer than 56px. */
   every?: number;
   className?: string;
 }
 
-const W = 720;
-const LEFT = 34;
+const WIDTH = 720;
+const LEFT = 44;
 const BASE = 160;
 const TOP = 6;
 
@@ -68,6 +68,20 @@ export function BarChart({
   className,
 }: BarChartProps) {
   const svg = useRef<SVGSVGElement>(null);
+  const plot = useRef<HTMLElement>(null);
+  const [W, setWidth] = useState(WIDTH);
+  useLayoutEffect(() => {
+    const el = plot.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const measure = () => {
+      const width = Math.round(el.clientWidth);
+      if (width > 0) setWidth(width);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const [active, setActive] = useState<number | null>(null);
   const totals = data.map((bucket) => bucket.values.reduce((sum, value) => sum + value, 0));
   const step = niceStep(Math.max(...totals, 1), [1, 2, 4, 5, 10]);
@@ -75,7 +89,8 @@ export function BarChart({
   const scale = (BASE - TOP) / max;
   const n = Math.max(data.length, 1);
   const slot = (W - LEFT) / n;
-  const width = slot * 0.64;
+  const width = Math.min(slot * 0.64, 32);
+  const spaced = every * Math.max(1, Math.ceil(56 / (slot * every)));
 
   const indexAt = (clientX: number) => {
     const box = svg.current?.getBoundingClientRect();
@@ -105,6 +120,7 @@ export function BarChart({
   return (
     <div className={cx("af-chart", className)}>
       <figure
+        ref={plot}
         className="af-timeseries-plot"
         aria-label={label}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the arrow keys pick a bucket, and its tooltip is announced
@@ -141,7 +157,7 @@ export function BarChart({
                   strokeDasharray={k === 0 ? undefined : "2 4"}
                 />
                 <text x={LEFT - 8} y={y + 4} textAnchor="end">
-                  {k * step}
+                  {format(k * step)}
                 </text>
               </g>
             );
@@ -166,7 +182,7 @@ export function BarChart({
                     />
                   );
                 })}
-                {index % every === 0 ? (
+                {index % spaced === 0 ? (
                   <text x={x + width / 2} y={176} textAnchor="middle">
                     {item.label}
                   </text>

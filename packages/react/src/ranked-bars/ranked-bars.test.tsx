@@ -24,4 +24,20 @@ describe("RankedBars", () => {
     expect(fills[1]?.style.width).toBe("100%");
     expect(rows[1]?.querySelector(".af-ranked-label")?.className).toContain("af-mono");
   });
+
+  it("names its columns over the rows without counting them as rows", () => {
+    render(
+      <RankedBars
+        label="Messages by sending source"
+        head={{ label: "Sending source", value: "Messages", delta: "Pass" }}
+        rows={[{ label: "SendGrid", value: 1, display: "29,448", delta: "62.0%" }]}
+      />,
+    );
+    const items = screen.getAllByRole("listitem");
+    expect(items).toHaveLength(1);
+    expect(items[0]?.textContent).toBe("SendGrid29,44862.0%");
+    expect(screen.getByText("Sending source").closest("li")?.getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+  });
 });

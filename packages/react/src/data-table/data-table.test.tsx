@@ -39,6 +39,26 @@ function Harness() {
   );
 }
 
+function Expanding() {
+  const [open, setOpen] = useState<Set<string>>(new Set());
+  return (
+    <DataTable
+      {...base}
+      rows={ROWS}
+      expansion={{
+        open,
+        onOpenChange: setOpen,
+        label: (row) => `Replies to ${row.to}`,
+        rows: (row) => [
+          { key: `${row.id}-a`, cells: { to: "first try", time: "14:29:00" } },
+          { key: `${row.id}-b`, cells: { to: "second try", time: "14:30:00" } },
+        ],
+        note: (row) => (row.id === "m2" ? "Retry after 15 minutes." : null),
+      }}
+    />
+  );
+}
+
 describe("DataTable", () => {
   it("makes each row one real link in the first column", () => {
     render(<DataTable {...base} rows={ROWS} rowHref={(row) => `/messages/${row.id}`} />);
@@ -156,5 +176,30 @@ describe("DataTable", () => {
     expect(cells[2]?.className).toBe("af-num");
     rerender(<DataTable {...base} rows={[]} totals={{ to: "Total" }} />);
     expect(container.querySelector("tfoot")).toBeNull();
+  });
+
+  it("opens a row to show the rows under it in the same columns, and a note", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Expanding />);
+    expect(container.querySelectorAll(".af-table-sub")).toHaveLength(0);
+    const toggle = screen.getByRole("button", { name: "Show replies to ops@example.net" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    await user.click(toggle);
+    const hide = screen.getByRole("button", { name: "Hide replies to ops@example.net" });
+    expect(hide.getAttribute("aria-expanded")).toBe("true");
+    const subs = [...container.querySelectorAll<HTMLTableRowElement>("tr.af-table-sub")];
+    expect(subs).toHaveLength(3);
+    expect(hide.getAttribute("aria-controls")).toBe(subs[0]?.id);
+    expect([...(subs[0]?.cells ?? [])].map((cell) => cell.textContent)).toEqual([
+      "",
+      "first try",
+      "",
+      "14:29:00",
+    ]);
+    expect(subs[0]?.cells[3]?.className).toBe("af-num");
+    expect(subs[2]?.textContent).toBe("Retry after 15 minutes.");
+    expect(hide.closest("tr")?.getAttribute("data-open")).toBe("true");
+    await user.click(hide);
+    expect(container.querySelectorAll(".af-table-sub")).toHaveLength(0);
   });
 });

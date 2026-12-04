@@ -147,6 +147,59 @@ export const TimeSeries = {
 const wave = (base: number, swing: number, phase: number) =>
   SENT.map((_, i) => Number((base + swing * Math.sin((i + phase) / 3.2)).toFixed(2)));
 
+const DMARC_SERIES: BarSeries[] = [
+  { id: "compliant", label: "Compliant", tone: "neutral" },
+  { id: "forwarded", label: "Forwarded", tone: "faint" },
+  { id: "noncompliant", label: "Non-compliant", tone: "warn" },
+  { id: "threat", label: "Threat", tone: "fail" },
+];
+
+const DMARC_DAYS = Array.from({ length: 30 }, (_, i) => {
+  const date = new Date(Date.UTC(2026, 10, 5 + i));
+  const weekend = date.getUTCDay() % 6 === 0 ? 0.55 : 1;
+  const label = date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+  return {
+    label,
+    title: date.toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    }),
+    values: [
+      Math.round(10200 * weekend + ((i * 37) % 11) * 90),
+      Math.round(60 * weekend),
+      Math.round(720 * weekend + ((i * 13) % 7) * 20),
+      [3, 11, 19, 26].includes(i) ? 900 + ((i * 53) % 5) * 300 : 0,
+    ],
+  };
+});
+
+export const ByResult = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Messages per day stacked by DMARC result: the bulk that passed in neutral, forwarded mail faint, the status colors only for what needs attention. The chart draws at its width, so its text keeps its size, and the axis labels days at least 56px apart.",
+      },
+    },
+  },
+  render: () => (
+    <Card title="Messages by DMARC result" aside={<Legend series={DMARC_SERIES} />}>
+      <BarChart
+        label="Messages per day by DMARC result, last 30 days"
+        series={DMARC_SERIES}
+        data={DMARC_DAYS}
+        every={1}
+      />
+    </Card>
+  ),
+};
+
 export const TimeSeriesSplit = {
   parameters: {
     docs: {
@@ -207,6 +260,7 @@ export const Ranked = {
       <div style={{ padding: "4px 16px 16px" }}>
         <RankedBars
           label="Sent by provider, last 7 days"
+          head={{ label: "Provider", value: "Sent", delta: "Change" }}
           rows={[
             {
               label: "Gmail",
