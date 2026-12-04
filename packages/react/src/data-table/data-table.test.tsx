@@ -146,4 +146,15 @@ describe("DataTable", () => {
     rerender(<DataTable {...plain} rows={ROWS} rowHref={(row) => `/messages/${row.id}`} />);
     expect(screen.queryByRole("region", { name: "Messages" })).toBeNull();
   });
+
+  it("adds a row of totals under the rows, in each column's alignment", () => {
+    const { container, rerender } = render(
+      <DataTable {...base} rows={ROWS} totals={{ to: "Total", time: "2" }} />,
+    );
+    const cells = [...container.querySelectorAll("tfoot td")];
+    expect(cells.map((cell) => cell.textContent)).toEqual(["Total", "", "2"]);
+    expect(cells[2]?.className).toBe("af-num");
+    rerender(<DataTable {...base} rows={[]} totals={{ to: "Total" }} />);
+    expect(container.querySelector("tfoot")).toBeNull();
+  });
 });

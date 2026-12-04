@@ -16,6 +16,11 @@ export type FilterChipProps =
       label: string;
       value: React.ReactNode;
       onRemove: () => void;
+      /**
+       * Makes the chip's body a button that opens its values: called with that button, return
+       * it as the trigger of an `OptionPicker` or a menu.
+       */
+      edit?: (body: React.ReactElement) => React.ReactNode;
       className?: string;
     };
 
@@ -31,7 +36,17 @@ export function FilterChip(props: FilterChipProps) {
   }
   return (
     <span className={cx("af-chip", "af-chip--active", props.className)}>
-      <b>{props.label}</b> is {props.value}
+      {props.edit ? (
+        props.edit(
+          <button type="button" className="af-chip-body">
+            <b>{props.label}</b> is {props.value}
+          </button>,
+        )
+      ) : (
+        <>
+          <b>{props.label}</b> is {props.value}
+        </>
+      )}
       <button
         type="button"
         className="af-icon-button"

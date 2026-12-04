@@ -6,6 +6,7 @@ import {
   DefinitionBar,
   DefinitionItem,
   EmptyState,
+  FilterChip,
   IconButton,
   KeyValue,
   Menu,
@@ -296,23 +297,28 @@ function DefinitionStory({ open }: { open: "metrics" | "split" | "provider" }) {
         <DefinitionItem label="Over time" value="Off" />
       </DefinitionBar>
       <Toolbar>
-        <OptionPicker
+        <FilterChip
           label="Provider"
-          trigger={
-            <button type="button" className="af-chip af-chip--active">
-              <b>Provider</b> is Gmail, Yahoo
-            </button>
+          value={
+            providers.map((v) => PROVIDERS.find((p) => p.value === v)?.label).join(", ") || "any"
           }
-          options={PROVIDERS}
-          value={providers}
-          onValueChange={setProviders}
-          hintLabel="Sent, last 7 days"
-          footer={
-            <Button size="sm" variant="ghost" onClick={() => setProviders([])}>
-              Clear
-            </Button>
-          }
-          defaultOpen={open === "provider"}
+          onRemove={() => setProviders([])}
+          edit={(body) => (
+            <OptionPicker
+              label="Provider"
+              trigger={body}
+              options={PROVIDERS}
+              value={providers}
+              onValueChange={setProviders}
+              hintLabel="Sent, last 7 days"
+              footer={
+                <Button size="sm" variant="ghost" onClick={() => setProviders([])}>
+                  Clear
+                </Button>
+              }
+              defaultOpen={open === "provider"}
+            />
+          )}
         />
       </Toolbar>
     </div>
@@ -348,7 +354,7 @@ export const FilterPicker = {
     docs: {
       description: {
         story:
-          "A filter chip opens the values of its dimension with how much each counts over the range, the largest first; it stays open while values are checked.",
+          "An applied filter chip opens the values of its dimension from its body (`edit`), with how much each counts over the range, the largest first; it stays open while values are checked, and the x still removes the filter.",
       },
     },
   },

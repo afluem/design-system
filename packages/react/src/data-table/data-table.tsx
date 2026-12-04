@@ -51,6 +51,8 @@ export interface DataTableProps<Row> {
   pending?: boolean;
   /** Shown in place of the rows when there are none; the header stays. */
   empty?: React.ReactNode;
+  /** A last row of totals under the rows, keyed by column id: `{ provider: "Total", sent: "524,561" }`. */
+  totals?: Partial<Record<string, React.ReactNode>>;
   /** The `af-table-foot` row: a `LoadMore`, or a count alone. */
   footer?: React.ReactNode;
   /** J and K move through the rows. Turn it on for the page's main list only. */
@@ -123,6 +125,7 @@ export function DataTable<Row>({
   pending = false,
   empty,
   footer,
+  totals,
   rowNavigation = false,
   bare = false,
   layout = "fixed",
@@ -265,6 +268,21 @@ export function DataTable<Row>({
               );
             })}
           </tbody>
+          {totals && rows.length > 0 ? (
+            <tfoot>
+              <tr>
+                {selection ? <td /> : null}
+                {columns.map((column) => (
+                  <td
+                    key={column.id}
+                    className={cx(column.align === "end" && "af-num", column.mono && "af-mono")}
+                  >
+                    {totals[column.id]}
+                  </td>
+                ))}
+              </tr>
+            </tfoot>
+          ) : null}
         </table>
       </div>
       {footer ? <div className="af-table-foot">{footer}</div> : null}

@@ -2,6 +2,7 @@ import {
   Button,
   type Column,
   DataTable,
+  Delta,
   EmptyState,
   FilterChip,
   ListSearch,
@@ -331,4 +332,74 @@ export const BulkSelection = {
       <Suppressions />
     </ToastProvider>
   ),
+};
+
+type ProviderRow = { provider: string; sent: number; rate: number; change: number };
+
+const PROVIDER_ROWS: ProviderRow[] = [
+  { provider: "Gmail", sent: 256736, rate: 98.9, change: 0.1 },
+  { provider: "Microsoft 365", sent: 117417, rate: 97.6, change: -0.4 },
+  { provider: "Outlook.com", sent: 78220, rate: 96.4, change: 0 },
+  { provider: "Yahoo", sent: 72188, rate: 95.6, change: -1.2 },
+];
+
+function ReportTable() {
+  const [sort, setSort] = useState<string | null>("-sent");
+  const rows = [...PROVIDER_ROWS].sort((a, b) => {
+    const key = (sort ?? "-sent").replace("-", "") as "sent" | "rate";
+    const sign = sort?.startsWith("-") ? -1 : 1;
+    return sign * (a[key] - b[key]);
+  });
+  return (
+    <DataTable
+      label="Delivered rate by provider, last 7 days"
+      columns={[
+        { id: "provider", header: "Provider", cell: (r) => r.provider },
+        {
+          id: "sent",
+          header: "Sent",
+          width: 140,
+          align: "end",
+          mono: true,
+          sortable: true,
+          firstSort: "descending",
+          cell: (r) => r.sent.toLocaleString("en-US"),
+        },
+        {
+          id: "rate",
+          header: "Delivered rate",
+          width: 140,
+          align: "end",
+          mono: true,
+          sortable: true,
+          firstSort: "descending",
+          cell: (r) => `${r.rate.toFixed(1)}%`,
+        },
+        {
+          id: "change",
+          header: "Change",
+          width: 120,
+          align: "end",
+          cell: (r) => <Delta value={r.change} unit="pt" better="up" quiet />,
+        },
+      ]}
+      rows={rows}
+      rowKey={(r) => r.provider}
+      sort={sort}
+      onSortChange={setSort}
+      totals={{ provider: "Total", sent: "524,561", rate: "98.0%" }}
+    />
+  );
+}
+
+export const Totals = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A report's table: number columns sort with the arrow before the header, so the header ends on the numbers' edge, and the totals close the table in 600 over a `line-strong` rule.",
+      },
+    },
+  },
+  render: () => <ReportTable />,
 };

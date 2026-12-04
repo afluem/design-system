@@ -1481,6 +1481,28 @@ button.af-chip:hover {
   color: var(--af-color-airmail-text);
 }
 
+.af-chip-body {
+  margin: -2px 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: var(--af-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.af-chip-body:hover,
+.af-chip-body[data-popup-open] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.af-chip-body:focus-visible {
+  outline: 2px solid var(--af-color-focus);
+  outline-offset: 2px;
+}
+
 .af-avatar {
   display: inline-grid;
   flex: none;
@@ -2461,6 +2483,11 @@ figure.af-device {
 
 .af-table :is(th, td).af-num {
   text-align: right;
+}
+
+.af-table tfoot tr:last-child td {
+  border-top: 1px solid var(--af-color-line-strong);
+  font-weight: 600;
 }
 
 .af-table tbody tr {
@@ -4636,6 +4663,10 @@ button.af-metric--current:hover {
   width: 12px;
   height: 12px;
   opacity: 0;
+}
+
+.af-num > .af-sort {
+  flex-direction: row-reverse;
 }
 
 th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort {
