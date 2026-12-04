@@ -1,6 +1,6 @@
 {
   "name": "@afluem/email",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "The emails Afluem sends, in React Email: the newsletter frame, its blocks and the starter templates, rendered to HTML and plain text.",
   "license": "Apache-2.0",
   "repository": {
