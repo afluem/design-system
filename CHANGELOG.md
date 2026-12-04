@@ -3,6 +3,13 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.13.0](https://github.com/afluem/design-system/compare/v0.12.0...v0.13.0) (2026-12-04)
+
+
+### Added
+
+* **react:** close menus on a choice and fade them ([536c706](https://github.com/afluem/design-system/commit/536c706b0f6e0f7321d06bd6cef5b3ee8595f718))
+
 ## [0.12.0](https://github.com/afluem/design-system/compare/v0.11.0...v0.12.0) (2026-12-04)
 
 
