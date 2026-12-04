@@ -4272,7 +4272,7 @@ button.af-metric--current:hover {
   color: var(--af-color-ink-muted);
 }
 
-.af-picker {
+.af-popover {
   display: grid;
   width: 340px;
   overflow: hidden;
@@ -4480,6 +4480,22 @@ button.af-metric--current:hover {
     var(--af-shadow-lg);
   border-radius: var(--af-radius-lg);
   color: var(--af-color-ink);
+}
+
+.af-menu,
+.af-popover {
+  transition: opacity var(--af-duration-base) var(--af-easing-out);
+}
+
+.af-menu[data-starting-style],
+.af-popover[data-starting-style] {
+  opacity: 0;
+}
+
+.af-menu[data-ending-style],
+.af-popover[data-ending-style] {
+  opacity: 0;
+  transition: opacity var(--af-duration-fast) var(--af-easing-in);
 }
 
 .af-autocomplete {

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Identity } from "../avatar/identity.tsx";
@@ -79,6 +79,27 @@ describe("Menu.RadioItem", () => {
     expect(onValueChange).not.toHaveBeenCalled();
     await user.click(replies);
     expect(onValueChange.mock.calls[0]?.[0]).toBe("replies");
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  });
+
+  it("stays open on a choice when closeOnClick is false", async () => {
+    const user = userEvent.setup();
+    render(
+      <Menu.Root>
+        <Menu.Trigger render={<IconButton label="Columns">...</IconButton>} />
+        <Menu.Popup>
+          <Menu.RadioGroup defaultValue="day">
+            <Menu.RadioItem value="day">Day</Menu.RadioItem>
+            <Menu.RadioItem value="week" closeOnClick={false}>
+              Week
+            </Menu.RadioItem>
+          </Menu.RadioGroup>
+        </Menu.Popup>
+      </Menu.Root>,
+    );
+    await user.click(screen.getByRole("button", { name: "Columns" }));
+    await user.click(await screen.findByRole("menuitemradio", { name: "Week" }));
+    expect(screen.getByRole("menu")).toBeTruthy();
   });
 });
 

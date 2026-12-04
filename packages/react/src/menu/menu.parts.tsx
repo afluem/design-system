@@ -60,11 +60,12 @@ export function GroupLabel(props: Omit<BaseMenu.GroupLabel.Props, "render">) {
 
 export type RadioItemProps = BaseMenu.RadioItem.Props;
 
-/** One choice of a `RadioGroup`: the checked one is set in 600 with a check at its end. */
-export function RadioItem({ className, children, ...rest }: RadioItemProps) {
+/** One choice of a `RadioGroup`: the checked one is set in 600 with a check at its end. Choosing it closes the menu, as a select does; `closeOnClick={false}` keeps it open. */
+export function RadioItem({ className, children, closeOnClick = true, ...rest }: RadioItemProps) {
   return (
     <BaseMenu.RadioItem
       {...rest}
+      closeOnClick={closeOnClick}
       className={(state) => cx("af-menu-item", resolveClassName(className, state))}
     >
       {children}
