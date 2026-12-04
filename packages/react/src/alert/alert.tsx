@@ -9,16 +9,23 @@ export interface AlertProps extends Omit<React.ComponentProps<"div">, "title"> {
   title: React.ReactNode;
   /** The consequence, and a link to where it is fixed. */
   children?: React.ReactNode;
+  /** One button at the end that goes to the fix: "Open queue". */
+  action?: React.ReactNode;
 }
 
 /** One line a page shows about something outside it that affects it. */
-export function Alert({ tone = "info", title, children, className, ...rest }: AlertProps) {
+export function Alert({ tone = "info", title, children, action, className, ...rest }: AlertProps) {
   const drawing: AlertDrawing = DRAWINGS[tone];
   return (
     <div
       role={tone === "fail" ? "alert" : "status"}
       {...rest}
-      className={cx("af-alert", tone !== "info" && `af-alert--${tone}`, className)}
+      className={cx(
+        "af-alert",
+        tone !== "info" && `af-alert--${tone}`,
+        action ? "af-alert--action" : undefined,
+        className,
+      )}
     >
       <svg viewBox={BOX} aria-hidden="true">
         <path d={drawing.d} />
@@ -30,6 +37,7 @@ export function Alert({ tone = "info", title, children, className, ...rest }: Al
         </p>
         {children ? <small>{children}</small> : null}
       </div>
+      {action ? <div className="af-alert-action">{action}</div> : null}
     </div>
   );
 }

@@ -5,10 +5,12 @@ import {
   Delta,
   EmptyState,
   FilterChip,
+  LinkList,
   ListSearch,
   LoadMore,
   listSearch,
   parseListParams,
+  Section,
   SelectionBar,
   ShareBar,
   ShortcutsProvider,
@@ -241,7 +243,16 @@ function Messages() {
 export default {
   title: "React/Lists",
   component: DataTable,
-  subcomponents: { ListSearch, FilterChip, LoadMore, SelectionBar, EmptyState, Tabs },
+  subcomponents: {
+    ListSearch,
+    FilterChip,
+    LoadMore,
+    SelectionBar,
+    EmptyState,
+    Tabs,
+    LinkList,
+    Section,
+  },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
@@ -588,4 +599,73 @@ export const ExpandableRows = {
     },
   },
   render: () => <Sources />,
+};
+
+export const LinksToRecords = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A list where each row is one link to a record's page: the name, at most one line under it, and one fact at the end. Everything else is on the record's page. Sections title groups of rows, with a total at the right.",
+      },
+    },
+  },
+  render: () => (
+    <div className="af-stack af-stack--loose">
+      <LinkList
+        label="Domains"
+        rows={[
+          {
+            id: "dom_01",
+            href: "#example.com",
+            title: "example.com",
+            mono: true,
+            end: <Status status="fail">Failing</Status>,
+          },
+          {
+            id: "dom_02",
+            href: "#example.org",
+            title: "example.org",
+            mono: true,
+            end: <Status status="warn">Needs attention</Status>,
+          },
+          {
+            id: "dom_03",
+            href: "#example.net",
+            title: "example.net",
+            mono: true,
+            end: <Status status="ok">Verified</Status>,
+          },
+        ]}
+      />
+      <Section
+        title="transactional"
+        description="Sends for prod-billing, prod-auth"
+        aside="10,032 sent, 24h"
+      >
+        <LinkList
+          label="Addresses of transactional"
+          rows={[
+            {
+              id: "203.0.113.24",
+              href: "#203.0.113.24",
+              title: "203.0.113.24",
+              mono: true,
+              detail: "mail1.example.com, 4,466 sent",
+              end: <Status status="ok">Active</Status>,
+            },
+            {
+              id: "203.0.113.25",
+              href: "#203.0.113.25",
+              title: "203.0.113.25",
+              mono: true,
+              detail: "5,566 sent",
+              end: <Status status="warn">No PTR</Status>,
+            },
+          ]}
+          footer={<span>2 of 2</span>}
+        />
+      </Section>
+    </div>
+  ),
 };

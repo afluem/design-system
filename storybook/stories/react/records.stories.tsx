@@ -7,6 +7,7 @@ import {
   CodeBlock,
   CopyButton,
   Delta,
+  DisclosureList,
   DnsRecord,
   Identity,
   ItemList,
@@ -39,6 +40,7 @@ export default {
     PanelRow,
     KeyValue,
     DnsRecord,
+    DisclosureList,
     CopyButton,
     SecretField,
     Metrics,
@@ -535,5 +537,54 @@ export const MetricTop = {
         references={[{ value: 2, label: "2%", tone: "warn" }]}
       />
     </MetricHero>
+  ),
+};
+
+export const Disclosures = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Parts of a record that open in place: each with its name, what it does and its state. The ones that need action open at first; the rest open on a click.",
+      },
+    },
+  },
+  render: () => (
+    <DisclosureList
+      items={[
+        {
+          id: "spf",
+          title: "SPF",
+          detail: "Lists the servers allowed to send for the domain",
+          end: <Status status="ok">Verified</Status>,
+          children: (
+            <KeyValue
+              items={[
+                { label: "Type", value: "TXT", mono: true },
+                { label: "Host", value: "@", mono: true },
+                { label: "Value", value: "v=spf1 include:_spf.mail.example.com -all", mono: true },
+              ]}
+            />
+          ),
+        },
+        {
+          id: "return_path",
+          title: "Return-Path",
+          detail: "Where receivers send bounces",
+          end: <Status status="fail">Mismatch</Status>,
+          defaultOpen: true,
+          children: (
+            <KeyValue
+              items={[
+                { label: "Type", value: "CNAME", mono: true },
+                { label: "Host", value: "bounce", mono: true },
+                { label: "Value", value: "mail.example.com", mono: true },
+                { label: "Found", value: "bounce.example.net", mono: true },
+              ]}
+            />
+          ),
+        },
+      ]}
+    />
   ),
 };

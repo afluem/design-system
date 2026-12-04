@@ -21,4 +21,21 @@ describe("PageHeader", () => {
     render(<PageHeader title="ops@example.net" mono />);
     expect(screen.getByRole("heading", { level: 1 }).className).toBe("af-mono");
   });
+
+  it("links back to its list in place of the eyebrow and shows the record's state", () => {
+    render(
+      <PageHeader
+        title="example.com"
+        mono
+        crumbs="Infrastructure"
+        back={{ label: "Domains", href: "/infrastructure/domains" }}
+        status={<span>Failing</span>}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Domains" }).getAttribute("href")).toBe(
+      "/infrastructure/domains",
+    );
+    expect(screen.queryByText("Infrastructure")).toBeNull();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("example.comFailing");
+  });
 });

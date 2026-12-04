@@ -14,6 +14,7 @@ import {
   PageHeader,
   RangePicker,
   Segmented,
+  Status,
   Tabs,
   type TimeRange,
   Toolbar,
@@ -72,6 +73,27 @@ export const Header = {
           </Button>
         </>
       }
+    />
+  ),
+};
+
+export const RecordHeader = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A record's own page: a link back to its list in place of the eyebrow, the record's name, and its state beside it.",
+      },
+    },
+  },
+  render: () => (
+    <PageHeader
+      back={{ label: "Domains", href: "#domains" }}
+      title="example.com"
+      mono
+      status={<Status status="fail">Failing</Status>}
+      description="Checked 14:02 UTC"
+      actions={<Button>DMARC</Button>}
     />
   ),
 };
@@ -148,7 +170,7 @@ export const Alerts = {
     docs: {
       description: {
         story:
-          "The tone is in the brush: the glyph and the circle around the words that carry the fact, on raised paper. Only a failure interrupts a screen reader; a warning and a note wait their turn.",
+          "The tone is in the brush: the glyph and the circle around the words that carry the fact, on raised paper. Only a failure interrupts a screen reader; a warning and a note wait their turn. One action at the end goes to the fix.",
       },
     },
   },
@@ -182,6 +204,18 @@ export const Alerts = {
         }
       >
         Nothing was dropped. Free space on /var/spool, then resume the queue.
+      </Alert>
+      <Alert
+        tone="warn"
+        title="Mail is leaving, except to Microsoft 365."
+        action={
+          <Button size="sm" render={<a href="#queues" />}>
+            Open queue
+          </Button>
+        }
+      >
+        Microsoft 365 answers 421 4.7.28 to 1 in 8 attempts since 13:22 UTC. 45 messages wait for
+        it.
       </Alert>
     </div>
   ),
