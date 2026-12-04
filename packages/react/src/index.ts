@@ -43,6 +43,7 @@ export * from "./page-icon/index.ts";
 export * from "./panel/index.ts";
 export * from "./progress/index.ts";
 export * from "./range-picker/index.ts";
+export * from "./ranked-bars/index.ts";
 export * from "./receipt/index.ts";
 export * from "./reply-sample/index.ts";
 export * from "./row-navigation/index.ts";

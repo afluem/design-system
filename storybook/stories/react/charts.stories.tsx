@@ -6,6 +6,7 @@ import {
   Delta,
   Legend,
   LiveState,
+  RankedBars,
   ShareBar,
   Sparkline,
   TimeSeriesChart,
@@ -27,7 +28,16 @@ const HOURS = [165, 176, 273, 200, 335, 315, 375, 571, 629, 710, 774, 925].map((
 export default {
   title: "React/Charts",
   component: BarChart,
-  subcomponents: { Legend, Sparkline, TimeSeriesChart, Delta, ShareBar, AgeMatrix, LiveState },
+  subcomponents: {
+    Legend,
+    Sparkline,
+    TimeSeriesChart,
+    Delta,
+    ShareBar,
+    RankedBars,
+    AgeMatrix,
+    LiveState,
+  },
   tags: ["autodocs"],
   globals: { layer: "console" },
   parameters: {
@@ -132,6 +142,106 @@ export const TimeSeries = {
     },
   },
   render: () => <TimeSeriesStory />,
+};
+
+const wave = (base: number, swing: number, phase: number) =>
+  SENT.map((_, i) => Number((base + swing * Math.sin((i + phase) / 3.2)).toFixed(2)));
+
+export const TimeSeriesSplit = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "One value split by a dimension: the value the page is about in airmail, the others thin and neutral under it, each named at its last value. The tooltip lists them largest first.",
+      },
+    },
+  },
+  render: () => (
+    <Card title="Delivered rate by provider">
+      <TimeSeriesChart
+        label="Delivered rate per hour by provider, last 24 hours, Gmail 98.5%"
+        buckets={HOUR_LABELS}
+        series={[
+          { id: "gmail", label: "Gmail", tone: "airmail", values: RATE },
+          {
+            id: "microsoft",
+            label: "Microsoft 365",
+            tone: "neutral",
+            values: wave(97.6, 0.5, 2),
+            variant: "context",
+          },
+          {
+            id: "outlook",
+            label: "Outlook.com",
+            tone: "neutral",
+            values: wave(96.4, 0.7, 5),
+            variant: "context",
+          },
+          {
+            id: "yahoo",
+            label: "Yahoo",
+            tone: "neutral",
+            values: wave(95.6, 0.6, 9),
+            variant: "context",
+          },
+        ]}
+        domain={[94, 100]}
+        format={(v) => `${v.toFixed(1)}%`}
+        endLabels
+      />
+    </Card>
+  ),
+};
+
+export const Ranked = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "One value split by a dimension over the range, the largest first: the bar in airmail against the largest row, the previous period as a mark across it, the number, and its change as a quiet delta.",
+      },
+    },
+  },
+  render: () => (
+    <Card title="Sent by provider">
+      <div style={{ padding: "4px 16px 16px" }}>
+        <RankedBars
+          label="Sent by provider, last 7 days"
+          rows={[
+            {
+              label: "Gmail",
+              value: 1,
+              previous: 0.92,
+              display: "256,736",
+              delta: <Delta value={8.7} unit="%" quiet />,
+            },
+            {
+              label: "Microsoft 365",
+              value: 0.457,
+              previous: 0.49,
+              display: "117,417",
+              delta: <Delta value={-6.7} unit="%" quiet />,
+            },
+            {
+              label: "Outlook.com",
+              value: 0.305,
+              previous: 0.3,
+              display: "78,220",
+              delta: <Delta value={1.6} unit="%" quiet />,
+            },
+            {
+              label: "Yahoo",
+              value: 0.281,
+              previous: 0.281,
+              display: "72,188",
+              delta: <Delta value={0} unit="%" quiet />,
+            },
+            { label: "mx.partner.example", value: 0.012, display: "3,104", mono: true },
+          ]}
+        />
+      </div>
+    </Card>
+  ),
 };
 
 export const Deltas = {

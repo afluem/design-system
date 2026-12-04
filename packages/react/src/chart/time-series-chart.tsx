@@ -1,7 +1,7 @@
 "use client";
 
 import type * as React from "react";
-import { useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx.ts";
 import { niceStep } from "../internal/nice-step.ts";
 import { type ChartTone, TONE } from "./sparkline.tsx";
@@ -13,8 +13,11 @@ export interface TimeSeries {
   tone: ChartTone;
   /** One value per bucket, oldest first; null where the bucket has nothing to show. */
   values: (number | null)[];
-  /** "line" is what the page is about, with a soft area under it; "ghost" is the comparison, dashed. */
-  variant?: "line" | "ghost";
+  /**
+   * "line" is what the page is about, with a soft area under it; "ghost" is the comparison,
+   * dashed; "context" is one of several values beside the line, thin and neutral, under it.
+   */
+  variant?: "line" | "ghost" | "context";
 }
 
 export interface ChartReference {
@@ -44,18 +47,20 @@ export interface TimeSeriesChartProps {
   weak?: number[];
   /** The counts behind the lines, as bars on the same axis under the chart: messages sent. */
   strip?: { label: string; values: number[] };
-  /** Label every nth bucket on the axis. */
+  /** Label every nth bucket on the axis, or a multiple of it when labels would sit closer than 56px. */
   every?: number;
   /** More rows for the tooltip of a bucket, under the series. */
   detail?: (index: number) => React.ReactNode;
   /** Drag across buckets to call this with the first and last bucket of the selection. */
   onRangeSelect?: (from: number, to: number) => void;
+  /** Writes each line's label at its last value, for several values split by a dimension. */
+  endLabels?: boolean;
   className?: string;
 }
 
-const W = 720;
+const WIDTH = 720;
 const LEFT = 44;
-const RIGHT = 8;
+const END_LABELS = 128;
 const TOP = 8;
 const BASE = 168;
 const STRIP_TOP = 182;
@@ -85,10 +90,26 @@ export function TimeSeriesChart({
   every = 4,
   detail,
   onRangeSelect,
+  endLabels = false,
   className,
 }: TimeSeriesChartProps) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const svg = useRef<SVGSVGElement>(null);
+  const plot = useRef<HTMLElement>(null);
+  const [W, setWidth] = useState(WIDTH);
+  useLayoutEffect(() => {
+    const el = plot.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const measure = () => {
+      const width = Math.round(el.clientWidth);
+      if (width > 0) setWidth(width);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const RIGHT = endLabels ? END_LABELS : 8;
   const [active, setActive] = useState<number | null>(null);
   const [drag, setDrag] = useState<{ from: number; to: number } | null>(null);
 
@@ -146,12 +167,34 @@ export function TimeSeriesChart({
     }
   };
 
-  const main = series.find((s) => s.variant !== "ghost");
+  const main = series.find((s) => (s.variant ?? "line") === "line");
+  const split = series.some((s) => s.variant === "context");
+  const spaced = every * Math.max(1, Math.ceil(56 / (slot * every)));
+  const drawn = [...series].sort(
+    (a, b) => Number(a.variant !== "context") - Number(b.variant !== "context"),
+  );
+  const ends = endLabels
+    ? series
+        .filter((s) => s.variant !== "ghost")
+        .flatMap((s) => {
+          const value = s.values.filter((v) => v !== null).at(-1);
+          return value === null || value === undefined ? [] : [{ s, at: y(value) }];
+        })
+        .sort((a, b) => a.at - b.at)
+    : [];
+  for (let k = 1; k < ends.length; k++) {
+    const prev = ends[k - 1]?.at ?? 0;
+    const end = ends[k];
+    if (end && end.at - prev < 16) end.at = prev + 16;
+  }
+  const over = (ends[ends.length - 1]?.at ?? 0) - BASE;
+  if (over > 0) for (const e of ends) e.at -= over;
   const selection = drag && drag.from !== drag.to ? drag : null;
 
   return (
     <div className={cx("af-chart", "af-timeseries", className)}>
       <figure
+        ref={plot}
         className="af-timeseries-plot"
         aria-label={label}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the arrow keys move the crosshair, and the tooltip is announced
@@ -255,10 +298,10 @@ export function TimeSeriesChart({
               height={BASE - TOP}
             />
           ) : null}
-          {series.map((s) =>
+          {drawn.map((s) =>
             segments(s.values).map((run) => (
               <g key={`${s.id}-${run[0]?.[0]}`}>
-                {s.variant === "ghost" ? null : (
+                {s.variant === "ghost" || s.variant === "context" || split ? null : (
                   <path
                     d={`${path(run)} L${run[run.length - 1]?.[0].toFixed(1)} ${BASE} L${run[0]?.[0].toFixed(1)} ${BASE} Z`}
                     fill={TONE[s.tone]}
@@ -268,8 +311,12 @@ export function TimeSeriesChart({
                 <path
                   d={path(run)}
                   fill="none"
-                  stroke={s.variant === "ghost" ? "var(--af-color-control-border)" : TONE[s.tone]}
-                  strokeWidth={s.variant === "ghost" ? 1.5 : 2.25}
+                  stroke={
+                    s.variant === "ghost" || s.variant === "context"
+                      ? "var(--af-color-control-border)"
+                      : TONE[s.tone]
+                  }
+                  strokeWidth={s.variant === "ghost" || s.variant === "context" ? 1.5 : 2.25}
                   strokeDasharray={s.variant === "ghost" ? "4 4" : undefined}
                   strokeLinejoin="round"
                   strokeLinecap="round"
@@ -277,6 +324,18 @@ export function TimeSeriesChart({
               </g>
             )),
           )}
+          {ends.map(({ s, at }) => (
+            <text
+              key={s.id}
+              className="af-timeseries-end"
+              data-variant={s.variant ?? "line"}
+              x={W - RIGHT + 8}
+              y={at + 4}
+              textAnchor="start"
+            >
+              {s.label.length > 16 ? `${s.label.slice(0, 15)}...` : s.label}
+            </text>
+          ))}
           {main
             ? weak.map((index) => {
                 const value = main.values[index];
@@ -332,16 +391,22 @@ export function TimeSeriesChart({
                     key={s.id}
                     cx={x(active)}
                     cy={y(value)}
-                    r={s.variant === "ghost" ? 3 : 4.5}
+                    r={s.variant === "ghost" || s.variant === "context" ? 3 : 4.5}
                     data-variant={s.variant ?? "line"}
-                    fill={s.variant === "ghost" ? "var(--af-color-surface)" : TONE[s.tone]}
+                    fill={
+                      s.variant === "ghost"
+                        ? "var(--af-color-surface)"
+                        : s.variant === "context"
+                          ? "var(--af-color-control-border)"
+                          : TONE[s.tone]
+                    }
                   />
                 );
               })}
             </g>
           ) : null}
           {buckets.map((bucket, index) =>
-            index % every === 0 ? (
+            index % spaced === 0 ? (
               // biome-ignore lint/suspicious/noArrayIndexKey: bucket labels may repeat across days
               <text key={index} x={x(index)} y={axisY} textAnchor="middle">
                 {bucket}
@@ -364,7 +429,10 @@ export function TimeSeriesChart({
                 {buckets[active]}
                 {partialFrom !== undefined && active >= partialFrom ? ", partial" : ""}
               </span>
-              {series.map((s) => {
+              {(endLabels
+                ? [...series].sort((a, b) => (b.values[active] ?? -1) - (a.values[active] ?? -1))
+                : series
+              ).map((s) => {
                 const value = s.values[active];
                 return (
                   <span
@@ -373,7 +441,10 @@ export function TimeSeriesChart({
                     data-variant={s.variant ?? "line"}
                   >
                     <span>
-                      <i data-tone={s.tone} data-mark={s.variant === "ghost" ? "dash" : "line"} />
+                      <i
+                        data-tone={s.variant === "context" ? "neutral" : s.tone}
+                        data-mark={s.variant === "ghost" ? "dash" : "line"}
+                      />
                       {s.label}
                     </span>
                     <b>{value === null || value === undefined ? "-" : format(value)}</b>

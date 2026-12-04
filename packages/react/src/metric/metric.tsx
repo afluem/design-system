@@ -22,6 +22,10 @@ export interface MetricProps extends Omit<React.ComponentProps<"div">, "children
   href?: string;
   /** Marks the metric whose page is open, inside `MetricTabs`. */
   current?: boolean;
+  /** Makes the whole metric a button that picks what the page below shows, inside `Metrics`. */
+  onSelect?: () => void;
+  /** Marks the metric the page below shows, when it is a button. */
+  selected?: boolean;
 }
 
 /** One number the page is about, with what it counts and one fact beside it. */
@@ -35,6 +39,8 @@ export function Metric({
   spark,
   href,
   current = false,
+  onSelect,
+  selected = false,
   className,
   ...rest
 }: MetricProps) {
@@ -57,7 +63,14 @@ export function Metric({
       ) : null}
     </>
   );
-  const classes = cx("af-metric", current && "af-metric--current", className);
+  const classes = cx("af-metric", (current || selected) && "af-metric--current", className);
+  if (onSelect) {
+    return (
+      <button type="button" className={classes} aria-pressed={selected} onClick={onSelect}>
+        {content}
+      </button>
+    );
+  }
   if (href) {
     return link({
       href,
@@ -73,9 +86,27 @@ export function Metric({
   );
 }
 
-/** A row of two to four metrics that share one hairline box. */
-export function Metrics({ className, ...rest }: React.ComponentProps<"div">) {
-  return <div {...rest} className={cx("af-metrics", className)} />;
+export interface MetricsProps extends React.ComponentProps<"div"> {
+  /** How many metrics share a row, from one to six; four by default. */
+  columns?: number;
+}
+
+/** A row of metrics that share one hairline box. */
+export function Metrics({ columns, className, style, ...rest }: MetricsProps) {
+  return (
+    <div
+      {...rest}
+      className={cx("af-metrics", className)}
+      style={
+        columns
+          ? ({
+              ...style,
+              "--af-metrics-columns": Math.min(6, Math.max(1, columns)),
+            } as React.CSSProperties)
+          : style
+      }
+    />
+  );
 }
 
 export interface MetricTabsProps extends Omit<React.ComponentProps<"nav">, "aria-label"> {

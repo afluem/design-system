@@ -27,6 +27,7 @@ import {
   Timeline,
   TimeSeriesChart,
 } from "@afluem/react";
+import { useState } from "react";
 import { Ico } from "../screens/console.tsx";
 
 export default {
@@ -262,6 +263,68 @@ export const Numbers = {
       </div>
     </div>
   ),
+};
+
+function MetricChoiceStory() {
+  const [shown, setShown] = useState("delivered_rate");
+  const tiles = [
+    { id: "sent", label: "Sent", value: "524,561", detail: <Delta value={8.7} unit="%" quiet /> },
+    {
+      id: "delivered_rate",
+      label: "Delivered rate",
+      value: "98.4",
+      unit: "%",
+      detail: <Delta value={-0.3} unit="pt" better="up" quiet />,
+    },
+    {
+      id: "returned_rate",
+      label: "Returned rate",
+      value: "0.6",
+      unit: "%",
+      detail: <Delta value={0} unit="pt" better="down" quiet />,
+    },
+    {
+      id: "latency_p50",
+      label: "Time to deliver, p50",
+      value: "1.8",
+      unit: "s",
+      detail: <Delta value={-10} unit="%" better="down" quiet />,
+    },
+    {
+      id: "latency_p95",
+      label: "Time to deliver, p95",
+      value: "14",
+      unit: "s",
+      detail: <Delta value={27} unit="%" better="down" quiet />,
+    },
+  ];
+  return (
+    <Metrics columns={tiles.length}>
+      {tiles.map((t) => (
+        <Metric
+          key={t.id}
+          label={t.label}
+          value={t.value}
+          unit={t.unit}
+          detail={t.detail}
+          selected={shown === t.id}
+          onSelect={() => setShown(t.id)}
+        />
+      ))}
+    </Metrics>
+  );
+}
+
+export const MetricChoice = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The metrics of a report as buttons over its chart: the one the chart shows is pressed, with the airmail rule under it. The row takes one to six columns.",
+      },
+    },
+  },
+  render: () => <MetricChoiceStory />,
 };
 
 export const ListsInCards = {

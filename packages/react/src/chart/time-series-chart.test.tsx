@@ -100,4 +100,36 @@ describe("TimeSeriesChart", () => {
     fireEvent.pointerUp(svg, { clientX: 310 });
     expect(onRangeSelect).toHaveBeenCalledTimes(1);
   });
+
+  it("draws the values beside the line thin and under it, each labeled at its last value", () => {
+    const { container } = chart({
+      endLabels: true,
+      series: [
+        { id: "gmail", label: "Gmail", tone: "airmail", values: [98.9, 98.1, 98.4, 98.5] },
+        {
+          id: "yahoo",
+          label: "Yahoo",
+          tone: "neutral",
+          values: [97.1, 97.4, 97.2, null],
+          variant: "context",
+        },
+        {
+          id: "outlook",
+          label: "Outlook.com and its consumer domains",
+          tone: "neutral",
+          values: [98.6, 98.4, 98.5, 98.5],
+          variant: "context",
+        },
+      ],
+    });
+    const ends = [...container.querySelectorAll(".af-timeseries-end")];
+    expect(ends.map((t) => t.textContent)).toEqual(["Gmail", "Outlook.com and...", "Yahoo"]);
+    const [gmail, outlook] = ends.map((t) => Number(t.getAttribute("y")));
+    expect(Math.abs((outlook ?? 0) - (gmail ?? 0))).toBeGreaterThanOrEqual(16);
+    expect(container.querySelector("svg path[opacity]")).toBeNull();
+    expect(ends[0]?.getAttribute("data-variant")).toBe("line");
+    const paths = [...container.querySelectorAll("svg path[fill='none']")];
+    expect(paths.at(-1)?.getAttribute("stroke")).not.toBe("var(--af-color-control-border)");
+    expect(paths[0]?.getAttribute("stroke-width")).toBe("1.5");
+  });
 });
