@@ -3,6 +3,13 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.15.0](https://github.com/afluem/design-system/compare/v0.14.0...v0.15.0) (2026-12-04)
+
+
+### Added
+
+* **design:** adopt the neutral palette and new patterns ([5f03473](https://github.com/afluem/design-system/commit/5f034735f96c896100ded0908692be0c57bbcd7e))
+
 ## [0.14.0](https://github.com/afluem/design-system/compare/v0.13.0...v0.14.0) (2026-12-04)
 
 
