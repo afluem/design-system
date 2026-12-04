@@ -44,6 +44,44 @@ describe("Menu", () => {
   });
 });
 
+describe("Menu.RadioItem", () => {
+  it("checks the chosen item and gives each its second line", async () => {
+    const onValueChange = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <Menu.Root>
+        <Menu.Trigger render={<IconButton label="Dataset">...</IconButton>} />
+        <Menu.Popup>
+          <Menu.RadioGroup value="deliveries" onValueChange={onValueChange}>
+            <Menu.RadioItem value="deliveries">
+              <Menu.ItemText label="Deliveries" description="Provider, Sending domain" />
+            </Menu.RadioItem>
+            <Menu.RadioItem value="dmarc" disabled>
+              <Menu.ItemText label="DMARC reports" description="Counts by day" />
+            </Menu.RadioItem>
+            <Menu.RadioItem value="replies">
+              <Menu.ItemText label="Replies" />
+            </Menu.RadioItem>
+          </Menu.RadioGroup>
+        </Menu.Popup>
+      </Menu.Root>,
+    );
+    await user.click(screen.getByRole("button", { name: "Dataset" }));
+    const deliveries = await screen.findByRole("menuitemradio", { name: /Deliveries/ });
+    expect(deliveries.getAttribute("aria-checked")).toBe("true");
+    expect(deliveries.querySelector(".af-menu-item-check svg")).toBeTruthy();
+    expect(deliveries.querySelector(".af-menu-item-text small")?.textContent).toBe(
+      "Provider, Sending domain",
+    );
+    const replies = screen.getByRole("menuitemradio", { name: "Replies" });
+    expect(replies.querySelector(".af-menu-item-check")).toBeNull();
+    await user.click(screen.getByRole("menuitemradio", { name: /DMARC reports/ }));
+    expect(onValueChange).not.toHaveBeenCalled();
+    await user.click(replies);
+    expect(onValueChange.mock.calls[0]?.[0]).toBe("replies");
+  });
+});
+
 describe("Identity", () => {
   it("says the name once", () => {
     render(<Identity name="Ana Souza" detail="ana@acme.example" />);

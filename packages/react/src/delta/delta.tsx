@@ -10,6 +10,8 @@ export interface DeltaProps {
   better?: "up" | "down";
   /** Decimals shown. */
   digits?: number;
+  /** Drops the ground of a change that is neither good nor bad, for a table full of them. */
+  quiet?: boolean;
   className?: string;
 }
 
@@ -18,13 +20,13 @@ export interface DeltaProps {
  * It takes ok or fail only when the metric says which direction is good, so Sent going
  * down stays neutral while Returned going up fails. The direction is also said in words.
  */
-export function Delta({ value, unit, better, digits = 1, className }: DeltaProps) {
+export function Delta({ value, unit, better, digits = 1, quiet = false, className }: DeltaProps) {
   const size = Math.abs(value).toFixed(digits);
   const direction = Number(size) === 0 ? "flat" : value > 0 ? "up" : "down";
   const tone = direction === "flat" || !better ? "flat" : direction === better ? "ok" : "fail";
   const word = { up: "Up", down: "Down", flat: "No change" }[direction];
   return (
-    <span className={cx("af-delta", `af-delta--${tone}`, className)}>
+    <span className={cx("af-delta", `af-delta--${tone}`, quiet && "af-delta--quiet", className)}>
       <Icon
         name={direction === "up" ? "arrowUp" : direction === "down" ? "arrowDown" : "minus"}
         size={12}

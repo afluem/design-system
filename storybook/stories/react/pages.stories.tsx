@@ -3,10 +3,13 @@ import {
   AlertMark,
   Button,
   Card,
+  DefinitionBar,
+  DefinitionItem,
   EmptyState,
   IconButton,
   KeyValue,
   Menu,
+  OptionPicker,
   PageHeader,
   RangePicker,
   Segmented,
@@ -32,6 +35,9 @@ export default {
     EmptyState,
     IconButton,
     Tooltip,
+    DefinitionBar,
+    DefinitionItem,
+    OptionPicker,
   },
   tags: ["autodocs"],
   globals: { layer: "console" },
@@ -39,7 +45,7 @@ export default {
     docs: {
       description: {
         component:
-          "What a page is made of before its content: the header with the one h1, tabs for the parts of a record, a toolbar above a list, cards, a notice. Menus are parts in a namespace: `Menu.Root`, `Menu.Trigger`, `Menu.Popup`, `Menu.Item`, `Menu.Separator`.",
+          "What a page is made of before its content: the header with the one h1, tabs for the parts of a record, a toolbar above a list, the definition of a report, cards, a notice. Menus are parts in a namespace: `Menu.Root`, `Menu.Trigger`, `Menu.Popup`, `Menu.Item`, `Menu.RadioGroup`, `Menu.RadioItem`, `Menu.ItemText`, `Menu.Separator`.",
       },
     },
   },
@@ -216,6 +222,137 @@ export const MenuAndTooltip = {
       </Tooltip>
     </div>
   ),
+};
+
+const METRICS = [
+  { value: "sent", label: "Sent", group: "Volume" },
+  { value: "delivered", label: "Delivered", group: "Volume" },
+  { value: "deferred", label: "Deferred", group: "Volume" },
+  { value: "returned", label: "Returned", group: "Volume" },
+  { value: "delivered_rate", label: "Delivered rate", group: "Rates", hint: "%" },
+  { value: "deferred_rate", label: "Deferred rate", group: "Rates", hint: "%" },
+  { value: "returned_rate", label: "Returned rate", group: "Rates", hint: "%" },
+  { value: "latency_p50", label: "Time to deliver, p50", group: "Time to deliver", hint: "s" },
+  { value: "latency_p95", label: "Time to deliver, p95", group: "Time to deliver", hint: "s" },
+];
+
+const PROVIDERS = [
+  { value: "gmail", label: "Gmail", hint: "256,736" },
+  { value: "microsoft", label: "Microsoft 365", hint: "117,417" },
+  { value: "outlook", label: "Outlook.com", hint: "78,220" },
+  { value: "yahoo", label: "Yahoo", hint: "72,188" },
+];
+
+function DefinitionStory({ open }: { open: "metrics" | "split" | "provider" }) {
+  const [metrics, setMetrics] = useState(["sent", "delivered_rate", "returned_rate"]);
+  const [split, setSplit] = useState("provider");
+  const [providers, setProviders] = useState(["gmail", "yahoo"]);
+  const label = (v: string) => METRICS.find((m) => m.value === v)?.label ?? v;
+  return (
+    <div style={{ minHeight: 440 }} className="af-stack">
+      <DefinitionBar label="Report definition">
+        <DefinitionItem label="Dataset" value="Deliveries" />
+        <OptionPicker
+          label="Metrics"
+          trigger={
+            <DefinitionItem
+              label="Metrics"
+              value={
+                <>
+                  {metrics.slice(0, 2).map(label).join(", ")}
+                  {metrics.length > 2 ? (
+                    <span className="af-count">+{metrics.length - 2}</span>
+                  ) : null}
+                </>
+              }
+            />
+          }
+          options={METRICS}
+          value={metrics}
+          onValueChange={setMetrics}
+          min={1}
+          defaultOpen={open === "metrics"}
+        />
+        <Menu.Root defaultOpen={open === "split"}>
+          <Menu.Trigger
+            render={
+              <DefinitionItem
+                label="Split by"
+                value={split === "none" ? "None" : split === "provider" ? "Provider" : "Source"}
+              />
+            }
+          />
+          <Menu.Popup align="start">
+            <Menu.RadioGroup value={split} onValueChange={setSplit}>
+              <Menu.RadioItem value="none">None</Menu.RadioItem>
+              <Menu.RadioItem value="provider">Provider</Menu.RadioItem>
+              <Menu.RadioItem value="source">Source</Menu.RadioItem>
+              <Menu.RadioItem value="minutes" disabled>
+                <Menu.ItemText label="By 5 minutes" description="Too many points for the range" />
+              </Menu.RadioItem>
+            </Menu.RadioGroup>
+          </Menu.Popup>
+        </Menu.Root>
+        <DefinitionItem label="Over time" value="Off" />
+      </DefinitionBar>
+      <Toolbar>
+        <OptionPicker
+          label="Provider"
+          trigger={
+            <button type="button" className="af-chip af-chip--active">
+              <b>Provider</b> is Gmail, Yahoo
+            </button>
+          }
+          options={PROVIDERS}
+          value={providers}
+          onValueChange={setProviders}
+          hintLabel="Sent, last 7 days"
+          footer={
+            <Button size="sm" variant="ghost" onClick={() => setProviders([])}>
+              Clear
+            </Button>
+          }
+          defaultOpen={open === "provider"}
+        />
+      </Toolbar>
+    </div>
+  );
+}
+
+export const Definition = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "What a report shows, as one box of choices: each item names the choice over its value and opens a menu or a picker. The metrics picker searches and groups the metrics with their unit, and keeps the last one.",
+      },
+    },
+  },
+  render: () => <DefinitionStory open="metrics" />,
+};
+
+export const DefinitionMenu = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A choice of one opens a menu of radio items: the chosen one in 600 with a check, an item that cannot be chosen now muted with its reason on a second line.",
+      },
+    },
+  },
+  render: () => <DefinitionStory open="split" />,
+};
+
+export const FilterPicker = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A filter chip opens the values of its dimension with how much each counts over the range, the largest first; it stays open while values are checked.",
+      },
+    },
+  },
+  render: () => <DefinitionStory open="provider" />,
 };
 
 function RangeStory() {

@@ -22,4 +22,11 @@ describe("Delta", () => {
     expect(container.firstElementChild?.className).toBe("af-delta af-delta--flat");
     expect(container.textContent).toBe("No change 0.0 pt");
   });
+
+  it("drops the ground of a quiet change only when it is neither good nor bad", () => {
+    const { container, rerender } = render(<Delta value={0} unit="pt" better="up" quiet />);
+    expect(container.firstElementChild?.className).toBe("af-delta af-delta--flat af-delta--quiet");
+    rerender(<Delta value={-0.3} unit="pt" better="up" quiet />);
+    expect(container.firstElementChild?.className).toBe("af-delta af-delta--fail af-delta--quiet");
+  });
 });

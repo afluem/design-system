@@ -142,6 +142,7 @@ export const Deltas = {
       <Delta value={0.7} unit="pt" better="down" />
       <Delta value={-1.7} unit="%" />
       <Delta value={0} unit="pt" better="up" />
+      <Delta value={0} unit="pt" better="up" quiet />
     </div>
   ),
 };
