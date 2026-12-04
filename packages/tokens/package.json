@@ -1,6 +1,6 @@
 {
   "name": "@afluem/tokens",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Design tokens of the Afluem design system: CSS variables, a Tailwind CSS 4 theme and resolved values.",
   "license": "Apache-2.0",
   "repository": {
