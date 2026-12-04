@@ -3,6 +3,16 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.12.0](https://github.com/afluem/design-system/compare/v0.11.0...v0.12.0) (2026-12-04)
+
+
+### Added
+
+* **react:** add definition bar and option picker ([1358104](https://github.com/afluem/design-system/commit/135810466ea66f1201b5ee990eba806179cdc21b))
+* **react:** add expandable rows and toned tab counts ([796af19](https://github.com/afluem/design-system/commit/796af1989fdb338059fb1aa69eec0ec2a0e12a0a))
+* **react:** add filter chip edit and table totals ([921bce4](https://github.com/afluem/design-system/commit/921bce45fb99f515bee84608742ac0ec10ef126d))
+* **react:** add split series, metric choice, ranked bars ([180b692](https://github.com/afluem/design-system/commit/180b692f02ddc732d9dfee8f740190faa4ba2acf))
+
 ## [0.11.0](https://github.com/afluem/design-system/compare/v0.10.0...v0.11.0) (2026-12-01)
 
 
