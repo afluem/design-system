@@ -3,6 +3,14 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.14.0](https://github.com/afluem/design-system/compare/v0.13.0...v0.14.0) (2026-12-04)
+
+
+### Added
+
+* **react:** add link lists, sections and disclosures ([60824ad](https://github.com/afluem/design-system/commit/60824ad3d592a52eb0ff9e2ebf285ec7b22e12eb))
+* **tokens:** raise the Infrastructure type scale ([5cffd85](https://github.com/afluem/design-system/commit/5cffd852cfbbb75cf60a9f1fce6cff8a9b25902f))
+
 ## [0.13.0](https://github.com/afluem/design-system/compare/v0.12.0...v0.13.0) (2026-12-04)
 
 
