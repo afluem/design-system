@@ -531,8 +531,8 @@
     },
     "row-dense": {
       "$type": "dimension",
-      "$value": "36px",
-      "$description": "Table rows in the Infrastructure view (data-density=\"dense\")."
+      "$value": "48px",
+      "$description": "Infrastructure rows (data-density=\"dense\"): tall enough for the 15px text of the Infrastructure scale."
     },
     "sidebar-app": {
       "$type": "dimension",

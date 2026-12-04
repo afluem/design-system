@@ -1,0 +1,148 @@
+{
+  "text": {
+    "body": {
+      "size": {
+        "$type": "dimension",
+        "$value": "15px",
+        "$description": "Running text, table cells, field values and menu items in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$description": "Running text, table cells, field values and menu items in the Infrastructure view."
+      }
+    },
+    "body-l": {
+      "size": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "The command menu input and larger running text in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "The command menu input and larger running text in the Infrastructure view."
+      }
+    },
+    "label": {
+      "size": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$description": "Form labels, buttons and tabs in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "Form labels, buttons and tabs in the Infrastructure view."
+      }
+    },
+    "caption": {
+      "size": {
+        "$type": "dimension",
+        "$value": "13px",
+        "$description": "Help text, table headers and status words in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$description": "Help text, table headers and status words in the Infrastructure view."
+      }
+    },
+    "heading": {
+      "size": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Cards, sections and panel titles in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$description": "Cards, sections and panel titles in the Infrastructure view."
+      }
+    },
+    "title": {
+      "size": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$description": "A dialog title in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "26px",
+        "$description": "A dialog title in the Infrastructure view."
+      }
+    },
+    "page-title": {
+      "size": {
+        "$type": "dimension",
+        "$value": "30px",
+        "$description": "The page title in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$description": "The page title in the Infrastructure view."
+      }
+    },
+    "code": {
+      "size": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$description": "Transcripts in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$description": "Transcripts in the Infrastructure view."
+      }
+    },
+    "data": {
+      "size": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$description": "Mono values beside 15px text in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "Mono values beside 15px text in the Infrastructure view."
+      }
+    },
+    "data-s": {
+      "size": {
+        "$type": "dimension",
+        "$value": "13px",
+        "$description": "Mono values in table rows and metadata in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$description": "Mono values in table rows and metadata in the Infrastructure view."
+      }
+    },
+    "data-xs": {
+      "size": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Keycaps and counts in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Keycaps and counts in the Infrastructure view."
+      }
+    },
+    "metric": {
+      "size": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$description": "The number of a metric in the Infrastructure view."
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "34px",
+        "$description": "The number of a metric in the Infrastructure view."
+      }
+    }
+  }
+}

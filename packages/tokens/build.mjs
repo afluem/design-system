@@ -47,6 +47,15 @@ for (const theme of THEMES) {
   }
   themes[theme] = themed;
 }
+const SCALED = ["text"];
+const infrastructure = (await load([src("base.json"), src("scale.infrastructure.json")])).filter(
+  (t) => base.find((b) => b.name === t.name)?.value !== t.value,
+);
+for (const t of infrastructure) {
+  if (!SCALED.includes(t.path[0]) || !baseNames.has(t.name)) {
+    fail(`scale.infrastructure.json may only change text tokens of base.json, found ${t.name}`);
+  }
+}
 const [first, ...rest] = THEMES;
 for (const theme of rest) {
   const a = themes[first].map((t) => t.name);
@@ -142,6 +151,10 @@ ${themeVars("dark", "    ")}
 ${themeVars("dark", "  ")}
 }
 
+[data-density="dense"] {
+${decl(infrastructure, "  ")}
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
 ${still}
@@ -204,6 +217,7 @@ const nest = (tokens, depth) => {
 
 const values = {
   base: nest(base, 0),
+  infrastructure: nest(infrastructure, 0),
   dark: nest(themes.dark, 0),
   light: nest(themes.light, 0),
 };
@@ -214,6 +228,13 @@ const table = [
     variable: cssVar(t.name),
     group: t.path[0],
     value: t.value,
+    description: t.description,
+  })),
+  ...infrastructure.map((t) => ({
+    name: t.name,
+    variable: cssVar(t.name),
+    group: t.path[0],
+    infrastructure: t.value,
     description: t.description,
   })),
   ...themes.light.map((t) => ({
@@ -245,5 +266,5 @@ await Promise.all([
   writeFile(dist("tokens.json"), `${JSON.stringify(table, null, 2)}\n`),
 ]);
 console.log(
-  `tokens: ${base.length} base, ${themes.dark.length} per theme, ${report.length} contrast pairs -> dist/`,
+  `tokens: ${base.length} base, ${themes.dark.length} per theme, ${infrastructure.length} infrastructure, ${report.length} contrast pairs -> dist/`,
 );

@@ -22,7 +22,9 @@ monitoring, reached through an API, API keys and an MCP server. The repository i
 
 - Tokens are the source of truth. Change values only in `packages/tokens/src`;
   `dist/` is generated and not committed. `theme.dark.json` and
-  `theme.light.json` hold the same color, shadow and offset tokens. A new color token
+  `theme.light.json` hold the same color, shadow and offset tokens;
+  `scale.infrastructure.json` holds the text sizes of the Infrastructure
+  view, written under `[data-density="dense"]`. A new color token
   gets a description that names the grounds it reads on and its pairs in
   `src/contrast.json`. The console uses the same tokens as the public pages;
   `data-layer="console"` changes sizes only (`design.md`, Scales).
