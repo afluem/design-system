@@ -22,6 +22,7 @@ describe("RankedBars", () => {
     expect(marks[0]?.style.left).toBe("92%");
     const fills = list.querySelectorAll<HTMLElement>(".af-row-share-fill");
     expect(fills[1]?.style.width).toBe("100%");
+    expect(fills[0]?.hasAttribute("data-tone")).toBe(false);
     expect(rows[1]?.querySelector(".af-ranked-label")?.className).toContain("af-mono");
   });
 
@@ -39,5 +40,16 @@ describe("RankedBars", () => {
     expect(screen.getByText("Sending source").closest("li")?.getAttribute("aria-hidden")).toBe(
       "true",
     );
+  });
+
+  it("fills its bars in a status color only when asked", () => {
+    const { container } = render(
+      <RankedBars
+        label="Returned by provider"
+        tone="fail"
+        rows={[{ label: "Gmail", value: 1, display: "12" }]}
+      />,
+    );
+    expect(container.querySelector(".af-row-share-fill")?.getAttribute("data-tone")).toBe("fail");
   });
 });

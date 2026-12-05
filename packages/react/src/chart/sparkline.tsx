@@ -14,6 +14,7 @@ export const TONE: Record<ChartTone, string> = {
 export interface SparklineProps {
   /** Oldest first. At least two values. */
   values: number[];
+  /** The series' color: `neutral` by default, a status color for a status. */
   tone?: ChartTone;
   className?: string;
 }
@@ -27,7 +28,7 @@ const BOTTOM = 22;
  * hidden from assistive technology, so the value and its change must be in text.
  * Inside a `Metric`, hovering the metric replays the series from the oldest value.
  */
-export function Sparkline({ values, tone = "airmail", className }: SparklineProps) {
+export function Sparkline({ values, tone = "neutral", className }: SparklineProps) {
   if (values.length < 2) return null;
   const min = Math.min(...values);
   const span = Math.max(...values) - min || 1;

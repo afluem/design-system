@@ -67,7 +67,7 @@ export const VolumeByHour = {
 export const Sparklines = {
   render: () => (
     <div className="af-row">
-      {(["airmail", "ok", "warn", "fail"] as const).map((tone) => (
+      {(["neutral", "ok", "warn", "fail"] as const).map((tone) => (
         <span key={tone} className="af-metric-delta">
           <span>{tone}</span>
           <Sparkline
@@ -95,7 +95,7 @@ const SENT = [
 const HOUR_LABELS = SENT.map((_, i) => `${String((15 + i) % 24).padStart(2, "0")}:00`);
 
 const LINES: BarSeries[] = [
-  { id: "now", label: "Delivered", tone: "airmail", mark: "line" },
+  { id: "now", label: "Delivered", tone: "neutral", mark: "line" },
   { id: "before", label: "Previous 24h", tone: "neutral", mark: "dash" },
   { id: "floor", label: "95%", tone: "warn", mark: "dash" },
 ];
@@ -108,7 +108,7 @@ function TimeSeriesStory() {
         label="Delivered rate per hour, last 24 hours, 98.5%, down 0.3 points"
         buckets={HOUR_LABELS}
         series={[
-          { id: "now", label: "Delivered", tone: "airmail", values: RATE },
+          { id: "now", label: "Delivered", tone: "neutral", values: RATE },
           {
             id: "before",
             label: "Previous 24h",
@@ -137,7 +137,7 @@ export const TimeSeries = {
     docs: {
       description: {
         story:
-          "The rate in airmail with the previous period dashed, a threshold, the hour still filling hatched, a point resting on few messages drawn hollow, and the messages sent under it. Hover or focus it and use the arrow keys, Home and End to read a bucket; drag across buckets to select a range.",
+          "The rate as the neutral line with the previous period dashed, a threshold, the hour still filling hatched, a point resting on few messages drawn hollow, and the messages sent under it. Hover or focus it and use the arrow keys, Home and End to read a bucket; drag across buckets to select a range.",
       },
     },
   },
@@ -205,7 +205,7 @@ export const TimeSeriesSplit = {
     docs: {
       description: {
         story:
-          "One value split by a dimension: the value the page is about in airmail, the others thin and neutral under it, each named at its last value. The tooltip lists them largest first.",
+          "One value split by a dimension: the value the page is about as the neutral line, the others thin and faint under it, each named at its last value. The tooltip lists them largest first.",
       },
     },
   },
@@ -215,7 +215,7 @@ export const TimeSeriesSplit = {
         label="Delivered rate per hour by provider, last 24 hours, Gmail 98.5%"
         buckets={HOUR_LABELS}
         series={[
-          { id: "gmail", label: "Gmail", tone: "airmail", values: RATE },
+          { id: "gmail", label: "Gmail", tone: "neutral", values: RATE },
           {
             id: "microsoft",
             label: "Microsoft 365",
@@ -251,7 +251,7 @@ export const Ranked = {
     docs: {
       description: {
         story:
-          "One value split by a dimension over the range, the largest first: the bar in airmail against the largest row, the previous period as a mark across it, the number, and its change as a quiet delta.",
+          "One value split by a dimension over the range, the largest first: the bar in neutral ink against the largest row, the previous period as a mark across it, the number, and its change as a quiet delta.",
       },
     },
   },

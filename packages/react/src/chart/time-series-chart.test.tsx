@@ -105,7 +105,7 @@ describe("TimeSeriesChart", () => {
     const { container } = chart({
       endLabels: true,
       series: [
-        { id: "gmail", label: "Gmail", tone: "airmail", values: [98.9, 98.1, 98.4, 98.5] },
+        { id: "gmail", label: "Gmail", tone: "neutral", values: [98.9, 98.1, 98.4, 98.5] },
         {
           id: "yahoo",
           label: "Yahoo",
@@ -129,7 +129,9 @@ describe("TimeSeriesChart", () => {
     expect(container.querySelector("svg path[opacity]")).toBeNull();
     expect(ends[0]?.getAttribute("data-variant")).toBe("line");
     const paths = [...container.querySelectorAll("svg path[fill='none']")];
-    expect(paths.at(-1)?.getAttribute("stroke")).not.toBe("var(--af-color-control-border)");
+    expect(paths.at(-1)?.getAttribute("stroke")).toBe("var(--af-color-control-border)");
+    expect(paths.at(-1)?.getAttribute("stroke-width")).toBe("2.25");
+    expect(paths[0]?.getAttribute("stroke")).toBe("var(--af-color-line-strong)");
     expect(paths[0]?.getAttribute("stroke-width")).toBe("1.5");
   });
 });

@@ -15,7 +15,7 @@ export interface TimeSeries {
   values: (number | null)[];
   /**
    * "line" is what the page is about, with a soft area under it; "ghost" is the comparison,
-   * dashed; "context" is one of several values beside the line, thin and neutral, under it.
+   * dashed; "context" is one of several values beside the line, thin and faint, under it.
    */
   variant?: "line" | "ghost" | "context";
 }
@@ -312,9 +312,11 @@ export function TimeSeriesChart({
                   d={path(run)}
                   fill="none"
                   stroke={
-                    s.variant === "ghost" || s.variant === "context"
+                    s.variant === "ghost"
                       ? "var(--af-color-control-border)"
-                      : TONE[s.tone]
+                      : s.variant === "context"
+                        ? "var(--af-color-line-strong)"
+                        : TONE[s.tone]
                   }
                   strokeWidth={s.variant === "ghost" || s.variant === "context" ? 1.5 : 2.25}
                   strokeDasharray={s.variant === "ghost" ? "4 4" : undefined}
@@ -397,7 +399,7 @@ export function TimeSeriesChart({
                       s.variant === "ghost"
                         ? "var(--af-color-surface)"
                         : s.variant === "context"
-                          ? "var(--af-color-control-border)"
+                          ? "var(--af-color-line-strong)"
                           : TONE[s.tone]
                     }
                   />
@@ -442,7 +444,7 @@ export function TimeSeriesChart({
                   >
                     <span>
                       <i
-                        data-tone={s.variant === "context" ? "neutral" : s.tone}
+                        data-tone={s.variant === "context" ? "faint" : s.tone}
                         data-mark={s.variant === "ghost" ? "dash" : "line"}
                       />
                       {s.label}

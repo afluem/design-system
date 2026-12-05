@@ -3222,7 +3222,7 @@ button.af-metric--current:hover {
 
 .af-ranked {
   display: grid;
-  grid-template-columns: minmax(96px, max-content) minmax(120px, 1fr) auto auto;
+  grid-template-columns: minmax(72px, max-content) minmax(48px, 1fr) auto auto;
   gap: 10px var(--af-space-3);
   align-items: center;
   margin: 0;
@@ -3283,11 +3283,7 @@ button.af-metric--current:hover {
 
 .af-age-matrix td[data-heat="some"],
 .af-age-matrix td[data-heat="strong"] {
-  background: color-mix(
-    in srgb,
-    var(--af-color-airmail) calc(6% + var(--af-heat) * 30%),
-    transparent
-  );
+  background: color-mix(in srgb, var(--af-color-ink) calc(6% + var(--af-heat) * 30%), transparent);
 }
 
 .af-age-matrix td[data-heat="strong"] {
@@ -3671,6 +3667,32 @@ button.af-metric--current:hover {
 
 .af-definition-value .af-count {
   font-weight: 500;
+}
+
+@media (max-width: 599px) {
+  .af-definition-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .af-definition-item {
+    min-width: 0;
+  }
+
+  .af-definition-item:nth-of-type(2n) {
+    border-right: 0;
+  }
+
+  .af-definition-item:nth-of-type(n + 3) {
+    border-top: 1px solid var(--af-color-line);
+  }
+
+  .af-definition-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 .af-dns-row {
