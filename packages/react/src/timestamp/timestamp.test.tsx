@@ -17,4 +17,18 @@ describe("Timestamp", () => {
     expect(relativeTime(now - (4 * 3600 + 17 * 60) * 1000, now)).toBe("4h 17m ago");
     expect(relativeTime(now + 3 * 86_400_000, now)).toBe("in 3 d");
   });
+
+  it("renders a plain time with the same lines in its title, for a time inside a link", () => {
+    render(
+      <a href="/m/1">
+        <Timestamp plain value="2026-12-04T21:52:58Z" now={Date.parse("2026-12-04T22:00:00Z")} />
+      </a>,
+    );
+    expect(screen.queryByRole("button")).toBeNull();
+    const time = screen.getByText("21:52:58");
+    expect(time.tagName).toBe("TIME");
+    const [utc, , ago] = time.getAttribute("title")?.split("\n") ?? [];
+    expect(utc).toMatch(/^Dec 4, 2026, 9:52:58\sPM UTC$/);
+    expect(ago).toBe("7 min ago");
+  });
 });

@@ -244,7 +244,9 @@ test.describe("flows", () => {
     [1280, 1000],
     [375, 740],
   ]) {
-    test(`shell at ${width}x${height}: a short page fits the window`, async ({ page }) => {
+    test(`shell at ${width}x${height}: a short page fits the window, with no sideways scroll`, async ({
+      page,
+    }) => {
       await page.setViewportSize({ width, height });
       await open(page, "screens-settings--members");
       const box = await page.evaluate(() => {
@@ -252,10 +254,12 @@ test.describe("flows", () => {
         const topbar = document.querySelector(".af-topbar")?.getBoundingClientRect();
         return {
           scroll: document.documentElement.scrollHeight - window.innerHeight,
+          sideways: document.documentElement.scrollWidth - window.innerWidth,
           gap: topbar && topbar.height > 0 ? (content?.top ?? 0) - topbar.bottom : null,
         };
       });
       expect(box.scroll).toBeLessThanOrEqual(0);
+      expect(box.sideways).toBeLessThanOrEqual(0);
       if (box.gap !== null) expect(box.gap).toBeLessThanOrEqual(8);
     });
   }

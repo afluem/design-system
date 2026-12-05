@@ -5972,11 +5972,6 @@ th:is([aria-sort="ascending"], [aria-sort="descending"]) .af-sort-icon,
   .af-list-keys {
     display: none;
   }
-
-  .af-content {
-    margin: var(--af-space-2);
-    padding: 18px;
-  }
 }
 
 :where(.af-paper) {

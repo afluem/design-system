@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Attention } from "../attention/attention.tsx";
 import { Metric, MetricTabs } from "../metric/metric.tsx";
@@ -31,6 +31,33 @@ describe("Sparkline", () => {
 });
 
 describe("BarChart", () => {
+  it("keeps its last width when its box measures narrower than the axis, so no bar goes negative", () => {
+    let report: () => void = () => {};
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(cb: () => void) {
+          report = cb;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const width = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(600);
+    const data = [{ label: "00:00", values: [3, 1] }];
+    const { container } = render(<BarChart label="x" series={SERIES} data={data} />);
+    const svg = container.querySelector("svg[viewBox]");
+    expect(svg?.getAttribute("viewBox")).toBe("0 0 600 180");
+    width.mockReturnValue(2);
+    act(() => report());
+    expect(svg?.getAttribute("viewBox")).toBe("0 0 600 180");
+    for (const rect of container.querySelectorAll("rect")) {
+      expect(Number(rect.getAttribute("width") ?? 0)).toBeGreaterThanOrEqual(0);
+    }
+    width.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
   const data = [
     { label: "00:00", values: [165, 4] },
     { label: "01:00", values: [925, 34] },

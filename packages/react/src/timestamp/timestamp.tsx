@@ -11,6 +11,11 @@ export interface TimestampProps {
   children?: string;
   /** The clock "ago" counts from; defaults to now. Set it in tests and stories. */
   now?: number;
+  /**
+   * A plain `time` whose title carries the same three lines, with no button: for a time inside
+   * a link, such as a `LinkList` row, where a second control would nest in the first.
+   */
+  plain?: boolean;
   className?: string;
 }
 
@@ -35,7 +40,7 @@ export function relativeTime(at: number, now: number): string {
  * A time in UTC, as the console prints it, that tells on hover and focus the full date in UTC,
  * the reader's local time and how long ago it was.
  */
-export function Timestamp({ value, children, now, className }: TimestampProps) {
+export function Timestamp({ value, children, now, plain = false, className }: TimestampProps) {
   const at = Date.parse(value);
   const [clock, setClock] = useState(now ?? at);
   useEffect(() => {
@@ -55,6 +60,16 @@ export function Timestamp({ value, children, now, className }: TimestampProps) {
     second: "2-digit",
     timeZoneName: "short",
   }).format(d);
+  if (plain)
+    return (
+      <time
+        dateTime={value}
+        title={`${utc} UTC\n${local}\n${relativeTime(at, clock)}`}
+        className={cx("af-timestamp", className)}
+      >
+        {shown}
+      </time>
+    );
   return (
     <BaseTooltip.Root onOpenChange={(open) => open && now === undefined && setClock(Date.now())}>
       <BaseTooltip.Trigger

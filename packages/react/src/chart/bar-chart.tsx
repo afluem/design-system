@@ -75,7 +75,7 @@ export function BarChart({
     if (!el || typeof ResizeObserver === "undefined") return;
     const measure = () => {
       const width = Math.round(el.clientWidth);
-      if (width > 0) setWidth(width);
+      if (width > LEFT) setWidth(width);
     };
     measure();
     const observer = new ResizeObserver(measure);
