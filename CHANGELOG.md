@@ -3,6 +3,14 @@
 `@afluem/tokens`, `@afluem/brand`, `@afluem/ui` and `@afluem/react` share one
 version.
 
+## [0.15.1](https://github.com/afluem/design-system/compare/v0.15.0...v0.15.1) (2026-12-05)
+
+
+### Fixed
+
+* **react:** draw chart data in neutral ink ([3d8fa88](https://github.com/afluem/design-system/commit/3d8fa8868f4aa68055f2ea7d08d629e6f5c6be82))
+* **ui:** drop the old panel margin on phones ([00a3f44](https://github.com/afluem/design-system/commit/00a3f44e5dc929103cdd1ce15fde61b1af36543d))
+
 ## [0.15.0](https://github.com/afluem/design-system/compare/v0.14.0...v0.15.0) (2026-12-04)
 
 
