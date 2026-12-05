@@ -28,8 +28,8 @@ of `components.css` and declares `@layer af, app;`.
   `prefers-color-scheme`.
 - **Scale** in the toolbar: the counter is the public pages; the console is
   the self-hosted platform, switched on by `data-layer="console"`. Both use
-  the same colors; the console is smaller and denser. React and screen
-  stories open at the console scale.
+  the same colors; the console is smaller and denser. React stories open at
+  the console scale.
 - **Accessibility** in the panel below each story runs axe on what you see.
 
 ## Use it in React
@@ -41,7 +41,7 @@ import { Button, ShortcutsProvider, ToastProvider } from "@afluem/react";
 
 <ShortcutsProvider>
   <ToastProvider>
-    <Button variant="primary">Connect an agent</Button>
+    <Button variant="primary">Create API key</Button>
   </ToastProvider>
 </ShortcutsProvider>
 ```

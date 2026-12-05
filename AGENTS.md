@@ -4,8 +4,9 @@ Rules for agents working in this repository: the Afluem design system.
 Afluem is the open-source email infrastructure platform for companies and
 teams that send millions of emails a month and cannot pay per-message
 prices for it: an MTA that delivers from the operator's own IPs, with
-domain authentication, IP warm-up, reputation, suppressions and DMARC
-monitoring, reached through an API, API keys and an MCP server. The repository is
+domain authentication, IP warm-up, reputation, suppressions, and DMARC
+and TLS reporting, reached through an API, API keys, SMTP submission and
+an MCP server. The repository is
 `afluem/design-system` on GitHub.
 
 | Path              | What                                                                             |
@@ -16,7 +17,7 @@ monitoring, reached through an API, API keys and an MCP server. The repository i
 | `packages/ui`     | `src/components.css`: every component, plain CSS on the tokens                   |
 | `packages/react`  | `@afluem/react`: React components on Base UI rendering the `af-*` classes        |
 | `packages/email`  | `@afluem/email`: the emails in React Email, the starters and `renderNewsletter`  |
-| `storybook`       | Every component, foundations and screens; the site published to GitHub Pages     |
+| `storybook`       | Every component and the foundations; the site published to GitHub Pages          |
 | `storybook/tests` | Every story as a test (screenshots and axe) and every flow (`flows.spec.js`)     |
 | `templates`       | The README template for the organization's tools                                 |
 
@@ -33,13 +34,15 @@ monitoring, reached through an API, API keys and an MCP server. The repository i
   verdict, a receipt is a session, an envelope is one target. Airmail is the only brand color in the interface; vermilion and
   kraft are printed inks (`stamp-*`). Status uses `ok` (2xx), `warn` (4xx),
   `fail` (5xx) and `unknown`, each with an icon and a word.
-- Agents and people (`design.md`): a square avatar is an agent, a circle is a
-  person; only a person approves; a failed check blocks approval.
-- The console has two views (`design.md`, Views): Messaging (comfortable
-  density) and Infrastructure (dense). A new console page belongs to one view,
-  takes a free `G` letter across both, and goes into `VIEWS` in
-  `storybook/stories/screens/console.tsx`. The console does not explain itself: rules go
-  in `design.md` and story descriptions, never in the screen.
+- The console is the Infrastructure view (`design.md`, Views): dense, for
+  the people who run the mail server. Messaging is disabled in the product
+  for now; its components stay in `@afluem/react` and `@afluem/email`
+  because the console imports them behind a feature flag, so never delete
+  them. The console does not explain itself: rules go in `design.md` and
+  story descriptions, never on the page.
+- Copy follows the positioning in `design.md` (Voice and copy): open source
+  first, a one-line category, features by area with one line each, planned
+  features marked planned, no per-message price claims.
 - `@afluem/react` follows `design.md` (React): TypeScript, Base UI parts in a
   namespace, `render` instead of `asChild`, `variant` and `size` mapped to
   `af-*` classes, no CSS of its own, shortcuts only through `useShortcut`,
@@ -63,9 +66,8 @@ monitoring, reached through an API, API keys and an MCP server. The repository i
   A React component belongs to one group under `storybook/stories/react/`:
   it appears in a story there and in that file's `subcomponents`, and each
   of its props has a comment, because the props table is written from them.
-  A screen is a React component under `storybook/stories/screens/`,
-  rendered inside `Console` or `Settings` (the real shells); no screen
-  returns HTML.
+  The Storybook holds no full console screens: pages are composed in the
+  console app, and a story shows one component or group.
 - Components use only `--af-*` variables; no color literal outside the token
   files and the generated mark. Every `af-*` element is `border-box`, so a
   size token is the rendered size. Every `font-size` is a `--af-text-*-size`
@@ -121,8 +123,8 @@ just visual      # needs Docker; `just check-ci` runs both
 ```
 
 `just visual` compares every story with its reference screenshot, runs
-axe, and drives each screen flow in `storybook/tests/flows.spec.js`; a new
-flow on a screen gets a test there. After an intended visual change, run `just visual-update`, look at the
+axe, and drives each component flow in `storybook/tests/flows.spec.js`; a
+new flow on a component story gets a test there. After an intended visual change, run `just visual-update`, look at the
 changed images under `storybook/tests/__screenshots__` and hand them back
 with the change. Never update references to make an unintended difference
 pass, and never add a line to `storybook/tests/a11y-exceptions.json` without

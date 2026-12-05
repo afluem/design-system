@@ -31,7 +31,7 @@ import {
   Timestamp,
 } from "@afluem/react";
 import { useState } from "react";
-import { Ico } from "../screens/console.tsx";
+import { Ico } from "./ico.tsx";
 
 export default {
   title: "React/Records",

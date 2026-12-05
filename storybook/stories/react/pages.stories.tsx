@@ -13,6 +13,7 @@ import {
   OptionPicker,
   PageHeader,
   RangePicker,
+  type RangePreset,
   Segmented,
   Status,
   StatusLine,
@@ -22,7 +23,26 @@ import {
   Tooltip,
 } from "@afluem/react";
 import { useState } from "react";
-import { Ico, RANGE_PRESETS } from "../screens/console.tsx";
+import { Ico } from "./ico.tsx";
+
+const RANGE_PRESETS: RangePreset<"1h" | "24h" | "7d" | "14d">[] = [
+  { value: "1h", label: "Last hour", range: { from: "2026-11-30 13:00", to: "2026-11-30 14:32" } },
+  {
+    value: "24h",
+    label: "Last 24 hours",
+    range: { from: "2026-11-29 14:00", to: "2026-11-30 14:32" },
+  },
+  {
+    value: "7d",
+    label: "Last 7 days",
+    range: { from: "2026-11-24 00:00", to: "2026-11-30 14:32" },
+  },
+  {
+    value: "14d",
+    label: "Last 14 days",
+    range: { from: "2026-11-17 00:00", to: "2026-11-30 14:32" },
+  },
+];
 
 export default {
   title: "React/Pages",

@@ -24,7 +24,7 @@ export default defineConfig({
     { name: "desktop" },
     {
       name: "phone",
-      grep: /light (screens-|react-shell--|react-lists--)/,
+      grep: /light (react-shell--|react-lists--)/,
       use: { viewport: { width: 375, height: 740 }, hasTouch: true },
     },
   ],

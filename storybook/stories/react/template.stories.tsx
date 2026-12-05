@@ -1,3 +1,4 @@
+import { STARTERS as EMAIL_STARTERS, type StarterId } from "@afluem/email";
 import {
   AuthorShare,
   Button,
@@ -8,10 +9,17 @@ import {
   EmailMeta,
   EmailPreview,
   TemplateEditor,
+  type TemplateOption,
   TemplatePicker,
 } from "@afluem/react";
 import { useState } from "react";
-import { STARTERS } from "../screens/newsletters.tsx";
+
+const STARTERS: TemplateOption<StarterId>[] = EMAIL_STARTERS.map((starter) => ({
+  value: starter.id,
+  label: starter.label,
+  hint: starter.hint,
+  blocks: starter.blocks.map((block) => block.kind),
+}));
 
 const HELVETICA = "Helvetica, Arial, sans-serif";
 

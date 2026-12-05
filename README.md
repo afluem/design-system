@@ -4,8 +4,8 @@
 
 Tokens, the stamp mark and CSS components for Afluem, the open-source
 email infrastructure platform for teams that send millions of emails a
-month from their own servers: its public pages, docs sites and
-self-hosted console.
+month from their own IPs and cannot pay per-message prices: its public
+pages, docs sites and self-hosted Infrastructure console.
 
 [Storybook](https://afluem.github.io/design-system/) | [Rules](design.md)
 

@@ -22,7 +22,7 @@ export default {
     docs: {
       description: {
         component:
-          "A conversation with the agent. The avatar's shape says who wrote a message: a square is the agent, a circle is a person. The agent reads first, then proposes; nothing it proposes runs until a person approves.",
+          "A conversation between an agent and a person, for the Messaging view (disabled in the product for now). The avatar's shape says who wrote a message: a square is an agent, a circle is a person.",
       },
     },
   },
